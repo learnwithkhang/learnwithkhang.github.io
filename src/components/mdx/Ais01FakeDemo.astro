@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais01FakeDemo.tsx';
+---
+<DemoFrame title="Which function does not exist?" titleVi="Hàm nào không tồn tại?">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>strings.ContainsAll does not exist, although its name sounds right.</span><span data-lang-vi>strings.ContainsAll không tồn tại, dù cái tên nghe rất hợp lý.</span></p>
+  </noscript>
+</DemoFrame>

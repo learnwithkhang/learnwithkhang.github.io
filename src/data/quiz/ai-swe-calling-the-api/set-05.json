@@ -1,0 +1,423 @@
+{
+  "id": "set-05",
+  "title": {
+    "en": "Case: hotel reviews summed up at night",
+    "vi": "Tình huống: tóm tắt đánh giá khách sạn ban đêm"
+  },
+  "context": {
+    "text": {
+      "en": "Every night, a job sends each new hotel review to an LLM and stores a short summary. Hotel managers read the summaries at eight in the morning.",
+      "vi": "Mỗi đêm, một job gửi từng đánh giá khách sạn mới cho LLM và lưu bản tóm tắt ngắn. Quản lý khách sạn đọc các bản tóm tắt lúc tám giờ sáng."
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ09Set5",
+        "alt": {
+          "en": "A nightly job sends reviews to an LLM and stores the summaries.",
+          "vi": "Job chạy đêm gửi các đánh giá cho LLM và lưu bản tóm tắt."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s05q1",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "What does it cost?",
+      "stem": {
+        "en": "One night brings 2,000 reviews. Each needs 500 input and 100 output tokens. A million input tokens costs $2, a million output tokens $10. What does the night cost?",
+        "vi": "Một đêm có 2.000 đánh giá. Mỗi cái cần 500 token đầu vào và 100 token đầu ra. Một triệu token đầu vào giá $2, một triệu token đầu ra giá $10. Đêm đó tốn bao nhiêu?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "$2, because only the input is paid",
+            "vi": "$2, vì chỉ trả tiền đầu vào"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "$4, half of it for output",
+            "vi": "$4, một nửa là đầu ra"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "$12",
+            "vi": "$12"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "$2.40, since output has a fifth of the tokens",
+            "vi": "$2,40, vì đầu ra chỉ có một phần năm số token"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Input: 2,000 × 500 = 1 million tokens, $2. Output: 2,000 × 100 = 200,000 tokens, a fifth of $10, so $2.",
+          "vi": "Đầu vào: 2.000 × 500 = 1 triệu token, $2. Đầu ra: 2.000 × 100 = 200.000 token, một phần năm của $10, tức $2."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The written tokens are paid as well.",
+            "vi": "Token viết ra cũng phải trả tiền."
+          },
+          "c": {
+            "en": "That adds the two prices, as if each side had a million tokens.",
+            "vi": "Đó là cộng hai mức giá, như thể bên nào cũng có một triệu token."
+          },
+          "d": {
+            "en": "The output has fewer tokens but a price five times as high.",
+            "vi": "Đầu ra ít token hơn nhưng giá cao gấp năm lần."
+          }
+        },
+        "reread": {
+          "anchor": "5-what-does-it-cost",
+          "label": {
+            "en": "What does it cost?",
+            "vi": "Tốn bao nhiêu?"
+          }
+        },
+        "say": {
+          "en": "Few output tokens can cost as much as many input tokens.",
+          "vi": "Ít token đầu ra có thể tốn bằng nhiều token đầu vào."
+        }
+      },
+      "ref": "What does it cost?"
+    },
+    {
+      "id": "s05q2",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "The API does not remember",
+      "stem": {
+        "en": "The cost per review rises during the night: the first is cheap, the thousandth is many times as expensive, although all reviews are of similar length. What is the likely reason?",
+        "vi": "Chi phí mỗi đánh giá tăng dần trong đêm: cái đầu rẻ, cái thứ một nghìn đắt gấp nhiều lần, dù các đánh giá dài gần bằng nhau. Lý do có khả năng nhất là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The provider raises its prices step by step during the night",
+            "vi": "Nhà cung cấp tăng giá dần dần theo giờ trong đêm"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The model gets tired",
+            "vi": "Model bị mệt"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Summaries of later reviews need a schema with more fields",
+            "vi": "Tóm tắt các đánh giá về sau cần schema nhiều trường hơn"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "All reviews go into one growing history",
+            "vi": "Mọi đánh giá dồn vào một lịch sử dài dần"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The code adds every review and answer to the same list and sends it again. The reviews are independent, so each should start with an empty history.",
+          "vi": "Code thêm mọi đánh giá và câu trả lời vào cùng một danh sách rồi gửi lại. Các đánh giá độc lập nhau, nên mỗi cái phải bắt đầu với lịch sử trống."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Prices are fixed per token.",
+            "vi": "Giá tính cố định theo token."
+          },
+          "b": {
+            "en": "Each request starts fresh.",
+            "vi": "Request nào cũng bắt đầu từ đầu."
+          },
+          "c": {
+            "en": "The schema is the same for all reviews.",
+            "vi": "Schema như nhau cho mọi đánh giá."
+          }
+        },
+        "reread": {
+          "anchor": "2-the-api-does-not-remember",
+          "label": {
+            "en": "The API does not remember",
+            "vi": "API không nhớ gì"
+          }
+        },
+        "say": {
+          "en": "Independent tasks get independent requests.",
+          "vi": "Việc độc lập thì dùng request độc lập."
+        }
+      },
+      "ref": "The API does not remember"
+    },
+    {
+      "id": "s05q3",
+      "level": "analyze",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "When a call fails",
+      "stem": {
+        "en": "At 2 a.m. the job gets many errors 429 with \"retry-after: 30\". It repeats each call at once, four times, and then skips the review. In the morning, 600 summaries are missing. Which TWO changes help most?",
+        "vi": "Lúc 2 giờ sáng, job nhận nhiều lỗi 429 kèm \"retry-after: 30\". Nó gọi lại ngay lập tức bốn lần rồi bỏ qua đánh giá đó. Sáng ra thiếu 600 bản tóm tắt. HAI thay đổi nào có ích nhất?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Raise the number of immediate attempts from four to forty for each review",
+            "vi": "Tăng số lần gọi lại ngay lập tức từ bốn lên bốn mươi cho mỗi đánh giá"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Use streaming",
+            "vi": "Dùng streaming"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Wait as long as the header says before trying again",
+            "vi": "Chờ đúng thời gian header yêu cầu rồi mới gọi lại"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Remove the limit for tokens",
+            "vi": "Bỏ giới hạn token"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "Keep skipped reviews and process them at the end",
+            "vi": "Giữ lại các đánh giá bị bỏ qua và xử lý ở cuối"
+          }
+        }
+      ],
+      "answer": [
+        "c",
+        "e"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The job has until eight o'clock. Waiting costs nothing, and nothing gets lost if the open reviews are remembered.",
+          "vi": "Job có thời gian tới tám giờ. Chờ không mất gì, và nhớ các đánh giá còn lại thì không bị sót."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "More requests at once make the limit worse.",
+            "vi": "Càng nhiều request dồn dập thì càng vượt giới hạn."
+          },
+          "b": {
+            "en": "Nobody is reading along, and the limit remains.",
+            "vi": "Không ai ngồi đọc, và giới hạn vẫn còn đó."
+          },
+          "d": {
+            "en": "That only concerns the length of an answer.",
+            "vi": "Cái đó chỉ liên quan độ dài một câu trả lời."
+          }
+        },
+        "reread": {
+          "anchor": "6-when-a-call-fails",
+          "label": {
+            "en": "When a call fails",
+            "vi": "Khi gọi bị lỗi"
+          }
+        },
+        "say": {
+          "en": "I follow retry-after and never drop work silently.",
+          "vi": "Mình làm theo retry-after và không âm thầm bỏ việc."
+        }
+      },
+      "ref": "When a call fails"
+    },
+    {
+      "id": "s05q4",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "why",
+      "topic": "What does it cost?",
+      "stem": {
+        "en": "The team wants to change to a model that costs a twentieth. The first three summaries look good. Is that enough to switch?",
+        "vi": "Nhóm muốn đổi sang model rẻ bằng một phần hai mươi. Ba bản tóm tắt đầu trông ổn. Vậy đã đủ để đổi chưa?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "No, compare both on a fixed set of reviews first",
+            "vi": "Chưa, hãy so cả hai trên một bộ đánh giá cố định"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Yes, summaries are easy, so all models write them equally well",
+            "vi": "Rồi, tóm tắt thì dễ nên model nào viết cũng tốt như nhau"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "No, cheap models are bad",
+            "vi": "Chưa, model rẻ thì dở"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Yes, the saving is so large that the quality does not matter any more",
+            "vi": "Rồi, tiết kiệm nhiều tới mức chất lượng không còn quan trọng"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Three examples may be lucky. A fixed set with difficult reviews shows whether the cheap model is good enough.",
+          "vi": "Ba ví dụ có thể là may. Một bộ cố định có cả đánh giá khó mới cho thấy model rẻ có đủ tốt không."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "That is an assumption, and it can be tested.",
+            "vi": "Đó mới là giả định, và hoàn toàn thử được."
+          },
+          "c": {
+            "en": "It may well be good enough. Find out.",
+            "vi": "Rất có thể nó đủ tốt. Cứ thử mới biết."
+          },
+          "d": {
+            "en": "Managers act on these texts. Wrong ones cost them something.",
+            "vi": "Quản lý dựa vào các bản này để làm việc, sai thì họ chịu thiệt."
+          }
+        },
+        "reread": {
+          "anchor": "5-what-does-it-cost",
+          "label": {
+            "en": "What does it cost?",
+            "vi": "Tốn bao nhiêu?"
+          }
+        },
+        "say": {
+          "en": "I take the cheapest model that passes our test set.",
+          "vi": "Mình chọn model rẻ nhất mà vẫn qua bộ kiểm tra."
+        }
+      },
+      "ref": "What does it cost?"
+    },
+    {
+      "id": "s05q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "whatif",
+      "topic": "Streaming: show text as it is written",
+      "stem": {
+        "en": "Someone proposes streaming for the nightly job, \"because the chat of our app became so much more pleasant with it\". What would change?",
+        "vi": "Có người đề xuất dùng streaming cho job đêm, \"vì khung chat của app dùng nó thấy dễ chịu hơn hẳn\". Điều gì sẽ thay đổi?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The job would finish in a small part of the time",
+            "vi": "Job sẽ xong trong một phần nhỏ thời gian"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The bill would shrink",
+            "vi": "Hóa đơn sẽ giảm"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Managers would get better summaries at eight in the morning",
+            "vi": "Quản lý sẽ có bản tóm tắt hay hơn lúc tám giờ sáng"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "More code, and no gain for any reader",
+            "vi": "Thêm code mà không người đọc nào được lợi"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Streaming is pleasant for people who watch. At three in the morning nobody does, and interrupted answers would have to be handled.",
+          "vi": "Streaming dễ chịu với người đang nhìn. Ba giờ sáng thì không có ai, mà lại phải xử lý thêm trường hợp bị đứt."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The model writes at the same speed.",
+            "vi": "Model vẫn viết với tốc độ đó."
+          },
+          "b": {
+            "en": "The same tokens are written.",
+            "vi": "Số token viết ra vẫn như cũ."
+          },
+          "c": {
+            "en": "The text stays the same.",
+            "vi": "Nội dung vẫn vậy."
+          }
+        },
+        "reread": {
+          "anchor": "3-streaming-show-text-as-it-is-written",
+          "label": {
+            "en": "Streaming: show text as it is written",
+            "vi": "Streaming: viết tới đâu hiện tới đó"
+          }
+        },
+        "say": {
+          "en": "A good idea in one place may be useless in another.",
+          "vi": "Ý hay ở chỗ này có thể vô ích ở chỗ khác."
+        }
+      },
+      "ref": "Streaming: show text as it is written"
+    }
+  ]
+}

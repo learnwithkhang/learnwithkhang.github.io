@@ -1,0 +1,34 @@
+---
+import '../../styles/fe-figures.css';
+import FeArrow from './FeArrow.astro';
+---
+<figure class="fef">
+  <div class="fef-scroll">
+    <svg viewBox="0 0 760 262" role="img" aria-label="The model with its context window sits inside the harness, which runs tools on your project and returns results in a loop.">
+      <rect x="14" y="20" width="500" height="190" rx="10" class="box " />
+      <text x="34" y="48" text-anchor="start" class="h"><tspan data-lang-en>Harness: Claude Code</tspan><tspan data-lang-vi>Harness: Claude Code</tspan></text>
+      <rect x="34" y="66" width="220" height="124" rx="10" class="box gold" />
+      <text x="144" y="94" text-anchor="middle" class="strong">Model</text>
+      <text x="144" y="118" text-anchor="middle" class="muted"><tspan data-lang-en>writes text (post 1)</tspan><tspan data-lang-vi>viết ra chữ (bài 1)</tspan></text>
+      <rect x="54" y="132" width="180" height="42" rx="10" class="box " />
+      <text x="144" y="158" text-anchor="middle" class="">1-2. Context window</text>
+      <FeArrow x1={256} y1={110} x2={300} y2={110} />
+      <FeArrow x1={300} y1={150} x2={256} y2={150} />
+      <rect x="304" y="66" width="190" height="124" rx="10" class="box " />
+      <text x="399" y="94" text-anchor="middle" class="strong"><tspan data-lang-en>3. Tools</tspan><tspan data-lang-vi>3. Tool</tspan></text>
+      <text x="399" y="122" text-anchor="middle" class="muted"><tspan data-lang-en>read, edit, search</tspan><tspan data-lang-vi>đọc, sửa, tìm</tspan></text>
+      <text x="399" y="146" text-anchor="middle" class="muted"><tspan data-lang-en>run commands</tspan><tspan data-lang-vi>chạy lệnh</tspan></text>
+      <FeArrow x1={496} y1={128} x2={556} y2={128} />
+      <rect x="560" y="66" width="186" height="124" rx="10" class="box " />
+      <text x="653" y="94" text-anchor="middle" class="strong"><tspan data-lang-en>Your project</tspan><tspan data-lang-vi>Dự án của bạn</tspan></text>
+      <text x="653" y="122" text-anchor="middle" class="muted"><tspan data-lang-en>code, tests, git</tspan><tspan data-lang-vi>code, test, git</tspan></text>
+      <path d="M653,192 V248 H144 V204" class="arrow" />
+      <FeArrow x1={144} y1={222} x2={144} y2={194} />
+      <text x="398" y="238" text-anchor="middle" class="h"><tspan data-lang-en>4. the result comes back, and the loop continues</tspan><tspan data-lang-vi>4. kết quả quay về, vòng lặp tiếp tục</tspan></text>
+    </svg>
+  </div>
+  <figcaption>
+    <span data-lang-en>The numbers are the sections of this post. Section 5 looks at the outer box.</span>
+    <span data-lang-vi>Các con số là các mục trong bài. Mục 5 nói về khung bao ngoài.</span>
+  </figcaption>
+</figure>

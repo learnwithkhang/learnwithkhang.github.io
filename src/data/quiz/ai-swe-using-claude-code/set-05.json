@@ -1,0 +1,423 @@
+{
+  "id": "set-05",
+  "title": {
+    "en": "A parcel tracking service",
+    "vi": "Dịch vụ theo dõi bưu kiện"
+  },
+  "context": {
+    "text": {
+      "en": "A delivery company lets customers follow their parcels.\n• Drivers scan each parcel at every stop\n• Some customers see \"delivered\" and then \"in transit\" again\n• A new developer looks into it with a coding agent",
+      "vi": "Một công ty giao hàng cho khách theo dõi bưu kiện của mình.\n• Tài xế quét mã bưu kiện ở mỗi điểm dừng\n• Vài khách thấy \"đã giao\" rồi lại chuyển về \"đang vận chuyển\"\n• Một lập trình viên mới tìm hiểu việc này cùng coding agent"
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ03Set5",
+        "alt": {
+          "en": "Drivers scan parcels, a tracking service stores each scan, and customers see the latest status.",
+          "vi": "Tài xế quét mã bưu kiện, dịch vụ theo dõi lưu từng lần quét, khách hàng xem trạng thái mới nhất."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s05q1",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Ask before you change",
+      "stem": {
+        "en": "The new developer's first message is \"Fix the status bug\". Nothing has been explained or reproduced. What will the agent most likely do?",
+        "vi": "Tin nhắn đầu tiên của lập trình viên mới là \"Sửa bug trạng thái đi\". Chưa có gì được giải thích hay tái hiện. Agent nhiều khả năng sẽ làm gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Refuse to work until somebody writes a full report",
+            "vi": "Từ chối làm cho tới khi có người viết báo cáo đầy đủ"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Ask the customers directly which parcels were affected",
+            "vi": "Hỏi thẳng khách hàng xem những bưu kiện nào bị lỗi"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Find the true cause, since it can read all of the code",
+            "vi": "Tìm ra đúng nguyên nhân, vì nó đọc được toàn bộ code"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Fix a cause that sounds likely but has not been proven",
+            "vi": "Sửa một nguyên nhân nghe hợp lý mà chưa kiểm chứng"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "It may even be right. But without a failing example, neither the agent nor the developer can tell.",
+          "vi": "Có khi nó còn đúng nữa. Nhưng không có ví dụ bị lỗi thì cả agent lẫn lập trình viên đều không biết được."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It usually starts and fills the gaps with assumptions.",
+            "vi": "Thường thì nó cứ bắt đầu và tự lấp chỗ trống bằng phỏng đoán."
+          },
+          "b": {
+            "en": "It has no contact with customers.",
+            "vi": "Nó không liên lạc được với khách hàng."
+          },
+          "c": {
+            "en": "Reading helps, but the order of real scans is not in the code.",
+            "vi": "Đọc code thì có ích, nhưng thứ tự quét thực tế không nằm trong code."
+          }
+        },
+        "reread": {
+          "anchor": "2-ask-before-you-change",
+          "label": {
+            "en": "Ask before you change",
+            "vi": "Hỏi trước khi sửa"
+          }
+        },
+        "say": {
+          "en": "First understand and reproduce, then ask for a fix.",
+          "vi": "Hiểu và tái hiện trước, rồi mới nhờ sửa."
+        }
+      },
+      "ref": "Ask before you change"
+    },
+    {
+      "id": "s05q2",
+      "level": "analyze",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Fix a bug: reproduce it first",
+      "stem": {
+        "en": "Scans made without a network connection are sent hours later. The service shows whichever scan arrived last. Which two findings explain the symptom?",
+        "vi": "Các lần quét khi mất mạng phải vài giờ sau mới gửi được. Dịch vụ hiển thị lần quét nào tới sau cùng. Hai điều nào giải thích được hiện tượng này?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Old scans can arrive after \"delivered\"",
+            "vi": "Lần quét cũ có thể tới sau \"đã giao\""
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Customers refresh the page too often in the evening",
+            "vi": "Khách hàng tải lại trang quá nhiều lần vào buổi tối"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Arrival order is taken as event order",
+            "vi": "Thứ tự tới bị coi là thứ tự xảy ra"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Drivers deliver some of the parcels a second time",
+            "vi": "Tài xế giao lại một số bưu kiện thêm lần thứ hai"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "The agent has changed the status while reading code",
+            "vi": "Agent đã làm đổi trạng thái trong lúc đang đọc code"
+          }
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A late scan looks new because only its arrival counts. A good test sends \"delivered\" first and an older scan afterwards.",
+          "vi": "Lần quét tới trễ trông như mới, vì hệ thống chỉ xét lúc nó tới. Test tốt là gửi \"đã giao\" trước, rồi gửi lần quét cũ hơn."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "Reading a page does not change the stored status.",
+            "vi": "Xem trang không làm thay đổi trạng thái đã lưu."
+          },
+          "d": {
+            "en": "Nothing in the facts points to second deliveries.",
+            "vi": "Không có dữ kiện nào cho thấy có việc giao lần hai."
+          },
+          "e": {
+            "en": "Reading changes nothing, and the symptom came first.",
+            "vi": "Đọc thì không làm đổi gì, và hiện tượng này đã có từ trước."
+          }
+        },
+        "reread": {
+          "anchor": "4-fix-a-bug-reproduce-it-first",
+          "label": {
+            "en": "Fix a bug: reproduce it first",
+            "vi": "Sửa bug: tái hiện trước đã"
+          }
+        },
+        "say": {
+          "en": "The cause must account for every part of the symptom.",
+          "vi": "Nguyên nhân phải giải thích được mọi phần của hiện tượng."
+        }
+      },
+      "ref": "Fix a bug: reproduce it first"
+    },
+    {
+      "id": "s05q3",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Ask before you change",
+      "stem": {
+        "en": "The agent says: \"Scans are sorted by time in tracker.go, line 88.\" On line 88 the developer finds a sort by parcel number. What does this mean for its explanation?",
+        "vi": "Agent nói: \"Các lần quét được sắp xếp theo thời gian ở tracker.go, dòng 88.\" Lập trình viên mở dòng 88 thì thấy sắp xếp theo mã bưu kiện. Vậy lời giải thích của nó thế nào?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It is right, since the file and the line do exist",
+            "vi": "Vẫn đúng, vì file và số dòng đó có tồn tại thật"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "This claim is wrong, so check the others as well",
+            "vi": "Ý này sai, nên phải kiểm lại cả những ý khác nữa"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The line number moved, so the claim can stay as it is",
+            "vi": "Chỉ là lệch số dòng, nên cứ giữ nguyên ý đó cũng được"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The code is wrong, so change it to match the claim",
+            "vi": "Code mới là sai, nên sửa code cho khớp với lời giải thích"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A checked reference has just shown its worth: the error is found before any fix was based on it.",
+          "vi": "Kiểm tra tham chiếu có ích là ở chỗ này: phát hiện ra sai sót trước khi có bản sửa nào dựa vào nó."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The line exists, but it says something else.",
+            "vi": "Dòng đó có thật, nhưng nội dung lại khác."
+          },
+          "c": {
+            "en": "Possible, but then the real sort must be found first.",
+            "vi": "Có thể, nhưng khi đó phải tìm ra chỗ sắp xếp thật đã."
+          },
+          "d": {
+            "en": "Whether the code is wrong is not known yet.",
+            "vi": "Chưa thể biết là code có sai hay không."
+          }
+        },
+        "reread": {
+          "anchor": "2-ask-before-you-change",
+          "label": {
+            "en": "Ask before you change",
+            "vi": "Hỏi trước khi sửa"
+          }
+        },
+        "say": {
+          "en": "I open the key lines myself, and one miss makes me check the rest.",
+          "vi": "Mình tự mở các dòng chính, sai một chỗ là kiểm lại hết."
+        }
+      },
+      "ref": "Ask before you change"
+    },
+    {
+      "id": "s05q4",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "why",
+      "topic": "Review, commit, open the pull request",
+      "stem": {
+        "en": "The fix works, but the diff contains twelve lines that the developer cannot explain, even after asking the agent. Why should it not be merged yet?",
+        "vi": "Bản sửa chạy được, nhưng trong diff có mười hai dòng mà lập trình viên không giải thích được, dù đã hỏi agent. Vì sao chưa nên merge?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Twelve lines are above the usual limit for a fix",
+            "vi": "Mười hai dòng là vượt quá giới hạn của một bản sửa"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Code that was written by an agent may not be merged",
+            "vi": "Code do agent viết ra thì không được phép merge vào"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Nobody on the team could maintain or defend those lines",
+            "vi": "Không ai trong nhóm bảo trì hay bảo vệ được các dòng đó"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Unexplained lines always contain an error somewhere",
+            "vi": "Những dòng chưa giải thích được thì luôn có lỗi ở đâu đó"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Whoever merges is responsible. Remove the lines, simplify them, or learn what they do before they go in.",
+          "vi": "Ai merge thì người đó chịu trách nhiệm. Hãy bỏ các dòng đó, viết đơn giản lại, hoặc tìm hiểu cho rõ rồi mới đưa vào."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "There is no such limit. Understanding is the issue.",
+            "vi": "Không có giới hạn nào như vậy. Vấn đề là có hiểu hay không."
+          },
+          "b": {
+            "en": "It may, once a person has understood and accepted it.",
+            "vi": "Vẫn được, khi đã có người hiểu và chịu trách nhiệm."
+          },
+          "d": {
+            "en": "They may be correct. You simply do not know.",
+            "vi": "Có thể chúng đúng. Chỉ là bạn chưa biết được."
+          }
+        },
+        "reread": {
+          "anchor": "5-review-commit-open-the-pull-request",
+          "label": {
+            "en": "Review, commit, open the pull request",
+            "vi": "Đọc diff, commit, mở pull request"
+          }
+        },
+        "say": {
+          "en": "I do not merge what I cannot explain.",
+          "vi": "Mình không merge thứ mình không giải thích được."
+        }
+      },
+      "ref": "Review, commit, open the pull request"
+    },
+    {
+      "id": "s05q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "whatif",
+      "topic": "Tell it in an interview",
+      "stem": {
+        "en": "In an interview the developer is asked for the result of this fix. No measurements were taken. What if they say \"Complaints fell by 60%\"?",
+        "vi": "Khi phỏng vấn, lập trình viên được hỏi về kết quả của bản sửa này. Trước đó không hề đo gì. Nếu trả lời \"Khiếu nại giảm 60%\" thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "One follow-up question can expose the invention",
+            "vi": "Chỉ cần người ta hỏi thêm một câu là lộ ra số bịa"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It is fine, since numbers make any story stronger",
+            "vi": "Không sao, vì có số liệu thì câu chuyện mạnh hơn"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It is fine, as long as the agent suggested the number",
+            "vi": "Không sao, miễn là con số đó do agent gợi ý cho"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It is wrong only if the real number was lower than that",
+            "vi": "Chỉ sai khi con số thật thấp hơn con số đã nói ra"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "\"I did not measure it, but a test now covers late scans\" is honest and still shows a result.",
+          "vi": "\"Mình chưa đo, nhưng giờ đã có test cho trường hợp quét trễ\" vừa trung thực vừa cho thấy kết quả."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "A true number does. An invented one ends the trust.",
+            "vi": "Số thật thì đúng vậy. Số bịa thì làm mất hết lòng tin."
+          },
+          "c": {
+            "en": "A likely number from a model is not a measurement.",
+            "vi": "Con số nghe hợp lý do model viết ra không phải là số đo."
+          },
+          "d": {
+            "en": "It was never measured, so it is wrong either way.",
+            "vi": "Chưa từng đo thì nói số nào cũng sai."
+          }
+        },
+        "reread": {
+          "anchor": "9-tell-it-in-an-interview",
+          "label": {
+            "en": "Tell it in an interview",
+            "vi": "Kể khi phỏng vấn"
+          }
+        },
+        "say": {
+          "en": "No invented numbers: I say what I checked.",
+          "vi": "Không bịa số: mình nói điều mình đã kiểm tra."
+        }
+      },
+      "ref": "Tell it in an interview"
+    }
+  ]
+}

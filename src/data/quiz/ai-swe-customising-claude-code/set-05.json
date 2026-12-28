@@ -1,0 +1,423 @@
+{
+  "id": "set-05",
+  "title": {
+    "en": "Parking garage app",
+    "vi": "Ứng dụng bãi đỗ xe"
+  },
+  "context": {
+    "text": {
+      "en": "Six developers build an app for parking garages. All of them use a coding agent.\n• Prices are stored in cents as whole numbers\n• The barrier test needs a test key that is described nowhere\n• A new developer starts on Monday",
+      "vi": "Sáu lập trình viên làm ứng dụng cho các bãi đỗ xe. Ai cũng dùng coding agent.\n• Giá được lưu bằng số nguyên, tính theo xu\n• Test cho thanh chắn cần một khóa test chưa được ghi ở đâu\n• Thứ Hai có một lập trình viên mới vào"
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ05Set5",
+        "alt": {
+          "en": "A driver pays in the app, the parking service calculates the price, and the barrier opens.",
+          "vi": "Tài xế trả tiền trong ứng dụng, dịch vụ đỗ xe tính giá rồi thanh chắn mở ra."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s05q1",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "CLAUDE.md: what every session should know",
+      "stem": {
+        "en": "The shared instruction file does not mention the test key. What will probably happen in new sessions?",
+        "vi": "File chỉ dẫn chung không nhắc gì tới khóa test. Điều gì dễ xảy ra trong các phiên mới?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The agent still remembers the key from last week",
+            "vi": "Agent vẫn nhớ khóa đó từ các phiên của tuần trước"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Each session fails at the barrier test again",
+            "vi": "Phiên nào cũng lại vướng ở test của thanh chắn"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The agent finds the key by reading the code",
+            "vi": "Agent đọc code một lúc là sẽ tự tìm ra khóa đó"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The barrier test passes without any key",
+            "vi": "Test của thanh chắn vẫn qua mà không cần khóa nào"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Sessions start fresh. One line that says which key is needed and where to get it saves the same search every time.",
+          "vi": "Phiên nào cũng bắt đầu lại. Một dòng ghi cần khóa nào, lấy ở đâu sẽ đỡ phải tìm lại mỗi lần."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Unless it is written down somewhere, a new session does not have it.",
+            "vi": "Nếu chưa được ghi ở đâu thì phiên mới không thể có."
+          },
+          "c": {
+            "en": "It is described nowhere, so there is nothing to find.",
+            "vi": "Khóa chưa được ghi ở đâu cả nên không có gì để tìm."
+          },
+          "d": {
+            "en": "The test needs the key. That is the whole problem.",
+            "vi": "Test cần khóa đó. Vấn đề nằm chính ở đây."
+          }
+        },
+        "reread": {
+          "anchor": "1-claudemd-what-every-session-should-know",
+          "label": {
+            "en": "CLAUDE.md: what every session should know",
+            "vi": "CLAUDE.md: điều phiên nào cũng cần biết"
+          }
+        },
+        "say": {
+          "en": "Write down the traps: where to get a key, never the key itself.",
+          "vi": "Ghi lại chỗ dễ vướng: lấy khóa ở đâu, chứ không ghi chính khóa đó."
+        }
+      },
+      "ref": "CLAUDE.md: what every session should know"
+    },
+    {
+      "id": "s05q2",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "why",
+      "topic": "Tell it in an interview",
+      "stem": {
+        "en": "The team keeps the instruction file and the skills in the repository and changes them through pull requests. Why?",
+        "vi": "Nhóm để file chỉ dẫn và các skill trong repo, thay đổi thì qua pull request. Vì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Agents cannot read any files outside Git",
+            "vi": "Agent không đọc được file nào nằm ngoài Git"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Pull requests make the agent run faster",
+            "vi": "Đi qua pull request thì agent sẽ chạy nhanh hơn"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "That way each person can have different rules",
+            "vi": "Nhờ vậy mỗi người có được một bộ quy tắc riêng"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Everyone shares them, and changes get reviewed",
+            "vi": "Ai cũng dùng chung, và thay đổi đều được review"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "These files change how all six agents behave, so they deserve the same care as code.",
+          "vi": "Các file này làm thay đổi cách cả sáu agent làm việc, nên cần được cẩn thận như code."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "They can read other files. Sharing is the reason here.",
+            "vi": "Agent vẫn đọc được file khác. Lý do ở đây là để dùng chung."
+          },
+          "b": {
+            "en": "They have no effect on speed.",
+            "vi": "Việc đó không ảnh hưởng gì tới tốc độ."
+          },
+          "c": {
+            "en": "The aim is the opposite: one common set.",
+            "vi": "Mục đích thì ngược lại: có chung một bộ."
+          }
+        },
+        "reread": {
+          "anchor": "8-tell-it-in-an-interview",
+          "label": {
+            "en": "Tell it in an interview",
+            "vi": "Kể khi phỏng vấn"
+          }
+        },
+        "say": {
+          "en": "Treat instructions for agents like code: shared and reviewed.",
+          "vi": "Coi chỉ dẫn cho agent như code: dùng chung và có review."
+        }
+      },
+      "ref": "Tell it in an interview"
+    },
+    {
+      "id": "s05q3",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Which one should you use?",
+      "stem": {
+        "en": "Sessions of one developer use decimals for prices; the others use whole cents. All work in the same repository. What should be checked first?",
+        "vi": "Các phiên của một lập trình viên dùng số thập phân cho giá, những người khác dùng số nguyên. Tất cả cùng một repo. Nên xem gì trước?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Whether the price rule is in the shared file",
+            "vi": "Quy tắc về giá có nằm trong file chung hay không"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Whether this developer types too fast",
+            "vi": "Lập trình viên này có gõ quá nhanh hay không"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Whether the barrier opens slowly enough",
+            "vi": "Thanh chắn có được mở ra đủ chậm hay không"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Whether the laptop has an older keyboard",
+            "vi": "Máy của người này có dùng bàn phím đời cũ hay không"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "If the rule lives only in the heads or private notes of five people, the sixth session has no way to know it.",
+          "vi": "Nếu quy tắc chỉ nằm trong đầu hoặc ghi chú riêng của năm người, phiên của người thứ sáu không có cách nào biết."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "Typing speed does not decide how prices are stored.",
+            "vi": "Tốc độ gõ không quyết định cách lưu giá."
+          },
+          "c": {
+            "en": "The barrier has nothing to do with number types.",
+            "vi": "Thanh chắn không liên quan gì tới kiểu số."
+          },
+          "d": {
+            "en": "Hardware does not explain a different convention.",
+            "vi": "Phần cứng không giải thích được sự khác nhau về quy ước."
+          }
+        },
+        "reread": {
+          "anchor": "7-which-one-should-you-use",
+          "label": {
+            "en": "Which one should you use?",
+            "vi": "Nên dùng cái nào?"
+          }
+        },
+        "say": {
+          "en": "Different results often mean knowledge that was never shared.",
+          "vi": "Kết quả khác nhau thường là do có điều chưa được chia sẻ."
+        }
+      },
+      "ref": "Which one should you use?"
+    },
+    {
+      "id": "s05q4",
+      "level": "analyze",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Which one should you use?",
+      "stem": {
+        "en": "After two months the team has 45 hooks. Edits are slow, and people start switching hooks off. Which two causes fit?",
+        "vi": "Sau hai tháng nhóm có 45 hook. Sửa file thì chậm, và mọi người bắt đầu tắt bớt hook. Hai nguyên nhân nào phù hợp?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Hooks stop working when there are more than ten",
+            "vi": "Cứ có nhiều hơn mười hook là chúng ngừng hoạt động"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The model has learned to dislike the hooks",
+            "vi": "Model đã học được cách ghét các hook này"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Preferences were turned into hard rules",
+            "vi": "Những sở thích đã bị biến thành luật cứng"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The instruction file is shorter than the hooks",
+            "vi": "File chỉ dẫn ngắn hơn tổng số dòng của các hook"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "Too many scripts run at each edit",
+            "vi": "Quá nhiều script chạy ở mỗi lần sửa"
+          }
+        }
+      ],
+      "answer": [
+        "c",
+        "e"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Each hook costs time and sometimes fires when it should not. Keep hooks for rules without exceptions and return the rest to guidance.",
+          "vi": "Hook nào cũng tốn thời gian và đôi khi chặn nhầm. Chỉ giữ hook cho quy tắc không có ngoại lệ, còn lại đưa về lời dặn."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "They still work. Their number is a burden, not a technical limit.",
+            "vi": "Chúng vẫn chạy. Số lượng là gánh nặng, không phải giới hạn kỹ thuật."
+          },
+          "b": {
+            "en": "A model has no part in running hooks.",
+            "vi": "Model không tham gia vào việc chạy hook."
+          },
+          "d": {
+            "en": "A short file is fine. Its length does not slow down edits.",
+            "vi": "File ngắn là tốt, và độ dài của nó không làm chậm việc sửa."
+          }
+        },
+        "reread": {
+          "anchor": "7-which-one-should-you-use",
+          "label": {
+            "en": "Which one should you use?",
+            "vi": "Nên dùng cái nào?"
+          }
+        },
+        "say": {
+          "en": "Enforce few rules, and enforce them well.",
+          "vi": "Ép ít luật thôi, nhưng ép cho chắc."
+        }
+      },
+      "ref": "Which one should you use?"
+    },
+    {
+      "id": "s05q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "whatif",
+      "topic": "Tell it in an interview",
+      "stem": {
+        "en": "What if the lead wants the whole set-up at once on Monday: long instructions, ten skills, five servers and many hooks?",
+        "vi": "Nếu trưởng nhóm muốn thứ Hai có ngay mọi thứ: chỉ dẫn dài, mười skill, năm server và nhiều hook thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Start small and add what repeated problems need",
+            "vi": "Bắt đầu nhỏ, vấn đề nào lặp lại thì mới thêm"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Do it, since more set-up always means better code",
+            "vi": "Làm luôn, vì càng cài đặt nhiều thì code càng tốt"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Refuse any set-up, as good agents need none",
+            "vi": "Không cài gì cả, vì agent giỏi thì không cần gì thêm"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Let each developer choose a private set-up",
+            "vi": "Để từng lập trình viên tự chọn cài đặt riêng"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Nobody knows yet which rules are needed. A short file with the commands, the price rule and the key helps on Monday; the rest follows from experience.",
+          "vi": "Chưa ai biết cần quy tắc nào. Một file ngắn gồm các lệnh, quy tắc về giá và chỗ lấy khóa là đủ giúp ích cho thứ Hai; phần còn lại sẽ rút ra dần."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "Unused parts fill the context and have to be maintained.",
+            "vi": "Phần không dùng tới vừa chiếm context vừa phải bảo trì."
+          },
+          "c": {
+            "en": "The missing test key and the price rule show the opposite.",
+            "vi": "Khóa test bị thiếu và quy tắc về giá cho thấy điều ngược lại."
+          },
+          "d": {
+            "en": "That brings back the differences between sessions.",
+            "vi": "Như vậy lại quay về tình trạng mỗi phiên một kiểu."
+          }
+        },
+        "reread": {
+          "anchor": "8-tell-it-in-an-interview",
+          "label": {
+            "en": "Tell it in an interview",
+            "vi": "Kể khi phỏng vấn"
+          }
+        },
+        "say": {
+          "en": "Every piece of set-up should answer a problem you have had.",
+          "vi": "Mỗi phần cài đặt nên giải quyết một vấn đề đã từng gặp."
+        }
+      },
+      "ref": "Tell it in an interview"
+    }
+  ]
+}

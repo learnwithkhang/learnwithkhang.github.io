@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais07SendDemo.tsx';
+---
+<DemoFrame title="Would you send this?" titleVi="Bạn có gửi cái này không?">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Approved tool and normal code: yes. Logs and configuration: clean first. Customer data or a private account: no.</span><span data-lang-vi>Công cụ đã duyệt và code bình thường: được. Log và cấu hình: làm sạch trước. Dữ liệu khách hoặc tài khoản cá nhân: không.</span></p>
+  </noscript>
+</DemoFrame>

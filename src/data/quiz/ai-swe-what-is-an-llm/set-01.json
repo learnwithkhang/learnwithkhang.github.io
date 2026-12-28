@@ -1,0 +1,405 @@
+{
+  "id": "set-01",
+  "title": {
+    "en": "Must-know: text, tokens and prediction",
+    "vi": "Bắt buộc nắm: văn bản, token và dự đoán"
+  },
+  "context": {
+    "text": {
+      "en": "Direct questions on what an LLM is and how it produces text.",
+      "vi": "Câu hỏi thẳng về LLM là gì và nó tạo ra văn bản thế nào."
+    }
+  },
+  "questions": [
+    {
+      "id": "s01q1",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "What an LLM is",
+      "stem": {
+        "en": "Which statement describes an LLM?",
+        "vi": "Câu nào mô tả đúng một LLM?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A database that stores answers written by people",
+            "vi": "Cơ sở dữ liệu chứa sẵn câu trả lời do người viết"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A search engine that returns the best web page",
+            "vi": "Công cụ tìm kiếm trả về trang web phù hợp nhất"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A model trained on text that writes new text",
+            "vi": "Model học từ văn bản và viết ra văn bản mới"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A program whose language rules were written by hand",
+            "vi": "Chương trình có luật ngôn ngữ do người viết tay"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "It learned patterns from a very large amount of text and uses them to produce text that did not exist before.",
+          "vi": "Nó học quy luật từ lượng văn bản rất lớn, rồi dùng chúng để tạo ra văn bản trước đó chưa có."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It keeps patterns in its parameters, not a list of ready answers.",
+            "vi": "Nó giữ quy luật trong các tham số, không giữ danh sách câu trả lời có sẵn."
+          },
+          "b": {
+            "en": "A search engine finds existing pages. An LLM writes text itself.",
+            "vi": "Công cụ tìm kiếm trả về trang đã có. LLM tự viết ra văn bản."
+          },
+          "d": {
+            "en": "Nobody writes the rules. The model learns patterns from examples.",
+            "vi": "Không ai viết các luật đó. Model học quy luật từ ví dụ."
+          }
+        },
+        "reread": {
+          "anchor": "1-what-an-llm-is",
+          "label": {
+            "en": "What an LLM is",
+            "vi": "LLM là gì"
+          }
+        },
+        "say": {
+          "en": "An LLM writes answers; it does not look them up.",
+          "vi": "LLM tự viết ra câu trả lời chứ không tra cứu."
+        }
+      },
+      "ref": "What an LLM is"
+    },
+    {
+      "id": "s01q2",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "Tokens: how it reads text",
+      "stem": {
+        "en": "For a language model, what is a token?",
+        "vi": "Với model ngôn ngữ, token là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A small piece of text, such as a word or part of one",
+            "vi": "Một mẩu văn bản nhỏ, như một từ hoặc một phần của từ"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A secret key that identifies one user of the service",
+            "vi": "Khóa bí mật dùng để nhận ra một người dùng dịch vụ"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A complete sentence that ends with a full stop",
+            "vi": "Một câu hoàn chỉnh, kết thúc bằng dấu chấm"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A fixed group of four letters in every language",
+            "vi": "Một nhóm đúng bốn chữ cái, ở mọi ngôn ngữ"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Text is cut into these pieces, and each piece has a number that the model works with.",
+          "vi": "Văn bản được cắt thành các mẩu này, mỗi mẩu có một con số để model xử lý."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "That is an access token, used for logging in. The word is the same, the idea is not.",
+            "vi": "Đó là access token dùng để đăng nhập. Trùng tên nhưng khác nghĩa."
+          },
+          "c": {
+            "en": "A sentence is usually cut into many tokens.",
+            "vi": "Một câu thường bị cắt thành nhiều token."
+          },
+          "d": {
+            "en": "The length varies with the text, the language and the model.",
+            "vi": "Độ dài thay đổi theo văn bản, ngôn ngữ và model."
+          }
+        },
+        "reread": {
+          "anchor": "2-tokens-how-it-reads-text",
+          "label": {
+            "en": "Tokens: how it reads text",
+            "vi": "Token: cách nó đọc chữ"
+          }
+        },
+        "say": {
+          "en": "Models read and write tokens, and cost is counted in tokens.",
+          "vi": "Model đọc và viết theo token, chi phí cũng tính theo token."
+        }
+      },
+      "ref": "Tokens: how it reads text"
+    },
+    {
+      "id": "s01q3",
+      "level": "understand",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "Why it can produce text: predicting the next token",
+      "stem": {
+        "en": "Why does the table of next-token probabilities change after every token an LLM writes?",
+        "vi": "Vì sao bảng xác suất của token tiếp theo thay đổi sau mỗi token mà LLM viết ra?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Its parameters were updated by the token it wrote",
+            "vi": "Các tham số vừa được cập nhật theo token đó"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Every token may be used only once in an answer",
+            "vi": "Mỗi token chỉ được dùng một lần trong câu trả lời"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A person adjusts the scores between two steps",
+            "vi": "Có người chỉnh lại điểm giữa hai bước"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The text it predicts from has just become longer",
+            "vi": "Phần văn bản dùng để đoán vừa dài thêm"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Each prediction uses all the text so far. Adding one token gives a new text, so the scores are calculated again.",
+          "vi": "Mỗi lần đoán đều dựa trên toàn bộ văn bản đã có. Thêm một token là có văn bản mới, nên điểm được tính lại."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Parameters are fixed after training. Only the text changes.",
+            "vi": "Tham số cố định sau huấn luyện. Chỉ có văn bản là thay đổi."
+          },
+          "b": {
+            "en": "Tokens repeat all the time, for example \"the\" or a bracket.",
+            "vi": "Token lặp lại thường xuyên, ví dụ chữ \"là\" hay dấu ngoặc."
+          },
+          "c": {
+            "en": "People help during training, not while an answer is written.",
+            "vi": "Con người tham gia lúc huấn luyện, không phải lúc viết câu trả lời."
+          }
+        },
+        "reread": {
+          "anchor": "3-why-it-can-produce-text-predicting-the-next-token",
+          "label": {
+            "en": "Why it can produce text: predicting the next token",
+            "vi": "Vì sao nó sinh ra được văn bản: đoán token tiếp theo"
+          }
+        },
+        "say": {
+          "en": "Predict, add the token, predict again from the longer text.",
+          "vi": "Đoán, thêm token, rồi đoán lại từ văn bản dài hơn."
+        }
+      },
+      "ref": "Why it can produce text: predicting the next token"
+    },
+    {
+      "id": "s01q4",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "The transformer: the whole machine",
+      "stem": {
+        "en": "An input grows from 2,000 to 6,000 tokens. In the basic transformer design, how does the number of compared token pairs change?",
+        "vi": "Đầu vào tăng từ 2.000 lên 6.000 token. Ở thiết kế transformer cơ bản, số cặp token phải so sánh thay đổi ra sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It becomes about 3 times larger",
+            "vi": "Tăng lên khoảng 3 lần"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It becomes about 9 times larger",
+            "vi": "Tăng lên khoảng 9 lần"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It becomes about 6 times larger",
+            "vi": "Tăng lên khoảng 6 lần"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It stays the same, as heads share the work",
+            "vi": "Giữ nguyên, vì các head chia nhau việc"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Each token is compared with all earlier ones, so three times the length gives about nine times the pairs.",
+          "vi": "Mỗi token được so với mọi token phía trước, nên dài gấp ba thì số cặp gấp khoảng chín."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "That would hold if each token were compared with a fixed number of others.",
+            "vi": "Chỉ đúng nếu mỗi token được so với một số lượng token cố định."
+          },
+          "c": {
+            "en": "Pairs grow with the square of the length: 3 times 3, not 3 plus 3.",
+            "vi": "Số cặp tăng theo bình phương độ dài: 3 nhân 3, không phải 3 cộng 3."
+          },
+          "d": {
+            "en": "Heads run side by side, but each one still compares the tokens.",
+            "vi": "Các head chạy song song, nhưng head nào cũng phải so sánh các token."
+          }
+        },
+        "reread": {
+          "anchor": "6-the-transformer-the-whole-machine",
+          "label": {
+            "en": "The transformer: the whole machine",
+            "vi": "Transformer: toàn bộ cỗ máy"
+          }
+        },
+        "say": {
+          "en": "Attention cost grows roughly with the square of the length, so I keep the input short.",
+          "vi": "Chi phí attention tăng gần theo bình phương độ dài, nên mình giữ đầu vào ngắn gọn."
+        }
+      },
+      "ref": "The transformer: the whole machine"
+    },
+    {
+      "id": "s01q5",
+      "level": "analyze",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Training: where the ability comes from",
+      "stem": {
+        "en": "An assistant writes good code for a popular framework but invents the methods of your private library. What explains the difference?",
+        "vi": "Trợ lý viết tốt code cho một framework phổ biến nhưng lại bịa ra hàm của thư viện nội bộ. Điều gì giải thích khác biệt này?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The library uses a language it cannot turn into tokens",
+            "vi": "Thư viện viết bằng ngôn ngữ không cắt được thành token"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Its temperature is too low to handle private code",
+            "vi": "Temperature quá thấp để xử lý code nội bộ"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Only the framework appeared in its training text",
+            "vi": "Chỉ framework có trong dữ liệu huấn luyện"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It knows the real methods but hides private names",
+            "vi": "Nó biết hàm thật nhưng giấu các tên nội bộ"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "It learned the framework from many public examples. For the private library it fills the gap with names that sound right.",
+          "vi": "Nó học framework từ rất nhiều ví dụ công khai. Với thư viện nội bộ, nó lấp chỗ trống bằng những cái tên nghe hợp lý."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Any text can be cut into tokens, including code it has never seen.",
+            "vi": "Văn bản nào cũng cắt được thành token, kể cả code nó chưa từng thấy."
+          },
+          "b": {
+            "en": "Temperature changes how choices are made. It adds no knowledge.",
+            "vi": "Temperature chỉ đổi cách chọn, không thêm kiến thức."
+          },
+          "d": {
+            "en": "It has never seen them, so there is nothing to hide.",
+            "vi": "Nó chưa từng thấy các hàm đó nên chẳng có gì để giấu."
+          }
+        },
+        "reread": {
+          "anchor": "4-training-where-the-ability-comes-from",
+          "label": {
+            "en": "Training: where the ability comes from",
+            "vi": "Huấn luyện: khả năng đó từ đâu ra"
+          }
+        },
+        "say": {
+          "en": "It does not know private code, so I give it the real interface.",
+          "vi": "Nó không biết code nội bộ, nên mình đưa cho nó interface thật."
+        }
+      },
+      "ref": "Training: where the ability comes from"
+    }
+  ]
+}

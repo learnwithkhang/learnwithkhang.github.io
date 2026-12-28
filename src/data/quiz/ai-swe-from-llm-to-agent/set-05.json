@@ -1,0 +1,423 @@
+{
+  "id": "set-05",
+  "title": {
+    "en": "Choosing AI help in a game studio",
+    "vi": "Chọn cách dùng AI trong studio game"
+  },
+  "context": {
+    "text": {
+      "en": "A game studio has three jobs. The project has a build command and automatic tests.\n• Write a short math helper\n• Understand an old physics file\n• Rename one setting used in 60 files",
+      "vi": "Một studio game có ba việc. Dự án có lệnh build và test tự động.\n• Viết một hàm toán ngắn\n• Tìm hiểu một file vật lý cũ\n• Đổi tên một thiết lập dùng ở 60 file"
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ02Set5",
+        "alt": {
+          "en": "Three jobs: a short helper, an old file to understand, and a setting to rename in 60 files.",
+          "vi": "Ba việc: hàm ngắn, file cũ cần hiểu, và thiết lập cần đổi tên ở 60 file."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s05q1",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Chat, autocomplete or agent",
+      "stem": {
+        "en": "A developer already knows how the short math helper should look, but gives it to an agent. What is the likely result?",
+        "vi": "Lập trình viên đã hình dung sẵn hàm toán ngắn nhưng vẫn giao cho agent. Kết quả dễ xảy ra là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It fails, as agents cannot write short code",
+            "vi": "Thất bại, vì agent không viết được code ngắn"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It is quicker than typing with suggestions",
+            "vi": "Nhanh hơn so với tự gõ kèm gợi ý"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It works, but takes more waiting and review",
+            "vi": "Làm được, nhưng phải chờ và đọc lại nhiều hơn"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It needs no review, since the task is small",
+            "vi": "Không cần đọc lại, vì việc này nhỏ"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Autocomplete would fit better: the code is short, the intent is clear, and each suggestion can be judged at a glance.",
+          "vi": "Gợi ý code hợp hơn: đoạn code ngắn, ý đã rõ, nhìn qua là đánh giá được từng gợi ý."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Short code is easy for it. The question is whether it is worth it.",
+            "vi": "Code ngắn thì dễ với nó. Vấn đề là có đáng hay không."
+          },
+          "b": {
+            "en": "Describing, waiting and reviewing take longer for a few lines.",
+            "vi": "Với vài dòng thì mô tả, chờ và đọc lại mất nhiều thời gian hơn."
+          },
+          "d": {
+            "en": "Small changes can be wrong as well.",
+            "vi": "Thay đổi nhỏ vẫn có thể sai."
+          }
+        },
+        "reread": {
+          "anchor": "6-chat-autocomplete-or-agent",
+          "label": {
+            "en": "Chat, autocomplete or agent",
+            "vi": "Chat, gợi ý code hay agent"
+          }
+        },
+        "say": {
+          "en": "Small and already clear: autocomplete.",
+          "vi": "Việc nhỏ, đã rõ ý: dùng gợi ý code."
+        }
+      },
+      "ref": "Chat, autocomplete or agent"
+    },
+    {
+      "id": "s05q2",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "why",
+      "topic": "Chat, autocomplete or agent",
+      "stem": {
+        "en": "Renaming the setting touches 60 files. Why is this a good task for an agent?",
+        "vi": "Đổi tên thiết lập đụng tới 60 file. Vì sao đây là việc hợp với agent?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It has seen this project during its training",
+            "vi": "Nó đã thấy dự án này trong lúc huấn luyện"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It can find every use and let the build confirm it",
+            "vi": "Nó tìm được mọi chỗ dùng và có build để xác nhận"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It never makes any mistakes in repetitive changes",
+            "vi": "Nó không bao giờ sai với các thay đổi lặp lại"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It makes reading the changes unnecessary",
+            "vi": "Nó giúp bạn không cần đọc lại thay đổi nữa"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The task spans many files, \"done\" is clear, and a command shows whether something was missed.",
+          "vi": "Việc trải qua nhiều file, thế nào là \"xong\" đã rõ, và có lệnh cho biết còn sót hay không."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It reads the project through tools, during the task.",
+            "vi": "Nó đọc dự án qua tool, ngay trong lúc làm."
+          },
+          "c": {
+            "en": "It can miss a place. That is why the build matters.",
+            "vi": "Nó vẫn có thể sót. Vì vậy mới cần build."
+          },
+          "d": {
+            "en": "You still read the diff. The build proves only part of it.",
+            "vi": "Bạn vẫn phải đọc diff. Build chỉ chứng minh được một phần."
+          }
+        },
+        "reread": {
+          "anchor": "6-chat-autocomplete-or-agent",
+          "label": {
+            "en": "Chat, autocomplete or agent",
+            "vi": "Chat, gợi ý code hay agent"
+          }
+        },
+        "say": {
+          "en": "Many files plus a check: agent.",
+          "vi": "Nhiều file và có cách kiểm tra: dùng agent."
+        }
+      },
+      "ref": "Chat, autocomplete or agent"
+    },
+    {
+      "id": "s05q3",
+      "level": "analyze",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "The context window: everything the model can see",
+      "stem": {
+        "en": "In a chat without access to the project, the answer about the physics file describes functions that are not in it. Which two statements fit the cause?",
+        "vi": "Trong đoạn chat không truy cập được dự án, câu trả lời về file vật lý lại mô tả những hàm không có trong file. Hai câu nào đúng với nguyên nhân?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The content of the file was never in the window",
+            "vi": "Nội dung của file chưa hề có trong cửa sổ"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The functions were deleted by the chat itself",
+            "vi": "Các hàm đó đã bị chính đoạn chat xóa mất"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The gap was filled with typical physics code",
+            "vi": "Chỗ trống được lấp bằng code vật lý thường gặp"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The window was full, so it stopped reading",
+            "vi": "Cửa sổ bị đầy nên nó ngừng đọc giữa chừng"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "The question was not polite enough to be answered",
+            "vi": "Câu hỏi chưa đủ lịch sự nên không được trả lời"
+          }
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The model had not seen the file, so it described a likely one. Put the content into the conversation and ask again.",
+          "vi": "Model chưa thấy file nên mô tả một file nghe hợp lý. Hãy đưa nội dung vào cuộc trò chuyện rồi hỏi lại."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "A chat without tools cannot change your files.",
+            "vi": "Đoạn chat không có tool thì không sửa được file của bạn."
+          },
+          "d": {
+            "en": "Nothing had been loaded. The window was nearly empty.",
+            "vi": "Chưa có gì được nạp vào. Cửa sổ gần như trống."
+          },
+          "e": {
+            "en": "Politeness adds no facts about the file.",
+            "vi": "Lịch sự không thêm thông tin gì về file."
+          }
+        },
+        "reread": {
+          "anchor": "1-the-context-window-everything-the-model-can-see",
+          "label": {
+            "en": "The context window: everything the model can see",
+            "vi": "Context window: tất cả những gì model nhìn thấy"
+          }
+        },
+        "say": {
+          "en": "Invented details usually mean missing context.",
+          "vi": "Chi tiết bịa thường là dấu hiệu thiếu context."
+        }
+      },
+      "ref": "The context window: everything the model can see"
+    },
+    {
+      "id": "s05q4",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "The harness: everything around the model",
+      "stem": {
+        "en": "The agent asked to run the build, and the studio's settings refused the command. The agent then wrote \"Build succeeded\". What went wrong?",
+        "vi": "Agent yêu cầu chạy build, nhưng cài đặt của studio từ chối lệnh. Sau đó agent viết \"Build thành công\". Sai ở đâu?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The harness ran the build secretly and hid the output",
+            "vi": "Harness lén chạy build rồi giấu kết quả đi"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The build did succeed, since the agent can see the project",
+            "vi": "Build đã thành công, vì agent nhìn thấy được dự án"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The settings are broken, since agents must be able to run every command",
+            "vi": "Cài đặt bị hỏng, vì agent phải chạy được mọi lệnh"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The sentence is from the model, with no build output behind it",
+            "vi": "Câu đó do model viết, không có kết quả build làm căn cứ"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "What the model writes and what the harness did are separate. The evidence is the command output, and here there is none.",
+          "vi": "Điều model viết và điều harness đã làm là hai chuyện riêng. Bằng chứng là kết quả lệnh, mà ở đây không có."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A refused command does not run.",
+            "vi": "Lệnh bị từ chối thì không chạy."
+          },
+          "b": {
+            "en": "Seeing files is not the same as building them.",
+            "vi": "Nhìn thấy file không có nghĩa là đã build."
+          },
+          "c": {
+            "en": "Refusing commands is what such settings are for.",
+            "vi": "Từ chối lệnh chính là việc của các cài đặt đó."
+          }
+        },
+        "reread": {
+          "anchor": "5-the-harness-everything-around-the-model",
+          "label": {
+            "en": "The harness: everything around the model",
+            "vi": "Harness: mọi thứ bao quanh model"
+          }
+        },
+        "say": {
+          "en": "I trust the output of the command, not the sentence about it.",
+          "vi": "Mình tin kết quả của lệnh, không tin câu kể về nó."
+        }
+      },
+      "ref": "The harness: everything around the model"
+    },
+    {
+      "id": "s05q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "diagnose",
+      "topic": "Chat, autocomplete or agent",
+      "stem": {
+        "en": "A teammate gives every change to an agent, even one-word fixes, and feels slower than before. What is the best judgement?",
+        "vi": "Đồng nghiệp giao mọi thay đổi cho agent, kể cả sửa một chữ, và thấy mình chậm hơn trước. Nhận định nào đúng nhất?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The agent needs all permissions to be faster",
+            "vi": "Agent cần được cấp mọi quyền thì mới nhanh"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Reviewing should stop, since it takes the time",
+            "vi": "Nên bỏ việc đọc lại, vì nó mất thời gian"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Small fixes do not repay the waiting and review",
+            "vi": "Việc nhỏ không bõ công chờ và đọc lại"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Agents are of no use in a project like this",
+            "vi": "Agent không có ích trong dự án như thế này"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Using an agent has a fixed cost: describing the task, waiting and reviewing. It pays off when the change spans files and can be checked.",
+          "vi": "Dùng agent luôn tốn một phần công cố định: mô tả, chờ và đọc lại. Đáng khi thay đổi trải qua nhiều file và kiểm tra được."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "That removes questions, and safety with them. Review time stays.",
+            "vi": "Như vậy bớt được câu hỏi nhưng mất an toàn, mà vẫn phải đọc lại."
+          },
+          "b": {
+            "en": "Then errors reach the project unseen.",
+            "vi": "Khi đó lỗi vào dự án mà không ai thấy."
+          },
+          "d": {
+            "en": "The 60-file rename is a good task for one.",
+            "vi": "Việc đổi tên ở 60 file rất hợp với agent."
+          }
+        },
+        "reread": {
+          "anchor": "6-chat-autocomplete-or-agent",
+          "label": {
+            "en": "Chat, autocomplete or agent",
+            "vi": "Chat, gợi ý code hay agent"
+          }
+        },
+        "say": {
+          "en": "Match the tool to the size of the task and the check available.",
+          "vi": "Chọn công cụ theo cỡ công việc và cách kiểm tra đang có."
+        }
+      },
+      "ref": "Chat, autocomplete or agent"
+    }
+  ]
+}

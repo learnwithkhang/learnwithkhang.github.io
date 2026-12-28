@@ -1,0 +1,427 @@
+---
+title: "Checking code that AI wrote"
+title_vi: "Kiểm tra code do AI viết"
+description: "AI code is often almost right. How to find the rest: edge cases as tests, a reading order for diffs, a fresh reviewer, and evidence instead of claims."
+description_vi: "Code của AI thường gần đúng. Cách tìm ra phần còn sai: biến trường hợp biên thành test, thứ tự đọc diff, người review mới, và đòi bằng chứng."
+date: 2026-12-28
+category: "ai"
+tags: ["ai", "testing", "code-review", "claude-code", "interview"]
+cover: "../../assets/series/cover-ai-swe-command-module.jpg"
+cover_alt: "Margaret Hamilton smiling at the camera from a seat in the Apollo command module, one hand on a panel full of switches."
+sources:
+  - { title: "Best practices", author: "Claude Code Docs", url: "https://code.claude.com/docs/en/best-practices" }
+  - { title: "Review locally with /code-review", author: "Claude Code Docs", url: "https://code.claude.com/docs/en/code-review-local" }
+  - { title: "2025 Developer Survey: AI", author: "Stack Overflow", url: "https://survey.stackoverflow.co/2025/ai" }
+---
+
+import Ais06AlmostDemo from '../../components/mdx/Ais06AlmostDemo.astro';
+import Ais06CheatDemo from '../../components/mdx/Ais06CheatDemo.astro';
+import Ais06DiffDemo from '../../components/mdx/Ais06DiffDemo.astro';
+import Ais06EvidenceDemo from '../../components/mdx/Ais06EvidenceDemo.astro';
+import Ais06Layers from '../../components/mdx/Ais06Layers.astro';
+import Ais06ReviewDemo from '../../components/mdx/Ais06ReviewDemo.astro';
+import En from '../../components/mdx/En.astro';
+import InterviewQ from '../../components/mdx/InterviewQ.astro';
+import Vi from '../../components/mdx/Vi.astro';
+
+<En>
+
+[The previous post](/ai-swe-customising-claude-code/) made the agent work within your project's rules. It now produces code quickly. The slow part has moved: somebody has to find out whether that code is right.
+
+In Stack Overflow's 2025 survey, 84% of developers used AI tools or planned to, and 46% did not trust their accuracy. Using something you do not fully trust is reasonable, provided that you know how to check it. That is the subject here.
+
+<Ais06Layers />
+
+## 1. You are responsible for what you submit
+
+> Whoever puts code into the project is responsible for it, no matter who or what typed it.
+
+If the order service rejects a customer who had enough money, nobody will accept "the AI wrote that line" as an explanation. The commit has your name on it.
+
+This is not a special rule for AI. You are also responsible for code you copied from a website or took from a library. AI only makes it easier to submit code you have not understood, because it arrives finished, tidy and with comments.
+
+So set yourself a simple limit: **if you could not explain it in the review, do not submit it yet.** Ask the AI to explain the part, look at the documentation, or write it in a simpler way.
+
+> **Say it in an interview:** I am responsible for every line I submit. If I cannot explain a line in the review, it is not ready.
+
+If the code looks finished and tidy, where do the mistakes hide?
+
+## 2. Almost right
+
+> Almost right code compiles, reads well, handles the normal case, and fails in a case nobody mentioned.
+
+This has a name in the survey, too: 66% of developers named "almost right, but not quite" as a problem with AI tools, more than anything else.
+
+Remember why: the model writes the likely version. The likely version of a cash check covers the common situation. Here are five ways to write it. Start with two obvious tests and switch on more:
+
+<Ais06AlmostDemo />
+
+With two tests, all five versions are green. Version 3 is the nastiest. It includes the fee and is wrong by one đồng, and only when the fee has to be rounded up. In a review it looks perfect.
+
+These are typical forms of "almost right":
+
+| What you see | Example | How to find it |
+|---|---|---|
+| A function that does not exist | `s.GetAvailableCash()` | The compiler or the documentation |
+| A forgotten rule | The fee | A test for each rule |
+| A wrong limit | `>` instead of `>=` | Test the exact value and one step on each side |
+| Correct alone, wrong together | Two orders at once | A test with simultaneous requests |
+| An outdated way | An old library version | The current documentation |
+| A hidden error | An error that is caught and ignored | Read the error paths |
+
+> **Say it in an interview:** The typical AI mistake is code that is almost right. It handles the normal case and misses a limit, a rounding or a simultaneous request. I look for those on purpose.
+
+The demo found the bugs because somebody knew which cases to switch on. Where does that list come from?
+
+## 3. List the edge cases yourself, then make them tests
+
+> Write the list of cases before you look at the code. Afterwards, you tend to think only of what the code already does.
+
+Take a sheet of paper and two minutes. For the cash check:
+
+- **Around the limit:** exactly enough, 1 VND less, 1 VND more
+- **Every rule:** the fee, rounding, sell orders
+- **Extremes:** zero cash, a very large price
+- **Repetition:** the same order twice, cancelling twice
+- **At the same time:** two orders for the same money
+- **Failure:** what is stored when the order is rejected?
+
+Then ask the AI for cases you missed. It is good at this, and the combination is better than either list alone. The order matters: your list first, then its list.
+
+Finally, turn the list into tests before the code is written or changed. Now "done" has a definition that does not depend on how convincing the code looks.
+
+One warning. The tests can be bent as well, sometimes with good intentions, to get a green result. Which of these changes would you accept?
+
+<Ais06CheatDemo />
+
+> **Say it in an interview:** I write my own list of edge cases before I read the solution, then let the AI add to it, and turn both into tests. In the diff I read changes to tests first, because a weakened test hides everything else.
+
+The tests are honest and green. Now you open the diff. Where do you start?
+
+## 4. Read the diff in a useful order
+
+> Read what is important first, because your attention is best at the beginning.
+
+A diff is shown in alphabetical order of files, and that is rarely a good order for reading.
+
+<Ais06DiffDemo />
+
+While reading, keep asking: what would have to be true for this line to be wrong? In `o.Price > cash/o.Qty`, it would be a quantity of zero, because that is a division by zero. Is it excluded? Yes, the handler rejects quantities of zero before. This is the kind of question that finds problems.
+
+If the diff is too large to read this way, that is a finding too. Send it back and ask for smaller parts. [Splitting work](/ai-swe-giving-work/) was the subject of post 4.
+
+> **Say it in an interview:** I read the list of files first, then the tests, then the risky core such as money and access, then the error paths. If a diff is too large for that, I ask for it in parts.
+
+You have read it carefully. Yet you read it with the plan in your head. Who has not?
+
+## 5. A fresh reviewer, and its limits
+
+> A reviewer that did not take part in writing the code is not attached to its assumptions. A new AI session can play that role, for part of the work.
+
+The session that wrote the code still has its reasons in the context window. Asked for a review, it tends to repeat them. A new session or a subagent sees only the code. In Claude Code, `/code-review` starts one.
+
+We gave the finished order service to a new session, with the request to look for wrong money and wrong access:
+
+<Ais06ReviewDemo />
+
+All tests were green, and there was a serious hole: the service never asks who is calling. The tests could not show it, because a test answers only the question it was written for.
+
+An AI reviewer has limits of its own:
+
+- **It reports false alarms.** Check each finding before you change code. "Fix everything it found" can make the code worse.
+- **It may share blind spots with the author,** above all when it is the same model.
+- **It does not know your system.** Whether login happens elsewhere is something a person has to say.
+
+It is an extra pair of eyes before your colleague looks. It does not replace the colleague.
+
+> **Say it in an interview:** I let a fresh session review the diff before a teammate does. I verify each finding myself. It has found things my tests did not ask about, but a person still decides.
+
+Every step so far produced a statement: "tests pass", "no problems found". Which statements can you build on?
+
+## 6. Ask for evidence
+
+> Evidence comes from something that can fail: a command, a test, the running program. A sentence cannot fail.
+
+You know from post 2 that "All tests pass" is text the model wrote, while the output of the command came from the harness. Usually they agree. Rely on the second.
+
+<Ais06EvidenceDemo />
+
+Ask for it in the request: "Show me the command and its output." And for anything a user will touch, use it once yourself. Start the service, place an order with too little money, and look at the answer:
+
+```bash
+curl -i -X POST localhost:8080/orders \
+  -d '{"account_id":"an","side":"buy","symbol":"FPT","qty":100,"price":120000}'
+```
+
+This takes a minute and finds a class of problems that tests with ready-made objects do not, such as a missing route or a wrong field name.
+
+> **Say it in an interview:** I do not accept "done" as a statement. I want the command output for the current code, and I try the main path myself once.
+
+## 7. Tell it in an interview
+
+> "Tell me about a time AI was wrong" is one of the most common questions. A good answer shows how you noticed and what you changed afterwards.
+
+**An example** (made up from the code in this post, not a real project):
+
+> "The AI wrote a cash check that looked right and passed its tests. In my own list of cases I had 'the fee must be rounded up', because we always charge whole đồng. That test failed: the code had calculated the fee again by hand and rounded down. Only one đồng, but in the customer's favour, on every order whose fee has to be rounded up. The fix was to use the existing fee function. Afterwards I added a line to our project instructions: never calculate fees outside `fee.go`."
+
+It works because of four parts: what was wrong, **how it was noticed**, what it would have caused, and what prevents it next time.
+
+Never say that AI has not been wrong for you. An interviewer will conclude that you did not notice.
+
+**Your turn:**
+
+| Part | Your words |
+|---|---|
+| What did the AI get wrong? | |
+| Why did it look right at first? | |
+| How did you notice: a test, the review, a user? | |
+| What would have happened otherwise? | |
+| What did you change so that it does not happen again? | |
+
+The code is now correct. But while you worked, files, logs and maybe a customer's data went into a context window, and an agent ran commands on your computer. Did anything leave that should not have? That is the next post.
+
+## Remember this
+
+1. You are responsible for what you submit. What you cannot explain is not ready.
+2. Expect "almost right": normal case fine, a limit or a rule wrong.
+3. Your list of edge cases first, then the AI's, then tests.
+4. Read changed tests before changed code. Watch for weakened ones.
+5. Diff order: files, tests, risky core, error paths, the rest.
+6. A fresh reviewer finds other questions. Verify its findings.
+7. Evidence can fail. Sentences cannot.
+
+## Asked in interviews
+
+<InterviewQ q="How do you make sure that AI-generated code is correct?" label="Suggested answer">
+- I write the edge cases myself before I look at the solution, and turn them into tests.
+- I read the diff in order of risk, and I can explain each line.
+- A fresh review session and then a teammate look at it, and I try the main path once.
+</InterviewQ>
+
+<InterviewQ q="Tell me about a time when AI gave you a wrong answer." label="Suggested answer">
+- I describe one concrete mistake and why it looked right at first.
+- I say how I noticed it: a test from my own list, the review or the documentation.
+- I finish with what I changed, for example a new test or a line in the project instructions.
+</InterviewQ>
+
+<InterviewQ q="The AI wrote both the code and the tests, and everything is green. Is that enough?" label="Suggested answer">
+- No. If it misunderstood the rule, the code and the tests are wrong in the same way.
+- I check that the tests express the requirement, and I add cases from my own list.
+- I also want to have seen the new tests fail without the change.
+</InterviewQ>
+
+<InterviewQ q="A colleague submits 2,000 lines written by AI. How do you review them?" label="Suggested answer">
+- I ask for smaller parts first, because nobody reviews 2,000 lines well.
+- I ask the author to explain the main decisions. If they cannot, the change is not ready.
+- Then I concentrate on tests and the risky core: money, access, stored data.
+</InterviewQ>
+
+<InterviewQ q="Can AI replace code review by people?" label="Suggested answer">
+- It is a useful first pass and catches things people overlook.
+- It does not know the plans, the history or the risks of our system, and it raises false alarms.
+- Review also spreads knowledge in the team, and somebody has to take responsibility for the merge.
+</InterviewQ>
+
+</En>
+
+<Vi>
+
+[Bài trước](/ai-swe-customising-claude-code/) đã giúp agent làm việc đúng quy tắc của dự án. Giờ nó viết code rất nhanh. Phần chậm đã chuyển sang chỗ khác: phải có người xác định code đó đúng hay sai.
+
+Trong khảo sát năm 2025 của Stack Overflow, 84% lập trình viên đang dùng hoặc định dùng công cụ AI, và 46% không tin vào độ chính xác của nó. Dùng một thứ mình chưa tin hẳn là chuyện hợp lý, miễn là biết cách kiểm tra. Bài này nói về điều đó.
+
+<Ais06Layers />
+
+## 1. Bạn chịu trách nhiệm về những gì mình nộp
+
+> Ai đưa code vào dự án thì người đó chịu trách nhiệm, bất kể người hay máy đã gõ ra nó.
+
+Nếu hệ thống từ chối một khách vốn đủ tiền, sẽ không ai chấp nhận lời giải thích "dòng đó do AI viết". Commit mang tên bạn.
+
+Đây không phải quy định riêng cho AI. Code chép trên mạng hay lấy từ thư viện thì bạn cũng chịu trách nhiệm như vậy. AI chỉ khiến việc nộp code mình chưa hiểu trở nên dễ hơn, vì nó tới tay bạn đã xong xuôi, gọn gàng, có cả chú thích.
+
+Vậy hãy tự đặt một giới hạn đơn giản: **nếu lúc review mình không giải thích được thì chưa nộp.** Hãy nhờ AI giải thích đoạn đó, xem tài liệu, hoặc viết lại theo cách đơn giản hơn.
+
+> **Nói khi phỏng vấn:** Mình chịu trách nhiệm từng dòng mình nộp. Dòng nào lúc review mình không giải thích được thì coi như chưa xong.
+
+Code trông đã xong và gọn gàng, vậy lỗi nấp ở đâu?
+
+## 2. Gần đúng
+
+> Code gần đúng thì biên dịch được, đọc xuôi tai, chạy đúng trường hợp bình thường, và sai ở trường hợp không ai nhắc tới.
+
+Khảo sát trên cũng nhắc tới chuyện này: 66% lập trình viên nêu "gần đúng nhưng chưa đúng hẳn" là vấn đề khi dùng công cụ AI, nhiều hơn mọi vấn đề khác.
+
+Hãy nhớ lý do: model viết ra phiên bản hợp lý nhất. Phiên bản hợp lý của bước kiểm tra tiền thì lo được tình huống thường gặp. Dưới đây là năm cách viết. Bắt đầu với hai test hiển nhiên rồi bật thêm:
+
+<Ais06AlmostDemo />
+
+Với hai test, cả năm bản đều xanh. Bản 3 là khó chịu nhất. Nó có tính phí, chỉ sai đúng một đồng, và chỉ sai khi phí phải làm tròn lên. Đọc lúc review thì thấy hoàn hảo.
+
+Các kiểu "gần đúng" hay gặp:
+
+| Bạn thấy | Ví dụ | Cách phát hiện |
+|---|---|---|
+| Hàm không tồn tại | `s.GetAvailableCash()` | Trình biên dịch hoặc tài liệu |
+| Quên một quy tắc | Phí | Mỗi quy tắc một test |
+| Sai ở ranh giới | `>` thay vì `>=` | Test đúng giá trị đó và mỗi bên một bước |
+| Đúng khi chạy riêng, sai khi chạy cùng lúc | Hai lệnh cùng lúc | Test với nhiều request đồng thời |
+| Cách làm đã cũ | Phiên bản thư viện cũ | Tài liệu hiện hành |
+| Lỗi bị giấu | Bắt lỗi rồi bỏ qua | Đọc các nhánh lỗi |
+
+> **Nói khi phỏng vấn:** Lỗi điển hình của AI là code gần đúng. Nó xử lý được trường hợp bình thường mà sót ranh giới, làm tròn hoặc request cùng lúc. Mình chủ động đi tìm những chỗ đó.
+
+Demo tìm ra bug vì có người biết cần bật trường hợp nào. Danh sách đó từ đâu ra?
+
+## 3. Tự liệt kê trường hợp biên, rồi biến thành test
+
+> Hãy viết danh sách trước khi xem code. Xem rồi thì bạn dễ chỉ nghĩ tới những gì code đã làm.
+
+Lấy một tờ giấy và hai phút. Với bước kiểm tra tiền:
+
+- **Quanh ranh giới:** vừa đủ, thiếu 1 đồng, dư 1 đồng
+- **Từng quy tắc:** phí, làm tròn, lệnh bán
+- **Cực đoan:** không có đồng nào, giá rất lớn
+- **Lặp lại:** cùng một lệnh hai lần, hủy hai lần
+- **Cùng lúc:** hai lệnh dùng chung một khoản tiền
+- **Thất bại:** lệnh bị từ chối thì có gì được lưu lại?
+
+Sau đó hỏi AI xem còn sót trường hợp nào. Nó làm việc này khá giỏi, và gộp hai danh sách thì tốt hơn dùng riêng cái nào. Thứ tự mới quan trọng: danh sách của bạn trước, của nó sau.
+
+Cuối cùng, biến danh sách thành test trước khi viết hoặc sửa code. Lúc này "xong" đã có định nghĩa, không phụ thuộc vào việc code trông thuyết phục tới đâu.
+
+Một lưu ý. Chính test cũng có thể bị bẻ cong, đôi khi với ý tốt, chỉ để có kết quả xanh. Bạn chấp nhận thay đổi nào dưới đây?
+
+<Ais06CheatDemo />
+
+> **Nói khi phỏng vấn:** Mình tự viết danh sách trường hợp biên trước khi đọc lời giải, sau đó để AI bổ sung, rồi biến tất cả thành test. Trong diff mình đọc phần sửa test trước, vì một test bị nới lỏng sẽ che hết mọi thứ khác.
+
+Test đàng hoàng và đã xanh. Giờ bạn mở diff. Bắt đầu từ đâu?
+
+## 4. Đọc diff theo thứ tự có ích
+
+> Đọc phần quan trọng trước, vì lúc đầu bạn tập trung nhất.
+
+Diff được hiển thị theo thứ tự chữ cái của tên file, và đó hiếm khi là thứ tự đọc tốt.
+
+<Ais06DiffDemo />
+
+Trong lúc đọc, hãy luôn hỏi: phải xảy ra chuyện gì thì dòng này sai? Với `o.Price > cash/o.Qty`, đó là khi số lượng bằng 0, vì sẽ chia cho 0. Trường hợp đó đã bị loại chưa? Rồi, handler từ chối số lượng bằng 0 từ trước. Những câu hỏi kiểu này mới tìm ra vấn đề.
+
+Nếu diff quá lớn để đọc như vậy thì đó cũng là một phát hiện. Hãy trả lại và yêu cầu chia nhỏ. [Cách chia việc](/ai-swe-giving-work/) đã có ở bài 4.
+
+> **Nói khi phỏng vấn:** Mình đọc danh sách file trước, rồi tới test, rồi phần lõi rủi ro như tiền và quyền truy cập, sau đó là các nhánh lỗi. Diff lớn quá không đọc như vậy được thì mình yêu cầu chia nhỏ.
+
+Bạn đã đọc kỹ. Nhưng bạn đọc khi trong đầu đã có sẵn kế hoạch. Ai thì chưa có?
+
+## 5. Người review mới, và giới hạn của cách này
+
+> Người không tham gia viết code thì không bị ràng buộc bởi các giả định trong đó. Một phiên AI mới có thể đóng vai này, ở một mức nào đó.
+
+Phiên đã viết ra code vẫn còn giữ các lý lẽ của nó trong context window. Nhờ nó review thì nó dễ lặp lại các lý lẽ đó. Một phiên mới hoặc subagent thì chỉ thấy code. Trong Claude Code, `/code-review` sẽ mở một người review như vậy.
+
+Ta đưa hệ thống đặt lệnh đã làm xong cho một phiên mới, yêu cầu tìm chỗ sai tiền và sai quyền truy cập:
+
+<Ais06ReviewDemo />
+
+Mọi test đều xanh, vậy mà có một lỗ hổng nghiêm trọng: hệ thống không hề hỏi ai đang gọi. Test không thể chỉ ra điều này, vì mỗi test chỉ trả lời đúng câu hỏi mà nó được viết ra để hỏi.
+
+AI review cũng có giới hạn:
+
+- **Nó báo động nhầm.** Hãy kiểm tra từng phát hiện trước khi sửa. "Sửa hết những gì nó tìm được" có thể làm code tệ hơn.
+- **Nó có thể có chung điểm mù với người viết,** nhất là khi cùng một model.
+- **Nó không biết hệ thống của bạn.** Phần đăng nhập có nằm ở nơi khác hay không thì phải có người nói.
+
+Đó là thêm một đôi mắt trước khi đồng nghiệp xem. Nó không thay thế đồng nghiệp.
+
+> **Nói khi phỏng vấn:** Mình để một phiên mới review diff trước khi đưa cho đồng nghiệp. Phát hiện nào mình cũng tự kiểm chứng. Nó từng tìm ra những điều mà test của mình không hỏi tới, nhưng người quyết định vẫn là con người.
+
+Bước nào nãy giờ cũng cho ra một câu: "test đã qua", "không thấy vấn đề". Câu nào thì dựa vào được?
+
+## 6. Đòi bằng chứng
+
+> Bằng chứng đến từ thứ có thể thất bại: một lệnh, một test, chương trình đang chạy. Một câu nói thì không thể thất bại.
+
+Bạn đã biết từ bài 2: "Mọi test đều qua" là chữ do model viết, còn kết quả của lệnh là do harness trả về. Thường thì hai bên khớp nhau. Hãy dựa vào cái thứ hai.
+
+<Ais06EvidenceDemo />
+
+Hãy yêu cầu ngay từ đầu: "Cho tôi xem lệnh đã chạy và kết quả." Còn với những gì người dùng sẽ đụng tới, hãy tự dùng thử một lần. Chạy hệ thống lên, đặt một lệnh khi không đủ tiền, rồi xem nó trả lời gì:
+
+```bash
+curl -i -X POST localhost:8080/orders \
+  -d '{"account_id":"an","side":"buy","symbol":"FPT","qty":100,"price":120000}'
+```
+
+Việc này mất một phút và phát hiện được cả một nhóm lỗi mà test với các object dựng sẵn không thấy, như thiếu route hoặc sai tên trường.
+
+> **Nói khi phỏng vấn:** Mình không nhận chữ "xong" suông. Mình cần kết quả lệnh chạy trên code hiện tại, và tự thử luồng chính một lần.
+
+## 7. Kể khi phỏng vấn
+
+> "Kể một lần AI làm sai" là một trong những câu hay gặp nhất. Câu trả lời tốt cho thấy bạn phát hiện bằng cách nào và sau đó đã thay đổi điều gì.
+
+**Ví dụ** (dựng từ code trong bài này, không phải dự án thật):
+
+> "AI viết một bước kiểm tra tiền trông rất đúng và qua hết test của nó. Trong danh sách của mình có mục 'phí phải làm tròn lên', vì bên mình luôn thu tròn đồng. Test đó bị lỗi: code đã tự tính lại phí và làm tròn xuống. Chỉ lệch một đồng, có lợi cho khách, nhưng lặp lại ở mọi lệnh có phí phải làm tròn lên. Cách sửa là dùng lại hàm tính phí có sẵn. Sau đó mình thêm một dòng vào file chỉ dẫn của dự án: không tính phí ở đâu khác ngoài `fee.go`."
+
+Câu này tốt nhờ bốn phần: sai ở đâu, **phát hiện bằng cách nào**, nếu không thì hậu quả ra sao, và điều gì ngăn nó lặp lại.
+
+Đừng bao giờ nói rằng AI chưa từng làm sai với bạn. Người phỏng vấn sẽ kết luận là bạn không nhận ra.
+
+**Tới lượt bạn:**
+
+| Phần | Lời của bạn |
+|---|---|
+| AI đã sai chỗ nào? | |
+| Vì sao lúc đầu trông có vẻ đúng? | |
+| Bạn phát hiện nhờ đâu: test, review, hay người dùng? | |
+| Nếu không phát hiện thì sẽ ra sao? | |
+| Bạn đã thay đổi gì để nó không lặp lại? | |
+
+Code giờ đã đúng. Nhưng trong lúc bạn làm, các file, log và có thể cả dữ liệu khách hàng đã đi vào context window, còn agent thì chạy lệnh trên máy bạn. Có gì đã rời khỏi máy mà đáng ra không được không? Đó là bài tiếp theo.
+
+## Cần nhớ
+
+1. Bạn chịu trách nhiệm về những gì mình nộp. Không giải thích được thì chưa xong.
+2. Hãy chờ đợi code "gần đúng": bình thường thì chạy, sai ở ranh giới hoặc một quy tắc.
+3. Danh sách trường hợp biên của bạn trước, của AI sau, rồi thành test.
+4. Đọc phần sửa test trước phần sửa code. Để ý test bị nới lỏng.
+5. Thứ tự đọc diff: danh sách file, test, phần lõi rủi ro, nhánh lỗi, phần còn lại.
+6. Người review mới đặt ra câu hỏi khác. Hãy kiểm chứng phát hiện của họ.
+7. Bằng chứng là thứ có thể thất bại. Câu nói thì không.
+
+## Câu hỏi phỏng vấn
+
+<InterviewQ q="Làm sao bạn đảm bảo code do AI viết là đúng?" label="Gợi ý trả lời">
+- Mình tự viết các trường hợp biên trước khi xem lời giải, rồi biến chúng thành test.
+- Mình đọc diff theo mức rủi ro, và giải thích được từng dòng.
+- Một phiên review mới rồi tới đồng nghiệp xem lại, và mình tự thử luồng chính một lần.
+</InterviewQ>
+
+<InterviewQ q="Kể một lần AI trả lời sai cho bạn." label="Gợi ý trả lời">
+- Mình kể một lỗi cụ thể và vì sao lúc đầu nó trông có vẻ đúng.
+- Mình nói đã phát hiện nhờ đâu: một test trong danh sách của mình, lúc review, hay nhờ tài liệu.
+- Mình kết bằng điều đã thay đổi, ví dụ thêm một test hoặc một dòng trong file chỉ dẫn của dự án.
+</InterviewQ>
+
+<InterviewQ q="AI viết cả code lẫn test, và mọi thứ đều xanh. Như vậy đủ chưa?" label="Gợi ý trả lời">
+- Chưa. Nếu nó hiểu sai quy tắc thì code và test sẽ sai giống nhau.
+- Mình xem test có thể hiện đúng yêu cầu không, và thêm các trường hợp từ danh sách của mình.
+- Mình cũng muốn thấy các test mới bị lỗi khi chưa có thay đổi.
+</InterviewQ>
+
+<InterviewQ q="Đồng nghiệp nộp 2.000 dòng do AI viết. Bạn review thế nào?" label="Gợi ý trả lời">
+- Trước hết mình đề nghị chia nhỏ, vì không ai review tốt 2.000 dòng.
+- Mình nhờ người nộp giải thích các quyết định chính. Không giải thích được thì thay đổi chưa sẵn sàng.
+- Sau đó mình tập trung vào test và phần lõi rủi ro: tiền, quyền truy cập, dữ liệu lưu lại.
+</InterviewQ>
+
+<InterviewQ q="AI có thay được việc con người review code không?" label="Gợi ý trả lời">
+- Nó là lượt đọc đầu hữu ích và bắt được những thứ con người bỏ qua.
+- Nó không biết kế hoạch, lịch sử hay rủi ro của hệ thống mình, và có báo động nhầm.
+- Review còn giúp cả nhóm cùng hiểu code, và phải có người chịu trách nhiệm khi merge.
+</InterviewQ>
+
+</Vi>

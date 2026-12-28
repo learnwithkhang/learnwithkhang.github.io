@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais10SearchDemo.tsx';
+---
+<DemoFrame title="Which passage is found?" titleVi="Tìm được đoạn nào?">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Search by words fails when the customer uses other words. Search by meaning does better, and taking two passages finds all five here.</span><span data-lang-vi>Tìm theo từ sẽ trượt khi khách dùng từ khác. Tìm theo nghĩa tốt hơn, và lấy hai đoạn thì trúng cả năm câu ở đây.</span></p>
+  </noscript>
+</DemoFrame>

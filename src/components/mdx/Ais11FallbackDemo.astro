@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais11FallbackDemo.tsx';
+---
+<DemoFrame title="Three kinds of failure" titleVi="Ba kiểu hỏng">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>The service is down, nothing was found, or the answer is wrong. Each needs its own plan.</span><span data-lang-vi>Dịch vụ sập, không tìm được gì, hoặc trả lời sai. Mỗi kiểu cần một cách xử lý riêng.</span></p>
+  </noscript>
+</DemoFrame>

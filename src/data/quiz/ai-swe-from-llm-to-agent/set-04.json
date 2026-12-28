@@ -1,0 +1,423 @@
+{
+  "id": "set-04",
+  "title": {
+    "en": "Museum photo archive",
+    "vi": "Kho ảnh của bảo tàng"
+  },
+  "context": {
+    "text": {
+      "en": "A museum lets an agent rename scanned photos.\n• The agent can list files, read image labels and rename files\n• A harness carries out each action\n• A script checks that every name matches the museum's pattern",
+      "vi": "Một bảo tàng dùng agent để đổi tên ảnh đã quét.\n• Agent liệt kê được file, đọc nhãn ảnh và đổi tên file\n• Harness thực hiện từng thao tác\n• Một script kiểm tra mọi tên có đúng mẫu của bảo tàng không"
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ02Set4",
+        "alt": {
+          "en": "The agent asks for actions, the harness performs them on the photo archive, and a script checks the names.",
+          "vi": "Agent yêu cầu thao tác, harness thực hiện trên kho ảnh, một script kiểm tra tên file."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s04q1",
+      "level": "understand",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "The loop: read, act, check",
+      "stem": {
+        "en": "Nobody wrote a fixed list of steps for the agent. Why can it still work through the archive?",
+        "vi": "Không ai viết sẵn danh sách các bước cho agent. Vì sao nó vẫn xử lý được kho ảnh?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It picks each step from the last result",
+            "vi": "Nó chọn từng bước theo kết quả vừa có"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It learned this museum during its training",
+            "vi": "Nó đã học về bảo tàng này lúc huấn luyện"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It handles all of the photos in one answer",
+            "vi": "Nó xử lý toàn bộ ảnh trong một câu trả lời"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It asks the staff before each single step",
+            "vi": "Nó hỏi nhân viên trước mỗi bước một"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "It uses tools in a loop: list, read, rename, check, and continue depending on what came back.",
+          "vi": "Nó dùng tool trong vòng lặp: liệt kê, đọc, đổi tên, kiểm tra, rồi đi tiếp tùy kết quả trả về."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "The archive is new to it. It finds out by using tools.",
+            "vi": "Kho ảnh là thứ mới với nó. Nó tìm hiểu bằng cách dùng tool."
+          },
+          "c": {
+            "en": "It works in many calls, one step at a time.",
+            "vi": "Nó làm qua rất nhiều lần gọi, từng bước một."
+          },
+          "d": {
+            "en": "It may ask for permission, but it proposes the step itself.",
+            "vi": "Nó có thể xin phép, nhưng tự nó đề xuất bước tiếp theo."
+          }
+        },
+        "reread": {
+          "anchor": "4-the-loop-read-act-check",
+          "label": {
+            "en": "The loop: read, act, check",
+            "vi": "Vòng lặp: đọc, làm, kiểm tra"
+          }
+        },
+        "say": {
+          "en": "Agent = LLM + tools + loop.",
+          "vi": "Agent = LLM + tool + vòng lặp."
+        }
+      },
+      "ref": "The loop: read, act, check"
+    },
+    {
+      "id": "s04q2",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "whatif",
+      "topic": "The harness: everything around the model",
+      "stem": {
+        "en": "What if the rule \"never overwrite original scans\" stood only in the prompt?",
+        "vi": "Nếu quy tắc \"không bao giờ ghi đè bản quét gốc\" chỉ nằm trong prompt thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It would always hold, as the model reads every word",
+            "vi": "Luôn được giữ, vì model đọc kỹ từng chữ một"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It would hold if it were written in capital letters",
+            "vi": "Sẽ được giữ nếu viết toàn bộ bằng chữ in hoa"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It could still be broken, as nothing blocks the write",
+            "vi": "Vẫn có thể bị phá, vì không có gì chặn việc ghi"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It would hold once the context window is large enough",
+            "vi": "Sẽ được giữ khi context window đủ lớn"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "For the model it is one more sentence. The harness carries out every write, so refusing it there works whatever the model asks.",
+          "vi": "Với model đó chỉ là thêm một câu. Mọi thao tác ghi đều do harness thực hiện, nên chặn ở đó mới luôn có tác dụng."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Reading a rule makes following it likely, not certain.",
+            "vi": "Đọc quy tắc thì nhiều khả năng làm theo, nhưng không chắc chắn."
+          },
+          "b": {
+            "en": "Emphasis is still text. It gives no guarantee.",
+            "vi": "Nhấn mạnh thì vẫn chỉ là chữ, không đảm bảo gì."
+          },
+          "d": {
+            "en": "A larger window adds space, not a guarantee.",
+            "vi": "Cửa sổ lớn hơn chỉ thêm chỗ, không thêm đảm bảo."
+          }
+        },
+        "reread": {
+          "anchor": "5-the-harness-everything-around-the-model",
+          "label": {
+            "en": "The harness: everything around the model",
+            "vi": "Harness: mọi thứ bao quanh model"
+          }
+        },
+        "say": {
+          "en": "Hard limits belong where the action happens.",
+          "vi": "Giới hạn cứng phải nằm ở nơi hành động xảy ra."
+        }
+      },
+      "ref": "The harness: everything around the model"
+    },
+    {
+      "id": "s04q3",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "The loop: read, act, check",
+      "stem": {
+        "en": "All names pass the script, but dozens of photos carry the wrong year. How could that happen?",
+        "vi": "Mọi tên file đều qua được script, nhưng hàng chục ảnh ghi sai năm. Vì sao có chuyện đó?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The agent skipped the script on those photos",
+            "vi": "Agent bỏ qua script với các ảnh này"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The script checks the pattern, not the facts",
+            "vi": "Script kiểm tra mẫu tên, không kiểm tra nội dung"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The loop ran too many times and lost the years",
+            "vi": "Vòng lặp chạy quá nhiều lần nên làm mất số năm"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The harness changed the years after renaming",
+            "vi": "Harness đã đổi số năm sau khi đổi tên"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A name can have the right form and a wrong year. The agent finds only errors that its check can see.",
+          "vi": "Tên file có thể đúng mẫu mà sai năm. Agent chỉ thấy được lỗi mà bước kiểm tra nhìn thấy."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The names did pass. The check itself was too narrow.",
+            "vi": "Các tên đó đã qua kiểm tra. Vấn đề là bước kiểm tra quá hẹp."
+          },
+          "c": {
+            "en": "The number of steps does not change years by itself.",
+            "vi": "Số bước lặp không tự làm sai số năm."
+          },
+          "d": {
+            "en": "It carries out what the model asked for.",
+            "vi": "Nó chỉ thực hiện điều model yêu cầu."
+          }
+        },
+        "reread": {
+          "anchor": "4-the-loop-read-act-check",
+          "label": {
+            "en": "The loop: read, act, check",
+            "vi": "Vòng lặp: đọc, làm, kiểm tra"
+          }
+        },
+        "say": {
+          "en": "Passing a check proves only what the check covers.",
+          "vi": "Qua được kiểm tra chỉ chứng minh những gì bước đó bao phủ."
+        }
+      },
+      "ref": "The loop: read, act, check"
+    },
+    {
+      "id": "s04q4",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "predict",
+      "topic": "The loop: read, act, check",
+      "stem": {
+        "en": "The museum can add one more check. Which one will most likely reveal the wrong years?",
+        "vi": "Bảo tàng thêm được một bước kiểm tra nữa. Bước nào nhiều khả năng làm lộ ra các năm bị sai nhất?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Ask the agent whether it is sure of each year",
+            "vi": "Hỏi agent có chắc về từng số năm không"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Run the pattern script twice after each rename",
+            "vi": "Chạy script kiểm tra mẫu hai lần mỗi khi đổi tên"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Limit the agent to ten steps for each photo",
+            "vi": "Giới hạn agent tối đa mười bước cho mỗi ảnh"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Compare each year with the catalogue record",
+            "vi": "So từng số năm với hồ sơ trong danh mục"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The catalogue is a source outside the model that holds the fact in question, so a mismatch becomes visible.",
+          "vi": "Danh mục là nguồn nằm ngoài model và có đúng thông tin cần kiểm, nên chỗ lệch sẽ lộ ra."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Its answer is again likely text, not evidence.",
+            "vi": "Câu trả lời của nó lại chỉ là chữ nghe hợp lý, không phải bằng chứng."
+          },
+          "b": {
+            "en": "The same blind spot stays, however often it runs.",
+            "vi": "Điểm mù vẫn y nguyên, chạy bao nhiêu lần cũng vậy."
+          },
+          "c": {
+            "en": "That limits cost, not mistakes about facts.",
+            "vi": "Cách này giới hạn chi phí, không giảm sai sót về nội dung."
+          }
+        },
+        "reread": {
+          "anchor": "4-the-loop-read-act-check",
+          "label": {
+            "en": "The loop: read, act, check",
+            "vi": "Vòng lặp: đọc, làm, kiểm tra"
+          }
+        },
+        "say": {
+          "en": "A good check compares against an independent source.",
+          "vi": "Kiểm tra tốt là so với một nguồn độc lập."
+        }
+      },
+      "ref": "The loop: read, act, check"
+    },
+    {
+      "id": "s04q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 5,
+      "kind": "whatif",
+      "topic": "The harness: everything around the model",
+      "stem": {
+        "en": "What if the agent misreads one kind of label on all 40,000 photos? Which two precautions limit the damage?",
+        "vi": "Nếu agent đọc sai một loại nhãn trên cả 40.000 ảnh thì sao? Hai cách phòng ngừa nào giảm thiệt hại?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Allow all actions so that it never pauses",
+            "vi": "Cho phép mọi thao tác để không bị dừng"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Work on a copy of the archive first",
+            "vi": "Làm trên một bản sao của kho ảnh trước"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Remove the script to save some time",
+            "vi": "Bỏ script kiểm tra để đỡ mất thời gian"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Review a small batch before the rest",
+            "vi": "Xem lại một lô nhỏ trước khi chạy tiếp"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "Read only the final message of the agent",
+            "vi": "Chỉ đọc tin nhắn cuối cùng của agent"
+          }
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A copy makes mistakes reversible, and a small batch shows them early, while they are cheap to correct.",
+          "vi": "Bản sao giúp sai vẫn quay lại được, còn lô nhỏ cho thấy lỗi sớm khi sửa còn rẻ."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Mistakes would then spread to all photos unseen.",
+            "vi": "Khi đó sai sót lan ra toàn bộ ảnh mà không ai thấy."
+          },
+          "c": {
+            "en": "That removes the only check the loop has.",
+            "vi": "Như vậy là bỏ mất bước kiểm tra duy nhất."
+          },
+          "e": {
+            "en": "\"Done\" is text. The renamed files are the evidence.",
+            "vi": "Chữ \"xong\" chỉ là chữ. Các file đã đổi tên mới là bằng chứng."
+          }
+        },
+        "reread": {
+          "anchor": "5-the-harness-everything-around-the-model",
+          "label": {
+            "en": "The harness: everything around the model",
+            "vi": "Harness: mọi thứ bao quanh model"
+          }
+        },
+        "say": {
+          "en": "Start reversible and small, then widen.",
+          "vi": "Bắt đầu nhỏ và hoàn tác được, rồi mới mở rộng."
+        }
+      },
+      "ref": "The harness: everything around the model"
+    }
+  ]
+}

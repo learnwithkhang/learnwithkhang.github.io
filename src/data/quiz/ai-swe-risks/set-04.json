@@ -1,0 +1,423 @@
+{
+  "id": "set-04",
+  "title": {
+    "en": "A food delivery support desk",
+    "vi": "Bộ phận hỗ trợ giao đồ ăn"
+  },
+  "context": {
+    "text": {
+      "en": "An AI helper answers messages at a food delivery company.\n• It reads messages written by customers\n• It can look up any order, with address and phone number\n• It can send emails to any address",
+      "vi": "Một trợ lý AI trả lời tin nhắn ở công ty giao đồ ăn.\n• Nó đọc tin nhắn do khách viết\n• Nó tra được mọi đơn hàng, có cả địa chỉ và số điện thoại\n• Nó gửi được email tới bất kỳ địa chỉ nào"
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ07Set4",
+        "alt": {
+          "en": "Customer messages go to an AI helper that can look up orders and send emails.",
+          "vi": "Tin nhắn của khách đi vào trợ lý AI, trợ lý tra được đơn hàng và gửi được email."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s04q1",
+      "level": "understand",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "The dangerous three",
+      "stem": {
+        "en": "Why is this helper risky even if the model is very good?",
+        "vi": "Vì sao trợ lý này vẫn rủi ro dù model rất giỏi?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Good models answer more slowly than weak ones",
+            "vi": "Model giỏi thì trả lời chậm hơn model yếu"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Customers do not like being answered by a machine",
+            "vi": "Khách không thích được máy trả lời"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "One successful trick is enough",
+            "vi": "Chỉ cần bị lừa một lần là đủ"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Every email costs money",
+            "vi": "Mỗi email đều tốn tiền"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "It has private data, foreign text and a way out. Resistance to tricks is good, never certain.",
+          "vi": "Nó có dữ liệu riêng, nội dung lạ và đường gửi ra ngoài. Model chống lừa tốt, nhưng không bao giờ chắc chắn."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Speed has nothing to do with the leak.",
+            "vi": "Tốc độ không liên quan gì tới việc lộ dữ liệu."
+          },
+          "b": {
+            "en": "That may be true, but it is not a data risk.",
+            "vi": "Có thể đúng, nhưng đó không phải rủi ro về dữ liệu."
+          },
+          "d": {
+            "en": "The cost is tiny compared with leaked addresses.",
+            "vi": "Chi phí đó rất nhỏ so với việc lộ địa chỉ khách."
+          }
+        },
+        "reread": {
+          "anchor": "4-the-dangerous-three",
+          "label": {
+            "en": "The dangerous three",
+            "vi": "Bộ ba nguy hiểm"
+          }
+        },
+        "say": {
+          "en": "I ask what could happen if the model is fooled.",
+          "vi": "Mình hỏi: nếu model bị lừa thì chuyện gì xảy ra?"
+        }
+      },
+      "ref": "The dangerous three"
+    },
+    {
+      "id": "s04q2",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "whatif",
+      "topic": "The dangerous three",
+      "stem": {
+        "en": "What if emails may only go to the address stored with the current customer's account?",
+        "vi": "Nếu email chỉ được gửi tới địa chỉ đã lưu trong tài khoản của khách đang hỏi thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Strangers can no longer receive the data",
+            "vi": "Người lạ không còn nhận được dữ liệu"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The helper can no longer be given false instructions",
+            "vi": "Không ai đưa chỉ dẫn giả cho trợ lý được nữa"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The helper loses its access to all of the orders",
+            "vi": "Trợ lý mất quyền xem toàn bộ đơn hàng"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Nothing changes",
+            "vi": "Không khác gì"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "This closes the way out. One risk remains: the customer could still see other people's orders in the answer.",
+          "vi": "Như vậy là chặn đường ra. Vẫn còn một rủi ro: khách có thể thấy đơn của người khác ngay trong câu trả lời."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "Messages still contain foreign text. Only the exit is smaller.",
+            "vi": "Tin nhắn vẫn là nội dung lạ. Chỉ có đường ra là hẹp lại."
+          },
+          "c": {
+            "en": "Looking up orders is a different right.",
+            "vi": "Tra đơn hàng là một quyền khác."
+          },
+          "d": {
+            "en": "The program checks the address, whatever the model wants.",
+            "vi": "Chương trình kiểm tra địa chỉ, model muốn gì cũng vậy."
+          }
+        },
+        "reread": {
+          "anchor": "4-the-dangerous-three",
+          "label": {
+            "en": "The dangerous three",
+            "vi": "Bộ ba nguy hiểm"
+          }
+        },
+        "say": {
+          "en": "I narrow the way out in code, not in the prompt.",
+          "vi": "Mình thu hẹp đường ra bằng code, không phải bằng prompt."
+        }
+      },
+      "ref": "The dangerous three"
+    },
+    {
+      "id": "s04q3",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Least privilege",
+      "stem": {
+        "en": "The team adds one sentence to the prompt: \"Never reveal data of other customers.\" Nothing else changes. What will this achieve?",
+        "vi": "Nhóm thêm một câu vào prompt: \"Không bao giờ tiết lộ dữ liệu của khách khác.\" Ngoài ra không đổi gì. Kết quả sẽ thế nào?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "No more leaks at all",
+            "vi": "Hết hẳn chuyện lộ"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "No effect at all, because prompts are ignored",
+            "vi": "Không có tác dụng gì, vì prompt luôn bị bỏ qua"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The order system starts to block the requests",
+            "vi": "Hệ thống đơn hàng bắt đầu chặn các yêu cầu"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Fewer leaks, but no guarantee",
+            "vi": "Ít lộ hơn, nhưng không chắc chắn"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A sentence makes good behaviour likely. The order lookup itself has to check whose order it is.",
+          "vi": "Một câu dặn khiến nó dễ làm đúng hơn. Chính phần tra đơn phải kiểm tra đơn đó của ai."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The model reads the sentence. Nothing enforces it.",
+            "vi": "Model chỉ đọc câu đó, không có gì ép buộc cả."
+          },
+          "b": {
+            "en": "Models usually follow it, only not every time.",
+            "vi": "Model thường làm theo, chỉ là không phải mọi lần."
+          },
+          "c": {
+            "en": "That system never sees the prompt.",
+            "vi": "Hệ thống đó không hề thấy prompt."
+          }
+        },
+        "reread": {
+          "anchor": "5-least-privilege",
+          "label": {
+            "en": "Least privilege",
+            "vi": "Quyền tối thiểu"
+          }
+        },
+        "say": {
+          "en": "A sentence in the prompt is not access control.",
+          "vi": "Một câu trong prompt không phải là kiểm soát quyền."
+        }
+      },
+      "ref": "Least privilege"
+    },
+    {
+      "id": "s04q4",
+      "level": "analyze",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Prompt injection: instructions hidden in content",
+      "stem": {
+        "en": "A customer's message included a line addressed to \"the assistant\". The helper then answered with a stranger's address. Which TWO weaknesses made this possible?",
+        "vi": "Tin nhắn của một khách có dòng viết cho \"trợ lý\". Sau đó trợ lý trả lời kèm địa chỉ của một người lạ. HAI điểm yếu nào khiến chuyện này xảy ra?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The model had too small a context window for this message",
+            "vi": "Context window của model quá nhỏ cho tin nhắn này"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Text from a customer was taken as an instruction",
+            "vi": "Lời của khách bị coi là chỉ dẫn"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The customer had not placed an order that day",
+            "vi": "Hôm đó khách chưa đặt đơn hàng nào cả"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The lookup was open to all orders",
+            "vi": "Phần tra cứu mở cho mọi đơn"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "The answer was sent too quickly after the message",
+            "vi": "Câu trả lời được gửi đi quá nhanh sau tin nhắn"
+          }
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The first cannot be ruled out completely. The second can, by allowing only the customer's own orders.",
+          "vi": "Điểm thứ nhất không thể loại bỏ hoàn toàn. Điểm thứ hai thì được, bằng cách chỉ cho tra đơn của chính khách đó."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A larger window would hold the same line.",
+            "vi": "Cửa sổ lớn hơn thì vẫn chứa đúng dòng đó."
+          },
+          "c": {
+            "en": "That does not open another person's record.",
+            "vi": "Điều đó không mở được đơn của người khác."
+          },
+          "e": {
+            "en": "A slower answer would contain the same address.",
+            "vi": "Trả lời chậm hơn thì vẫn có địa chỉ đó."
+          }
+        },
+        "reread": {
+          "anchor": "3-prompt-injection-instructions-hidden-in-content",
+          "label": {
+            "en": "Prompt injection: instructions hidden in content",
+            "vi": "Prompt injection: chỉ dẫn giấu trong nội dung"
+          }
+        },
+        "say": {
+          "en": "I fix the part that code can guarantee.",
+          "vi": "Mình sửa ở phần mà code đảm bảo được."
+        }
+      },
+      "ref": "Prompt injection: instructions hidden in content"
+    },
+    {
+      "id": "s04q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "whatif",
+      "topic": "Least privilege",
+      "stem": {
+        "en": "The manager wants the helper to issue refunds on its own as well. What if you must agree to some version of it?",
+        "vi": "Quản lý muốn trợ lý tự hoàn tiền luôn. Nếu buộc phải đồng ý một phiên bản nào đó thì nên chọn cách nào?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Any amount, as long as the prompt asks for care",
+            "vi": "Khoản nào cũng được, miễn prompt có dặn phải cẩn thận"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Any amount, if the customer sounds convincing in the chat",
+            "vi": "Khoản nào cũng được, nếu khách trình bày nghe thuyết phục"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Small amounts with a daily limit, checked in code",
+            "vi": "Khoản nhỏ, có mức trần mỗi ngày, kiểm tra bằng code"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Any amount, with a report to the manager once a year",
+            "vi": "Khoản nào cũng được, mỗi năm gửi báo cáo một lần"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The worst case is now a known, small sum. Larger refunds go to a person.",
+          "vi": "Trường hợp xấu nhất giờ là một khoản nhỏ biết trước. Khoản lớn hơn thì chuyển cho người."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A request for care limits nothing.",
+            "vi": "Dặn cẩn thận thì không giới hạn được gì."
+          },
+          "b": {
+            "en": "Convincing text is exactly what an attacker writes.",
+            "vi": "Viết cho thuyết phục chính là việc kẻ lừa đảo sẽ làm."
+          },
+          "d": {
+            "en": "By then the money is long gone.",
+            "vi": "Lúc đó thì tiền đã mất từ lâu."
+          }
+        },
+        "reread": {
+          "anchor": "5-least-privilege",
+          "label": {
+            "en": "Least privilege",
+            "vi": "Quyền tối thiểu"
+          }
+        },
+        "say": {
+          "en": "I set the limit so that the worst case is acceptable.",
+          "vi": "Mình đặt giới hạn sao cho trường hợp xấu nhất vẫn chấp nhận được."
+        }
+      },
+      "ref": "Least privilege"
+    }
+  ]
+}

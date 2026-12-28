@@ -1,0 +1,15 @@
+---
+// Set map for the quiz of ai-swe-from-llm-to-agent.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+---
+<Frame h={180}
+  labelEn="Three jobs: a short helper, an old file and a rename in 60 files."
+  labelVi="Ba việc: hàm ngắn, file cũ và đổi tên ở 60 file."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Three jobs in one project</tspan><tspan data-lang-vi>Ba việc trong một dự án</tspan></text>
+  <Node x={10} y={56} w={180} icon="doc" en="Math helper" vi="Hàm toán ngắn" />
+  <Node x={205} y={56} w={185} icon="doc" en="Physics file" vi="File vật lý cũ" />
+  <Node x={405} y={56} w={185} icon="doc" en="60 files" vi="60 file" />
+  <text x={16} y={140} class="t-note"><tspan data-lang-en>The project has a build command and automatic tests</tspan><tspan data-lang-vi>Dự án có lệnh build và test tự động</tspan></text>
+</Frame>

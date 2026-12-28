@@ -1,0 +1,18 @@
+---
+// Set map for the quiz of ai-swe-using-claude-code.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={180}
+  labelEn="Drivers scan parcels, the service stores the scans, customers see the status."
+  labelVi="Tài xế quét bưu kiện, dịch vụ lưu lại, khách hàng xem trạng thái."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Parcel tracking</tspan><tspan data-lang-vi>Theo dõi bưu kiện</tspan></text>
+  <Node x={10} y={56} w={160} icon="phone" en="Driver scan" vi="Tài xế quét" />
+  <Node x={202} y={56} w={200} icon="doc" en="Tracking service" vi="Dịch vụ theo dõi" />
+  <Node x={434} y={56} w={156} icon="phone" en="Customer" vi="Khách hàng" />
+  <Edge pts={[[174,82],[198,82]]} />
+  <Edge pts={[[406,82],[430,82]]} />
+  <text x={16} y={140} class="t-note"><tspan data-lang-en>Without a network, scans are sent hours later</tspan><tspan data-lang-vi>Khi mất mạng, lần quét được gửi trễ vài giờ</tspan></text>
+</Frame>

@@ -1,0 +1,712 @@
+---
+title: "What an LLM is, and why it can write"
+title_vi: "LLM là gì, và vì sao nó viết được văn bản"
+description: "How a large language model turns text into tokens, predicts the next one, learns from training, answers questions, and why it sometimes makes things up."
+description_vi: "LLM cắt chữ thành token, đoán token tiếp theo, học từ đâu, vì sao biết trả lời câu hỏi, và vì sao có lúc nó bịa."
+date: 2026-12-28
+category: "ai"
+tags: ["ai", "llm", "claude", "interview"]
+cover: "../../assets/series/cover-ai-swe-command-module.jpg"
+cover_alt: "Margaret Hamilton smiling at the camera from a seat in the Apollo command module, one hand on a panel full of switches."
+sources:
+  - { title: "Glossary", author: "Claude Docs", url: "https://platform.claude.com/docs/en/about-claude/glossary" }
+  - { title: "Models overview", author: "Claude Docs", url: "https://platform.claude.com/docs/en/about-claude/models/overview" }
+  - { title: "Attention Is All You Need", author: "Vaswani et al., 2017", url: "https://arxiv.org/abs/1706.03762" }
+  - { title: "Language Models are Few-Shot Learners", author: "Brown et al., 2020", url: "https://arxiv.org/abs/2005.14165" }
+  - { title: "Training language models to follow instructions with human feedback", author: "Ouyang et al., 2022", url: "https://arxiv.org/abs/2203.02155" }
+  - { title: "Why Language Models Hallucinate", author: "Kalai et al., 2025", url: "https://arxiv.org/abs/2509.04664" }
+  - { title: "Tracing the thoughts of a large language model", author: "Anthropic, 2025", url: "https://www.anthropic.com/research/tracing-thoughts-language-model" }
+---
+
+import Ais01AssistantDemo from '../../components/mdx/Ais01AssistantDemo.astro';
+import Ais01AttentionDemo from '../../components/mdx/Ais01AttentionDemo.astro';
+import Ais01Check from '../../components/mdx/Ais01Check.astro';
+import Ais01FakeDemo from '../../components/mdx/Ais01FakeDemo.astro';
+import Ais01Loop from '../../components/mdx/Ais01Loop.astro';
+import Ais01Map from '../../components/mdx/Ais01Map.astro';
+import Ais01Mask from '../../components/mdx/Ais01Mask.astro';
+import Ais01Nested from '../../components/mdx/Ais01Nested.astro';
+import Ais01NextDemo from '../../components/mdx/Ais01NextDemo.astro';
+import Ais01QkvDemo from '../../components/mdx/Ais01QkvDemo.astro';
+import Ais01TempDemo from '../../components/mdx/Ais01TempDemo.astro';
+import Ais01TokenDemo from '../../components/mdx/Ais01TokenDemo.astro';
+import Ais01TrainDemo from '../../components/mdx/Ais01TrainDemo.astro';
+import Ais01Transformer from '../../components/mdx/Ais01Transformer.astro';
+import Ais01TransformerDemo from '../../components/mdx/Ais01TransformerDemo.astro';
+import En from '../../components/mdx/En.astro';
+import InterviewQ from '../../components/mdx/InterviewQ.astro';
+import Vi from '../../components/mdx/Vi.astro';
+
+<En>
+
+"How have you used AI in your work?" is now a common question in software engineering interviews. A good answer covers what you gave to the AI, how you checked it, and what you kept for yourself. All three depend on knowing what the tool is good at and where it fails.
+
+This series builds that answer step by step. Posts 1 and 2 explain how the tool works. Posts 3 to 7 use it for real work. Post 8 turns that work into an interview answer. Posts 9 to 11 cover the basics of building a feature with AI.
+
+<Ais01Map />
+
+One example runs through all of them: a system that takes stock orders, written in Go. In this post we only ask an AI about it, and look at how it manages to answer.
+
+## 1. What an LLM is
+
+> An LLM (large language model) is a program that has learned from a very large amount of text and uses what it learned to write more text.
+
+You type: "Write a Go function that checks whether a customer has enough money to buy a stock." A few seconds later you have a function that looks right. No one wrote that function in advance. The model produced it on the spot.
+
+The name says most of it. **Language** is what it works with, including programming languages. **Large** refers to both the text it learned from and the model itself. **Model** means a set of numbers that captures patterns, rather than rules someone wrote by hand.
+
+Four terms are often mixed up. Each one sits inside the one before it:
+
+| Term | What it means | Example |
+|---|---|---|
+| AI | Any technique that makes a machine do something that seems to need intelligence | A chess program with hand-written rules |
+| Machine learning | AI that learns patterns from examples, with no hand-written rules | A spam filter trained on labelled emails |
+| Deep learning | Machine learning with neural networks of many layers | Recognising faces in photos |
+| LLM | Deep learning applied to text, at a very large scale | The models behind Claude and ChatGPT |
+
+<Ais01Nested />
+
+Claude is the name of a family of LLMs and also of the app you chat with. The app is ordinary software; the LLM is the part that writes.
+
+> **Say it in an interview:** An LLM is a deep learning model trained on a huge amount of text. It writes answers itself instead of looking them up, so I treat its output as a draft to check.
+
+But a computer only works with numbers. How does it read a sentence?
+
+## 2. Tokens: how it reads text
+
+> A token is a small piece of text: a word, part of a word, or a single character. It is the unit a model reads and writes.
+
+Before the model sees your text, the text is cut into tokens. A common word may be one token. A rare word or a long variable name is cut into several. It might look like this:
+
+```text
+checkBuyingPower  →  check | Buy | ing | Power
+```
+
+Each token has a number in a fixed list, the model's vocabulary. So your sentence becomes a row of numbers. The model then turns each number into a longer list of numbers that stands for meaning. Tokens used in similar ways get similar lists: "buy" ends up closer to "purchase" than to "banana".
+
+<Ais01TokenDemo />
+
+Where the cuts fall depends on the model and on the language. For older Claude models, the documentation gives about 3.5 English characters per token. Newer ones (from 4.7 on) cut the same text into about 30 percent more tokens.
+
+This matters at work for two reasons. AI services charge by the token, and they limit how many tokens fit in one request. A 5,000-line log costs far more than the 20 lines that contain the error.
+
+> **Say it in an interview:** A model reads tokens, not words. Cost and size limits are counted in tokens, so I send the relevant part of a log instead of the whole file.
+
+The model can now read the question. How does it write an answer?
+
+## 3. Why it can produce text: predicting the next token
+
+> An LLM writes by predicting one token at a time. It adds that token to the text, reads everything again, and predicts the next.
+
+Give it this unfinished sentence:
+
+```text
+The capital of Vietnam is
+```
+
+The model gives every token in its vocabulary a probability of coming next. Suppose the top of the list looks like this:
+
+| Next token | Probability |
+|---|---|
+| Hanoi | 96% |
+| a | 1% |
+| located | 1% |
+| everything else | 2% |
+
+It picks "Hanoi", adds it to the sentence and repeats the same step with the longer text. Next may come a full stop, then a new sentence. It ends when the model predicts a special token that means "finished", or when it reaches a length limit.
+
+<Ais01Loop />
+
+That loop is the whole writing process, and it works for code too. After `if balance <`, tokens such as `cost` or `total` are likely, and `banana` is not.
+
+<Ais01NextDemo lang="en" />
+
+It sounds too simple to produce a working function. The catch is what a good prediction requires. To continue `if balance <` correctly, the model has to have picked up what a balance is, which variables exist above, and what the function is for. Predicting well forces it to capture a lot about language, code and the world.
+
+Writing one token at a time does not mean it never looks ahead. When Anthropic's researchers looked inside a Claude model writing a rhyming poem, they found that it had chosen the rhyming word first, then written a line that led to it.
+
+> **Say it in an interview:** An LLM generates text one token at a time. Each step scores every possible next token given everything written so far, picks one, and repeats.
+
+Where do those probabilities come from?
+
+## 4. Training: where the ability comes from
+
+> Training is the process of adjusting a model's numbers until it predicts text well. Those numbers are called parameters.
+
+At the start, the parameters are random and so are the predictions. Training repeats one exercise an enormous number of times:
+
+1. Take a piece of real text and hide what comes next: `The capital of Vietnam is ___`
+2. Let the model predict.
+3. Compare the prediction with the real next token.
+4. Adjust the parameters slightly, so that the right token becomes a little more likely.
+
+<Ais01TrainDemo lang="en" />
+
+Nobody has to label the data, because the text already contains the answer. That is why training can use such a large amount of it: books, websites, source code.
+
+The number of parameters shows the scale. GPT-3, published in 2020, has 175 billion. No single one of them holds the fact "Hanoi is the capital". Knowledge is spread across many of them, which is also why it can be blurred or mixed up.
+
+Two consequences matter for your work:
+
+- **Training ends.** The parameters are then fixed. Chatting with the model does not change them, so it does not learn your codebase from one conversation to the next. Whether a provider may use your chats to train a *future* model is a separate question, answered by its terms. Post 7 comes back to it.
+- **It never saw your private code.** It knows popular libraries well because they appear in many places. It knows nothing about your internal service unless you show it.
+
+> **Say it in an interview:** Training adjusts billions of parameters so the model predicts real text better. After that they are fixed, so it does not know my private codebase unless I give it the relevant code.
+
+Prediction depends on the text so far. But in a long text, which parts should count?
+
+## 5. Attention: how it uses the words before
+
+> Attention is the mechanism that lets each token gather information from the tokens before it, giving more weight to the ones that matter to it.
+
+Read these two sentences:
+
+```text
+An placed an order for 100 FPT shares because the price was low.
+An then cancelled it.
+```
+
+What was cancelled? You know "it" means the order, not the price and not the shares. To get this right, the model has to connect "it" to a word many tokens earlier.
+
+Attention does that. For "it", the word "order" gets a high weight and "because" gets a low one. The meaning of "it" is then built mostly from the tokens with high weights.
+
+<Ais01AttentionDemo lang="en" />
+
+### Where the weights come from
+
+Nobody writes a rule saying that "it" points to "order". The model calculates the weights, much like a search. From its own numbers, each token produces three new lists:
+
+| List | The question it answers | For our sentence |
+|---|---|---|
+| **Query** | What am I looking for? | "it": something that can be cancelled |
+| **Key** | What can I be found by? | "order": I can be cancelled |
+| **Value** | What do I hand over if chosen? | "order": the meaning of this order |
+
+Then there are three steps:
+
+1. **Match.** Multiply the query of "it" with the key of each token, number by number, and add up. A good match gives a high score.
+2. **Turn scores into weights.** The scores become percentages that add up to 100%.
+3. **Mix.** Add the values together according to those weights. The result is added to the numbers of "it".
+
+<Ais01QkvDemo lang="en" />
+
+The rules for producing queries, keys and values are parameters. Training sets them, as in section 4.
+
+### Many heads, and no looking ahead
+
+One search is not enough. In "An cancelled it", the model needs to know what was cancelled, but also who did it and when. So a transformer runs many attentions side by side, called **heads**, each with its own queries, keys and values. GPT-3 has 96 heads in every layer.
+
+There is also one restriction. A model that writes from left to right may only look at tokens already there, so every later token is hidden. During training this keeps it from copying the answer it is supposed to predict.
+
+<Ais01Mask />
+
+> **Say it in an interview:** Each token compares its query with the keys of the tokens before it, turns the scores into weights and mixes their values. That is how a model can link a variable to its definition far above.
+
+Attention gathers information. What turns it into the table of probabilities from section 3?
+
+## 6. The transformer: the whole machine
+
+> A transformer is a neural network that passes tokens through a stack of identical blocks. Each block uses attention to share information between tokens, then a feed-forward network to process each token.
+
+In 2017 the paper *Attention Is All You Need* introduced this design for machine translation. Modern LLMs grew from it.
+
+<Ais01Transformer />
+
+Follow the picture from left to right:
+
+1. **Numbers and position.** Each token becomes its list of numbers from section 2. Attention by itself does not know the order of the words, so the position is included too. Otherwise "An pays Bình" and "Bình pays An" would look the same.
+2. **Attention.** Tokens collect information from one another. This is the only place where they do.
+3. **Feed-forward.** A small neural network processes each token separately, using what it has just collected.
+4. **Shortcuts.** Each step *adds* its result to the numbers it received instead of replacing them. What was known earlier is kept, and training a deep stack becomes practical.
+5. **Repeat.** The next block does the same with richer input. GPT-3 has 96 blocks, and each token is a list of 12,288 numbers.
+6. **Score.** After the last block, the numbers of the last token are turned into one score for every token in the vocabulary, then into probabilities. That is the table from section 3.
+
+<Ais01TransformerDemo />
+
+### What was there before, and why this won
+
+Earlier language models were often recurrent networks (RNNs). They read one token after another and squeezed everything so far into one summary. That had two drawbacks: what came long ago faded, and step 100 could not start before step 99 was done.
+
+| | RNN | Transformer |
+|---|---|---|
+| Reaching a distant word | Through every step in between | Directly, by attention |
+| Training on a long text | One position after another | All positions at once |
+| Main cost | Time, because steps wait for each other | Comparisons between tokens, which grow quickly with length |
+
+Training all positions at once suits GPUs, which do many calculations in parallel. That made it practical to train much larger models on much more text.
+
+### What this means when you use one
+
+- **Long input costs more than it seems.** In the basic design, every token is compared with all earlier ones: about 500,000 pairs for 1,000 tokens and about 2 million for 2,000. Twice the text, four times the comparisons. Real systems use various techniques to reduce this.
+- **Reading is parallel, writing is not.** Your whole prompt can be processed together, but each new token needs its own pass through the stack. A long answer therefore takes noticeably longer than a short one.
+- **Work can be kept.** The keys and values of tokens already processed do not change, so they can be stored and reused. Post 11 uses this to lower cost.
+- **It connects only what it can see.** If the function that calculates the fee is in the text, attention can reach it. If it is missing, the model fills the gap with whatever is usual.
+
+> **Say it in an interview:** A transformer is a stack of blocks. Attention moves information between tokens, feed-forward processes each token, and the last token's numbers become probabilities for the next one. It replaced RNNs because it reaches distant words directly and trains in parallel.
+
+So far we have a machine that continues text. Why does it answer when you ask?
+
+## 7. From continuing text to answering you
+
+> After the first training, a model is trained further on examples of good answers and on human preferences, so that it follows instructions instead of only continuing text.
+
+A model fresh from the training in section 4 only continues text. Ask it "How do I check buying power?" and it may well continue with more questions, because on a forum one question often follows another.
+
+Two more steps turn it into an assistant:
+
+1. **Learning from examples.** People write sample requests with good answers, and the model is trained on them.
+2. **Learning from preferences.** The model writes several answers, people rank them, and the model is trained towards the kind they prefer. This is called RLHF, reinforcement learning from human feedback.
+
+<Ais01AssistantDemo />
+
+The effect is large. In a 2022 study by OpenAI, people preferred the answers of a 1.3-billion-parameter model trained this way to those of the 175-billion-parameter GPT-3.
+
+It has a side effect worth remembering. A model shaped by what people like tends to sound helpful and sure of itself. A confident tone tells you nothing about whether the answer is right.
+
+> **Say it in an interview:** The base model only continues text. Training on example answers and human feedback makes it follow instructions. It also makes it sound confident, so I judge the content and not the tone.
+
+You and a colleague ask it the same thing and get two different functions. Why?
+
+## 8. Same question, different answers
+
+> Sampling means choosing the next token at random according to the probabilities. Temperature is the setting that controls how random that choice is.
+
+In section 3 the model "picked" a token. It does not have to take the top one every time. Suppose it is naming a function:
+
+| Next token | Probability |
+|---|---|
+| `checkBuyingPower` | 50% |
+| `hasEnoughCash` | 30% |
+| `validateBalance` | 20% |
+
+(We treat each name as one token to keep the table short.) With sampling, about half the runs use the first name, and the rest use the others. One different token changes everything predicted after it, so two answers can drift far apart.
+
+**Temperature** changes how strongly the top choices are favoured. A low temperature sticks to the likeliest tokens and gives steadier answers. A high one gives the others more chance and gives more variety. Even at 0, the Claude documentation says, results are not fully deterministic. Not every API lets you set it: the current Claude API rejects the parameter, and you guide the model with the prompt instead.
+
+<Ais01TempDemo />
+
+So a prompt is not like a function that always returns the same output. If it worked once, that shows it can work, not that it always will. What you can keep and repeat is a check: a test gives the same verdict no matter which version of the code the model wrote.
+
+> **Say it in an interview:** Output is sampled from probabilities, so the same prompt can give different code. I do not rely on getting the same answer; I rely on tests that every answer has to pass.
+
+Different wording is harmless. Being wrong is not.
+
+## 9. Why it makes things up
+
+> A hallucination is output that sounds plausible but is false. A knowledge cutoff is the date up to which a model's training knowledge is reliable.
+
+You ask for code that calls a library, and the model writes:
+
+```go
+ok, err := broker.CheckBuyingPower(ctx, accountID, orderValue)
+```
+
+The name fits, the parameters make sense, and the function does not exist. The model did not lie. It produced the most plausible next tokens, and "plausible" is not "true". Nothing in the loop from section 3 looks the function up.
+
+<Ais01FakeDemo />
+
+There are three common causes:
+
+- **Rare facts.** Something that appeared often in training is usually right. Something that appeared once, or never, gets filled in from similar things.
+- **Guessing is rewarded.** A 2025 paper argues that common training and evaluation methods give credit for a lucky guess and none for "I don't know", much like a multiple-choice exam. So models learn to guess.
+- **Out-of-date knowledge.** The model does not know what changed after its cutoff: a new library version, a new market rule. It may still answer with the old one.
+
+Models do get better at saying they do not know, but the problem has not gone away. Asking "are you sure?" is weak evidence too, because the reply is produced in the same way as the first answer.
+
+<Ais01Check />
+
+What works is checking against something outside the model:
+
+| The AI gives you | Check it with |
+|---|---|
+| A library function | The compiler, the official documentation |
+| Business logic | Tests for cases you listed yourself |
+| A market or legal rule | The official text, with its date |
+| "I fixed it, all tests pass" | Running the tests and reading the output |
+
+> **Say it in an interview:** The model produces what is plausible, not what is verified, so it can invent an API or use an outdated rule. I check with the compiler, tests and official documentation, not by asking it whether it is sure.
+
+One puzzle is left. Everything in this post comes down to writing text, yet tools such as Claude Code open files, change them and run tests. A program that only writes text should not be able to do that. The next post explains what is added.
+
+## Remember this
+
+1. AI contains machine learning, which contains deep learning, which contains LLMs.
+2. Models read and write tokens. Cost and limits are counted in tokens.
+3. Writing is a loop: score every next token, pick one, add it, repeat.
+4. Training sets the parameters; after that they are fixed. Your private code is not in there.
+5. Attention: query meets key, scores become weights, values are mixed. Later tokens are hidden.
+6. Transformer: attention and feed-forward, repeated in many blocks, then probabilities for the next token.
+7. Feedback from people turns a text continuer into an assistant, and gives it a confident tone.
+8. Sampling makes answers vary. Trust repeatable tests, not a repeatable answer.
+9. Plausible is not true. Check with something outside the model.
+
+## Asked in interviews
+
+<InterviewQ q="What happens inside an LLM between your prompt and the next token?" label="Suggested answer">
+- The text is cut into tokens, and each becomes a list of numbers that also carries its position.
+- The lists pass through many transformer blocks: attention lets tokens share information, feed-forward processes each one.
+- The last token's numbers become a probability for every token in the vocabulary; one is chosen, added, and the process repeats.
+</InterviewQ>
+
+<InterviewQ q="The AI gave you code that calls a function that does not exist. Why does that happen, and what do you do?" label="Suggested answer">
+- It produces the most plausible tokens, and a well-named function is plausible even when it is not real.
+- The compiler and the official documentation catch it; asking the model whether it is sure does not.
+- I give it the real interface or documentation, then ask again and run the tests.
+</InterviewQ>
+
+<InterviewQ q="You and a teammate send the same prompt and get different code. Is something broken?" label="Suggested answer">
+- No. The next token is sampled from probabilities, and one different token changes everything after it.
+- Where it can be set, a low temperature reduces the variation but does not remove it completely.
+- I agree on tests and conventions with the team, so that any version has to meet the same bar.
+</InterviewQ>
+
+<InterviewQ q="You have used the assistant on your project for a month. Does it know your codebase now?" label="Suggested answer">
+- Not from chatting: the parameters are fixed after training.
+- It works from the code and documents it is given in that conversation.
+- Whether the provider keeps the chats or trains future models on them depends on its terms, so I check those and the company's policy.
+</InterviewQ>
+
+<InterviewQ q="The AI explains a trading rule with great confidence. Do you put it into the code?" label="Suggested answer">
+- Not yet. Confidence comes from how it was trained, not from having checked.
+- The rule may have changed after its knowledge cutoff, or be mixed up with another market.
+- I find the official text and its effective date, confirm with whoever owns the requirement, and write a test from that.
+</InterviewQ>
+
+</En>
+
+<Vi>
+
+"Bạn đã áp dụng AI vào công việc như thế nào?" giờ là câu hỏi rất hay gặp khi phỏng vấn kỹ sư phần mềm. Một câu trả lời tốt cho thấy bạn giao việc gì cho AI, kiểm tra ra sao, và giữ lại việc gì cho mình. Muốn nói được cả ba thì phải biết công cụ này giỏi gì và hay sai ở đâu.
+
+Series này xây câu trả lời đó từng bước. Bài 1 và 2 giải thích công cụ hoạt động thế nào. Bài 3 đến 7 dùng nó vào việc thật. Bài 8 biến những việc đó thành câu trả lời phỏng vấn. Bài 9 đến 11 là phần cơ bản về xây tính năng có AI.
+
+<Ais01Map />
+
+Có một ví dụ đi suốt series: hệ thống nhận lệnh mua bán cổ phiếu, viết bằng Go. Ở bài này ta mới chỉ hỏi AI về nó, và xem vì sao AI trả lời được.
+
+## 1. LLM là gì
+
+> LLM (large language model, mô hình ngôn ngữ lớn) là chương trình đã học từ một lượng văn bản rất lớn, và dùng những gì học được để viết ra văn bản mới.
+
+Bạn gõ: "Viết một hàm Go kiểm tra khách có đủ tiền mua cổ phiếu không." Vài giây sau bạn có một hàm trông khá ổn. Không ai viết sẵn hàm đó cả. Model tạo ra nó ngay lúc bạn hỏi.
+
+Cái tên đã nói gần hết. **Ngôn ngữ** là thứ nó xử lý, tính cả ngôn ngữ lập trình. **Lớn** là nói về lượng văn bản nó học và về chính nó. **Mô hình** là một bộ các con số ghi lại những quy luật nó học được, không phải các quy tắc do người viết tay.
+
+Có bốn từ hay bị dùng lẫn. Từ sau nằm gọn trong từ trước:
+
+| Từ | Nghĩa là gì | Ví dụ |
+|---|---|---|
+| AI | Mọi kỹ thuật giúp máy làm việc tưởng như cần trí thông minh | Chương trình cờ vua với luật viết tay |
+| Machine learning | AI tự học quy luật từ ví dụ, không cần ai viết quy tắc | Bộ lọc thư rác học từ các email đã gắn nhãn |
+| Deep learning | Machine learning dùng mạng nơ-ron nhiều lớp | Nhận diện khuôn mặt trong ảnh |
+| LLM | Deep learning áp dụng cho văn bản, ở quy mô rất lớn | Các model đứng sau Claude và ChatGPT |
+
+<Ais01Nested />
+
+Claude là tên một họ LLM, cũng là tên ứng dụng bạn dùng để chat. Ứng dụng là phần mềm bình thường; LLM là phần viết ra chữ.
+
+> **Nói khi phỏng vấn:** LLM là model deep learning được huấn luyện trên lượng văn bản khổng lồ. Nó tự viết ra câu trả lời chứ không tra cứu, nên mình coi kết quả là bản nháp cần kiểm tra.
+
+Nhưng máy tính chỉ làm việc với số. Vậy nó đọc một câu bằng cách nào?
+
+## 2. Token: cách nó đọc chữ
+
+> Token là một mẩu văn bản nhỏ: một từ, một phần của từ, hoặc một ký tự. Đây là đơn vị mà model đọc và viết.
+
+Trước khi tới model, văn bản được cắt thành các token. Từ thông dụng có thể là một token. Từ hiếm hoặc tên biến dài thì bị cắt thành nhiều mẩu, có thể như thế này:
+
+```text
+checkBuyingPower  →  check | Buy | ing | Power
+```
+
+Mỗi token có một số thứ tự trong một danh sách cố định, gọi là bộ từ vựng của model. Vậy là câu của bạn thành một dãy số. Sau đó model đổi mỗi số thành một danh sách số dài hơn để thể hiện nghĩa. Những token được dùng giống nhau thì có danh sách gần giống nhau: "mua" sẽ gần với "sắm" hơn là với "quả chuối".
+
+<Ais01TokenDemo />
+
+Cắt ở đâu còn tùy model và tùy ngôn ngữ. Với các model Claude đời trước, tài liệu chính thức ghi mỗi token ứng với khoảng 3,5 ký tự tiếng Anh. Các model mới (từ 4.7) cắt cùng một văn bản ra nhiều token hơn, khoảng 30%.
+
+Trong công việc, bạn cần để ý token vì hai lẽ. Dịch vụ AI tính tiền theo token, và mỗi request chỉ chứa được một số token nhất định. Dán cả file log 5.000 dòng tốn hơn rất nhiều so với 20 dòng có lỗi.
+
+> **Nói khi phỏng vấn:** Model đọc theo token chứ không theo từ. Chi phí và giới hạn đều tính bằng token, nên mình chỉ gửi đoạn log liên quan, không gửi cả file.
+
+Giờ thì model đọc được câu hỏi rồi. Nó viết câu trả lời thế nào?
+
+## 3. Vì sao nó sinh ra được văn bản: đoán token tiếp theo
+
+> LLM viết bằng cách đoán từng token một. Nó thêm token vừa đoán vào văn bản, đọc lại tất cả, rồi đoán token kế tiếp.
+
+Đưa cho nó một câu còn dở:
+
+```text
+Thủ đô của Việt Nam là
+```
+
+Model cho mỗi token trong bộ từ vựng một xác suất đứng ở vị trí tiếp theo. Giả sử những token đứng đầu là:
+
+| Token tiếp theo | Xác suất |
+|---|---|
+| Hà | 96% |
+| thành | 1% |
+| một | 1% |
+| tất cả token còn lại | 2% |
+
+Nó chọn "Hà", thêm vào câu, rồi làm lại đúng bước đó với câu đã dài hơn. Lần này "Nội" gần như chắc chắn. Tiếp theo có thể là dấu chấm, rồi một câu mới. Nó dừng khi đoán ra một token đặc biệt có nghĩa là "hết", hoặc khi chạm giới hạn độ dài.
+
+<Ais01Loop />
+
+Toàn bộ việc viết chỉ là vòng lặp đó, và với code cũng vậy. Sau `if balance <`, những token như `cost` hay `total` có xác suất cao, còn `banana` thì không.
+
+<Ais01NextDemo lang="vi" />
+
+Nghe đơn giản quá, sao viết nổi một hàm chạy được? Mấu chốt là muốn đoán đúng thì phải nắm được nhiều thứ. Để viết tiếp `if balance <` cho đúng, model phải nắm được số dư là gì, phía trên có những biến nào, và hàm này dùng để làm gì. Việc đoán cho giỏi buộc nó phải học rất nhiều về ngôn ngữ, về code và về thế giới.
+
+Viết từng token cũng không có nghĩa là nó không biết tính trước. Khi quan sát bên trong một model Claude đang làm thơ có vần, các nhà nghiên cứu của Anthropic thấy nó chọn sẵn từ gieo vần trước, rồi mới viết cả câu dẫn tới từ đó.
+
+> **Nói khi phỏng vấn:** LLM sinh văn bản từng token một. Mỗi bước nó chấm xác suất cho mọi token có thể đứng tiếp theo, dựa trên toàn bộ phần đã có, chọn một token rồi lặp lại.
+
+Vậy những xác suất đó ở đâu ra?
+
+## 4. Huấn luyện: khả năng đó từ đâu ra
+
+> Huấn luyện (training) là quá trình chỉnh các con số bên trong model cho tới khi nó đoán văn bản giỏi. Các con số đó gọi là tham số (parameter).
+
+Lúc đầu các tham số là ngẫu nhiên, nên model đoán bừa. Huấn luyện là lặp lại một bài tập với số lần cực lớn:
+
+1. Lấy một đoạn văn bản thật, che phần tiếp theo: `Thủ đô của Việt Nam là ___`
+2. Cho model đoán.
+3. So với token thật.
+4. Chỉnh nhẹ các tham số để lần sau token đúng có xác suất cao hơn một chút.
+
+<Ais01TrainDemo lang="vi" />
+
+Không cần ai gắn nhãn dữ liệu, vì đáp án nằm sẵn trong văn bản. Nhờ vậy mới dùng được lượng dữ liệu lớn đến thế: sách, trang web, mã nguồn.
+
+Số lượng tham số cho thấy quy mô. GPT-3, công bố năm 2020, có 175 tỷ tham số. Không có tham số nào chứa riêng câu "Hà Nội là thủ đô". Kiến thức nằm rải ra trên rất nhiều tham số, nên cũng có khi bị nhòe hoặc lẫn vào nhau.
+
+Có hai điều liên quan trực tiếp tới công việc của bạn:
+
+- **Huấn luyện có điểm dừng.** Sau đó các tham số được giữ nguyên. Bạn chat với model không làm chúng thay đổi, nên nó không học dần codebase của bạn qua từng lần nói chuyện. Còn nhà cung cấp có được dùng đoạn chat để huấn luyện model *đời sau* hay không là chuyện khác, tùy điều khoản của họ. Bài 7 sẽ quay lại chuyện này.
+- **Nó chưa từng thấy code nội bộ của bạn.** Nó rành các thư viện phổ biến vì chúng xuất hiện ở khắp nơi. Với service nội bộ thì nó không biết gì, trừ khi bạn đưa cho nó xem.
+
+> **Nói khi phỏng vấn:** Huấn luyện là chỉnh hàng tỷ tham số để model đoán đúng hơn phần tiếp theo của các văn bản có thật. Xong thì tham số cố định, nên nó không biết codebase riêng của mình nếu mình không đưa phần code liên quan.
+
+Model đoán dựa trên phần văn bản đã có. Nhưng văn bản dài thì phần nào mới quan trọng?
+
+## 5. Attention: cách nó dựa vào các từ phía trước
+
+> Attention là cơ chế giúp mỗi token lấy thông tin từ các token phía trước, token nào quan trọng với nó thì được tính trọng số cao hơn.
+
+Đọc hai câu sau:
+
+```text
+An đặt lệnh mua 100 cổ phiếu FPT vì thấy giá thấp.
+Sau đó An hủy nó.
+```
+
+An hủy cái gì? Bạn biết ngay "nó" là lệnh mua, không phải giá, cũng không phải cổ phiếu. Muốn hiểu đúng, model phải nối được "nó" với một từ nằm cách đó khá xa.
+
+Attention làm việc này. Với "nó", từ "lệnh" có trọng số cao, từ "vì" có trọng số thấp. Nghĩa của "nó" được ghép chủ yếu từ các token có trọng số cao.
+
+<Ais01AttentionDemo lang="vi" />
+
+### Trọng số ở đâu ra
+
+Không ai viết sẵn quy tắc rằng "nó" chỉ "lệnh". Model tự tính ra trọng số, theo cách khá giống tìm kiếm. Từ các con số của mình, mỗi token tạo ra ba danh sách mới:
+
+| Danh sách | Trả lời câu hỏi | Trong câu trên |
+|---|---|---|
+| **Query** | Tôi đang tìm gì? | "nó": một thứ hủy được |
+| **Key** | Ai tìm gì thì gặp tôi? | "lệnh": tôi là thứ hủy được |
+| **Value** | Nếu được chọn, tôi đưa ra gì? | "lệnh": nghĩa của cái lệnh này |
+
+Sau đó là ba bước:
+
+1. **So khớp.** Nhân query của "nó" với key của từng token, số nào nhân với số đó, rồi cộng lại. Càng khớp thì điểm càng cao.
+2. **Đổi điểm thành trọng số.** Các điểm được đổi thành phần trăm, cộng lại bằng 100%.
+3. **Trộn.** Cộng các value lại theo trọng số đó. Kết quả được cộng thêm vào các con số của "nó".
+
+<Ais01QkvDemo lang="vi" />
+
+Cách tạo ra query, key và value nằm trong các tham số. Chúng có được nhờ huấn luyện, như ở mục 4.
+
+### Nhiều head, và không được nhìn trước
+
+Tìm một lần thì chưa đủ. Trong câu "An hủy nó", model cần biết cái gì bị hủy, nhưng cũng cần biết ai hủy và hủy lúc nào. Vì vậy transformer chạy nhiều attention song song, gọi là các **head**, mỗi head có query, key và value riêng. GPT-3 có 96 head ở mỗi lớp.
+
+Ngoài ra còn một giới hạn. Model viết từ trái sang phải nên chỉ được nhìn những token đã có, mọi token phía sau đều bị che. Khi huấn luyện, nhờ vậy nó không chép được chính đáp án mà nó phải đoán.
+
+<Ais01Mask />
+
+> **Nói khi phỏng vấn:** Mỗi token đem query của mình so với key của các token phía trước, đổi điểm thành trọng số rồi trộn các value lại. Nhờ vậy model nối được một biến với chỗ khai báo nằm xa phía trên.
+
+Attention mới chỉ gom thông tin. Cái gì biến nó thành bảng xác suất ở mục 3?
+
+## 6. Transformer: toàn bộ cỗ máy
+
+> Transformer là mạng nơ-ron cho các token đi qua một chồng khối giống nhau. Mỗi khối dùng attention để các token chia sẻ thông tin, rồi dùng mạng feed-forward để xử lý từng token.
+
+Năm 2017, bài báo *Attention Is All You Need* giới thiệu thiết kế này để dịch máy. Các LLM ngày nay phát triển từ đó.
+
+<Ais01Transformer />
+
+Đi theo hình từ trái sang phải:
+
+1. **Con số và vị trí.** Mỗi token thành danh sách số như ở mục 2. Bản thân attention không biết thứ tự các từ, nên phải đưa thêm vị trí vào. Nếu không, "An trả Bình" và "Bình trả An" trông y như nhau.
+2. **Attention.** Các token lấy thông tin của nhau. Đây là chỗ duy nhất chúng làm việc đó.
+3. **Feed-forward.** Một mạng nơ-ron nhỏ xử lý riêng từng token, dựa trên những gì token đó vừa lấy về.
+4. **Đường tắt.** Mỗi bước *cộng thêm* kết quả vào các con số nhận được, không thay thế chúng. Nhờ vậy điều đã biết từ trước vẫn còn, và mới huấn luyện được một chồng nhiều khối.
+5. **Lặp lại.** Khối sau làm y như vậy với đầu vào đã giàu nghĩa hơn. GPT-3 có 96 khối, mỗi token là một danh sách 12.288 số.
+6. **Chấm điểm.** Qua khối cuối, các con số của token cuối cùng được đổi thành điểm cho từng token trong bộ từ vựng, rồi thành xác suất. Đó chính là bảng ở mục 3.
+
+<Ais01TransformerDemo />
+
+### Trước đó người ta dùng gì, vì sao transformer thắng
+
+Các model ngôn ngữ trước đó thường là mạng hồi quy (RNN). Chúng đọc từng token một và dồn mọi thứ đã đọc vào một bản tóm tắt. Cách này có hai điểm yếu: những gì ở xa bị phai dần, và bước 100 phải đợi bước 99 xong mới chạy được.
+
+| | RNN | Transformer |
+|---|---|---|
+| Nối tới một từ ở xa | Phải đi qua mọi bước ở giữa | Nối thẳng, nhờ attention |
+| Huấn luyện trên văn bản dài | Lần lượt từng vị trí | Mọi vị trí cùng lúc |
+| Tốn nhất ở đâu | Thời gian, vì các bước phải đợi nhau | Số lần so sánh giữa các token, tăng rất nhanh theo độ dài |
+
+Huấn luyện mọi vị trí cùng lúc rất hợp với GPU, loại chip làm được nhiều phép tính song song. Nhờ vậy mới huấn luyện nổi các model lớn hơn hẳn, trên nhiều văn bản hơn hẳn.
+
+### Điều này có nghĩa gì khi bạn dùng
+
+- **Đầu vào dài tốn hơn bạn nghĩ.** Ở thiết kế cơ bản, mỗi token được so với mọi token phía trước: 1.000 token là khoảng 500.000 cặp, 2.000 token là khoảng 2 triệu cặp. Văn bản dài gấp đôi, số lần so sánh gấp bốn. Hệ thống thật có nhiều kỹ thuật để giảm bớt.
+- **Đọc thì song song, viết thì không.** Cả prompt của bạn có thể được xử lý cùng lúc, nhưng mỗi token mới lại cần một lượt đi qua cả chồng khối. Vì vậy câu trả lời dài mất thời gian hơn hẳn câu ngắn.
+- **Có thể giữ lại phần đã tính.** Key và value của các token đã xử lý thì không đổi, nên lưu lại dùng tiếp được. Bài 11 sẽ dựa vào điều này để giảm chi phí.
+- **Nó chỉ nối được những gì nó thấy.** Nếu hàm tính phí có trong văn bản, attention tìm được tới nó. Nếu thiếu, model lấp chỗ trống bằng cách làm thường gặp nhất.
+
+> **Nói khi phỏng vấn:** Transformer là một chồng khối giống nhau. Attention chuyển thông tin giữa các token, feed-forward xử lý từng token, rồi các con số của token cuối thành xác suất cho token tiếp theo. Nó thay RNN vì nối thẳng được tới từ ở xa và huấn luyện được song song.
+
+Đến đây ta mới có một cỗ máy viết tiếp văn bản. Vì sao bạn hỏi thì nó lại trả lời?
+
+## 7. Từ viết tiếp sang trả lời
+
+> Sau lần huấn luyện đầu, model được huấn luyện thêm bằng các câu trả lời mẫu và đánh giá của con người, để biết làm theo yêu cầu thay vì chỉ viết tiếp.
+
+Model vừa xong bước huấn luyện ở mục 4 chỉ biết viết tiếp. Hỏi nó "Kiểm tra sức mua thế nào?" thì rất có thể nó viết thêm vài câu hỏi nữa, vì trên diễn đàn câu hỏi này hay đứng sau câu hỏi khác. (Sức mua là số tiền khách còn dùng được để mua cổ phiếu.)
+
+Cần thêm hai bước để nó thành trợ lý:
+
+1. **Học từ ví dụ.** Người ta viết các yêu cầu kèm câu trả lời tốt, rồi huấn luyện model theo đó.
+2. **Học từ đánh giá.** Model viết ra vài câu trả lời, người ta xếp hạng, rồi model được huấn luyện để nghiêng về kiểu được thích hơn. Cách này gọi là RLHF (reinforcement learning from human feedback, học tăng cường từ phản hồi của con người).
+
+<Ais01AssistantDemo />
+
+Tác dụng rất rõ. Trong một nghiên cứu năm 2022 của OpenAI, người đánh giá thích câu trả lời của model 1,3 tỷ tham số được huấn luyện kiểu này hơn cả GPT-3 với 175 tỷ tham số.
+
+Nó cũng có một tác dụng phụ nên nhớ. Model được uốn theo điều con người thích nên thường tỏ ra nhiệt tình và chắc chắn. Giọng văn tự tin không cho bạn biết câu trả lời đúng hay sai.
+
+> **Nói khi phỏng vấn:** Model gốc chỉ biết viết tiếp. Huấn luyện thêm bằng câu trả lời mẫu và phản hồi của con người thì nó mới làm theo yêu cầu. Cũng vì thế mà nó hay tỏ ra tự tin, nên mình xét nội dung chứ không xét giọng văn.
+
+Bạn và đồng nghiệp hỏi cùng một câu mà nhận về hai hàm khác nhau. Vì sao?
+
+## 8. Hỏi giống nhau, đáp khác nhau
+
+> Sampling (lấy mẫu) là chọn token tiếp theo một cách ngẫu nhiên theo xác suất. Temperature là thông số chỉnh mức độ ngẫu nhiên đó.
+
+Ở mục 3, model "chọn" một token. Không phải lúc nào nó cũng lấy token đứng đầu. Giả sử nó đang đặt tên hàm:
+
+| Token tiếp theo | Xác suất |
+|---|---|
+| `checkBuyingPower` | 50% |
+| `hasEnoughCash` | 30% |
+| `validateBalance` | 20% |
+
+(Ở đây coi mỗi tên là một token cho bảng gọn.) Khi lấy mẫu, khoảng một nửa số lần sẽ ra tên đầu tiên, còn lại ra hai tên kia. Chỉ cần khác một token là mọi thứ đoán sau đó đều đổi theo, nên hai câu trả lời có thể khác nhau rất xa.
+
+**Temperature** quyết định nó ưu tiên các token đứng đầu mạnh tới đâu. Temperature thấp thì bám vào token dễ xảy ra nhất, câu trả lời ổn định hơn. Temperature cao thì các token khác có thêm cơ hội, câu trả lời đa dạng hơn. Theo tài liệu của Claude, kể cả khi đặt bằng 0, kết quả vẫn không hoàn toàn giống nhau giữa các lần. Không phải API nào cũng cho chỉnh: Claude API hiện nay từ chối tham số này, bạn điều khiển model bằng prompt.
+
+<Ais01TempDemo />
+
+Vậy nên prompt không giống một hàm luôn trả về cùng kết quả. Chạy đúng một lần chỉ cho thấy nó có thể đúng, chưa chắc lần nào cũng đúng. Thứ bạn giữ lại và chạy lại được là bước kiểm tra: dù model viết ra phiên bản nào, bài test vẫn chấm theo đúng một tiêu chuẩn.
+
+> **Nói khi phỏng vấn:** Kết quả được lấy mẫu theo xác suất nên cùng một prompt có thể ra code khác nhau. Mình không trông vào việc nó trả lời giống nhau, mà dựa vào bộ test mà bản nào cũng phải qua.
+
+Khác cách viết thì không sao. Sai mới là chuyện đáng lo.
+
+## 9. Vì sao nó bịa
+
+> Hallucination là khi model viết ra điều nghe hợp lý nhưng sai. Mốc kiến thức (knowledge cutoff) là thời điểm mà từ đó trở đi, kiến thức model học được không còn đáng tin.
+
+Bạn nhờ viết code gọi một thư viện, model viết:
+
+```go
+ok, err := broker.CheckBuyingPower(ctx, accountID, orderValue)
+```
+
+Tên hàm hợp lý, tham số hợp lý, chỉ có điều hàm này không tồn tại. Model không cố tình nói dối. Nó viết ra những token nghe hợp lý nhất, mà "hợp lý" thì chưa chắc "đúng". Trong vòng lặp ở mục 3, không có bước nào đi tra xem hàm đó có thật không.
+
+<Ais01FakeDemo />
+
+Có ba nguyên nhân hay gặp:
+
+- **Thông tin hiếm.** Điều gì xuất hiện nhiều trong dữ liệu huấn luyện thì thường đúng. Điều chỉ xuất hiện một lần, hoặc chưa từng, thì model lấp vào bằng những thứ na ná.
+- **Đoán bừa vẫn có lợi.** Một bài báo năm 2025 cho rằng cách huấn luyện và chấm điểm phổ biến cho điểm khi đoán trúng, còn "tôi không biết" thì không được điểm nào, giống hệt thi trắc nghiệm. Vì vậy model học được thói quen đoán.
+- **Kiến thức cũ.** Model không biết những gì thay đổi sau mốc kiến thức: thư viện ra bản mới, thị trường có quy định mới. Nó vẫn có thể trả lời theo bản cũ.
+
+Các model ngày càng biết nói "tôi không biết", nhưng vấn đề chưa hết. Hỏi lại "bạn chắc không?" cũng chẳng chứng minh được gì nhiều, vì câu đáp lại được tạo ra bằng đúng cách của câu đầu tiên.
+
+<Ais01Check />
+
+Cách hiệu quả là đối chiếu với thứ nằm ngoài model:
+
+| AI đưa cho bạn | Kiểm tra bằng |
+|---|---|
+| Một hàm của thư viện | Trình biên dịch, tài liệu chính thức |
+| Logic nghiệp vụ | Test cho các trường hợp do chính bạn liệt kê |
+| Quy định thị trường hoặc pháp lý | Văn bản chính thức, xem cả ngày hiệu lực |
+| "Đã sửa xong, test qua hết" | Tự chạy test và đọc kết quả |
+
+> **Nói khi phỏng vấn:** Model viết ra điều hợp lý chứ không phải điều đã kiểm chứng, nên nó có thể bịa API hoặc dùng quy định cũ. Mình kiểm tra bằng trình biên dịch, test và tài liệu chính thức, không phải bằng cách hỏi nó có chắc không.
+
+Còn một điều khó hiểu. Mọi thứ trong bài này rốt cuộc chỉ là viết ra chữ, vậy mà những công cụ như Claude Code lại mở được file, sửa file và chạy test. Một chương trình chỉ biết viết chữ thì đâu làm được thế. Bài sau sẽ cho thấy người ta đã thêm vào những gì.
+
+## Cần nhớ
+
+1. AI chứa machine learning, machine learning chứa deep learning, deep learning chứa LLM.
+2. Model đọc và viết theo token. Chi phí và giới hạn cũng tính theo token.
+3. Viết là một vòng lặp: chấm xác suất cho token tiếp theo, chọn một, thêm vào, lặp lại.
+4. Huấn luyện tạo ra các tham số, xong thì cố định. Code nội bộ của bạn không có trong đó.
+5. Attention: query so với key, điểm thành trọng số, rồi trộn các value. Token phía sau bị che.
+6. Transformer: attention và feed-forward, lặp lại qua nhiều khối, rồi ra xác suất của token tiếp theo.
+7. Phản hồi của con người biến cỗ máy viết tiếp thành trợ lý, và cũng làm nó có giọng tự tin.
+8. Lấy mẫu làm câu trả lời mỗi lần một khác. Hãy tin vào bài test chạy lại được, đừng trông vào câu trả lời giống nhau.
+9. Hợp lý chưa chắc đúng. Hãy kiểm tra bằng thứ nằm ngoài model.
+
+## Câu hỏi phỏng vấn
+
+<InterviewQ q="Từ lúc nhận prompt tới lúc viết ra token tiếp theo, bên trong LLM diễn ra những gì?" label="Gợi ý trả lời">
+- Văn bản được cắt thành token, mỗi token thành một danh sách số có kèm vị trí.
+- Các danh sách số đi qua nhiều khối transformer: attention cho các token chia sẻ thông tin, feed-forward xử lý từng token.
+- Các con số của token cuối thành xác suất cho mọi token trong bộ từ vựng; chọn một, thêm vào, rồi lặp lại.
+</InterviewQ>
+
+<InterviewQ q="AI đưa cho bạn đoạn code gọi một hàm không tồn tại. Vì sao có chuyện đó, và bạn làm gì?" label="Gợi ý trả lời">
+- Nó viết ra những token hợp lý nhất, mà một cái tên hàm nghe hay thì vẫn hợp lý dù không có thật.
+- Trình biên dịch và tài liệu chính thức sẽ phát hiện ra; hỏi lại nó có chắc không thì không đủ.
+- Mình đưa cho nó interface hoặc tài liệu thật, nhờ viết lại, rồi chạy test.
+</InterviewQ>
+
+<InterviewQ q="Bạn và đồng nghiệp gửi cùng một prompt mà nhận về code khác nhau. Có gì hỏng không?" label="Gợi ý trả lời">
+- Không. Token tiếp theo được lấy mẫu theo xác suất, khác một token là phần sau đổi theo.
+- Nơi nào chỉnh được thì temperature thấp làm bớt khác nhau, nhưng không hết hẳn.
+- Mình thống nhất test và quy ước với nhóm, để phiên bản nào cũng phải đạt cùng một chuẩn.
+</InterviewQ>
+
+<InterviewQ q="Bạn dùng trợ lý AI cho dự án đã một tháng. Giờ nó đã thuộc codebase của bạn chưa?" label="Gợi ý trả lời">
+- Chat thôi thì chưa: tham số của model cố định sau khi huấn luyện.
+- Nó làm việc dựa trên code và tài liệu được đưa vào trong lần nói chuyện đó.
+- Nhà cung cấp có lưu đoạn chat hay dùng để huấn luyện model sau này không là tùy điều khoản, nên mình xem điều khoản đó và quy định của công ty.
+</InterviewQ>
+
+<InterviewQ q="AI giải thích một quy định giao dịch với giọng rất chắc chắn. Bạn có đưa luôn vào code không?" label="Gợi ý trả lời">
+- Chưa. Giọng chắc chắn là do cách huấn luyện, không phải vì nó đã kiểm tra.
+- Quy định có thể đã đổi sau mốc kiến thức của nó, hoặc bị lẫn với thị trường khác.
+- Mình tìm văn bản chính thức và ngày hiệu lực, xác nhận với người phụ trách yêu cầu, rồi viết test theo đó.
+</InterviewQ>
+
+</Vi>

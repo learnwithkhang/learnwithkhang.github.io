@@ -1,0 +1,18 @@
+---
+// Set map for the quiz of ai-swe-production.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={180}
+  labelEn="The passenger writes to the helper, which looks up bags with a tool."
+  labelVi="Hành khách nhắn cho trợ lý, trợ lý tra hành lý bằng một tool."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Baggage helper</tspan><tspan data-lang-vi>Trợ lý hành lý</tspan></text>
+  <Node x={10} y={56} w={166} icon="phone" en="Passenger" vi="Hành khách" />
+  <Node x={208} y={56} w={190} icon="doc" en="Helper (LLM)" vi="Trợ lý (LLM)" />
+  <Node x={430} y={56} w={160} icon="doc" en="Bag lookup" vi="Tra hành lý" />
+  <Edge pts={[[180,82],[204,82]]} />
+  <Edge pts={[[402,82],[426,82]]} />
+  <text x={16} y={140} class="t-note"><tspan data-lang-en>It also searches the baggage rules of the airline</tspan><tspan data-lang-vi>Trợ lý cũng tìm trong quy định hành lý của hãng</tspan></text>
+</Frame>

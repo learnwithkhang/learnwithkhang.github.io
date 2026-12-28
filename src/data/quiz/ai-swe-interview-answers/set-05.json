@@ -1,0 +1,423 @@
+{
+  "id": "set-05",
+  "title": {
+    "en": "Live coding at a language learning app",
+    "vi": "Live coding ở một app học ngoại ngữ"
+  },
+  "context": {
+    "text": {
+      "en": "A language learning app holds a live coding round. AI is allowed.\n• Task: count the learning streak, the days in a row with a lesson\n• Users live in many time zones\n• Khoa and Vy take part in separate rounds",
+      "vi": "Một app học ngoại ngữ tổ chức buổi live coding. Được dùng AI.\n• Đề bài: đếm chuỗi ngày học, tức số ngày liên tiếp có bài học\n• Người dùng ở nhiều múi giờ\n• Khoa và Vy thi ở hai buổi riêng"
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ08Set5",
+        "alt": {
+          "en": "A candidate works on a streak function with an AI tool while the interviewer watches.",
+          "vi": "Một ứng viên viết hàm tính chuỗi ngày học bằng công cụ AI, người phỏng vấn ngồi xem."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s05q1",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Live coding with AI",
+      "stem": {
+        "en": "Vy spends the first three minutes on questions: \"Does a lesson at midnight count? Whose time zone?\" How will this probably be seen?",
+        "vi": "Ba phút đầu Vy dùng để hỏi: \"Học lúc nửa đêm có tính không? Theo múi giờ của ai?\" Điều này nhiều khả năng được nhìn nhận thế nào?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "As a strength: these decide the solution",
+            "vi": "Là điểm mạnh: chúng quyết định lời giải"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "As lost time",
+            "vi": "Là phí thời gian"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "As proof that Vy does not know how to use the AI tool",
+            "vi": "Là bằng chứng cho thấy Vy không biết dùng công cụ AI"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "As a lack of confidence",
+            "vi": "Là thiếu tự tin"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Limits and time zones are where the code can go wrong. Finding them is the human part.",
+          "vi": "Ranh giới và múi giờ là chỗ code dễ sai. Tìm ra chúng là phần của con người."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "A wrong assumption would cost far more.",
+            "vi": "Hiểu sai đề thì còn tốn hơn nhiều."
+          },
+          "c": {
+            "en": "The tool cannot know what this company wants.",
+            "vi": "Công cụ không thể biết công ty này muốn gì."
+          },
+          "d": {
+            "en": "Good questions show understanding of the problem.",
+            "vi": "Câu hỏi hay cho thấy hiểu vấn đề."
+          }
+        },
+        "reread": {
+          "anchor": "8-live-coding-with-ai",
+          "label": {
+            "en": "Live coding with AI",
+            "vi": "Live coding được dùng AI"
+          }
+        },
+        "say": {
+          "en": "Before I write anything, I would like to clarify two cases.",
+          "vi": "Trước khi viết, em muốn làm rõ hai trường hợp."
+        }
+      },
+      "ref": "Live coding with AI"
+    },
+    {
+      "id": "s05q2",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Live coding with AI",
+      "stem": {
+        "en": "Khoa sends almost the same request to the AI four times. Each answer fails the same test. What is the real problem?",
+        "vi": "Khoa gửi gần như cùng một yêu cầu cho AI bốn lần. Lần nào cũng lỗi đúng test đó. Vấn đề thật là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The test is wrong",
+            "vi": "Test bị sai"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The tool needs a fifth attempt with a more polite request",
+            "vi": "Công cụ cần thêm lần thứ năm với lời nhờ lịch sự hơn"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Khoa types too slowly",
+            "vi": "Khoa gõ quá chậm"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Khoa has not found out why it fails",
+            "vi": "Khoa chưa tìm hiểu vì sao nó lỗi"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Two minutes of own thinking about the failing case give the next request something new to work with.",
+          "vi": "Tự nghĩ hai phút về trường hợp bị lỗi thì yêu cầu tiếp theo mới có thêm thông tin."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Possible, but Khoa would have to look at it to know.",
+            "vi": "Có thể, nhưng Khoa phải xem thì mới biết."
+          },
+          "b": {
+            "en": "The information is missing, not the tone.",
+            "vi": "Thứ còn thiếu là thông tin, không phải giọng điệu."
+          },
+          "c": {
+            "en": "Typing speed plays no role here.",
+            "vi": "Tốc độ gõ không liên quan ở đây."
+          }
+        },
+        "reread": {
+          "anchor": "8-live-coding-with-ai",
+          "label": {
+            "en": "Live coding with AI",
+            "vi": "Live coding được dùng AI"
+          }
+        },
+        "say": {
+          "en": "I will stop here and look at the failing case myself.",
+          "vi": "Em dừng ở đây và tự xem trường hợp bị lỗi."
+        }
+      },
+      "ref": "Live coding with AI"
+    },
+    {
+      "id": "s05q3",
+      "level": "analyze",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Live coding with AI",
+      "stem": {
+        "en": "Khoa's finished code works for all examples. Even so, the feedback is poor. Which TWO observations could explain it?",
+        "vi": "Code của Khoa chạy đúng mọi ví dụ. Vậy mà nhận xét vẫn không tốt. HAI điều nào có thể là lý do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Khoa asked what is allowed",
+            "vi": "Khoa hỏi được dùng gì"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Khoa could not explain one of the loops",
+            "vi": "Khoa không giải thích được một vòng lặp"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Khoa used AI, although AI was allowed in this round",
+            "vi": "Khoa đã dùng AI, dù buổi này cho phép dùng AI"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Khoa said nothing while working",
+            "vi": "Khoa không nói gì trong lúc làm"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "Khoa tested a case of their own at the very end",
+            "vi": "Tới cuối buổi, Khoa thử một trường hợp tự nghĩ ra"
+          }
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "They judge how the person works. Silence and code that cannot be explained leave only the tool to judge.",
+          "vi": "Họ đánh giá cách làm việc. Im lặng và không giải thích được code thì chỉ còn công cụ để mà đánh giá."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "That is a good start, not a mistake.",
+            "vi": "Đó là khởi đầu tốt, không phải lỗi."
+          },
+          "c": {
+            "en": "It was allowed, so use alone is no reason.",
+            "vi": "Đã được phép thì việc dùng không phải là lý do."
+          },
+          "e": {
+            "en": "That speaks for Khoa.",
+            "vi": "Điều đó là điểm cộng cho Khoa."
+          }
+        },
+        "reread": {
+          "anchor": "8-live-coding-with-ai",
+          "label": {
+            "en": "Live coding with AI",
+            "vi": "Live coding được dùng AI"
+          }
+        },
+        "say": {
+          "en": "Stop me if a line is unclear, I will explain it.",
+          "vi": "Dòng nào chưa rõ anh chị cứ dừng em lại, em giải thích."
+        }
+      },
+      "ref": "Live coding with AI"
+    },
+    {
+      "id": "s05q4",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "whatif",
+      "topic": "Live coding with AI",
+      "stem": {
+        "en": "Vy reads the AI answer aloud and finds that it uses the server's time zone. What if Vy fixes it silently to avoid looking slow?",
+        "vi": "Vy đọc câu trả lời của AI và thấy nó dùng múi giờ của server. Nếu Vy lặng lẽ sửa để khỏi bị xem là chậm thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It is better, because mistakes of the AI look bad for Vy",
+            "vi": "Như vậy tốt hơn, vì AI làm sai thì Vy cũng mất điểm"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It is cheating",
+            "vi": "Đó là gian lận"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The best moment of the round goes unseen",
+            "vi": "Khoảnh khắc hay nhất không ai thấy"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It saves a lot of time",
+            "vi": "Tiết kiệm nhiều thời gian"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Noticing a wrong assumption is what they hope to see. One sentence makes it visible.",
+          "vi": "Nhận ra một giả định sai là điều họ mong được thấy. Chỉ cần một câu là họ thấy được."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Finding the mistake is exactly what earns points.",
+            "vi": "Tìm ra lỗi chính là điều được điểm."
+          },
+          "b": {
+            "en": "Fixing code is fine. It is just a missed chance.",
+            "vi": "Sửa code thì không sao, chỉ là bỏ lỡ cơ hội."
+          },
+          "d": {
+            "en": "One spoken sentence takes a few seconds.",
+            "vi": "Nói một câu chỉ mất vài giây."
+          }
+        },
+        "reread": {
+          "anchor": "8-live-coding-with-ai",
+          "label": {
+            "en": "Live coding with AI",
+            "vi": "Live coding được dùng AI"
+          }
+        },
+        "say": {
+          "en": "Here it uses the server's time. It has to be the user's.",
+          "vi": "Chỗ này nó dùng giờ của server. Phải là giờ của người dùng."
+        }
+      },
+      "ref": "Live coding with AI"
+    },
+    {
+      "id": "s05q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "why",
+      "topic": "Build your answer",
+      "stem": {
+        "en": "To prepare, Khoa lets an AI write the perfect answer and learns it by heart. Vy lets an AI ask questions and answers alone. Why is Vy's way better?",
+        "vi": "Để chuẩn bị, Khoa nhờ AI viết câu trả lời hoàn hảo rồi học thuộc. Vy để AI đặt câu hỏi và tự trả lời. Vì sao cách của Vy tốt hơn?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Vy practises with experience that is real",
+            "vi": "Vy luyện bằng trải nghiệm có thật của mình"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "AI is not able to write answers for interviews at all",
+            "vi": "AI hoàn toàn không có khả năng viết câu trả lời phỏng vấn"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Learning by heart is forbidden",
+            "vi": "Học thuộc là bị cấm"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Vy needs less time",
+            "vi": "Vy tốn ít thời gian hơn"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A follow-up asks for details. Only somebody who did the work, and has practised telling it, has them ready.",
+          "vi": "Câu hỏi thêm sẽ hỏi chi tiết. Chỉ người đã làm và đã tập kể mới có sẵn."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "It can. They just sound like everybody else's.",
+            "vi": "Nó viết được, chỉ là nghe giống mọi người khác."
+          },
+          "c": {
+            "en": "It is allowed. It breaks at the first follow-up.",
+            "vi": "Không ai cấm. Chỉ là câu hỏi thêm đầu tiên sẽ làm nó vỡ."
+          },
+          "d": {
+            "en": "It may even take longer.",
+            "vi": "Có khi còn lâu hơn."
+          }
+        },
+        "reread": {
+          "anchor": "9-build-your-answer",
+          "label": {
+            "en": "Build your answer",
+            "vi": "Dựng câu trả lời của bạn"
+          }
+        },
+        "say": {
+          "en": "Ask me for any detail, I was there.",
+          "vi": "Anh chị cứ hỏi chi tiết, việc đó chính em làm."
+        }
+      },
+      "ref": "Build your answer"
+    }
+  ]
+}

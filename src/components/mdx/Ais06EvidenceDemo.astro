@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais06EvidenceDemo.tsx';
+---
+<DemoFrame title="Evidence or claim?" titleVi="Bằng chứng hay lời nói?">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Current command output and a test that failed before are evidence. Sentences about it are not.</span><span data-lang-vi>Kết quả lệnh mới chạy và một test từng lỗi là bằng chứng. Câu chữ kể lại thì không.</span></p>
+  </noscript>
+</DemoFrame>

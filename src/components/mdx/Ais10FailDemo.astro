@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais10FailDemo.tsx';
+---
+<DemoFrame title="Who made the mistake?" titleVi="Lỗi nằm ở đâu?">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Look at the passages first: wrong text sent, right text ignored, or outdated text.</span><span data-lang-vi>Hãy xem các đoạn văn trước: gửi sai đoạn, có đoạn đúng mà không theo, hay đoạn đã cũ.</span></p>
+  </noscript>
+</DemoFrame>

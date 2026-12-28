@@ -1,0 +1,17 @@
+---
+// Set map for the quiz of ai-swe-customising-claude-code.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={180}
+  labelEn="The agent is connected to the article system. Comments are a proposal."
+  labelVi="Agent đã nối với hệ thống bài viết. Bình luận mới là đề nghị."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Newsroom website</tspan><tspan data-lang-vi>Hệ thống của tòa soạn</tspan></text>
+  <Node x={10} y={56} w={160} icon="model" en="Agent" vi="Agent" />
+  <Node x={202} y={56} w={186} icon="doc" en="Articles" vi="Hệ thống bài" />
+  <Node x={404} y={56} w={186} icon="doc" en="Comments" vi="Bình luận" />
+  <Edge pts={[[174,82],[198,82]]} />
+  <text x={16} y={140} class="t-note"><tspan data-lang-en>Articles are connected; comments are only suggested</tspan><tspan data-lang-vi>Bài viết đã được nối; bình luận mới chỉ là đề nghị</tspan></text>
+</Frame>

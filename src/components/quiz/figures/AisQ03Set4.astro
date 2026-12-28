@@ -1,0 +1,17 @@
+---
+// Set map for the quiz of ai-swe-using-claude-code.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={180}
+  labelEn="The agent works on rules and room lists; the live database is reachable from the same laptop."
+  labelVi="Agent làm việc với quy tắc và danh sách phòng; từ máy này cũng tới được database thật."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>School timetable</tspan><tspan data-lang-vi>Thời khóa biểu của trường</tspan></text>
+  <Node x={10} y={56} w={150} icon="model" en="Agent" vi="Agent" />
+  <Node x={192} y={56} w={190} icon="doc" en="Rules and rooms" vi="Quy tắc, phòng" />
+  <Node x={414} y={56} w={176} icon="doc" en="Live database" vi="Database thật" />
+  <Edge pts={[[164,82],[188,82]]} />
+  <text x={16} y={140} class="t-note"><tspan data-lang-en>The laptop can reach the live database as well</tspan><tspan data-lang-vi>Máy đang dùng cũng kết nối được tới database thật</tspan></text>
+</Frame>

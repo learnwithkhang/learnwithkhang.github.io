@@ -1,0 +1,405 @@
+{
+  "id": "set-01",
+  "title": {
+    "en": "Must-know: RAG and search",
+    "vi": "Bắt buộc nắm: RAG và tìm kiếm"
+  },
+  "context": {
+    "text": {
+      "en": "Direct questions on what a model cannot know and how RAG helps.",
+      "vi": "Câu hỏi thẳng về điều model không thể biết và RAG giúp thế nào."
+    }
+  },
+  "questions": [
+    {
+      "id": "s01q1",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "RAG: search first, then answer",
+      "stem": {
+        "en": "What are the steps of RAG for one question?",
+        "vi": "Với một câu hỏi, RAG gồm những bước nào?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Train the model on the question, then ask it the question again",
+            "vi": "Huấn luyện model bằng câu hỏi đó rồi đem hỏi lại lần nữa"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Find passages, send them along, answer",
+            "vi": "Tìm đoạn văn, gửi kèm, rồi trả lời"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Ask the model the same question three times in a row",
+            "vi": "Hỏi model cùng một câu đó ba lần liền nhau"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Send the question to several models and take the longest answer",
+            "vi": "Gửi câu hỏi cho nhiều model rồi lấy câu trả lời dài nhất"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The search picks the text, and the model answers from it.",
+          "vi": "Bước tìm kiếm chọn văn bản, còn model trả lời dựa trên đó."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "RAG leaves the model as it is.",
+            "vi": "RAG giữ nguyên model."
+          },
+          "c": {
+            "en": "Repeating adds no knowledge.",
+            "vi": "Hỏi lại không thêm được kiến thức nào."
+          },
+          "d": {
+            "en": "Length says nothing about correctness.",
+            "vi": "Dài hay ngắn không nói lên đúng hay sai."
+          }
+        },
+        "reread": {
+          "anchor": "2-rag-search-first-then-answer",
+          "label": {
+            "en": "RAG: search first, then answer",
+            "vi": "RAG: tìm trước, trả lời sau"
+          }
+        },
+        "say": {
+          "en": "RAG is search plus an LLM.",
+          "vi": "RAG là tìm kiếm cộng với LLM."
+        }
+      },
+      "ref": "RAG: search first, then answer"
+    },
+    {
+      "id": "s01q2",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "Searching by meaning",
+      "stem": {
+        "en": "What is an embedding of a text?",
+        "vi": "Embedding của một đoạn văn là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A short summary of the text that a person can read",
+            "vi": "Bản tóm tắt ngắn của đoạn văn để con người đọc"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A link to the text",
+            "vi": "Đường dẫn tới nó"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A list of numbers for its meaning",
+            "vi": "Một dãy số đại diện cho ý nghĩa"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A compressed copy from which the text can be restored exactly",
+            "vi": "Bản nén để khôi phục lại y nguyên đoạn văn ban đầu"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Texts with similar meaning get similar lists, so they can be compared by calculation.",
+          "vi": "Các đoạn gần nghĩa có dãy số gần nhau, nên so sánh được bằng phép tính."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It consists of numbers, not of sentences.",
+            "vi": "Nó gồm các con số, không phải câu chữ."
+          },
+          "b": {
+            "en": "A link says nothing about the meaning.",
+            "vi": "Đường dẫn không nói gì về ý nghĩa."
+          },
+          "d": {
+            "en": "The exact words cannot simply be read back from it.",
+            "vi": "Không thể cứ thế đọc lại đúng từng chữ từ đó."
+          }
+        },
+        "reread": {
+          "anchor": "3-searching-by-meaning",
+          "label": {
+            "en": "Searching by meaning",
+            "vi": "Tìm theo nghĩa"
+          }
+        },
+        "say": {
+          "en": "Similar meaning, similar numbers.",
+          "vi": "Gần nghĩa thì dãy số gần nhau."
+        }
+      },
+      "ref": "Searching by meaning"
+    },
+    {
+      "id": "s01q3",
+      "level": "understand",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "What the model cannot know",
+      "stem": {
+        "en": "An assistant is asked about a rule of your company that is not in the request. Why is a confident answer dangerous here?",
+        "vi": "Trợ lý được hỏi về một quy định của công ty bạn, và quy định đó không có trong request. Vì sao câu trả lời đầy tự tin lại nguy hiểm?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It may be plausible and invented",
+            "vi": "Có thể nghe hợp lý mà lại là bịa"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It uses many more tokens",
+            "vi": "Nó tốn nhiều token hơn hẳn"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The API blocks it",
+            "vi": "API sẽ chặn nó"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The model will store the rule and use it for other customers",
+            "vi": "Model sẽ lưu quy định đó và dùng cho những khách hàng khác"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Where knowledge is missing, a likely sentence fills the gap, and nobody can tell by its tone.",
+          "vi": "Chỗ thiếu kiến thức sẽ được lấp bằng một câu nghe hợp lý, và nghe giọng văn thì không phân biệt được."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "The tone does not decide the cost.",
+            "vi": "Giọng văn không quyết định chi phí."
+          },
+          "c": {
+            "en": "The API does not know your rules either.",
+            "vi": "API cũng không biết quy định của bạn."
+          },
+          "d": {
+            "en": "Nothing is kept after a request.",
+            "vi": "Sau một request thì không có gì được giữ lại."
+          }
+        },
+        "reread": {
+          "anchor": "1-what-the-model-cannot-know",
+          "label": {
+            "en": "What the model cannot know",
+            "vi": "Điều model không thể biết"
+          }
+        },
+        "say": {
+          "en": "What is not in the request, the model may make up.",
+          "vi": "Thứ không có trong request thì model có thể tự bịa ra."
+        }
+      },
+      "ref": "What the model cannot know"
+    },
+    {
+      "id": "s01q4",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "whatif",
+      "topic": "RAG: search first, then answer",
+      "stem": {
+        "en": "Your whole collection is one page of ten short rules. What happens if you send the page with every question and build no search?",
+        "vi": "Toàn bộ tài liệu của bạn là một trang gồm mười quy định ngắn. Nếu câu hỏi nào cũng gửi kèm cả trang và không làm phần tìm kiếm thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The model gets confused, because it may only receive one passage",
+            "vi": "Model bị rối, vì mỗi lần nó chỉ được nhận đúng một đoạn văn"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The API refuses it",
+            "vi": "API từ chối nó"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The answers ignore the rules",
+            "vi": "Câu trả lời bỏ qua các quy định"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It works, and no search can go wrong",
+            "vi": "Chạy tốt, và không có bước tìm để sai"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Search is needed when the collection is too large to send. Ten rules always fit.",
+          "vi": "Chỉ cần tìm kiếm khi tài liệu quá lớn để gửi hết. Mười quy định thì lúc nào cũng vừa."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A model reads many passages in one request.",
+            "vi": "Trong một request, model đọc được nhiều đoạn."
+          },
+          "b": {
+            "en": "One page is far below the limit.",
+            "vi": "Một trang còn cách giới hạn rất xa."
+          },
+          "c": {
+            "en": "The rules are in the request. That is what counts.",
+            "vi": "Các quy định đã nằm trong request, đó mới là điều cần."
+          }
+        },
+        "reread": {
+          "anchor": "2-rag-search-first-then-answer",
+          "label": {
+            "en": "RAG: search first, then answer",
+            "vi": "RAG: tìm trước, trả lời sau"
+          }
+        },
+        "say": {
+          "en": "If everything fits, I leave out the search.",
+          "vi": "Nếu mọi thứ đều vừa thì mình bỏ bước tìm kiếm."
+        }
+      },
+      "ref": "RAG: search first, then answer"
+    },
+    {
+      "id": "s01q5",
+      "level": "analyze",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Searching by meaning",
+      "stem": {
+        "en": "Search by meaning works well for questions, but customers who type an error code such as \"E-4071\" get passages about other codes. What is the likely cause?",
+        "vi": "Tìm theo nghĩa chạy tốt với câu hỏi, nhưng khách gõ mã lỗi như \"E-4071\" thì nhận đoạn văn về mã khác. Nguyên nhân có khả năng nhất là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The customers type the code too quickly for the search to follow",
+            "vi": "Khách gõ mã quá nhanh nên bước tìm kiếm không theo kịp"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Codes carry hardly any meaning to compare",
+            "vi": "Mã lỗi hầu như không có nghĩa để so"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The answers are too short",
+            "vi": "Câu trả lời quá ngắn"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The language model needs to be trained with a list of all codes",
+            "vi": "Phải huấn luyện model ngôn ngữ bằng danh sách tất cả các mã"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "To an embedding, E-4071 and E-4072 look almost the same. Word search finds the exact code, so combine both.",
+          "vi": "Với embedding thì E-4071 và E-4072 gần như giống nhau. Tìm theo từ sẽ ra đúng mã, nên hãy kết hợp cả hai."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The search starts when the text is complete.",
+            "vi": "Tìm kiếm chỉ bắt đầu khi đã có đủ chữ."
+          },
+          "c": {
+            "en": "The wrong passage was chosen before any answer.",
+            "vi": "Đoạn sai đã được chọn từ trước khi trả lời."
+          },
+          "d": {
+            "en": "The search failed, not the language model.",
+            "vi": "Phần hỏng là tìm kiếm, không phải model ngôn ngữ."
+          }
+        },
+        "reread": {
+          "anchor": "3-searching-by-meaning",
+          "label": {
+            "en": "Searching by meaning",
+            "vi": "Tìm theo nghĩa"
+          }
+        },
+        "say": {
+          "en": "Words for exact codes, meaning for questions.",
+          "vi": "Tìm theo từ cho mã chính xác, theo nghĩa cho câu hỏi."
+        }
+      },
+      "ref": "Searching by meaning"
+    }
+  ]
+}

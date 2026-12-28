@@ -1,0 +1,18 @@
+---
+// Set map for the quiz of ai-swe-checking-code.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={180}
+  labelEn="A rental request is priced and then charged to the card."
+  labelVi="Yêu cầu thuê xe được tính giá rồi trừ vào thẻ."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Car rental prices</tspan><tspan data-lang-vi>Giá thuê xe</tspan></text>
+  <Node x={10} y={56} w={160} icon="phone" en="Customer" vi="Khách" />
+  <Node x={202} y={56} w={196} icon="doc" en="Price calculator" vi="Phần tính giá" />
+  <Node x={430} y={56} w={160} icon="doc" en="Card payment" vi="Trừ thẻ" />
+  <Edge pts={[[174,82],[198,82]]} />
+  <Edge pts={[[402,82],[426,82]]} />
+  <text x={16} y={140} class="t-note"><tspan data-lang-en>Weekly rate from 7 days; each started day counts</tspan><tspan data-lang-vi>Giá tuần từ 7 ngày; ngày đã bắt đầu tính tròn</tspan></text>
+</Frame>

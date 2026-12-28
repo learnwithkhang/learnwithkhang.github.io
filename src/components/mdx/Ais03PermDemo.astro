@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais03PermDemo.tsx';
+---
+<DemoFrame title="Who approves what?" titleVi="Ai duyệt việc gì?">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Manual asks before edits and commands. Accept edits lets file edits run. A deny rule blocks in every mode.</span><span data-lang-vi>Manual hỏi trước khi sửa và chạy lệnh. Accept edits cho sửa file luôn. Luật deny chặn ở mọi chế độ.</span></p>
+  </noscript>
+</DemoFrame>

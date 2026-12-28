@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais10AnswerDemo.tsx';
+---
+<DemoFrame title="The same model, with and without our documents" titleVi="Cùng một model, có và không có tài liệu">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Without documents the answer is general or invented. With six passages in the request it is exact.</span><span data-lang-vi>Không có tài liệu thì câu trả lời chung chung hoặc tự nghĩ ra. Có sáu đoạn văn trong request thì trả lời chính xác.</span></p>
+  </noscript>
+</DemoFrame>

@@ -1,0 +1,32 @@
+---
+import '../../styles/fe-figures.css';
+import FeArrow from './FeArrow.astro';
+---
+<figure class="fef">
+  <div class="fef-scroll">
+    <svg viewBox="0 0 760 166" role="img" aria-label="Text so far, score every token, pick one, add it to the text, then back to the start.">
+      <rect x="10" y="24" width="170" height="78" rx="10" class="box " />
+      <text x="95" y="54" text-anchor="middle" class="strong"><tspan data-lang-en>Text so far</tspan><tspan data-lang-vi>Văn bản đã có</tspan></text>
+      <text x="95" y="82" text-anchor="middle" class="muted"><tspan data-lang-en>The capital of Vietnam is</tspan><tspan data-lang-vi>Thủ đô của Việt Nam là</tspan></text>
+      <FeArrow x1={181} y1={63} x2={199} y2={63} />
+      <rect x="200" y="24" width="170" height="78" rx="10" class="box gold" />
+      <text x="285" y="54" text-anchor="middle" class="strong"><tspan data-lang-en>Score every token</tspan><tspan data-lang-vi>Chấm mọi token</tspan></text>
+      <text x="285" y="82" text-anchor="middle" class="muted"><tspan data-lang-en>Hanoi 96%, a 1%…</tspan><tspan data-lang-vi>Hà 96%, thành 1%…</tspan></text>
+      <FeArrow x1={371} y1={63} x2={389} y2={63} />
+      <rect x="390" y="24" width="170" height="78" rx="10" class="box " />
+      <text x="475" y="54" text-anchor="middle" class="strong"><tspan data-lang-en>Pick one</tspan><tspan data-lang-vi>Chọn một token</tspan></text>
+      <text x="475" y="82" text-anchor="middle" class="muted"><tspan data-lang-en>Hanoi</tspan><tspan data-lang-vi>Hà</tspan></text>
+      <FeArrow x1={561} y1={63} x2={579} y2={63} />
+      <rect x="580" y="24" width="170" height="78" rx="10" class="box " />
+      <text x="665" y="54" text-anchor="middle" class="strong"><tspan data-lang-en>Add it to the text</tspan><tspan data-lang-vi>Thêm vào văn bản</tspan></text>
+      <text x="665" y="82" text-anchor="middle" class="muted"><tspan data-lang-en>…Vietnam is Hanoi</tspan><tspan data-lang-vi>…Việt Nam là Hà</tspan></text>
+      <path d="M665,103 V150 H95 V112" class="arrow" />
+      <FeArrow x1={95} y1={130} x2={95} y2={104} />
+      <text x="380" y="142" text-anchor="middle" class="h"><tspan data-lang-en>repeat until the token that means “finished”</tspan><tspan data-lang-vi>lặp lại cho tới khi gặp token có nghĩa là “hết”</tspan></text>
+    </svg>
+  </div>
+  <figcaption>
+    <span data-lang-en>No step in this loop checks whether the text is true.</span>
+    <span data-lang-vi>Không có bước nào trong vòng lặp này kiểm tra xem câu viết ra có đúng không.</span>
+  </figcaption>
+</figure>

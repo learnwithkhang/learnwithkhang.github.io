@@ -1,0 +1,423 @@
+{
+  "id": "set-03",
+  "title": {
+    "en": "Hotel descriptions",
+    "vi": "Mô tả khách sạn"
+  },
+  "context": {
+    "text": {
+      "en": "A travel site uses an LLM to write hotel descriptions.\n• Staff type the hotel name and two or three facts\n• The request says: \"Write a rich paragraph about rooms, food and facilities\"\n• The paragraph is published at once",
+      "vi": "Một trang du lịch dùng LLM để viết mô tả khách sạn.\n• Nhân viên gõ tên khách sạn và hai, ba thông tin\n• Yêu cầu ghi: \"Viết một đoạn thật đầy đủ về phòng, món ăn và tiện nghi\"\n• Bài viết được đăng ngay"
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ01Set3",
+        "alt": {
+          "en": "Staff send a hotel name and a few facts to the model, which writes a description that goes straight to the travel site.",
+          "vi": "Nhân viên gửi tên khách sạn và vài thông tin cho model, model viết mô tả và bài lên thẳng trang du lịch."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s03q1",
+      "level": "understand",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "Why it makes things up",
+      "stem": {
+        "en": "One paragraph praises a rooftop pool that the hotel does not have. Why could the model write that?",
+        "vi": "Một bài khen hồ bơi trên sân thượng, trong khi khách sạn không có. Vì sao model viết ra được như vậy?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It looked up a different hotel by mistake",
+            "vi": "Nó tra cứu nhầm sang một khách sạn khác"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It was trying to make the site earn more",
+            "vi": "Nó muốn trang web bán được nhiều hơn"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It ran out of tokens before the real facts",
+            "vi": "Nó hết token trước khi viết tới thông tin thật"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A pool is a plausible detail in such a text",
+            "vi": "Hồ bơi là chi tiết hợp lý trong loại bài này"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Many hotel texts mention pools. With no fact about facilities, the model fills the gap with what usually appears there.",
+          "vi": "Rất nhiều bài về khách sạn nhắc tới hồ bơi. Không có thông tin về tiện nghi, model lấp chỗ trống bằng thứ thường gặp."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Nothing in this process looks anything up.",
+            "vi": "Trong quy trình này không có bước tra cứu nào."
+          },
+          "b": {
+            "en": "It has no such goal. It predicts text that fits.",
+            "vi": "Nó không có mục tiêu đó. Nó chỉ đoán phần chữ phù hợp."
+          },
+          "c": {
+            "en": "Running out would cut the text short, not add a pool.",
+            "vi": "Hết token thì bài bị cụt, chứ không mọc thêm hồ bơi."
+          }
+        },
+        "reread": {
+          "anchor": "9-why-it-makes-things-up",
+          "label": {
+            "en": "Why it makes things up",
+            "vi": "Vì sao nó bịa"
+          }
+        },
+        "say": {
+          "en": "It writes what usually fits, so missing facts get filled in.",
+          "vi": "Nó viết thứ thường phù hợp, nên thông tin thiếu sẽ bị lấp vào."
+        }
+      },
+      "ref": "Why it makes things up"
+    },
+    {
+      "id": "s03q2",
+      "level": "understand",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "whatif",
+      "topic": "Same question, different answers",
+      "stem": {
+        "en": "Staff send the same request for the same hotel twice. What should they expect?",
+        "vi": "Nhân viên gửi cùng một yêu cầu cho cùng khách sạn hai lần. Họ nên chờ đợi điều gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The same text, because the facts did not change",
+            "vi": "Cùng một bài, vì thông tin đưa vào không thay đổi"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Two texts that may differ in wording and detail",
+            "vi": "Hai bài có thể khác nhau về câu chữ và chi tiết"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A better second text, as it learned from the first",
+            "vi": "Bài thứ hai hay hơn, vì nó học được từ bài đầu"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A refusal, because the request was already used",
+            "vi": "Bị từ chối, vì yêu cầu này đã dùng rồi"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The next token is drawn by probability, and one different token changes everything after it.",
+          "vi": "Token tiếp theo được chọn theo xác suất, và chỉ khác một token là phần sau đổi theo."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Tokens are sampled, so equal input does not guarantee equal output.",
+            "vi": "Token được lấy mẫu, nên đầu vào giống nhau chưa chắc ra kết quả giống nhau."
+          },
+          "c": {
+            "en": "Writing an answer does not change its parameters.",
+            "vi": "Viết một câu trả lời không làm tham số thay đổi."
+          },
+          "d": {
+            "en": "There is no rule against repeating a request.",
+            "vi": "Không có quy định nào cấm gửi lại yêu cầu."
+          }
+        },
+        "reread": {
+          "anchor": "8-same-question-different-answers",
+          "label": {
+            "en": "Same question, different answers",
+            "vi": "Hỏi giống nhau, đáp khác nhau"
+          }
+        },
+        "say": {
+          "en": "Same prompt, different output is normal.",
+          "vi": "Cùng prompt mà ra kết quả khác nhau là bình thường."
+        }
+      },
+      "ref": "Same question, different answers"
+    },
+    {
+      "id": "s03q3",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "why",
+      "topic": "The transformer: the whole machine",
+      "stem": {
+        "en": "Staff add \"No pool. Breakfast ends at 9.\" and those errors disappear. Why does this work better than adding \"Be accurate\"?",
+        "vi": "Nhân viên thêm \"Không có hồ bơi. Ăn sáng tới 9 giờ.\" thì hết các lỗi đó. Vì sao cách này tốt hơn thêm câu \"Hãy viết chính xác\"?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Attention can now reach the facts in the text",
+            "vi": "Giờ attention tìm được thông tin đó trong văn bản"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Short sentences are always obeyed as commands",
+            "vi": "Câu ngắn luôn được tuân theo như mệnh lệnh"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The two facts are saved in the parameters",
+            "vi": "Hai thông tin đó được lưu lại vào tham số của model"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The word \"accurate\" is unknown to the model",
+            "vi": "Model không biết từ \"chính xác\" nghĩa là gì"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The model can only connect to what is in the text. \"Be accurate\" gives it nothing to be accurate about.",
+          "vi": "Model chỉ nối được với những gì có trong văn bản. \"Hãy viết chính xác\" không cho nó thông tin nào để mà chính xác."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "Length does not make a sentence binding.",
+            "vi": "Câu ngắn không vì thế mà có tính bắt buộc."
+          },
+          "c": {
+            "en": "They exist only in this request and are gone in the next.",
+            "vi": "Chúng chỉ có trong yêu cầu này, sang yêu cầu khác là không còn."
+          },
+          "d": {
+            "en": "It knows the word, but the word contains no facts about the hotel.",
+            "vi": "Nó biết từ đó, nhưng từ đó không chứa thông tin gì về khách sạn."
+          }
+        },
+        "reread": {
+          "anchor": "6-the-transformer-the-whole-machine",
+          "label": {
+            "en": "The transformer: the whole machine",
+            "vi": "Transformer: toàn bộ cỗ máy"
+          }
+        },
+        "say": {
+          "en": "I supply the facts instead of asking for accuracy.",
+          "vi": "Mình đưa thông tin vào, thay vì chỉ yêu cầu nó chính xác."
+        }
+      },
+      "ref": "The transformer: the whole machine"
+    },
+    {
+      "id": "s03q4",
+      "level": "analyze",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Why it makes things up",
+      "stem": {
+        "en": "Which two findings point to a fault in the process rather than in the model?",
+        "vi": "Hai điểm nào cho thấy lỗi nằm ở quy trình chứ không phải ở model?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The paragraph is written one token at a time",
+            "vi": "Bài được viết từng token một"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Two paragraphs use different adjectives",
+            "vi": "Hai bài dùng các tính từ khác nhau"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Nobody compares the paragraph with hotel records",
+            "vi": "Không ai đối chiếu bài với hồ sơ khách sạn"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The paragraph sounds confident and friendly",
+            "vi": "Bài có giọng tự tin và thân thiện"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "The request asks for details staff never supply",
+            "vi": "Yêu cầu đòi những chi tiết mà nhân viên không đưa"
+          }
+        }
+      ],
+      "answer": [
+        "c",
+        "e"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The request invites invention, and no step can catch it. Both can be fixed without touching the model.",
+          "vi": "Yêu cầu như vậy là mời model bịa, mà lại không có bước nào phát hiện. Cả hai đều sửa được mà không cần động tới model."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "That is how every LLM writes, good process or not.",
+            "vi": "LLM nào cũng viết như vậy, quy trình tốt hay không cũng thế."
+          },
+          "b": {
+            "en": "Variation in wording is normal and harmless here.",
+            "vi": "Câu chữ khác nhau là bình thường và ở đây không gây hại."
+          },
+          "d": {
+            "en": "The tone suits the site. It says nothing about the facts.",
+            "vi": "Giọng văn đó hợp với trang. Nó không nói lên thông tin đúng hay sai."
+          }
+        },
+        "reread": {
+          "anchor": "9-why-it-makes-things-up",
+          "label": {
+            "en": "Why it makes things up",
+            "vi": "Vì sao nó bịa"
+          }
+        },
+        "say": {
+          "en": "Ask only for what you can supply, and check before publishing.",
+          "vi": "Chỉ yêu cầu những gì mình có thông tin, và kiểm tra trước khi đăng."
+        }
+      },
+      "ref": "Why it makes things up"
+    },
+    {
+      "id": "s03q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "whatif",
+      "topic": "Why it makes things up",
+      "stem": {
+        "en": "The team can afford one change. Which one removes the most false claims?",
+        "vi": "Nhóm chỉ đủ sức làm một thay đổi. Cách nào bớt được nhiều thông tin sai nhất?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Ask the model after each text whether it is sure",
+            "vi": "Sau mỗi bài, hỏi lại model xem nó có chắc không"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Set the temperature to 0 and publish as before",
+            "vi": "Đặt temperature bằng 0 rồi đăng như cũ"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Check every claim against the hotel records",
+            "vi": "Đối chiếu từng thông tin với hồ sơ khách sạn"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Generate three texts and publish the longest",
+            "vi": "Tạo ba bài rồi đăng bài dài nhất"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The records are outside the model, so they can show that a claim is false.",
+          "vi": "Hồ sơ nằm ngoài model nên mới chỉ ra được thông tin nào sai."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The reply comes from the same source as the error.",
+            "vi": "Câu trả lời đến từ đúng cái nguồn đã gây ra lỗi."
+          },
+          "b": {
+            "en": "The likeliest detail can still be false, only more consistently.",
+            "vi": "Chi tiết dễ xảy ra nhất vẫn có thể sai, chỉ là sai đều hơn."
+          },
+          "d": {
+            "en": "A longer text has more room for invented details.",
+            "vi": "Bài càng dài càng có nhiều chỗ cho chi tiết bịa."
+          }
+        },
+        "reread": {
+          "anchor": "9-why-it-makes-things-up",
+          "label": {
+            "en": "Why it makes things up",
+            "vi": "Vì sao nó bịa"
+          }
+        },
+        "say": {
+          "en": "Evidence has to come from outside the model.",
+          "vi": "Bằng chứng phải đến từ bên ngoài model."
+        }
+      },
+      "ref": "Why it makes things up"
+    }
+  ]
+}

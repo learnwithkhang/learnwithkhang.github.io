@@ -1,0 +1,18 @@
+---
+// Set map for the quiz of ai-swe-customising-claude-code.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={180}
+  labelEn="The driver pays, the price is calculated, the barrier opens."
+  labelVi="Tài xế trả tiền, hệ thống tính giá, thanh chắn mở."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Parking garage</tspan><tspan data-lang-vi>Bãi đỗ xe</tspan></text>
+  <Node x={10} y={56} w={150} icon="phone" en="Driver" vi="Tài xế" />
+  <Node x={192} y={56} w={200} icon="doc" en="Price service" vi="Dịch vụ tính giá" />
+  <Node x={424} y={56} w={166} icon="doc" en="Barrier" vi="Thanh chắn" />
+  <Edge pts={[[164,82],[188,82]]} />
+  <Edge pts={[[396,82],[420,82]]} />
+  <text x={16} y={140} class="t-note"><tspan data-lang-en>Prices are whole numbers in cents</tspan><tspan data-lang-vi>Giá là số nguyên, tính theo xu</tspan></text>
+</Frame>

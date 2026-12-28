@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais08BuildDemo.tsx';
+---
+<DemoFrame title="Build your own answer" titleVi="Tự dựng câu trả lời của bạn">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Write one or two sentences each for situation, how, check, result and limit.</span><span data-lang-vi>Viết một hai câu cho mỗi phần: bối cảnh, cách làm, kiểm tra, kết quả, giới hạn.</span></p>
+  </noscript>
+</DemoFrame>

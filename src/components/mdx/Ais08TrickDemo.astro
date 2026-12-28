@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais08TrickDemo.tsx';
+---
+<DemoFrame title="Four difficult questions" titleVi="Bốn câu hỏi xoáy">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Behind each question is a worry: do you understand your code, do you respect rules, do your basics hold?</span><span data-lang-vi>Sau mỗi câu hỏi là một mối lo: bạn có hiểu code của mình, có tôn trọng quy định, nền tảng có vững không?</span></p>
+  </noscript>
+</DemoFrame>

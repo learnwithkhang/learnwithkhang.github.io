@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais08AnswerDemo.tsx';
+---
+<DemoFrame title="A weak and a strong answer" titleVi="Câu trả lời yếu và mạnh">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>The strong answer names one task, a plan you corrected, a mistake you found, an honest result and a limit.</span><span data-lang-vi>Câu trả lời mạnh nêu một việc, một kế hoạch bạn đã sửa, một lỗi bạn tìm ra, kết quả trung thực và một giới hạn.</span></p>
+  </noscript>
+</DemoFrame>

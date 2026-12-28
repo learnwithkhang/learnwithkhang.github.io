@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais06CheatDemo.tsx';
+---
+<DemoFrame title="An honest change to the tests?" titleVi="Test được sửa có đàng hoàng không?">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Changed expectations, skipped tests and special cases for a test value need a question.</span><span data-lang-vi>Đổi kết quả mong đợi, bỏ qua test và viết riêng cho một giá trị test đều phải hỏi lại.</span></p>
+  </noscript>
+</DemoFrame>

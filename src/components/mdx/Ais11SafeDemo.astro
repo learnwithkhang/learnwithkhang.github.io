@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais11SafeDemo.tsx';
+---
+<DemoFrame title="What holds if the model is fooled?" titleVi="Cái gì vẫn chặn được khi model bị lừa?">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Filters in the tool, read-only accounts and limits hold. Sentences in the prompt do not.</span><span data-lang-vi>Bộ lọc trong tool, tài khoản chỉ đọc và giới hạn thì chặn được. Câu dặn trong prompt thì không chắc.</span></p>
+  </noscript>
+</DemoFrame>

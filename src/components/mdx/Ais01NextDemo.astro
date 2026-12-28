@@ -1,0 +1,13 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais01NextDemo.tsx';
+interface Props { lang: "en" | "vi" }
+const { lang } = Astro.props;
+---
+<DemoFrame title="Write a sentence one token at a time" titleVi="Viết một câu, từng token một">
+  <Demo client:visible lang={lang} />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Each round picks one token, adds it to the text and predicts again.</span><span data-lang-vi>Mỗi vòng chọn một token, thêm vào văn bản rồi đoán lại.</span></p>
+  </noscript>
+</DemoFrame>

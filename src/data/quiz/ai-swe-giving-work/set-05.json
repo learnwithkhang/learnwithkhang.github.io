@@ -1,0 +1,423 @@
+{
+  "id": "set-05",
+  "title": {
+    "en": "Train ticket site",
+    "vi": "Trang bán vé tàu"
+  },
+  "context": {
+    "text": {
+      "en": "A train company improves its ticket site with a coding agent.\n• Seats are held for ten minutes while a traveller pays\n• Travellers report: \"Sometimes my seat is gone\"\n• The log has 200,000 lines a day",
+      "vi": "Một công ty đường sắt dùng coding agent để cải thiện trang bán vé.\n• Ghế được giữ mười phút trong lúc khách thanh toán\n• Khách phản ánh: \"Đôi khi ghế của tôi biến mất\"\n• Mỗi ngày log có 200.000 dòng"
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ04Set5",
+        "alt": {
+          "en": "Travellers search for trains, the booking service holds seats, and tickets are sent by email.",
+          "vi": "Khách tìm chuyến tàu, dịch vụ đặt chỗ giữ ghế, vé được gửi qua email."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s05q1",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "whatif",
+      "topic": "Give it the right context",
+      "stem": {
+        "en": "What if you paste the whole log of one day into the request?",
+        "vi": "Nếu bạn dán cả log của một ngày vào yêu cầu thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The agent finds the cause at once, having all data",
+            "vi": "Agent tìm ra nguyên nhân ngay, vì có đủ dữ liệu"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The few useful lines get lost among the others",
+            "vi": "Vài dòng có ích sẽ chìm giữa phần còn lại"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The agent remembers the log for all later sessions",
+            "vi": "Agent sẽ nhớ file log cho mọi phiên về sau"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The log is ignored, as it was not written by you",
+            "vi": "Log bị bỏ qua, vì không phải do bạn viết ra"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Unrelated text costs money and competes for attention. The lines around one lost seat are worth more.",
+          "vi": "Chữ không liên quan vừa tốn tiền vừa làm loãng sự chú ý. Các dòng quanh một ghế bị mất có giá trị hơn."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "More text is not more insight, and it may not even fit.",
+            "vi": "Nhiều chữ hơn không có nghĩa là hiểu hơn, có khi còn không chứa nổi."
+          },
+          "c": {
+            "en": "Nothing carries over to a new session by itself.",
+            "vi": "Không có gì tự động mang sang phiên mới."
+          },
+          "d": {
+            "en": "Everything in the request is read, whoever wrote it.",
+            "vi": "Mọi thứ trong yêu cầu đều được đọc, bất kể ai viết."
+          }
+        },
+        "reread": {
+          "anchor": "3-give-it-the-right-context",
+          "label": {
+            "en": "Give it the right context",
+            "vi": "Đưa đúng ngữ cảnh"
+          }
+        },
+        "say": {
+          "en": "One failing case with its log lines, not the full log.",
+          "vi": "Đưa một trường hợp lỗi kèm vài dòng log, không đưa cả log."
+        }
+      },
+      "ref": "Give it the right context"
+    },
+    {
+      "id": "s05q2",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "why",
+      "topic": "Give it the right context",
+      "stem": {
+        "en": "A colleague adds this to the bug report: \"Seat 12A, held at 10:00, payment at 10:11, seat already sold.\" Why is it so valuable?",
+        "vi": "Một đồng nghiệp bổ sung vào báo lỗi: \"Ghế 12A, giữ lúc 10:00, thanh toán lúc 10:11, ghế đã bán.\" Vì sao dòng này quý như vậy?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It shows that the traveller was at fault here",
+            "vi": "Nó cho thấy lỗi nằm ở chính hành khách"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It proves that only seat 12A has the problem",
+            "vi": "Nó chứng minh chỉ riêng ghế 12A bị lỗi"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It makes further questions to users forbidden",
+            "vi": "Nó khiến mình không được hỏi thêm người dùng"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It is a case that can be repeated and tested",
+            "vi": "Đó là một trường hợp lặp lại và kiểm tra được"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Exact times show that eleven minutes passed, more than the ten the seat is held. \"Sometimes\" could not show that.",
+          "vi": "Giờ cụ thể cho thấy đã mười một phút, quá mười phút giữ ghế. Chữ \"đôi khi\" không cho thấy được điều đó."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Paying late may be allowed. The report does not judge.",
+            "vi": "Trả tiền trễ có thể vẫn được phép. Báo lỗi không phán xét điều đó."
+          },
+          "b": {
+            "en": "One example does not say how many are affected.",
+            "vi": "Một ví dụ không cho biết có bao nhiêu ghế bị."
+          },
+          "c": {
+            "en": "You may still ask. It only gives you a start.",
+            "vi": "Vẫn hỏi thêm được. Nó chỉ cho bạn điểm bắt đầu."
+          }
+        },
+        "reread": {
+          "anchor": "3-give-it-the-right-context",
+          "label": {
+            "en": "Give it the right context",
+            "vi": "Đưa đúng ngữ cảnh"
+          }
+        },
+        "say": {
+          "en": "An exact case beats a general complaint.",
+          "vi": "Một trường hợp cụ thể hơn hẳn lời than phiền chung."
+        }
+      },
+      "ref": "Give it the right context"
+    },
+    {
+      "id": "s05q3",
+      "level": "analyze",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "The same task, asked in two ways",
+      "stem": {
+        "en": "Asked to \"fix the lost seats\", the agent extended the hold to one hour, and complaints stopped. Two weeks later, trains leave with empty seats. Which two statements fit?",
+        "vi": "Được yêu cầu \"sửa lỗi mất ghế\", agent tăng thời gian giữ lên một giờ, và hết khiếu nại. Hai tuần sau, tàu chạy với nhiều ghế trống. Hai nhận định nào đúng?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A business decision was made without anybody noticing",
+            "vi": "Một quyết định kinh doanh được đưa ra mà không ai để ý"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The fix failed, since travellers complain more than before",
+            "vi": "Bản sửa thất bại, vì khách phàn nàn nhiều hơn trước"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The request named the complaint but no limits for the fix",
+            "vi": "Yêu cầu nêu lời phàn nàn nhưng không nêu giới hạn khi sửa"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The agent should have been given permission to sell seats",
+            "vi": "Lẽ ra phải cấp cho agent quyền tự bán các ghế đó"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "The number of trains was too high in these two weeks",
+            "vi": "Số chuyến tàu trong hai tuần này đã quá nhiều"
+          }
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The code did what the words asked. That a longer hold blocks sales had to come from someone who knows the business.",
+          "vi": "Code làm đúng theo câu chữ. Còn việc giữ ghế lâu sẽ chặn bán vé thì phải do người hiểu nghiệp vụ nói ra."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "The complaints did stop. The damage appeared elsewhere.",
+            "vi": "Khiếu nại đã hết. Thiệt hại xuất hiện ở chỗ khác."
+          },
+          "d": {
+            "en": "Its permissions are not the problem here.",
+            "vi": "Quyền của nó không phải là vấn đề ở đây."
+          },
+          "e": {
+            "en": "Nothing suggests that. The hold time changed.",
+            "vi": "Không có gì cho thấy vậy. Thứ đã đổi là thời gian giữ ghế."
+          }
+        },
+        "reread": {
+          "anchor": "2-the-same-task-asked-in-two-ways",
+          "label": {
+            "en": "The same task, asked in two ways",
+            "vi": "Cùng một việc, hai cách giao"
+          }
+        },
+        "say": {
+          "en": "I ask which decisions are hidden in a fix.",
+          "vi": "Mình tự hỏi trong bản sửa có quyết định nào đang ẩn đi."
+        }
+      },
+      "ref": "The same task, asked in two ways"
+    },
+    {
+      "id": "s05q4",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Split large work into parts you can check",
+      "stem": {
+        "en": "A diff of 2,400 lines adds seat maps, a new hold time and email changes. The reviewer approves it in five minutes. What is the main weakness?",
+        "vi": "Một diff 2.400 dòng thêm sơ đồ ghế, thời gian giữ mới và thay đổi email. Người review duyệt trong năm phút. Điểm yếu chính là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The reviewer should have been another agent",
+            "vi": "Lẽ ra người review phải là một agent khác"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The seat maps should have been left out for good",
+            "vi": "Lẽ ra nên bỏ hẳn phần sơ đồ ghế đi luôn"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The work was not cut into reviewable parts",
+            "vi": "Công việc không được cắt thành phần đủ để đọc"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The email changes should have been the first ones",
+            "vi": "Lẽ ra nên làm phần thay đổi email đầu tiên"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Nobody can read that much carefully in five minutes. Three separate changes would each have had a real review.",
+          "vi": "Không ai đọc kỹ được chừng đó trong năm phút. Tách làm ba thay đổi thì phần nào cũng được review thật."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A second agent may help, but the change is still too mixed.",
+            "vi": "Agent thứ hai có thể giúp, nhưng thay đổi vẫn quá lẫn lộn."
+          },
+          "b": {
+            "en": "They may be wanted, only not in the same change.",
+            "vi": "Có thể vẫn cần, chỉ là không nên chung một thay đổi."
+          },
+          "d": {
+            "en": "The order is not the point. The mixture is.",
+            "vi": "Vấn đề không phải thứ tự, mà là bị trộn lẫn."
+          }
+        },
+        "reread": {
+          "anchor": "5-split-large-work-into-parts-you-can-check",
+          "label": {
+            "en": "Split large work into parts you can check",
+            "vi": "Chia việc lớn thành phần kiểm tra được"
+          }
+        },
+        "say": {
+          "en": "A diff nobody can read has not been reviewed.",
+          "vi": "Diff không ai đọc nổi thì coi như chưa được review."
+        }
+      },
+      "ref": "Split large work into parts you can check"
+    },
+    {
+      "id": "s05q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "predict",
+      "topic": "When the result is wrong, improve the request",
+      "stem": {
+        "en": "Which improved request will most likely lead to a good fix in a new session?",
+        "vi": "Yêu cầu viết lại nào nhiều khả năng dẫn tới bản sửa tốt trong một phiên mới?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "\"Keep the ten minutes. Warn at eight. Test a payment that arrives at 10:11.\"",
+            "vi": "\"Giữ nguyên mười phút. Nhắc ở phút thứ tám. Test trả tiền lúc 10:11.\""
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "\"Fix the lost seats again, but this time do it properly and carefully.\"",
+            "vi": "\"Sửa lại lỗi mất ghế, nhưng lần này phải làm cho đúng và cẩn thận.\""
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "\"Here is the whole old conversation. Continue from there and improve it.\"",
+            "vi": "\"Đây là toàn bộ cuộc trò chuyện cũ. Làm tiếp từ đó và cải thiện nó.\""
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "\"Do whatever you think is best for the travellers and for the company.\"",
+            "vi": "\"Cứ làm điều bạn thấy tốt nhất cho cả hành khách lẫn công ty.\""
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "It states what must stay, what should be new and how to check it. That is what the first attempt taught the team.",
+          "vi": "Nó nói rõ điều gì phải giữ, điều gì là mới và kiểm tra bằng cách nào. Đó là điều lần đầu đã dạy cho nhóm."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "It adds pressure, not information.",
+            "vi": "Câu này thêm áp lực chứ không thêm thông tin."
+          },
+          "c": {
+            "en": "It carries all wrong turns into the new session.",
+            "vi": "Như vậy là mang mọi bước sai sang phiên mới."
+          },
+          "d": {
+            "en": "Every decision is handed over once more.",
+            "vi": "Mọi quyết định lại bị giao đi thêm lần nữa."
+          }
+        },
+        "reread": {
+          "anchor": "6-when-the-result-is-wrong-improve-the-request",
+          "label": {
+            "en": "When the result is wrong, improve the request",
+            "vi": "Kết quả sai thì sửa lời yêu cầu"
+          }
+        },
+        "say": {
+          "en": "A better request carries the lesson, not the history.",
+          "vi": "Yêu cầu tốt hơn mang theo bài học, không mang theo lịch sử."
+        }
+      },
+      "ref": "When the result is wrong, improve the request"
+    }
+  ]
+}

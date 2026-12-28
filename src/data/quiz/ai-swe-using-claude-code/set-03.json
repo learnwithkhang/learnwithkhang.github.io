@@ -1,0 +1,415 @@
+{
+  "id": "set-03",
+  "title": {
+    "en": "A bakery's ordering app",
+    "vi": "Ứng dụng đặt bánh của một tiệm bánh"
+  },
+  "context": {
+    "text": {
+      "en": "A bakery bakes at most 40 birthday cakes a day.\n• Customers order in an app and choose a pickup day\n• On Saturday, 43 orders were accepted\n• A developer works on it with a coding agent",
+      "vi": "Một tiệm bánh làm tối đa 40 bánh sinh nhật mỗi ngày.\n• Khách đặt qua ứng dụng và chọn ngày lấy bánh\n• Thứ bảy vừa rồi có tới 43 đơn được nhận\n• Lập trình viên xử lý việc này cùng một coding agent"
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ03Set3",
+        "alt": {
+          "en": "Customers order cakes in an app, the order service checks the daily limit, and orders are saved in a database.",
+          "vi": "Khách đặt bánh qua ứng dụng, dịch vụ đặt hàng kiểm tra giới hạn trong ngày rồi lưu đơn vào database."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s03q1",
+      "level": "understand",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "Fix a bug: reproduce it first",
+      "stem": {
+        "en": "Why should the agent first write a test that accepts too many cakes, before fixing anything?",
+        "vi": "Vì sao agent nên viết trước một test làm lộ ra việc nhận quá số bánh, rồi mới sửa?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It tells the customers that work has started",
+            "vi": "Để khách hàng biết là việc sửa đã bắt đầu"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Later it shows whether the fix really works",
+            "vi": "Sau đó mới biết bản sửa có tác dụng thật không"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It stops the app from taking any new orders",
+            "vi": "Để ứng dụng tạm ngừng nhận thêm đơn mới"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It saves the developer from reading the code",
+            "vi": "Để lập trình viên khỏi phải đọc phần code đó"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The same test fails with the bug and passes without it. Without it, \"fixed\" would only be a claim.",
+          "vi": "Cùng một test đó: còn bug thì lỗi, hết bug thì qua. Không có nó thì \"đã sửa\" chỉ là lời nói."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Customers do not see the tests.",
+            "vi": "Khách hàng không thấy được test."
+          },
+          "c": {
+            "en": "A test changes nothing in the running app.",
+            "vi": "Test không làm thay đổi ứng dụng đang chạy."
+          },
+          "d": {
+            "en": "The cause still has to be found and understood.",
+            "vi": "Vẫn phải tìm ra và hiểu được nguyên nhân."
+          }
+        },
+        "reread": {
+          "anchor": "4-fix-a-bug-reproduce-it-first",
+          "label": {
+            "en": "Fix a bug: reproduce it first",
+            "vi": "Sửa bug: tái hiện trước đã"
+          }
+        },
+        "say": {
+          "en": "Reproduce, explain, fix.",
+          "vi": "Tái hiện, giải thích, sửa."
+        }
+      },
+      "ref": "Fix a bug: reproduce it first"
+    },
+    {
+      "id": "s03q2",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "whatif",
+      "topic": "Plan, approve, build",
+      "stem": {
+        "en": "The agent's plan notes: \"Cancelled orders still count toward the 40.\" The developer approves without reading it. What happens?",
+        "vi": "Kế hoạch của agent có ghi: \"Đơn đã hủy vẫn tính vào 40 bánh.\" Lập trình viên duyệt mà không đọc. Chuyện gì xảy ra?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The agent will stop, since the note is a question",
+            "vi": "Agent sẽ dừng lại, vì ghi chú đó là một câu hỏi"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The tests will fail, since the rule is unusual",
+            "vi": "Test sẽ bị lỗi, vì quy tắc này khác thường"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Nothing, since plans have no effect on the code",
+            "vi": "Không sao cả, vì kế hoạch không ảnh hưởng tới code"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A business rule is now in place that nobody chose",
+            "vi": "Một quy tắc kinh doanh ra đời mà không ai chọn"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "After each cancellation the bakery would sell one cake less than it could. Whether that is right is for the bakery to say.",
+          "vi": "Cứ mỗi đơn hủy là tiệm bán thiếu đi một bánh. Như vậy có đúng ý hay không thì phải do tiệm trả lời."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It was approved, so it will build it as written.",
+            "vi": "Kế hoạch đã được duyệt nên nó cứ làm đúng như vậy."
+          },
+          "b": {
+            "en": "Tests written from the same plan will agree with it.",
+            "vi": "Test viết theo chính kế hoạch đó thì sẽ khớp với nó."
+          },
+          "c": {
+            "en": "The plan is exactly what the code will follow.",
+            "vi": "Code sẽ được viết theo đúng kế hoạch."
+          }
+        },
+        "reread": {
+          "anchor": "3-plan-approve-build",
+          "label": {
+            "en": "Plan, approve, build",
+            "vi": "Lập kế hoạch, duyệt, rồi làm"
+          }
+        },
+        "say": {
+          "en": "Approving a plan means deciding its open points.",
+          "vi": "Duyệt kế hoạch là quyết định các điểm còn mở trong đó."
+        }
+      },
+      "ref": "Plan, approve, build"
+    },
+    {
+      "id": "s03q3",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Permissions: how much it may do alone",
+      "stem": {
+        "en": "The session accepts file edits automatically and has no other rules. The agent edits the order code, then wants to run a script that changes the database. What should happen?",
+        "vi": "Phiên đang ở chế độ tự nhận việc sửa file, không có luật nào khác. Agent sửa code đặt hàng, rồi muốn chạy script làm thay đổi database. Điều gì sẽ xảy ra?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The edit goes through, the script waits for approval",
+            "vi": "Sửa file thì qua luôn, còn script phải chờ duyệt"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Both run at once, as the script belongs to the project",
+            "vi": "Cả hai chạy luôn, vì script cũng thuộc dự án này"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Both wait, as any change of data needs an approval",
+            "vi": "Cả hai đều chờ, vì thay đổi dữ liệu nào cũng cần duyệt"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The script runs, and the edit of the code has to wait",
+            "vi": "Script chạy luôn, còn việc sửa code thì phải chờ"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Accepting edits is not the same as accepting commands. The question is your chance to see which database the script would change.",
+          "vi": "Cho phép sửa file không có nghĩa là cho phép chạy lệnh. Câu hỏi đó là lúc để bạn xem script sẽ đụng tới database nào."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "This mode covers file edits, not every command.",
+            "vi": "Chế độ này chỉ áp dụng cho việc sửa file, không phải mọi lệnh."
+          },
+          "c": {
+            "en": "File edits were allowed when the mode was chosen.",
+            "vi": "Việc sửa file đã được cho phép khi chọn chế độ này."
+          },
+          "d": {
+            "en": "It is the other way round.",
+            "vi": "Thực tế thì ngược lại."
+          }
+        },
+        "reread": {
+          "anchor": "6-permissions-how-much-it-may-do-alone",
+          "label": {
+            "en": "Permissions: how much it may do alone",
+            "vi": "Phân quyền: nó được tự làm tới đâu"
+          }
+        },
+        "say": {
+          "en": "Edits I can review later. A database change I approve first.",
+          "vi": "Sửa file thì mình xem lại sau được, còn đổi database thì phải duyệt trước."
+        }
+      },
+      "ref": "Permissions: how much it may do alone"
+    },
+    {
+      "id": "s03q4",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Fix a bug: reproduce it first",
+      "stem": {
+        "en": "After a fix that counts orders before saving, the test with 41 orders in a row passes. Next Saturday, 41 are accepted again. Which cause fits best?",
+        "vi": "Bản sửa đếm số đơn trước khi lưu, và test gửi 41 đơn lần lượt đã qua. Thứ bảy sau lại nhận tới 41 đơn. Nguyên nhân nào hợp lý nhất?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The agent forgot the fix when the session ended",
+            "vi": "Agent quên mất bản sửa khi phiên làm việc kết thúc"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The test was deleted after it had passed once",
+            "vi": "Test đã bị xóa đi sau khi chạy qua được một lần"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Two orders came at once and both of them saw 39",
+            "vi": "Hai đơn tới cùng lúc và cả hai cùng thấy con số 39"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The limit was read as 43, as on the first Saturday",
+            "vi": "Giới hạn bị hiểu thành 43, như thứ bảy đầu tiên"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Counting and saving are separate steps, so two requests can both pass the count. The test sent orders one after another and could not show this.",
+          "vi": "Đếm và lưu là hai bước tách rời, nên hai request có thể cùng qua bước đếm. Test gửi từng đơn một nên không làm lộ ra điều này."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The fix is in the code. It does not depend on the session.",
+            "vi": "Bản sửa nằm trong code, không phụ thuộc vào phiên."
+          },
+          "b": {
+            "en": "A missing test cannot let an order through.",
+            "vi": "Thiếu test thì cũng không làm đơn hàng lọt qua được."
+          },
+          "d": {
+            "en": "Then the test with 41 orders would have failed.",
+            "vi": "Nếu vậy thì test với 41 đơn đã bị lỗi rồi."
+          }
+        },
+        "reread": {
+          "anchor": "4-fix-a-bug-reproduce-it-first",
+          "label": {
+            "en": "Fix a bug: reproduce it first",
+            "vi": "Sửa bug: tái hiện trước đã"
+          }
+        },
+        "say": {
+          "en": "If orders can arrive together, the test must send them together.",
+          "vi": "Đơn có thể tới cùng lúc thì test cũng phải gửi cùng lúc."
+        }
+      },
+      "ref": "Fix a bug: reproduce it first"
+    },
+    {
+      "id": "s03q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "diagnose",
+      "topic": "Review, commit, open the pull request",
+      "stem": {
+        "en": "In the diff of the next fix, the code is unchanged, but a test now expects 41 accepted orders. The agent reports that all tests pass. How do you judge this?",
+        "vi": "Trong diff của lần sửa kế tiếp, code giữ nguyên, nhưng test lại đổi thành mong đợi 41 đơn. Agent báo mọi test đều qua. Bạn đánh giá thế nào?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Accept it: passing tests are the agreed proof here",
+            "vi": "Chấp nhận: test qua là bằng chứng đã thống nhất"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Reject it: the test was changed so that it fits the bug",
+            "vi": "Từ chối: test đã bị sửa lại cho khớp với chính cái bug"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Accept it: one extra cake per day makes no difference",
+            "vi": "Chấp nhận: mỗi ngày dư một bánh thì không sao cả"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Reject it: an agent should never be editing a test",
+            "vi": "Từ chối: agent thì không bao giờ được sửa test"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The report is true and still useless. Only the diff shows that the expectation moved instead of the code.",
+          "vi": "Báo cáo đó đúng mà vô dụng. Chỉ có diff mới cho thấy thứ bị đổi là kỳ vọng, không phải code."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "They prove something only if they describe the right behaviour.",
+            "vi": "Test chỉ chứng minh được gì khi nó mô tả đúng điều mong muốn."
+          },
+          "c": {
+            "en": "The limit is the bakery's rule, not the agent's choice.",
+            "vi": "Giới hạn là quy tắc của tiệm, không phải do agent chọn."
+          },
+          "d": {
+            "en": "It may, when the expected behaviour really has changed.",
+            "vi": "Vẫn được, khi yêu cầu thật sự đã thay đổi."
+          }
+        },
+        "reread": {
+          "anchor": "5-review-commit-open-the-pull-request",
+          "label": {
+            "en": "Review, commit, open the pull request",
+            "vi": "Đọc diff, commit, mở pull request"
+          }
+        },
+        "say": {
+          "en": "When a test changes in a bug fix, I ask why first.",
+          "vi": "Sửa bug mà thấy test bị đổi thì mình hỏi lý do trước."
+        }
+      },
+      "ref": "Review, commit, open the pull request"
+    }
+  ]
+}

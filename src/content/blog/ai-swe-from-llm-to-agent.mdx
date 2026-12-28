@@ -1,0 +1,446 @@
+---
+title: "From LLM to coding agent"
+title_vi: "Từ LLM đến coding agent"
+description: "A model only writes text. This post shows what is added to turn it into a coding agent: a context window, tools, a loop and the harness that runs it."
+description_vi: "Model chỉ biết viết chữ. Bài này cho thấy cần thêm gì để nó thành coding agent: context window, tool, vòng lặp và phần harness điều khiển tất cả."
+date: 2026-12-28
+category: "ai"
+tags: ["ai", "llm", "agent", "claude-code", "interview"]
+cover: "../../assets/series/cover-ai-swe-command-module.jpg"
+cover_alt: "Margaret Hamilton smiling at the camera from a seat in the Apollo command module, one hand on a panel full of switches."
+sources:
+  - { title: "How Claude Code works", author: "Claude Code Docs", url: "https://code.claude.com/docs/en/how-claude-code-works" }
+  - { title: "Context windows", author: "Claude Docs", url: "https://platform.claude.com/docs/en/build-with-claude/context-windows" }
+  - { title: "How tool use works", author: "Claude Docs", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works" }
+  - { title: "Building effective agents", author: "Anthropic, 2024", url: "https://www.anthropic.com/engineering/building-effective-agents" }
+  - { title: "Effective context engineering for AI agents", author: "Anthropic, 2025", url: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" }
+---
+
+import Ais02LoopDemo from '../../components/mdx/Ais02LoopDemo.astro';
+import Ais02MemoryDemo from '../../components/mdx/Ais02MemoryDemo.astro';
+import Ais02Modes from '../../components/mdx/Ais02Modes.astro';
+import Ais02Parts from '../../components/mdx/Ais02Parts.astro';
+import Ais02ToolCall from '../../components/mdx/Ais02ToolCall.astro';
+import Ais02WhoDemo from '../../components/mdx/Ais02WhoDemo.astro';
+import Ais02WindowDemo from '../../components/mdx/Ais02WindowDemo.astro';
+import En from '../../components/mdx/En.astro';
+import InterviewQ from '../../components/mdx/InterviewQ.astro';
+import Vi from '../../components/mdx/Vi.astro';
+
+<En>
+
+[The previous post](/ai-swe-what-is-an-llm/) ended with a puzzle. An LLM only produces text, one token at a time. Yet Claude Code opens files, changes them and runs tests. Something must have been added around the model.
+
+This post adds those parts one by one, using the same order system written in Go. The task: **reject a buy order when the customer cannot pay for it.**
+
+<Ais02Parts />
+
+## 1. The context window: everything the model can see
+
+> The context window is all the text a model can use for one answer, measured in tokens. It includes the answer itself.
+
+The previous post showed that attention connects only what is in the text. The context window is the size limit of that text. For most Claude models today it is 1 million tokens; for some it is 200,000.
+
+When you work on code, more goes into it than your question:
+
+- instructions from the application and descriptions of what it can do
+- the project's own instructions
+- every file that was read
+- the output of every command
+- the whole conversation so far, including the model's own replies
+
+If the fee function is not in the window, then as far as the model is concerned it does not exist. That is the case where it fills the gap with a guess.
+
+<Ais02WindowDemo />
+
+So why not put everything in? There is a limit, you pay for each token, and quality suffers too. Claude's documentation notes that accuracy and recall drop as the token count grows, and calls this **context rot**. A 5,000-line log can hide the one line that matters.
+
+> **Say it in an interview:** The context window is the model's working memory: files, command output and the conversation all share it. I give it what the task needs, because missing facts lead to guesses and excess text lowers quality.
+
+The window belongs to one answer. What is left when the next question comes?
+
+## 2. No memory between calls
+
+> A model call is stateless: the model keeps nothing from the previous one. An application creates the impression of memory by sending the earlier conversation again.
+
+You tell the assistant: "Our fee is 0.15%." Two messages later you ask for the code, and it uses 0.15%. It looks as if it remembered.
+
+It did not. Its parameters are fixed, as the previous post explained. The application sent the first message again, together with the second:
+
+<Ais02MemoryDemo />
+
+You know this pattern from HTTP. The protocol is stateless, so the client has to send what the server needs with each request. Two consequences follow:
+
+- **A long conversation gets heavier.** Every turn carries all the earlier ones, so it takes up more of the window each time.
+- **A new session starts empty.** What you explained yesterday is not there today, unless it was written down somewhere that gets loaded again.
+
+When the window is almost full, Claude Code replaces older parts with a summary. This is called **compaction**. It frees space, but details from early in the conversation can be lost.
+
+> **Say it in an interview:** The model is stateless. The tool resends the history with every request, so long sessions cost more and early details can get lost. Rules that must last belong in a file, not in the chat.
+
+The model can now see your code and the conversation. It still cannot do anything. How does it open a file?
+
+## 3. Tools: the model asks, a program acts
+
+> A tool is an operation that a program offers to the model, described by a name, a purpose and its inputs. The model writes a request to use it, and the program carries it out.
+
+This is the answer to the puzzle. The model never opens the file. It writes text in an agreed format:
+
+```json
+{ "name": "read_file", "input": { "path": "orders/fee.go" } }
+```
+
+A program around the model recognises the format, reads the file, and puts the content into the context window as a **tool result**. Then the model continues, now with the file in view.
+
+<Ais02ToolCall />
+
+How does the model know which tools exist? The program lists them in the context. How does it choose one? The same way it writes everything else: given the task and the descriptions, a request to read `fee.go` is the likely next text. Models are also trained on using tools, which makes them good at it.
+
+Claude Code comes with several kinds:
+
+| Kind | Examples |
+|---|---|
+| Files | Read, edit, create |
+| Search | Find a file by name, find text in the code |
+| Commands | Run tests, a build, git |
+| Web | Search, open a documentation page |
+
+There is a useful consequence. Since every action passes through a program, that program can check it, ask you first, or refuse. The model can *ask* to delete a folder. It cannot delete one.
+
+> **Say it in an interview:** The model never runs anything itself. It writes a structured request, the program around it runs the tool and returns the result. That is also the place where permissions are enforced.
+
+One tool call reads one file. A real task takes many steps, and nobody knows them in advance. What decides the next one?
+
+## 4. The loop: read, act, check
+
+> An agent is an LLM that uses tools in a loop: it looks at the last result, chooses the next step, and repeats until the task is done or something stops it.
+
+After each result, the model is called again with everything so far. It either asks for another tool or writes a final answer. When it no longer asks for a tool, the loop ends.
+
+In coding work, the steps fall into three phases that repeat:
+
+1. **Gather context:** search and read until the relevant code is in the window.
+2. **Act:** edit files.
+3. **Check:** run the tests, read the result, and go back if they fail.
+
+Go through our task step by step. The steps were written for this post; the test output is real.
+
+<Ais02LoopDemo />
+
+The most important moment is step 5. The first version compared cash with the order value and forgot the fee:
+
+```go
+return cash >= value
+```
+
+It looked fine. The test did not agree:
+
+```text
+--- FAIL: TestCanBuy (0.00s)
+    --- FAIL: TestCanBuy/covers_value_but_not_fee (0.00s)
+        buying_power_test.go:19: CanBuy(12000000) = true, want false
+```
+
+That output went into the context window, and it changed what the likely next step was. This is what the loop adds. A single answer can only be plausible. With a check the agent can run, evidence from outside the model gets back in.
+
+It also shows the weak point. If there had been no test for the fee, the loop would have ended right there with "done". An agent checks only what it has a way to check.
+
+> **Say it in an interview:** An agent calls the model in a loop: gather context, act, check, repeat. It is only as good as its checks, so I make sure there is a test it can run.
+
+Who runs that loop, and who is responsible for what?
+
+## 5. The harness: everything around the model
+
+> The harness is the program around the model. It builds the context, runs the tools, asks for permission and keeps the loop going.
+
+Claude is the model. Claude Code is the harness. Knowing which one does what tells you where to look when something goes wrong:
+
+| | The model | The harness |
+|---|---|---|
+| Nature | Predicts text, varies from run to run | Ordinary code, behaves the same each time |
+| Decides | Which step to take, what the code should be | What is allowed, what goes into the context |
+| Does | Writes requests and answers | Reads, edits, runs commands, asks you |
+| When it fails | Wrong conclusion, invented function | A blocked action, a lost detail after compaction |
+
+<Ais02WhoDemo />
+
+The difference matters for safety. A sentence such as "never touch the production database" is text for the model: it will probably follow it. A rule in the harness that blocks the command is code: it applies every time. Post 5 shows how to set such rules.
+
+> **Say it in an interview:** The model decides, the harness acts and limits. If something must never happen, I block it in the harness instead of only asking the model.
+
+You now know every part of a coding agent. Is an agent always the right choice?
+
+## 6. Chat, autocomplete or agent
+
+> The three ways of using AI for code differ in who gathers the context and who carries out the change: you, or the tool.
+
+<Ais02Modes />
+
+| | Autocomplete | Chat | Agent |
+|---|---|---|---|
+| It sees | Code near your cursor | What you paste | Whatever it reads in the repo |
+| It does | Suggests the next lines | Answers | Edits files, runs commands |
+| You check | Each suggestion, immediately | The answer, before you use it | The whole diff and the test results |
+| Good for | Code you already have in mind | Learning, comparing options | Changes in several files, bugs you can reproduce |
+| Poor for | Changes across files | Work that depends on much of your code | Vague goals, no way to check |
+
+The more the tool does by itself, the less you type and the more you have to check. A one-line fix rarely needs an agent. A change that touches the handler, the calculation and the tests usually benefits from one.
+
+A simple rule for choosing an agent: **you can describe what "done" means, and there is a command that proves it.**
+
+> **Say it in an interview:** I use autocomplete for code I already have in mind, chat to understand or compare, and an agent when the task spans files and a test can prove the result.
+
+You now know what happens behind the screen. Next comes the practical part: opening Claude Code in a real repository, giving it this very task, and keeping control along the way.
+
+## Remember this
+
+1. Context window: all the text for one answer. What is not in it does not exist for the model.
+2. More is not better: a full window costs more and lowers quality.
+3. The model keeps nothing between calls. The application sends the history again.
+4. Tool: the model writes a request, a program carries it out and returns the result.
+5. Agent = LLM + tools + loop: gather context, act, check.
+6. An agent can only catch what it has a way to check.
+7. The model decides, the harness acts and limits. What must never happen is blocked in the harness.
+
+## Asked in interviews
+
+<InterviewQ q="What is the difference between an LLM and a coding agent?" label="Suggested answer">
+- An LLM turns text into text. An agent is an LLM that uses tools in a loop.
+- The program around it, the harness, builds the context, runs the tools and asks for permission.
+- The loop lets it react to real results, such as a failing test, instead of answering once.
+</InterviewQ>
+
+<InterviewQ q="Halfway through a long session, the agent ignores a rule you gave at the start. What happened, and what do you do?" label="Suggested answer">
+- The window has filled up. The rule may have been lost in a summary, or it stands among a great deal of other text.
+- I start a new session for the next piece of work and put lasting rules in the project's instruction file.
+- If the rule must never be broken, I enforce it in the harness or in CI.
+</InterviewQ>
+
+<InterviewQ q="The agent says the feature is done, but it fails for customers. How could that happen?" label="Suggested answer">
+- It checked only what it could: the tests that existed. The missing case had none.
+- "Done" is text the model wrote. The proof is in the test output and the diff.
+- I list the edge cases first and turn them into tests, so the loop has something to fail on.
+</InterviewQ>
+
+<InterviewQ q="When do you use chat, and when an agent?" label="Suggested answer">
+- Chat for understanding and for comparing options, when I will write or decide myself.
+- An agent when the change spans several files and a command can show whether it works.
+- Neither when I cannot yet say what the result should be; I clarify that first.
+</InterviewQ>
+
+<InterviewQ q="Can the agent run a dangerous command by itself?" label="Suggested answer">
+- The model can only ask. The harness runs the command, so that is where it can be stopped.
+- I leave confirmation on for risky actions and block the ones that must never happen.
+- I also limit what its account can reach, since any permission it has can be misused by mistake.
+</InterviewQ>
+
+</En>
+
+<Vi>
+
+[Bài trước](/ai-swe-what-is-an-llm/) kết thúc bằng một điều khó hiểu. LLM chỉ viết ra chữ, từng token một. Vậy mà Claude Code lại mở được file, sửa file và chạy test. Hẳn phải có thứ gì đó được thêm vào quanh model.
+
+Bài này thêm từng phần đó vào, vẫn dùng hệ thống đặt lệnh viết bằng Go. Việc cần làm: **từ chối lệnh mua khi khách không đủ tiền trả.**
+
+<Ais02Parts />
+
+## 1. Context window: tất cả những gì model nhìn thấy
+
+> Context window là toàn bộ văn bản model dùng được cho một câu trả lời, tính bằng token. Nó gồm cả chính câu trả lời đó.
+
+Bài trước cho thấy attention chỉ nối được những gì có trong văn bản. Context window là giới hạn kích thước của văn bản đó. Với phần lớn model Claude hiện nay là 1 triệu token, một số model là 200.000.
+
+Khi bạn làm việc với code, trong đó không chỉ có câu hỏi của bạn:
+
+- chỉ dẫn của ứng dụng và mô tả những việc nó làm được
+- chỉ dẫn riêng của dự án
+- mọi file đã đọc
+- kết quả của mọi lệnh đã chạy
+- toàn bộ cuộc trò chuyện từ đầu, kể cả những câu model đã trả lời
+
+Nếu hàm tính phí không có trong cửa sổ này, thì với model, hàm đó coi như không tồn tại. Đây chính là lúc nó lấp chỗ trống bằng cách đoán.
+
+<Ais02WindowDemo />
+
+Vậy sao không cho hết mọi thứ vào? Vì có giới hạn, vì token nào cũng tính tiền, và vì chất lượng cũng giảm. Tài liệu của Claude ghi rằng khi số token tăng lên, độ chính xác và khả năng nhớ lại đều giảm, gọi là **context rot**. Một file log 5.000 dòng có thể che mất đúng dòng quan trọng.
+
+> **Nói khi phỏng vấn:** Context window là bộ nhớ làm việc của model: file, kết quả lệnh và cuộc trò chuyện dùng chung chỗ này. Mình đưa vào vừa đủ cho công việc, vì thiếu thì nó đoán, thừa thì chất lượng giảm.
+
+Cửa sổ này chỉ dành cho một câu trả lời. Tới câu hỏi kế tiếp thì còn lại gì?
+
+## 2. Không nhớ gì giữa các lần gọi
+
+> Mỗi lần gọi model là stateless: model không giữ lại gì từ lần trước. Ứng dụng tạo cảm giác nó có trí nhớ bằng cách gửi lại cuộc trò chuyện trước đó.
+
+Bạn nói với trợ lý: "Phí của bên mình là 0,15%." Hai tin nhắn sau bạn nhờ viết code, và nó dùng đúng 0,15%. Trông như nó đã nhớ.
+
+Thật ra không phải. Tham số của nó cố định, như bài trước đã giải thích. Ứng dụng đã gửi lại tin nhắn đầu, kèm theo tin nhắn mới:
+
+<Ais02MemoryDemo />
+
+Bạn đã quen kiểu này ở HTTP. Giao thức không nhớ gì, nên client phải gửi kèm những gì server cần trong mỗi request. Từ đó có hai hệ quả:
+
+- **Trò chuyện càng dài càng nặng.** Lượt nào cũng mang theo tất cả các lượt trước, nên mỗi lúc chiếm thêm chỗ trong cửa sổ.
+- **Phiên mới bắt đầu từ con số không.** Điều bạn giải thích hôm qua thì hôm nay không còn, trừ khi nó được ghi lại ở một chỗ sẽ được nạp vào.
+
+Khi cửa sổ gần đầy, Claude Code thay những phần cũ bằng một bản tóm tắt. Việc này gọi là **compaction**. Nó giải phóng chỗ, nhưng các chi tiết từ đầu cuộc trò chuyện có thể bị mất.
+
+> **Nói khi phỏng vấn:** Model là stateless. Công cụ gửi lại lịch sử trong mỗi request, nên phiên dài thì tốn hơn và chi tiết ban đầu có thể rơi mất. Quy tắc cần giữ lâu thì phải nằm trong file, không nằm trong đoạn chat.
+
+Giờ model đã thấy code và cuộc trò chuyện. Nhưng nó vẫn chưa làm được gì. Nó mở file bằng cách nào?
+
+## 3. Tool: model yêu cầu, chương trình thực hiện
+
+> Tool là một thao tác mà chương trình cung cấp cho model, được mô tả bằng tên, công dụng và đầu vào. Model viết yêu cầu dùng tool, còn chương trình thực hiện.
+
+Đây là lời giải cho điều khó hiểu lúc đầu. Model không hề mở file. Nó viết ra chữ theo một khuôn đã thống nhất:
+
+```json
+{ "name": "read_file", "input": { "path": "orders/fee.go" } }
+```
+
+Chương trình bao quanh model nhận ra khuôn này, đọc file, rồi đặt nội dung vào context window dưới dạng **tool result**. Sau đó model viết tiếp, lần này đã nhìn thấy file.
+
+<Ais02ToolCall />
+
+Sao model biết có những tool nào? Chương trình liệt kê sẵn trong context. Sao nó chọn được tool? Giống như cách nó viết mọi thứ khác: với công việc và các mô tả đó, yêu cầu đọc `fee.go` là phần chữ hợp lý nhất để viết tiếp. Model cũng được huấn luyện thêm về cách dùng tool nên làm việc này tốt.
+
+Claude Code có sẵn vài loại tool:
+
+| Loại | Ví dụ |
+|---|---|
+| File | Đọc, sửa, tạo mới |
+| Tìm kiếm | Tìm file theo tên, tìm chữ trong code |
+| Chạy lệnh | Chạy test, build, git |
+| Web | Tìm kiếm, mở trang tài liệu |
+
+Từ đây có một điểm rất hữu ích. Vì mọi hành động đều đi qua một chương trình, chương trình đó có thể kiểm tra, hỏi bạn trước, hoặc từ chối. Model có thể *yêu cầu* xóa một thư mục. Nó không tự xóa được.
+
+> **Nói khi phỏng vấn:** Model không tự chạy gì cả. Nó viết yêu cầu theo khuôn, chương trình bao quanh chạy tool rồi trả kết quả về. Đó cũng là chỗ để kiểm soát quyền.
+
+Một lần gọi tool chỉ đọc được một file. Việc thật cần nhiều bước, mà chẳng ai biết trước là những bước nào. Vậy cái gì quyết định bước tiếp theo?
+
+## 4. Vòng lặp: đọc, làm, kiểm tra
+
+> Agent là LLM dùng tool trong một vòng lặp: nó xem kết quả vừa rồi, chọn bước tiếp theo, và lặp lại cho tới khi xong việc hoặc bị dừng.
+
+Sau mỗi kết quả, model lại được gọi với toàn bộ những gì đã có. Nó hoặc yêu cầu một tool nữa, hoặc viết câu trả lời cuối. Khi nó không yêu cầu tool nữa thì vòng lặp kết thúc.
+
+Với việc viết code, các bước rơi vào ba giai đoạn lặp đi lặp lại:
+
+1. **Gom thông tin:** tìm và đọc cho tới khi phần code liên quan đã nằm trong cửa sổ.
+2. **Làm:** sửa file.
+3. **Kiểm tra:** chạy test, đọc kết quả, sai thì quay lại.
+
+Hãy đi từng bước với việc của chúng ta. Các bước được viết riêng cho bài này; kết quả test là thật.
+
+<Ais02LoopDemo />
+
+Khoảnh khắc quan trọng nhất là bước 5. Bản đầu tiên chỉ so tiền mặt với giá trị lệnh mà quên phí:
+
+```go
+return cash >= value
+```
+
+Trông không có gì sai. Nhưng test thì không đồng ý:
+
+```text
+--- FAIL: TestCanBuy (0.00s)
+    --- FAIL: TestCanBuy/covers_value_but_not_fee (0.00s)
+        buying_power_test.go:19: CanBuy(12000000) = true, want false
+```
+
+Kết quả này đi vào context window, và làm thay đổi bước tiếp theo hợp lý là gì. Đó là điều vòng lặp mang lại. Trả lời một lần thì chỉ có thể nghe hợp lý. Có cách kiểm tra mà agent tự chạy được, thì bằng chứng từ bên ngoài model mới quay ngược vào trong.
+
+Nó cũng cho thấy điểm yếu. Nếu không có test cho phần phí, vòng lặp đã kết thúc ngay tại đó với chữ "xong". Agent chỉ kiểm tra được những gì nó có cách để kiểm tra.
+
+> **Nói khi phỏng vấn:** Agent gọi model trong một vòng lặp: gom thông tin, làm, kiểm tra, rồi lặp lại. Nó chỉ tốt bằng phần kiểm tra của nó, nên mình luôn đảm bảo có test để nó chạy.
+
+Vậy ai chạy vòng lặp đó, và ai chịu trách nhiệm phần nào?
+
+## 5. Harness: mọi thứ bao quanh model
+
+> Harness là chương trình bao quanh model. Nó dựng context, chạy tool, xin phép người dùng và giữ cho vòng lặp tiếp tục.
+
+Claude là model. Claude Code là harness. Biết bên nào làm việc gì thì khi có trục trặc bạn sẽ biết tìm ở đâu:
+
+| | Model | Harness |
+|---|---|---|
+| Bản chất | Đoán ra chữ, mỗi lần có thể khác | Code bình thường, lần nào cũng chạy như nhau |
+| Quyết định | Làm bước nào, code nên viết ra sao | Cho phép những gì, đưa gì vào context |
+| Làm | Viết yêu cầu và câu trả lời | Đọc, sửa, chạy lệnh, hỏi bạn |
+| Khi hỏng | Kết luận sai, bịa ra hàm | Chặn mất một thao tác, rơi chi tiết sau compaction |
+
+<Ais02WhoDemo />
+
+Sự khác nhau này quan trọng cho an toàn. Câu "không bao giờ đụng vào database production" chỉ là chữ gửi cho model: nhiều khả năng nó sẽ làm theo. Còn một luật trong harness chặn đúng lệnh đó là code: lần nào cũng có tác dụng. Bài 5 sẽ chỉ cách đặt những luật như vậy.
+
+> **Nói khi phỏng vấn:** Model quyết định, harness thực hiện và giới hạn. Việc gì tuyệt đối không được xảy ra thì mình chặn ở harness, không chỉ dặn model.
+
+Giờ bạn đã biết đủ các phần của một coding agent. Nhưng có phải lúc nào cũng nên dùng agent không?
+
+## 6. Chat, gợi ý code hay agent
+
+> Ba cách dùng AI để viết code khác nhau ở chỗ ai gom thông tin và ai thực hiện thay đổi: bạn, hay công cụ.
+
+<Ais02Modes />
+
+| | Gợi ý code | Chat | Agent |
+|---|---|---|---|
+| Nó thấy gì | Code gần con trỏ | Những gì bạn dán vào | Bất cứ gì nó đọc trong repo |
+| Nó làm gì | Gợi ý vài dòng tiếp theo | Trả lời | Sửa file, chạy lệnh |
+| Bạn kiểm tra gì | Từng gợi ý, ngay lúc đó | Câu trả lời, trước khi dùng | Toàn bộ diff và kết quả test |
+| Hợp với | Đoạn code bạn đã hình dung sẵn | Tìm hiểu, so sánh các cách làm | Thay đổi ở nhiều file, bug tái hiện được |
+| Không hợp với | Thay đổi trải qua nhiều file | Việc phụ thuộc nhiều vào code của bạn | Mục tiêu mơ hồ, không có cách kiểm tra |
+
+Công cụ tự làm càng nhiều thì bạn gõ càng ít, và phải kiểm tra càng nhiều. Sửa một dòng thì hiếm khi cần agent. Thay đổi đụng tới cả handler, phần tính toán và test thì thường nên dùng.
+
+Quy tắc đơn giản để chọn agent: **bạn mô tả được thế nào là "xong", và có một lệnh chứng minh được điều đó.**
+
+> **Nói khi phỏng vấn:** Mình dùng gợi ý code cho đoạn đã hình dung sẵn, dùng chat để tìm hiểu hoặc so sánh, và dùng agent khi việc trải qua nhiều file mà có test chứng minh được kết quả.
+
+Vậy là bạn đã biết phía sau màn hình có gì. Tiếp theo là phần thực hành: mở Claude Code trong một repo thật, giao đúng công việc này cho nó, và giữ quyền kiểm soát trong suốt quá trình.
+
+## Cần nhớ
+
+1. Context window: toàn bộ văn bản cho một câu trả lời. Cái gì không có trong đó thì với model coi như không tồn tại.
+2. Nhiều hơn chưa chắc tốt hơn: cửa sổ đầy thì tốn hơn và chất lượng giảm.
+3. Model không giữ gì giữa các lần gọi. Ứng dụng gửi lại lịch sử.
+4. Tool: model viết yêu cầu, chương trình thực hiện rồi trả kết quả về.
+5. Agent = LLM + tool + vòng lặp: gom thông tin, làm, kiểm tra.
+6. Agent chỉ bắt được lỗi mà nó có cách kiểm tra.
+7. Model quyết định, harness thực hiện và giới hạn. Việc tuyệt đối cấm thì chặn ở harness.
+
+## Câu hỏi phỏng vấn
+
+<InterviewQ q="LLM và coding agent khác nhau ở đâu?" label="Gợi ý trả lời">
+- LLM nhận chữ và trả ra chữ. Agent là LLM dùng tool trong một vòng lặp.
+- Chương trình bao quanh, gọi là harness, dựng context, chạy tool và xin phép người dùng.
+- Nhờ vòng lặp, nó phản ứng được với kết quả thật, như một test bị lỗi, thay vì chỉ trả lời một lần.
+</InterviewQ>
+
+<InterviewQ q="Giữa một phiên dài, agent bỏ qua quy tắc bạn dặn lúc đầu. Chuyện gì đã xảy ra, và bạn làm gì?" label="Gợi ý trả lời">
+- Cửa sổ đã đầy dần. Quy tắc có thể rơi mất khi tóm tắt, hoặc lẫn giữa quá nhiều chữ khác.
+- Mình mở phiên mới cho phần việc kế tiếp, và đưa quy tắc lâu dài vào file chỉ dẫn của dự án.
+- Quy tắc nào tuyệt đối không được phá thì mình chặn ở harness hoặc ở CI.
+</InterviewQ>
+
+<InterviewQ q="Agent báo tính năng đã xong, nhưng khách dùng thì lỗi. Vì sao có chuyện đó?" label="Gợi ý trả lời">
+- Nó chỉ kiểm tra được những gì có sẵn: các test đã có. Trường hợp bị sót thì không có test nào.
+- Chữ "xong" là do model viết ra. Bằng chứng nằm ở kết quả test và diff.
+- Mình liệt kê trường hợp biên trước rồi biến chúng thành test, để vòng lặp có chỗ mà báo lỗi.
+</InterviewQ>
+
+<InterviewQ q="Khi nào bạn dùng chat, khi nào dùng agent?" label="Gợi ý trả lời">
+- Dùng chat để hiểu vấn đề và so sánh các cách làm, khi mình sẽ tự viết hoặc tự quyết.
+- Dùng agent khi thay đổi trải qua nhiều file và có lệnh cho biết nó chạy đúng hay không.
+- Chưa nói rõ được kết quả cần có thì chưa dùng cái nào, mình làm rõ yêu cầu trước đã.
+</InterviewQ>
+
+<InterviewQ q="Agent có tự chạy được lệnh nguy hiểm không?" label="Gợi ý trả lời">
+- Model chỉ yêu cầu được thôi. Harness mới là bên chạy lệnh, nên đó là chỗ để chặn.
+- Mình giữ bước xác nhận cho các thao tác rủi ro, và chặn hẳn những việc không bao giờ được làm.
+- Mình cũng giới hạn những gì tài khoản của nó chạm tới được, vì quyền nào nó có thì cũng có thể bị dùng nhầm.
+</InterviewQ>
+
+</Vi>

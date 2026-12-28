@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais02MemoryDemo.tsx';
+---
+<DemoFrame title="Did it remember the fee?" titleVi="Nó có nhớ mức phí không?">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>The fee is known only when the earlier messages are sent again.</span><span data-lang-vi>Model chỉ biết mức phí khi các tin nhắn trước được gửi lại.</span></p>
+  </noscript>
+</DemoFrame>

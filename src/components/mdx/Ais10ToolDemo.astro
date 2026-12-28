@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais10ToolDemo.tsx';
+---
+<DemoFrame title="One question, two requests" titleVi="Một câu hỏi, hai request">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>The model asks for order_status, your code looks it up for the logged-in customer, and the model answers.</span><span data-lang-vi>Model yêu cầu order_status, code của bạn tra cho đúng khách đang đăng nhập, rồi model trả lời.</span></p>
+  </noscript>
+</DemoFrame>

@@ -1,0 +1,423 @@
+{
+  "id": "set-04",
+  "title": {
+    "en": "Hospital shift planner",
+    "vi": "Phần mềm xếp ca trực bệnh viện"
+  },
+  "context": {
+    "text": {
+      "en": "A hospital uses AI to extend its shift planner.\n• Nobody may work two shifts in a row\n• Nurses can swap shifts in an app\n• The change comes as a diff of 14 files",
+      "vi": "Một bệnh viện dùng AI để mở rộng phần mềm xếp ca.\n• Không ai được trực hai ca liên tiếp\n• Điều dưỡng đổi ca cho nhau trong app\n• Thay đổi được nộp thành một diff gồm 14 file"
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ06Set4",
+        "alt": {
+          "en": "Shift requests go to a planner, the planner writes the schedule, and nurses read it on their phones.",
+          "vi": "Yêu cầu đổi ca đi vào phần mềm xếp ca, phần mềm ghi lịch trực, điều dưỡng xem lịch trên điện thoại."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s04q1",
+      "level": "understand",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "Read the diff in a useful order",
+      "stem": {
+        "en": "Why read the swap logic before the 9 files with screen texts, although the screen files come first in the diff?",
+        "vi": "Vì sao nên đọc phần xử lý đổi ca trước 9 file chữ trên màn hình, dù các file màn hình đứng đầu trong diff?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Attention is best at the start",
+            "vi": "Lúc đầu là lúc tập trung nhất"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Screen texts are never wrong",
+            "vi": "Chữ hiển thị không thể sai"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The diff has to be read in the reverse order",
+            "vi": "Diff thì bắt buộc phải đọc theo thứ tự ngược lại"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Files listed at the end were changed last",
+            "vi": "Các file nằm ở cuối là những file được sửa sau cùng"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A mistake in the swap logic affects patients and staff, so it deserves your freshest attention.",
+          "vi": "Sai ở phần đổi ca ảnh hưởng tới bệnh nhân và nhân viên, nên cần đọc lúc tỉnh táo nhất."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "They can, but a wrong word harms less than a wrong shift.",
+            "vi": "Vẫn có thể sai, nhưng sai chữ ít tai hại hơn sai ca trực."
+          },
+          "c": {
+            "en": "No fixed order is required. Risk decides.",
+            "vi": "Không có thứ tự bắt buộc nào. Rủi ro mới quyết định."
+          },
+          "d": {
+            "en": "The order is by name, not by time.",
+            "vi": "Thứ tự này theo tên file, không theo thời gian."
+          }
+        },
+        "reread": {
+          "anchor": "4-read-the-diff-in-a-useful-order",
+          "label": {
+            "en": "Read the diff in a useful order",
+            "vi": "Đọc diff theo thứ tự có ích"
+          }
+        },
+        "say": {
+          "en": "I read by risk, not by file name.",
+          "vi": "Mình đọc theo rủi ro, không theo tên file."
+        }
+      },
+      "ref": "Read the diff in a useful order"
+    },
+    {
+      "id": "s04q2",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "whatif",
+      "topic": "Almost right",
+      "stem": {
+        "en": "What if two nurses accept the same free shift in the same second, and the code checks \"is it free?\" and saves in two separate steps?",
+        "vi": "Nếu hai điều dưỡng cùng nhận một ca trống trong cùng một giây, mà code kiểm tra \"còn trống không\" và lưu ở hai bước tách rời thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The second one is always rejected",
+            "vi": "Người thứ hai luôn bị từ chối"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The app becomes slower but the result stays right",
+            "vi": "App sẽ chậm đi một chút nhưng kết quả vẫn đúng"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Both may be told that they have the shift",
+            "vi": "Cả hai có thể cùng được báo là đã nhận ca"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The shift is removed from the schedule for both",
+            "vi": "Ca trực đó bị xóa khỏi lịch của cả hai người"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Both requests see a free shift before either one is saved. A test with simultaneous requests would show it.",
+          "vi": "Cả hai request đều thấy ca còn trống trước khi có bên nào lưu xong. Test với request cùng lúc sẽ làm lộ ra."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Only if check and save happen as one step.",
+            "vi": "Chỉ khi kiểm tra và lưu nằm trong cùng một bước."
+          },
+          "b": {
+            "en": "Speed is not the issue. Both checks can see \"free\".",
+            "vi": "Vấn đề không phải tốc độ. Cả hai lần kiểm tra đều có thể thấy \"còn trống\"."
+          },
+          "d": {
+            "en": "Nothing in the description deletes a shift.",
+            "vi": "Không có bước nào trong mô tả xóa ca trực."
+          }
+        },
+        "reread": {
+          "anchor": "2-almost-right",
+          "label": {
+            "en": "Almost right",
+            "vi": "Gần đúng"
+          }
+        },
+        "say": {
+          "en": "Check and save belong in one step.",
+          "vi": "Kiểm tra và lưu phải nằm trong một bước."
+        }
+      },
+      "ref": "Almost right"
+    },
+    {
+      "id": "s04q3",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "A fresh reviewer, and its limits",
+      "stem": {
+        "en": "A fresh AI review says: \"The planner has no login, anyone can swap shifts.\" In fact, a gateway in front handles the login. What does this finding show?",
+        "vi": "Một phiên AI review mới báo: \"Phần mềm không có đăng nhập, ai cũng đổi ca được.\" Thật ra có một gateway phía trước lo việc đăng nhập. Phát hiện này cho thấy điều gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "AI reviews should be switched off",
+            "vi": "Nên tắt hẳn AI review đi"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The reviewer sees only the code it was given",
+            "vi": "Người review chỉ thấy phần code được đưa"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The gateway is broken and has to be replaced now",
+            "vi": "Gateway đang bị hỏng và phải được thay thế ngay"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The model was trained on hospital software only",
+            "vi": "Model này chỉ được huấn luyện bằng phần mềm bệnh viện"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A person who knows the whole system confirms or rejects the finding. Here it is worth a quick check that the gateway covers this path.",
+          "vi": "Người biết toàn hệ thống mới xác nhận hoặc loại bỏ được. Ở đây nên kiểm tra nhanh gateway có bao phủ đường này không."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The question was good. The answer simply lies elsewhere.",
+            "vi": "Câu hỏi đó đáng hỏi. Chỉ là câu trả lời nằm ở chỗ khác."
+          },
+          "c": {
+            "en": "Nothing here says that. It is just not in this code.",
+            "vi": "Không có gì nói lên điều đó. Nó chỉ không nằm trong phần code này."
+          },
+          "d": {
+            "en": "Training is not the cause. The gateway was not visible.",
+            "vi": "Nguyên nhân không phải do huấn luyện. Nó không nhìn thấy gateway."
+          }
+        },
+        "reread": {
+          "anchor": "5-a-fresh-reviewer-and-its-limits",
+          "label": {
+            "en": "A fresh reviewer, and its limits",
+            "vi": "Người review mới, và giới hạn của cách này"
+          }
+        },
+        "say": {
+          "en": "AI review gives questions. A person decides which are real.",
+          "vi": "AI review đưa ra câu hỏi. Con người quyết câu nào là thật."
+        }
+      },
+      "ref": "A fresh reviewer, and its limits"
+    },
+    {
+      "id": "s04q4",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "predict",
+      "topic": "List the edge cases yourself, then make them tests",
+      "stem": {
+        "en": "Before the release you can add one more test. Which one will most likely reveal a serious mistake?",
+        "vi": "Trước khi phát hành, bạn thêm được một test nữa. Test nào nhiều khả năng làm lộ ra lỗi nghiêm trọng nhất?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A swap between two nurses with very long names",
+            "vi": "Đổi ca giữa hai điều dưỡng có tên rất dài trên màn hình"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A second test for a normal swap",
+            "vi": "Thêm một test đổi ca bình thường"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A test that the schedule page has the right title",
+            "vi": "Test xem trang lịch trực có đúng tiêu đề hay không"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A swap that gives someone two shifts in a row",
+            "vi": "Đổi ca khiến một người trực hai ca liền"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Swapping is new, and the rule was probably written for normal planning. New path plus old rule is where things get forgotten.",
+          "vi": "Đổi ca là luồng mới, còn quy tắc nhiều khả năng được viết cho lúc xếp lịch thường. Luồng mới gặp quy tắc cũ là chỗ dễ bị quên."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "That may look ugly on a screen. It harms nobody.",
+            "vi": "Có thể xấu giao diện, nhưng không hại ai."
+          },
+          "b": {
+            "en": "It repeats something that is already known to work.",
+            "vi": "Nó chỉ lặp lại điều đã biết là chạy được."
+          },
+          "c": {
+            "en": "Easy to see by eye and without consequences.",
+            "vi": "Nhìn là thấy ngay và không gây hậu quả gì."
+          }
+        },
+        "reread": {
+          "anchor": "3-list-the-edge-cases-yourself-then-make-them-tests",
+          "label": {
+            "en": "List the edge cases yourself, then make them tests",
+            "vi": "Tự liệt kê trường hợp biên, rồi biến thành test"
+          }
+        },
+        "say": {
+          "en": "I test old rules on every new path.",
+          "vi": "Luồng mới nào mình cũng test lại các quy tắc cũ."
+        }
+      },
+      "ref": "List the edge cases yourself, then make them tests"
+    },
+    {
+      "id": "s04q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 5,
+      "kind": "whatif",
+      "topic": "Read the diff in a useful order",
+      "stem": {
+        "en": "What if you have only 30 minutes for the 14 files? Which two decisions are sensible?",
+        "vi": "Nếu bạn chỉ có 30 phút cho 14 file thì sao? Hai quyết định nào hợp lý?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Skim all of the files at the same speed",
+            "vi": "Đọc lướt mọi file với cùng một tốc độ"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Start with tests and swap logic",
+            "vi": "Bắt đầu từ test và phần đổi ca"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Approve it and wait for user complaints",
+            "vi": "Duyệt luôn rồi chờ người dùng phàn nàn"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Ask for the change in smaller parts",
+            "vi": "Đề nghị chia nhỏ thay đổi"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "Read only the summary that the AI wrote",
+            "vi": "Chỉ đọc phần tóm tắt do AI viết ra thôi"
+          }
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Spend the time where a mistake hurts, and say openly that the rest needs another round.",
+          "vi": "Dành thời gian cho chỗ sai là gây hại, và nói thẳng rằng phần còn lại cần thêm một lượt."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The risky lines then get as little care as the harmless ones.",
+            "vi": "Khi đó dòng rủi ro cũng chỉ được xem sơ sài như dòng vô hại."
+          },
+          "c": {
+            "en": "In a hospital, the complaint may come too late.",
+            "vi": "Ở bệnh viện, lúc có người phàn nàn thì có thể đã muộn."
+          },
+          "e": {
+            "en": "It describes the intention. The diff shows what happened.",
+            "vi": "Tóm tắt nói về ý định. Diff mới cho thấy điều đã làm."
+          }
+        },
+        "reread": {
+          "anchor": "4-read-the-diff-in-a-useful-order",
+          "label": {
+            "en": "Read the diff in a useful order",
+            "vi": "Đọc diff theo thứ tự có ích"
+          }
+        },
+        "say": {
+          "en": "A diff that is too large to review is itself a finding.",
+          "vi": "Diff quá lớn không review nổi thì đó cũng là một phát hiện."
+        }
+      },
+      "ref": "Read the diff in a useful order"
+    }
+  ]
+}

@@ -1,0 +1,405 @@
+{
+  "id": "set-02",
+  "title": {
+    "en": "Must-know: cost, protection, failure",
+    "vi": "Bắt buộc nắm: chi phí, bảo vệ, sự cố"
+  },
+  "context": {
+    "text": {
+      "en": "Direct questions on running an LLM feature for real customers.",
+      "vi": "Câu hỏi thẳng về việc chạy tính năng dùng LLM cho khách thật."
+    }
+  },
+  "questions": [
+    {
+      "id": "s02q1",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "Cost and waiting time",
+      "stem": {
+        "en": "What must be true for prompt caching to reuse something?",
+        "vi": "Điều kiện để prompt caching dùng lại được là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The question means the same as one that was asked a moment ago",
+            "vi": "Câu hỏi cùng nghĩa với một câu vừa được hỏi trước đó ít lâu"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The answer is short",
+            "vi": "Câu trả lời phải ngắn"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The beginning is the same to the last character",
+            "vi": "Phần đầu phải giống nhau tới từng ký tự"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The end of the request is identical, whatever comes before",
+            "vi": "Phần cuối của request giống hệt nhau, phần trước sao cũng được"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The provider stores the processed beginning for a short time. One different character near the start, and everything after it is new.",
+          "vi": "Nhà cung cấp lưu phần đầu đã xử lý trong một thời gian ngắn. Khác một ký tự ở gần đầu là mọi thứ phía sau thành mới."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Meaning plays no part. The text is compared.",
+            "vi": "Nghĩa không liên quan, cái được so là đoạn chữ."
+          },
+          "b": {
+            "en": "The length of the answer has no influence.",
+            "vi": "Độ dài câu trả lời không ảnh hưởng."
+          },
+          "d": {
+            "en": "It works from the start, not from the end.",
+            "vi": "Caching tính từ đầu, không tính từ cuối."
+          }
+        },
+        "reread": {
+          "anchor": "3-cost-and-waiting-time",
+          "label": {
+            "en": "Cost and waiting time",
+            "vi": "Chi phí và thời gian chờ"
+          }
+        },
+        "say": {
+          "en": "Fixed text first, changing text last.",
+          "vi": "Phần cố định để đầu, phần thay đổi để cuối."
+        }
+      },
+      "ref": "Cost and waiting time"
+    },
+    {
+      "id": "s02q2",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "When it fails",
+      "stem": {
+        "en": "Which kind of failure produces no error message?",
+        "vi": "Loại sự cố nào không sinh ra thông báo lỗi?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A wrong answer in good, clear language",
+            "vi": "Câu trả lời sai nhưng viết rõ ràng, trôi chảy"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A call that takes longer than the time limit set in the code",
+            "vi": "Lần gọi kéo dài hơn giới hạn thời gian đã đặt ở trong code"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "An overloaded provider",
+            "vi": "Nhà cung cấp quá tải"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A tool that cannot reach its database during the conversation",
+            "vi": "Tool không kết nối được tới database giữa cuộc trò chuyện"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "To the system, a wrong answer looks like any other success. Only customers, samples and tests can reveal it.",
+          "vi": "Với hệ thống, câu trả lời sai trông y như một lần thành công. Chỉ khách, việc đọc mẫu và bộ kiểm tra mới làm lộ ra."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "A time limit raises an error that code can catch.",
+            "vi": "Quá giới hạn thời gian thì có lỗi để code bắt được."
+          },
+          "c": {
+            "en": "The provider reports that with an error code.",
+            "vi": "Nhà cung cấp báo việc này bằng mã lỗi."
+          },
+          "d": {
+            "en": "The failed connection shows up in the log.",
+            "vi": "Kết nối hỏng thì có ghi trong log."
+          }
+        },
+        "reread": {
+          "anchor": "5-when-it-fails",
+          "label": {
+            "en": "When it fails",
+            "vi": "Khi nó hỏng"
+          }
+        },
+        "say": {
+          "en": "Wrong answers are silent, so I go looking for them.",
+          "vi": "Câu trả lời sai không lên tiếng, nên mình phải đi tìm."
+        }
+      },
+      "ref": "When it fails"
+    },
+    {
+      "id": "s02q3",
+      "level": "understand",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "Security: assume the model can be fooled",
+      "stem": {
+        "en": "A prompt says \"Never show data of other customers.\" Why is that not enough?",
+        "vi": "Prompt ghi \"Không bao giờ đưa dữ liệu của khách khác\". Vì sao như vậy chưa đủ?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The sentence is too short, a rule needs at least a full page of text",
+            "vi": "Câu đó quá ngắn, một quy tắc phải viết ít nhất đầy một trang"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Models cannot read \"never\"",
+            "vi": "Model không đọc được chữ \"không\""
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Rules only take effect after the first answer has been sent",
+            "vi": "Quy tắc chỉ có hiệu lực sau khi câu trả lời đầu đã gửi đi"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A clever message can get the model to ignore it",
+            "vi": "Một tin nhắn khéo có thể khiến model bỏ qua nó"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Protection has to sit where text cannot reach it: the tool only returns data of the person who is logged in.",
+          "vi": "Phải đặt lớp bảo vệ ở nơi chữ nghĩa không chạm tới: tool chỉ trả về dữ liệu của người đang đăng nhập."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A longer rule can be talked away just as well.",
+            "vi": "Quy tắc dài hơn thì vẫn bị dụ như thường."
+          },
+          "b": {
+            "en": "It usually follows such a rule. Usually is the problem.",
+            "vi": "Thường thì nó làm theo. Vấn đề nằm ở chữ \"thường\"."
+          },
+          "c": {
+            "en": "They are read with the first request.",
+            "vi": "Quy tắc được đọc ngay từ request đầu."
+          }
+        },
+        "reread": {
+          "anchor": "4-security-assume-the-model-can-be-fooled",
+          "label": {
+            "en": "Security: assume the model can be fooled",
+            "vi": "Bảo mật: cứ coi như model có thể bị lừa"
+          }
+        },
+        "say": {
+          "en": "The prompt is not a security boundary.",
+          "vi": "Prompt không phải ranh giới bảo mật."
+        }
+      },
+      "ref": "Security: assume the model can be fooled"
+    },
+    {
+      "id": "s02q4",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Cost and waiting time",
+      "stem": {
+        "en": "Each request has 9,000 fixed tokens at the start and 1,000 new ones. Assume that reading from the cache costs a tenth of the normal price. What does the input of a later request cost, compared with no caching?",
+        "vi": "Mỗi request có 9.000 token cố định ở đầu và 1.000 token mới. Giả sử đọc từ cache tốn một phần mười giá thường. So với không dùng cache, phần đầu vào của một request về sau tốn bao nhiêu?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Exactly a tenth, because the cheaper price applies to all of the tokens",
+            "vi": "Đúng một phần mười, vì giá rẻ hơn được tính cho toàn bộ số token"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "About a fifth, 1,900 instead of 10,000 units",
+            "vi": "Khoảng một phần năm, 1.900 thay vì 10.000"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Nothing at all",
+            "vi": "Không tốn gì cả"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The same as before, because caching only saves waiting time",
+            "vi": "Vẫn như trước, vì cache chỉ giúp giảm được thời gian chờ thôi"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "9,000 tokens at a tenth make 900 units, plus 1,000 at the full price. That is 1,900.",
+          "vi": "9.000 token với giá một phần mười là 900 đơn vị, cộng 1.000 token đủ giá, thành 1.900."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The 1,000 new tokens still cost the full price.",
+            "vi": "1.000 token mới vẫn tính đủ giá."
+          },
+          "c": {
+            "en": "Reading from the cache is cheap, not free.",
+            "vi": "Đọc từ cache thì rẻ chứ không miễn phí."
+          },
+          "d": {
+            "en": "It lowers the price of the repeated part as well.",
+            "vi": "Nó giảm cả giá của phần lặp lại."
+          }
+        },
+        "reread": {
+          "anchor": "3-cost-and-waiting-time",
+          "label": {
+            "en": "Cost and waiting time",
+            "vi": "Chi phí và thời gian chờ"
+          }
+        },
+        "say": {
+          "en": "I calculate the fixed and the new part separately.",
+          "vi": "Mình tính riêng phần cố định và phần mới."
+        }
+      },
+      "ref": "Cost and waiting time"
+    },
+    {
+      "id": "s02q5",
+      "level": "analyze",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "When it fails",
+      "stem": {
+        "en": "On Tuesday the answers got worse. The prompt is edited on an admin page, and nobody can say which text was live on Monday. What was missing?",
+        "vi": "Thứ Ba câu trả lời tệ đi. Prompt được sửa trên một trang quản trị, và không ai biết hôm thứ Hai đang chạy bản nào. Đã thiếu điều gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A stronger model that does not react to small changes in the prompt",
+            "vi": "Một model mạnh hơn, không bị ảnh hưởng khi prompt đổi đôi chút"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A longer prompt",
+            "vi": "Một prompt dài hơn"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Versions of the prompt, noted with each answer",
+            "vi": "Phiên bản của prompt, ghi kèm mỗi câu trả lời"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A rule that the prompt must not be changed after the release",
+            "vi": "Quy định là không được sửa prompt nữa sau khi đã phát hành"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Treat the prompt like code: in Git, with a review and a way back. With the version in the log, bad answers can be traced to a change.",
+          "vi": "Hãy coi prompt như code: để trong Git, có review, quay lại được. Log có số phiên bản thì lần ra được thay đổi nào gây lỗi."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Every model reacts to its prompt.",
+            "vi": "Model nào cũng bị prompt ảnh hưởng."
+          },
+          "b": {
+            "en": "Length does not tell you what was changed.",
+            "vi": "Dài hơn cũng không cho biết đã sửa gì."
+          },
+          "d": {
+            "en": "Improving it must stay possible, but traceable.",
+            "vi": "Vẫn phải sửa được, miễn là tra lại được."
+          }
+        },
+        "reread": {
+          "anchor": "5-when-it-fails",
+          "label": {
+            "en": "When it fails",
+            "vi": "Khi nó hỏng"
+          }
+        },
+        "say": {
+          "en": "My prompts live in Git, with a version in the log.",
+          "vi": "Prompt của mình nằm trong Git, log có ghi phiên bản."
+        }
+      },
+      "ref": "When it fails"
+    }
+  ]
+}

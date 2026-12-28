@@ -1,0 +1,405 @@
+{
+  "id": "set-02",
+  "title": {
+    "en": "Must-know: skills, MCP and subagents",
+    "vi": "Bắt buộc nắm: skill, MCP và subagent"
+  },
+  "context": {
+    "text": {
+      "en": "Direct questions on extending what an agent can do.",
+      "vi": "Câu hỏi thẳng về việc mở rộng khả năng của agent."
+    }
+  },
+  "questions": [
+    {
+      "id": "s02q1",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "MCP: connect other systems",
+      "stem": {
+        "en": "What does an MCP server give to an AI application?",
+        "vi": "MCP server mang lại gì cho một ứng dụng AI?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A faster model that runs on your own machine",
+            "vi": "Một model nhanh hơn, chạy ngay trên máy của bạn"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Tools that let it work with some other system",
+            "vi": "Các tool để nó làm việc được với một hệ thống khác"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A backup copy of every conversation you had",
+            "vi": "Bản sao lưu của mọi cuộc trò chuyện trước đây"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A larger context window for very long files",
+            "vi": "Một context window lớn hơn dành cho file rất dài"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "MCP is an open standard. A server offers tools with names and descriptions, and the application can use them.",
+          "vi": "MCP là chuẩn mở. Server cung cấp các tool có tên và mô tả, còn ứng dụng thì dùng được chúng."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The model stays the same. MCP connects it to other systems.",
+            "vi": "Model vẫn như cũ. MCP chỉ nối nó với hệ thống khác."
+          },
+          "c": {
+            "en": "Storing conversations is not its purpose.",
+            "vi": "Lưu cuộc trò chuyện không phải mục đích của nó."
+          },
+          "d": {
+            "en": "The window does not grow. Tool results even use some of it.",
+            "vi": "Cửa sổ không lớn thêm. Kết quả của tool còn chiếm bớt chỗ."
+          }
+        },
+        "reread": {
+          "anchor": "5-mcp-connect-other-systems",
+          "label": {
+            "en": "MCP: connect other systems",
+            "vi": "MCP: kết nối với hệ thống khác"
+          }
+        },
+        "say": {
+          "en": "MCP: one standard way to connect AI to other systems.",
+          "vi": "MCP: một cách chuẩn để nối AI với hệ thống khác."
+        }
+      },
+      "ref": "MCP: connect other systems"
+    },
+    {
+      "id": "s02q2",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "Subagents: work in a separate context",
+      "stem": {
+        "en": "What does a subagent return to the main session?",
+        "vi": "Subagent trả gì về cho phiên chính?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Every file that it has read",
+            "vi": "Toàn bộ các file mà nó đã đọc"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Its complete context window",
+            "vi": "Toàn bộ context window của nó"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A new version of the model",
+            "vi": "Một phiên bản mới của model"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A summary of its result",
+            "vi": "Bản tóm tắt kết quả của nó"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "It works in its own context window and hands back only the outcome.",
+          "vi": "Nó làm việc trong context window riêng và chỉ giao lại kết quả."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Those stay in its own context window. That is the benefit.",
+            "vi": "Các file đó nằm lại trong context riêng của nó. Đó chính là cái lợi."
+          },
+          "b": {
+            "en": "Then the main session would fill up just the same.",
+            "vi": "Nếu vậy phiên chính cũng sẽ đầy lên y như cũ."
+          },
+          "c": {
+            "en": "No model changes. It is a second agent doing one job.",
+            "vi": "Không có model nào thay đổi. Đó chỉ là agent thứ hai làm một việc."
+          }
+        },
+        "reread": {
+          "anchor": "6-subagents-work-in-a-separate-context",
+          "label": {
+            "en": "Subagents: work in a separate context",
+            "vi": "Subagent: làm việc trong context riêng"
+          }
+        },
+        "say": {
+          "en": "A lot of reading there, a few lines here.",
+          "vi": "Đọc nhiều ở bên đó, về đây chỉ còn vài dòng."
+        }
+      },
+      "ref": "Subagents: work in a separate context"
+    },
+    {
+      "id": "s02q3",
+      "level": "understand",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "Skills: a team procedure as a file",
+      "stem": {
+        "en": "Why is a 40-step release procedure better kept in a skill than in the file loaded into every session?",
+        "vi": "Vì sao quy trình phát hành 40 bước nên để trong skill, không để trong file được nạp ở mọi phiên?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It takes up space only when it is needed",
+            "vi": "Chỉ khi nào cần tới thì nó mới chiếm chỗ trong context"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A skill is followed without any exception",
+            "vi": "Skill thì được làm theo mà không có ngoại lệ nào"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Long texts are not allowed in other files",
+            "vi": "Các file khác không được phép chứa văn bản dài"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A skill cannot be read by other people",
+            "vi": "Người khác trong nhóm không đọc được nội dung skill"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Usually only the short description is visible. The full steps are read when a release is actually being made.",
+          "vi": "Bình thường chỉ có phần mô tả ngắn hiện ra. Các bước đầy đủ chỉ được đọc khi thật sự phát hành."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "A skill is text for the model as well. It gives no guarantee.",
+            "vi": "Skill cũng là chữ cho model đọc, không có gì đảm bảo."
+          },
+          "c": {
+            "en": "They are allowed. They just cost attention on every task.",
+            "vi": "Vẫn được phép, chỉ là tốn sự chú ý ở mọi công việc."
+          },
+          "d": {
+            "en": "A skill in the repository is shared with the whole team.",
+            "vi": "Skill nằm trong repo thì cả nhóm đều dùng chung."
+          }
+        },
+        "reread": {
+          "anchor": "4-skills-a-team-procedure-as-a-file",
+          "label": {
+            "en": "Skills: a team procedure as a file",
+            "vi": "Skill: quy trình của nhóm nằm trong một file"
+          }
+        },
+        "say": {
+          "en": "Always needed: project file. Sometimes needed: skill.",
+          "vi": "Lúc nào cũng cần: file dự án. Thỉnh thoảng cần: skill."
+        }
+      },
+      "ref": "Skills: a team procedure as a file"
+    },
+    {
+      "id": "s02q4",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "whatif",
+      "topic": "Subagents: work in a separate context",
+      "stem": {
+        "en": "What if a review subagent is given only tools for reading and searching?",
+        "vi": "Nếu một subagent review chỉ được cấp tool đọc và tìm kiếm thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It will ask the user for each file it wants to read",
+            "vi": "Nó sẽ phải hỏi người dùng trước khi đọc từng file"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It cannot find bugs, since it cannot run the code",
+            "vi": "Nó không tìm được bug, vì không thể chạy code"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It can report problems but cannot edit files",
+            "vi": "Nó báo được vấn đề nhưng không sửa được file"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It edits files anyway if the finding is serious",
+            "vi": "Nó vẫn sửa file nếu phát hiện vấn đề nghiêm trọng"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The list of tools is a real limit. The program offers nothing else, so the reviewer stays a reviewer.",
+          "vi": "Danh sách tool là giới hạn thật. Chương trình không đưa thêm gì khác, nên người review chỉ review."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Reading is exactly what it was given.",
+            "vi": "Đọc chính là quyền đã được cấp cho nó."
+          },
+          "b": {
+            "en": "Many bugs can be found by reading. Running tests is a separate step.",
+            "vi": "Đọc code vẫn tìm ra nhiều bug. Chạy test là một bước riêng."
+          },
+          "d": {
+            "en": "Without a tool for editing there is no way to do so.",
+            "vi": "Không có tool để sửa thì không có cách nào sửa được."
+          }
+        },
+        "reread": {
+          "anchor": "6-subagents-work-in-a-separate-context",
+          "label": {
+            "en": "Subagents: work in a separate context",
+            "vi": "Subagent: làm việc trong context riêng"
+          }
+        },
+        "say": {
+          "en": "Limit a role by its tools, not by a sentence.",
+          "vi": "Giới hạn một vai trò bằng tool, không bằng câu dặn."
+        }
+      },
+      "ref": "Subagents: work in a separate context"
+    },
+    {
+      "id": "s02q5",
+      "level": "analyze",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Skills: a team procedure as a file",
+      "stem": {
+        "en": "A skill exists for writing migrations, but the agent never uses it on its own. Its description reads \"Useful things\". What is the likely cause?",
+        "vi": "Có một skill về cách viết migration nhưng agent không bao giờ tự dùng. Phần mô tả của nó ghi \"Những điều hữu ích\". Nguyên nhân dễ là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Skills can only be started by an administrator",
+            "vi": "Chỉ quản trị viên mới được phép khởi động một skill"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The description does not say when to use it",
+            "vi": "Phần mô tả không nói rõ khi nào thì nên dùng tới nó"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Migrations are too dangerous for any skill",
+            "vi": "Migration quá nguy hiểm nên không skill nào làm được"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The steps in the file are written in plain text",
+            "vi": "Các bước trong file được viết bằng văn bản thường"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Until a skill is used, the agent sees mainly its description. That text has to name the kind of task.",
+          "vi": "Khi skill chưa được dùng, agent chủ yếu chỉ thấy phần mô tả. Vì vậy phần này phải nêu rõ loại công việc."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Anyone in the project can start one, and so can the agent.",
+            "vi": "Ai trong dự án cũng gọi được, và agent cũng vậy."
+          },
+          "c": {
+            "en": "A skill is a good place for careful steps.",
+            "vi": "Skill lại là chỗ rất hợp để ghi các bước cẩn thận."
+          },
+          "d": {
+            "en": "Plain text is how skills are written.",
+            "vi": "Skill vốn được viết bằng văn bản thường."
+          }
+        },
+        "reread": {
+          "anchor": "4-skills-a-team-procedure-as-a-file",
+          "label": {
+            "en": "Skills: a team procedure as a file",
+            "vi": "Skill: quy trình của nhóm nằm trong một file"
+          }
+        },
+        "say": {
+          "en": "Write a skill description as \"use this when…\".",
+          "vi": "Viết mô tả skill theo kiểu \"dùng khi…\"."
+        }
+      },
+      "ref": "Skills: a team procedure as a file"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais02WhoDemo.tsx';
+---
+<DemoFrame title="Model or harness?" titleVi="Model hay harness?">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Judgements and sentences come from the model. Anything that touches your computer is the harness.</span><span data-lang-vi>Nhận định và câu chữ là của model. Cái gì đụng tới máy của bạn là harness.</span></p>
+  </noscript>
+</DemoFrame>

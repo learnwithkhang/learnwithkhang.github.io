@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais09StreamDemo.tsx';
+---
+<DemoFrame title="Waiting or reading along" titleVi="Chờ, hay đọc dần">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Both answers finish at the same time. With streaming, the first words appear at once.</span><span data-lang-vi>Hai câu trả lời xong cùng lúc. Với streaming thì những chữ đầu hiện ra ngay.</span></p>
+  </noscript>
+</DemoFrame>

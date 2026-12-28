@@ -1,0 +1,423 @@
+{
+  "id": "set-05",
+  "title": {
+    "en": "Payroll team",
+    "vi": "Nhóm phần mềm tính lương"
+  },
+  "context": {
+    "text": {
+      "en": "Four developers build payroll software with an AI assistant.\n• The code uses paykit, a private library\n• The tax table changes every year\n• There are no tests for rounding or for the tax table",
+      "vi": "Bốn lập trình viên làm phần mềm tính lương cùng một trợ lý AI.\n• Code dùng paykit, một thư viện nội bộ\n• Bảng thuế thay đổi hằng năm\n• Chưa có test cho phần làm tròn và bảng thuế"
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ01Set5",
+        "alt": {
+          "en": "Four developers use an AI assistant to write payroll code that depends on a private library and a yearly tax table.",
+          "vi": "Bốn lập trình viên dùng trợ lý AI để viết code tính lương, code này dùng thư viện nội bộ và bảng thuế đổi hằng năm."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s05q1",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Training: where the ability comes from",
+      "stem": {
+        "en": "A developer asks for code that uses paykit and gives only its name. What is the most likely result?",
+        "vi": "Một người nhờ viết code dùng paykit mà chỉ đưa mỗi cái tên. Kết quả dễ xảy ra nhất là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Correct calls, learned from the team's past chats",
+            "vi": "Lời gọi đúng, học từ các lần chat trước của nhóm"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Method names that sound right but are guesses",
+            "vi": "Tên hàm nghe rất hợp lý nhưng thật ra là đoán ra"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "An empty reply, since the name is not known",
+            "vi": "Câu trả lời rỗng, vì nó không biết cái tên này"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Correct calls, as private libraries follow one standard",
+            "vi": "Lời gọi đúng, vì thư viện nội bộ nào cũng cùng một chuẩn"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "It has never seen the library, so it writes names that would fit one like it.",
+          "vi": "Nó chưa từng thấy thư viện này, nên viết ra những cái tên hợp với một thư viện tương tự."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Past chats do not change the parameters.",
+            "vi": "Các lần chat trước không làm tham số thay đổi."
+          },
+          "c": {
+            "en": "It can still continue the text, and usually does.",
+            "vi": "Nó vẫn viết tiếp được, và thường là sẽ viết."
+          },
+          "d": {
+            "en": "No such standard exists.",
+            "vi": "Làm gì có chuẩn chung như vậy."
+          }
+        },
+        "reread": {
+          "anchor": "4-training-where-the-ability-comes-from",
+          "label": {
+            "en": "Training: where the ability comes from",
+            "vi": "Huấn luyện: khả năng đó từ đâu ra"
+          }
+        },
+        "say": {
+          "en": "With a private library, I give the interface first.",
+          "vi": "Với thư viện nội bộ, mình đưa interface trước."
+        }
+      },
+      "ref": "Training: where the ability comes from"
+    },
+    {
+      "id": "s05q2",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Why it makes things up",
+      "stem": {
+        "en": "The tax function compiles and is well written, but it follows a table from two years ago. Which check would have caught it?",
+        "vi": "Hàm tính thuế biên dịch được, viết gọn gàng, nhưng dùng bảng thuế của hai năm trước. Cách kiểm tra nào phát hiện được?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A compiler with stricter type checks turned on",
+            "vi": "Trình biên dịch bật kiểm tra kiểu chặt hơn"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A second request asking the model to confirm it",
+            "vi": "Hỏi model thêm lần nữa để nó xác nhận lại"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A review of whether the names are easy to read",
+            "vi": "Xem lại tên biến, tên hàm có dễ đọc không"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A test built from this year's official table",
+            "vi": "Test dựng từ bảng thuế chính thức năm nay"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The error is an outdated fact. Only something that holds the current fact can show it.",
+          "vi": "Lỗi ở đây là thông tin đã cũ. Chỉ thứ nào có thông tin hiện tại mới chỉ ra được."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Old rates have the same type as new ones.",
+            "vi": "Mức thuế cũ và mới có cùng một kiểu dữ liệu."
+          },
+          "b": {
+            "en": "Its knowledge has not changed between the two requests.",
+            "vi": "Giữa hai lần hỏi, kiến thức của nó vẫn vậy."
+          },
+          "c": {
+            "en": "Clear names do not make a rate current.",
+            "vi": "Tên rõ ràng không làm cho mức thuế thành mới."
+          }
+        },
+        "reread": {
+          "anchor": "9-why-it-makes-things-up",
+          "label": {
+            "en": "Why it makes things up",
+            "vi": "Vì sao nó bịa"
+          }
+        },
+        "say": {
+          "en": "Compiling proves the types; a test from the official table proves the rule.",
+          "vi": "Biên dịch được chỉ chứng minh kiểu dữ liệu; test từ bảng chính thức mới chứng minh quy định."
+        }
+      },
+      "ref": "Why it makes things up"
+    },
+    {
+      "id": "s05q3",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "why",
+      "topic": "From continuing text to answering you",
+      "stem": {
+        "en": "The assistant writes: \"This rounding fully complies with the law.\" Why is that weak evidence?",
+        "vi": "Trợ lý viết: \"Cách làm tròn này hoàn toàn đúng luật.\" Vì sao câu này chưa chứng minh được gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Its vocabulary contains no legal terms at all",
+            "vi": "Bộ từ vựng của nó không có thuật ngữ pháp lý nào cả"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Attention cannot process sentences about law",
+            "vi": "Attention không xử lý được câu về luật"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Training rewards answers that people like",
+            "vi": "Huấn luyện thưởng cho câu trả lời được người thích"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Every statement it makes about law is false",
+            "vi": "Câu nào nó nói về luật cũng đều là sai"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Ranking by people favours clear, confident answers. So confidence is a style it learned, not a sign that it checked.",
+          "vi": "Người xếp hạng thường thích câu rõ ràng, chắc chắn. Vì vậy sự tự tin là phong cách học được, không phải dấu hiệu nó đã kiểm tra."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It has just used one, so the terms are there.",
+            "vi": "Nó vừa dùng xong, tức là có các từ đó."
+          },
+          "b": {
+            "en": "Attention works the same way on any subject.",
+            "vi": "Chủ đề nào thì attention cũng chạy như nhau."
+          },
+          "d": {
+            "en": "Some are right. The point is that the sentence alone cannot tell you.",
+            "vi": "Có câu đúng. Vấn đề là chỉ nhìn câu đó thì không biết được."
+          }
+        },
+        "reread": {
+          "anchor": "7-from-continuing-text-to-answering-you",
+          "label": {
+            "en": "From continuing text to answering you",
+            "vi": "Từ viết tiếp sang trả lời"
+          }
+        },
+        "say": {
+          "en": "I look for the source, not the tone.",
+          "vi": "Mình tìm nguồn, không dựa vào giọng văn."
+        }
+      },
+      "ref": "From continuing text to answering you"
+    },
+    {
+      "id": "s05q4",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "whatif",
+      "topic": "Same question, different answers",
+      "stem": {
+        "en": "Four developers get four different versions of one function. What should they agree on first?",
+        "vi": "Bốn người nhận về bốn phiên bản khác nhau của cùng một hàm. Họ nên thống nhất điều gì trước?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Shared tests that any version has to pass",
+            "vi": "Bộ test chung mà bản nào cũng phải qua"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "One temperature that all four have to use",
+            "vi": "Một mức temperature mà cả bốn phải dùng"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "One person who sends every prompt for the team",
+            "vi": "Một người gửi mọi prompt thay cho cả nhóm"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The version that looks most like the other three",
+            "vi": "Phiên bản trông giống ba bản còn lại nhất"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Different code is fine if it behaves correctly. Tests define what correct means for all of them.",
+          "vi": "Code khác nhau không sao, miễn là chạy đúng. Test định nghĩa thế nào là đúng cho mọi phiên bản."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "It narrows the variation but says nothing about correctness.",
+            "vi": "Cách này bớt khác nhau, nhưng không cho biết bản nào đúng."
+          },
+          "c": {
+            "en": "One person also gets different answers, and becomes a bottleneck.",
+            "vi": "Một người hỏi vẫn ra kết quả khác nhau, lại còn gây tắc việc."
+          },
+          "d": {
+            "en": "Four answers can share the same mistake.",
+            "vi": "Cả bốn bản có thể cùng sai một chỗ."
+          }
+        },
+        "reread": {
+          "anchor": "8-same-question-different-answers",
+          "label": {
+            "en": "Same question, different answers",
+            "vi": "Hỏi giống nhau, đáp khác nhau"
+          }
+        },
+        "say": {
+          "en": "I do not need identical code, I need code that meets the same tests.",
+          "vi": "Mình không cần code giống nhau, mình cần code qua cùng một bộ test."
+        }
+      },
+      "ref": "Same question, different answers"
+    },
+    {
+      "id": "s05q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 5,
+      "kind": "why",
+      "topic": "Why it makes things up",
+      "stem": {
+        "en": "Which two habits give the team real grounds to trust generated payroll code?",
+        "vi": "Hai thói quen nào cho nhóm cơ sở thật sự để tin code tính lương do AI viết?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Read the official rule and check its date",
+            "vi": "Đọc quy định chính thức và xem ngày hiệu lực"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Ask for longer comments explaining the code",
+            "vi": "Yêu cầu viết chú thích dài hơn cho code"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Accept the code when two answers agree",
+            "vi": "Chấp nhận code khi hai câu trả lời giống nhau"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Prefer the answer that reads most fluently",
+            "vi": "Chọn câu trả lời đọc trôi chảy nhất"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "List edge cases first, then test each one",
+            "vi": "Liệt kê trường hợp biên trước, rồi test từng cái"
+          }
+        }
+      ],
+      "answer": [
+        "a",
+        "e"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Both bring in evidence that the model did not produce: your own cases and the official text.",
+          "vi": "Cả hai đều đưa vào bằng chứng không phải do model tạo ra: trường hợp của chính bạn và văn bản chính thức."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "A comment can explain wrong code very well.",
+            "vi": "Chú thích vẫn có thể giải thích rất hay cho code sai."
+          },
+          "c": {
+            "en": "Two answers from one model often share an error.",
+            "vi": "Hai câu trả lời từ cùng một model thường sai giống nhau."
+          },
+          "d": {
+            "en": "Fluency is what the model is best at, right or wrong.",
+            "vi": "Viết trôi chảy là điều model giỏi nhất, dù đúng hay sai."
+          }
+        },
+        "reread": {
+          "anchor": "9-why-it-makes-things-up",
+          "label": {
+            "en": "Why it makes things up",
+            "vi": "Vì sao nó bịa"
+          }
+        },
+        "say": {
+          "en": "Trust comes from checks outside the model.",
+          "vi": "Niềm tin đến từ những bước kiểm tra nằm ngoài model."
+        }
+      },
+      "ref": "Why it makes things up"
+    }
+  ]
+}

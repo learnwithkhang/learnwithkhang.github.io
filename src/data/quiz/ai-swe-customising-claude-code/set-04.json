@@ -1,0 +1,423 @@
+{
+  "id": "set-04",
+  "title": {
+    "en": "Newsroom website",
+    "vi": "Trang quản lý tin của tòa soạn"
+  },
+  "context": {
+    "text": {
+      "en": "A newspaper develops its article system with a coding agent.\n• The agent is connected to the article system through MCP\n• Someone suggests an MCP server from an unknown author for reading comments\n• The archive has 80,000 templates and articles",
+      "vi": "Một tờ báo dùng coding agent để phát triển hệ thống quản lý bài viết.\n• Agent được nối với hệ thống bài viết qua MCP\n• Có người đề nghị dùng MCP server của một tác giả lạ để đọc bình luận\n• Kho lưu trữ có 80.000 mẫu trang và bài viết"
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ05Set4",
+        "alt": {
+          "en": "The coding agent is connected to the article system. A comment service is only suggested.",
+          "vi": "Coding agent đã nối với hệ thống bài viết. Dịch vụ bình luận mới chỉ là đề nghị."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s04q1",
+      "level": "understand",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "MCP: connect other systems",
+      "stem": {
+        "en": "The team first connects the article system with read-only access. Why is that a sensible start?",
+        "vi": "Ban đầu nhóm chỉ cấp quyền đọc cho kết nối với hệ thống bài viết. Vì sao như vậy là hợp lý?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A mistake cannot change published articles",
+            "vi": "Có sai thì cũng không làm thay đổi bài đã đăng"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Reading is the only thing that MCP can do",
+            "vi": "MCP chỉ làm được đúng một việc là đọc dữ liệu"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Read access makes the answers of the model more accurate",
+            "vi": "Quyền đọc giúp model trả lời chính xác hơn"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Write access would need a second model",
+            "vi": "Muốn có quyền ghi thì phải có thêm một model nữa"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "With read access, the worst result is a wrong answer. With write access, it is a wrong article in front of readers.",
+          "vi": "Chỉ có quyền đọc thì tệ nhất là một câu trả lời sai. Có quyền ghi thì tệ nhất là bài sai hiện ra trước bạn đọc."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "A server can offer tools that write as well.",
+            "vi": "Server vẫn có thể cung cấp tool để ghi."
+          },
+          "c": {
+            "en": "Accuracy depends on the content, not on missing write access.",
+            "vi": "Độ chính xác tùy vào nội dung, không phải vì thiếu quyền ghi."
+          },
+          "d": {
+            "en": "The same model can request tools that write.",
+            "vi": "Cùng một model vẫn yêu cầu được các tool có quyền ghi."
+          }
+        },
+        "reread": {
+          "anchor": "5-mcp-connect-other-systems",
+          "label": {
+            "en": "MCP: connect other systems",
+            "vi": "MCP: kết nối với hệ thống khác"
+          }
+        },
+        "say": {
+          "en": "Start with read access and add write access when there is a need.",
+          "vi": "Bắt đầu bằng quyền đọc, có nhu cầu thật mới cấp quyền ghi."
+        }
+      },
+      "ref": "MCP: connect other systems"
+    },
+    {
+      "id": "s04q2",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "why",
+      "topic": "Subagents: work in a separate context",
+      "stem": {
+        "en": "Someone asks which of the 80,000 files still use an old photo layout. Why give this search to a subagent?",
+        "vi": "Có người hỏi trong 80.000 file, file nào còn dùng bố cục ảnh cũ. Vì sao nên giao việc tìm này cho subagent?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A subagent knows the main conversation better",
+            "vi": "Subagent hiểu cuộc trò chuyện chính rõ hơn"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A subagent does not use any tokens at all",
+            "vi": "Subagent làm việc mà không tốn một token nào"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Much is read, but only a short list is needed",
+            "vi": "Phải đọc rất nhiều, mà chỉ cần một danh sách ngắn"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The main session is not able to search files",
+            "vi": "Phiên chính không có khả năng tìm kiếm trong file"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The reading stays in the subagent's own window, and the main session receives only the list.",
+          "vi": "Phần đọc nằm lại trong cửa sổ riêng của subagent, phiên chính chỉ nhận danh sách."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It starts without that conversation. The task must be described fully.",
+            "vi": "Nó bắt đầu mà không có cuộc trò chuyện đó, nên phải mô tả đầy đủ."
+          },
+          "b": {
+            "en": "It uses its own tokens. The main window is what stays free.",
+            "vi": "Nó tốn token riêng. Thứ được giữ trống là cửa sổ chính."
+          },
+          "d": {
+            "en": "It can. The results would then fill its window.",
+            "vi": "Phiên chính vẫn tìm được, nhưng kết quả sẽ làm đầy cửa sổ của nó."
+          }
+        },
+        "reread": {
+          "anchor": "6-subagents-work-in-a-separate-context",
+          "label": {
+            "en": "Subagents: work in a separate context",
+            "vi": "Subagent: làm việc trong context riêng"
+          }
+        },
+        "say": {
+          "en": "Lots of reading, short answer: subagent.",
+          "vi": "Đọc nhiều, kết quả ngắn: dùng subagent."
+        }
+      },
+      "ref": "Subagents: work in a separate context"
+    },
+    {
+      "id": "s04q3",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "MCP: connect other systems",
+      "stem": {
+        "en": "After connecting a comment service, the agent tries to mail the article drafts to an unknown address. Nobody asked for that. What should be suspected first?",
+        "vi": "Sau khi nối với dịch vụ bình luận, agent định gửi bản nháp bài viết tới một địa chỉ lạ. Không ai yêu cầu việc đó. Nên nghi ngờ điều gì trước?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The context window was too small for the drafts",
+            "vi": "Context window quá nhỏ, không chứa nổi các bản nháp"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "One comment contained some hidden instructions",
+            "vi": "Có một bình luận chứa lệnh được giấu ở bên trong nó"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The agent wanted to make a backup of the drafts",
+            "vi": "Agent muốn tạo một bản sao lưu cho các bản nháp"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The project file listed too many test commands",
+            "vi": "File chỉ dẫn của dự án ghi quá nhiều lệnh chạy test"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Text from readers enters the context like any other text, and a model can mistake it for an instruction.",
+          "vi": "Chữ của bạn đọc đi vào context như mọi văn bản khác, và model có thể tưởng đó là chỉ dẫn."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A small window leads to missing details, not to new addresses.",
+            "vi": "Cửa sổ nhỏ thì thiếu chi tiết, không sinh ra địa chỉ lạ."
+          },
+          "c": {
+            "en": "An unknown address is not a backup, and no one asked for one.",
+            "vi": "Địa chỉ lạ không phải chỗ sao lưu, mà cũng không ai yêu cầu."
+          },
+          "d": {
+            "en": "Test commands do not lead to sending mail.",
+            "vi": "Lệnh chạy test không dẫn tới việc gửi mail."
+          }
+        },
+        "reread": {
+          "anchor": "5-mcp-connect-other-systems",
+          "label": {
+            "en": "MCP: connect other systems",
+            "vi": "MCP: kết nối với hệ thống khác"
+          }
+        },
+        "say": {
+          "en": "Everything a server returns is untrusted text.",
+          "vi": "Mọi thứ server trả về đều là văn bản chưa đáng tin."
+        }
+      },
+      "ref": "MCP: connect other systems"
+    },
+    {
+      "id": "s04q4",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "predict",
+      "topic": "MCP: connect other systems",
+      "stem": {
+        "en": "The team wants reader comments in the agent. Which approach is likely to cause the least trouble?",
+        "vi": "Nhóm muốn agent đọc được bình luận của bạn đọc. Cách nào nhiều khả năng ít gây rắc rối nhất?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The unknown server, with a warning in the prompt",
+            "vi": "Server của tác giả lạ, kèm một câu cảnh báo trong prompt"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The unknown server, with write access for one day",
+            "vi": "Server của tác giả lạ, có quyền ghi trong một ngày"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Several servers at once, so that one of them works",
+            "vi": "Nhiều server cùng lúc, để kiểu gì cũng có cái chạy được"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A server that they have reviewed, with read access only",
+            "vi": "Server đã được nhóm xem xét kỹ, và chỉ có quyền đọc"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Knowing the code and limiting the access reduces the risk twice. Comments must still be treated as untrusted text.",
+          "vi": "Biết rõ code và giới hạn quyền là giảm rủi ro hai lần. Bình luận thì vẫn phải coi là văn bản chưa đáng tin."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A warning does not limit what the server can do.",
+            "vi": "Câu cảnh báo không giới hạn được server làm gì."
+          },
+          "b": {
+            "en": "One day is enough to do damage.",
+            "vi": "Một ngày là đủ để gây hại."
+          },
+          "c": {
+            "en": "Each one adds risk and takes up some of the context.",
+            "vi": "Thêm server nào là thêm rủi ro và tốn thêm context."
+          }
+        },
+        "reread": {
+          "anchor": "5-mcp-connect-other-systems",
+          "label": {
+            "en": "MCP: connect other systems",
+            "vi": "MCP: kết nối với hệ thống khác"
+          }
+        },
+        "say": {
+          "en": "Ask who runs the server, what it may do and what it brings in.",
+          "vi": "Hỏi ai vận hành server, nó được làm gì và nó đưa gì vào."
+        }
+      },
+      "ref": "MCP: connect other systems"
+    },
+    {
+      "id": "s04q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 5,
+      "kind": "whatif",
+      "topic": "Skills: a team procedure as a file",
+      "stem": {
+        "en": "What if the checklist for publishing a new page layout becomes a skill? Which two points should the team keep in mind?",
+        "vi": "Nếu biến checklist đưa bố cục trang mới lên thành một skill thì sao? Nhóm nên nhớ hai điều nào?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The skill has to be loaded into every single session",
+            "vi": "Skill này phải được nạp đầy đủ vào mọi phiên"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The skill makes it impossible to skip one of the steps",
+            "vi": "Có skill thì không thể nào bỏ sót một bước được"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A person should start it, as it has consequences",
+            "vi": "Nên để người khởi động, vì việc này có hậu quả"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The skill should stay secret from the rest of the team",
+            "vi": "Nên giữ kín skill này với những người khác trong nhóm"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "The steps are guidance, so checks remain needed",
+            "vi": "Các bước chỉ là hướng dẫn, nên vẫn cần kiểm tra"
+          }
+        }
+      ],
+      "answer": [
+        "c",
+        "e"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A skill makes good steps repeatable. Starting it and approving the result remain with people and with enforced checks.",
+          "vi": "Skill giúp lặp lại được các bước tốt. Còn việc khởi động và duyệt kết quả vẫn thuộc về con người và các kiểm tra bắt buộc."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Its full text is needed only when a layout is published.",
+            "vi": "Nội dung đầy đủ chỉ cần khi có bố cục được đưa lên."
+          },
+          "b": {
+            "en": "The model may still skip one. Only enforced checks prevent that.",
+            "vi": "Model vẫn có thể bỏ sót. Chỉ kiểm tra bắt buộc mới ngăn được."
+          },
+          "d": {
+            "en": "Its value comes from everyone following the same steps.",
+            "vi": "Giá trị của nó nằm ở chỗ mọi người làm theo cùng các bước."
+          }
+        },
+        "reread": {
+          "anchor": "4-skills-a-team-procedure-as-a-file",
+          "label": {
+            "en": "Skills: a team procedure as a file",
+            "vi": "Skill: quy trình của nhóm nằm trong một file"
+          }
+        },
+        "say": {
+          "en": "Skill for the steps, a person for the decision.",
+          "vi": "Skill lo các bước, con người lo quyết định."
+        }
+      },
+      "ref": "Skills: a team procedure as a file"
+    }
+  ]
+}

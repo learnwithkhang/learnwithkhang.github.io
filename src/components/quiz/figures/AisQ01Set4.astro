@@ -1,0 +1,18 @@
+---
+// Set map for the quiz of ai-swe-what-is-an-llm.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={180}
+  labelEn="A call transcript goes to the model, and support staff read its summary."
+  labelVi="Bản ghi cuộc gọi được đưa cho model, nhân viên hỗ trợ đọc bản tóm tắt."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Phone company calls</tspan><tspan data-lang-vi>Tổng đài nhà mạng</tspan></text>
+  <Node x={10} y={56} w={220} icon="phone" en="Call transcript" vi="Bản ghi cuộc gọi" />
+  <Node x={258} y={56} w={120} icon="model" en="LLM" vi="LLM" />
+  <Node x={406} y={56} w={190} icon="doc" en="Summary" vi="Bản tóm tắt" />
+  <Edge pts={[[234,82],[254,82]]} />
+  <Edge pts={[[382,82],[402,82]]} />
+  <text x={16} y={140} class="t-note"><tspan data-lang-en>Current plans and prices are kept in a separate billing system</tspan><tspan data-lang-vi>Gói và giá hiện tại nằm ở hệ thống cước riêng</tspan></text>
+</Frame>

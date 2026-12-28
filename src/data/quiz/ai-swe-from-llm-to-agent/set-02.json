@@ -1,0 +1,405 @@
+{
+  "id": "set-02",
+  "title": {
+    "en": "Must-know: tools, the loop and the harness",
+    "vi": "Bắt buộc nắm: tool, vòng lặp và harness"
+  },
+  "context": {
+    "text": {
+      "en": "Direct questions on how text turns into action.",
+      "vi": "Câu hỏi thẳng về việc chữ biến thành hành động như thế nào."
+    }
+  },
+  "questions": [
+    {
+      "id": "s02q1",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "Tools: the model asks, a program acts",
+      "stem": {
+        "en": "When a model uses a tool to read a file, what does the model itself produce?",
+        "vi": "Khi model dùng tool để đọc file, bản thân model tạo ra cái gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A direct connection from the model to the disk",
+            "vi": "Một kết nối trực tiếp từ model tới ổ đĩa"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A copy of the file that it kept from its training data",
+            "vi": "Một bản sao của file lấy từ dữ liệu huấn luyện"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A written request with the tool name and its inputs",
+            "vi": "Một yêu cầu ghi tên tool và các đầu vào"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A small program that it runs on its own server",
+            "vi": "Một chương trình nhỏ tự chạy trên máy chủ của nó"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The model writes text in an agreed format. A program recognises it, reads the file and returns the content.",
+          "vi": "Model viết chữ theo khuôn đã thống nhất. Chương trình nhận ra, đọc file rồi trả nội dung về."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The model has no access to the disk. The program around it does.",
+            "vi": "Model không chạm được vào ổ đĩa. Chương trình bao quanh mới làm được."
+          },
+          "b": {
+            "en": "Your file was not in the training data. It arrives as a tool result.",
+            "vi": "File của bạn không có trong dữ liệu huấn luyện. Nó tới dưới dạng tool result."
+          },
+          "d": {
+            "en": "It writes a request. Running is done elsewhere.",
+            "vi": "Nó chỉ viết yêu cầu. Việc chạy diễn ra ở nơi khác."
+          }
+        },
+        "reread": {
+          "anchor": "3-tools-the-model-asks-a-program-acts",
+          "label": {
+            "en": "Tools: the model asks, a program acts",
+            "vi": "Tool: model yêu cầu, chương trình thực hiện"
+          }
+        },
+        "say": {
+          "en": "The model asks, a program acts.",
+          "vi": "Model yêu cầu, chương trình thực hiện."
+        }
+      },
+      "ref": "Tools: the model asks, a program acts"
+    },
+    {
+      "id": "s02q2",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "The harness: everything around the model",
+      "stem": {
+        "en": "Which part of a coding agent runs commands and asks for your permission?",
+        "vi": "Phần nào của coding agent chạy lệnh và xin phép bạn?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The harness, the program around the model",
+            "vi": "Harness, chương trình bao quanh model"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The model, once it has enough parameters",
+            "vi": "Model, một khi nó có đủ nhiều tham số"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The context window, when it is nearly full",
+            "vi": "Context window, khi nó đã gần đầy"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The test suite, before every single step",
+            "vi": "Bộ test, chạy trước mỗi bước một"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Building the context, running tools, asking for permission and continuing the loop are all the job of the harness.",
+          "vi": "Dựng context, chạy tool, xin phép và cho vòng lặp tiếp tục đều là việc của harness."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "A model of any size only produces text.",
+            "vi": "Model lớn cỡ nào thì cũng chỉ tạo ra chữ."
+          },
+          "c": {
+            "en": "The window holds text. It does nothing by itself.",
+            "vi": "Cửa sổ chỉ chứa văn bản, tự nó không làm gì."
+          },
+          "d": {
+            "en": "Tests are something the agent runs, not what runs the agent.",
+            "vi": "Test là thứ agent chạy, không phải thứ điều khiển agent."
+          }
+        },
+        "reread": {
+          "anchor": "5-the-harness-everything-around-the-model",
+          "label": {
+            "en": "The harness: everything around the model",
+            "vi": "Harness: mọi thứ bao quanh model"
+          }
+        },
+        "say": {
+          "en": "Claude is the model, Claude Code is the harness.",
+          "vi": "Claude là model, Claude Code là harness."
+        }
+      },
+      "ref": "The harness: everything around the model"
+    },
+    {
+      "id": "s02q3",
+      "level": "understand",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "The harness: everything around the model",
+      "stem": {
+        "en": "Why is a blocking rule in the harness stronger than the sentence \"never delete this folder\" in a prompt?",
+        "vi": "Vì sao một luật chặn trong harness mạnh hơn câu \"không bao giờ xóa thư mục này\" trong prompt?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It is read earlier than the prompt",
+            "vi": "Nó được đọc trước phần prompt"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It uses stricter words than the prompt",
+            "vi": "Nó dùng từ ngữ nghiêm khắc hơn prompt"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It trains the model to avoid the folder",
+            "vi": "Nó huấn luyện model tránh thư mục đó"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It is code, so it applies on every run",
+            "vi": "Nó là code nên lần chạy nào cũng áp dụng"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The model will probably follow the sentence. The harness refuses the action whatever the model writes.",
+          "vi": "Model nhiều khả năng sẽ làm theo câu dặn. Còn harness từ chối thao tác, bất kể model viết gì."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Order is not the point. The rule does not depend on being read.",
+            "vi": "Thứ tự không quan trọng. Luật này không cần model đọc."
+          },
+          "b": {
+            "en": "Stronger words are still only text for the model.",
+            "vi": "Từ ngữ mạnh hơn thì vẫn chỉ là chữ đối với model."
+          },
+          "c": {
+            "en": "No training happens. The request is simply refused.",
+            "vi": "Không có huấn luyện nào cả. Yêu cầu chỉ đơn giản bị từ chối."
+          }
+        },
+        "reread": {
+          "anchor": "5-the-harness-everything-around-the-model",
+          "label": {
+            "en": "The harness: everything around the model",
+            "vi": "Harness: mọi thứ bao quanh model"
+          }
+        },
+        "say": {
+          "en": "What must never happen is blocked in code.",
+          "vi": "Việc tuyệt đối cấm thì chặn bằng code."
+        }
+      },
+      "ref": "The harness: everything around the model"
+    },
+    {
+      "id": "s02q4",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "The loop: read, act, check",
+      "stem": {
+        "en": "An agent edits a function, runs the tests, and one test fails. What normally happens next in the loop?",
+        "vi": "Agent sửa một hàm, chạy test và có một test bị lỗi. Bình thường bước tiếp theo trong vòng lặp là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The loop ends, since a tool has reported an error",
+            "vi": "Vòng lặp kết thúc, vì đã có một tool báo lỗi"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The failure enters the context and guides the next step",
+            "vi": "Lỗi đi vào context và định hướng bước tiếp theo"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The model updates its parameters so as to avoid the error",
+            "vi": "Model cập nhật tham số để lần sau tránh lỗi này"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The harness writes the corrected function by itself",
+            "vi": "Harness tự viết lại hàm cho đúng"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The test output is added to the window, and the model is called again. Now a fix is the likely next step.",
+          "vi": "Kết quả test được thêm vào cửa sổ rồi model được gọi lại. Lúc này sửa lỗi là bước hợp lý tiếp theo."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "An error is a result like any other. The loop goes on from it.",
+            "vi": "Lỗi cũng là một kết quả. Vòng lặp đi tiếp từ đó."
+          },
+          "c": {
+            "en": "Parameters stay fixed. Only the text in the window changes.",
+            "vi": "Tham số giữ nguyên. Chỉ văn bản trong cửa sổ thay đổi."
+          },
+          "d": {
+            "en": "The harness runs tools. Choosing the fix is up to the model.",
+            "vi": "Harness chỉ chạy tool. Chọn cách sửa là việc của model."
+          }
+        },
+        "reread": {
+          "anchor": "4-the-loop-read-act-check",
+          "label": {
+            "en": "The loop: read, act, check",
+            "vi": "Vòng lặp: đọc, làm, kiểm tra"
+          }
+        },
+        "say": {
+          "en": "Act, check, read the result, continue from there.",
+          "vi": "Làm, kiểm tra, đọc kết quả, rồi đi tiếp từ đó."
+        }
+      },
+      "ref": "The loop: read, act, check"
+    },
+    {
+      "id": "s02q5",
+      "level": "analyze",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 4,
+      "kind": "why",
+      "topic": "Chat, autocomplete or agent",
+      "stem": {
+        "en": "You want to weigh three ways to split a service before writing any code. Why does chat fit better than an agent?",
+        "vi": "Bạn muốn cân nhắc ba cách tách một service trước khi viết code. Vì sao chat hợp hơn agent?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Chat uses a newer model than an agent",
+            "vi": "Chat dùng model mới hơn so với agent"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Agents cannot answer questions on design",
+            "vi": "Agent không trả lời được câu hỏi thiết kế"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "You need a decision, not changed files",
+            "vi": "Bạn cần một quyết định, chưa cần sửa file"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Chat can see the whole repository",
+            "vi": "Chat nhìn thấy được toàn bộ repo"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Three finished diffs would cost much and still leave the choice open. Chat lets you ask, compare and push back cheaply.",
+          "vi": "Làm xong cả ba diff thì tốn công mà vẫn chưa chọn được. Chat giúp hỏi, so sánh và phản biện với ít công sức."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Both can use the same model. The program around it differs.",
+            "vi": "Cả hai có thể dùng cùng một model, chỉ khác chương trình bao quanh."
+          },
+          "b": {
+            "en": "They can. It is just more machinery than this needs.",
+            "vi": "Agent vẫn trả lời được, chỉ là quá mức cần thiết ở đây."
+          },
+          "d": {
+            "en": "Plain chat sees what you paste. An agent is the one that reads the repo.",
+            "vi": "Chat thường chỉ thấy thứ bạn dán vào. Agent mới là bên đọc repo."
+          }
+        },
+        "reread": {
+          "anchor": "6-chat-autocomplete-or-agent",
+          "label": {
+            "en": "Chat, autocomplete or agent",
+            "vi": "Chat, gợi ý code hay agent"
+          }
+        },
+        "say": {
+          "en": "Chat to decide, agent to change files with a check.",
+          "vi": "Dùng chat để quyết định, dùng agent để sửa file khi có cách kiểm tra."
+        }
+      },
+      "ref": "Chat, autocomplete or agent"
+    }
+  ]
+}

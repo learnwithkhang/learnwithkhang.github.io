@@ -1,0 +1,423 @@
+{
+  "id": "set-04",
+  "title": {
+    "en": "A gym membership app",
+    "vi": "Ứng dụng hội viên phòng gym"
+  },
+  "context": {
+    "text": {
+      "en": "A gym wants members to pause their membership in the app.\n• Pausing changes monthly payments that are already scheduled\n• The manager has not said how long a pause may last\n• A similar feature exists: changing the membership type",
+      "vi": "Một phòng gym muốn cho hội viên tạm ngưng gói tập ngay trong ứng dụng.\n• Tạm ngưng làm thay đổi các khoản thu hằng tháng đã lên lịch\n• Quản lý chưa nói được ngưng tối đa bao lâu\n• Đã có tính năng tương tự: đổi loại gói tập"
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ04Set4",
+        "alt": {
+          "en": "Members use the app, the membership service holds the rules, and a payment provider charges them.",
+          "vi": "Hội viên dùng ứng dụng, dịch vụ hội viên giữ quy tắc, và bên thanh toán thu tiền."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s04q1",
+      "level": "understand",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "Plan first, or just do it?",
+      "stem": {
+        "en": "Why should the length of a pause be clarified before an agent makes a plan?",
+        "vi": "Vì sao nên làm rõ thời gian tạm ngưng tối đa trước khi để agent lập kế hoạch?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The plan would rest on a guess",
+            "vi": "Kế hoạch sẽ dựa trên một phỏng đoán"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Plans may not contain any numbers",
+            "vi": "Kế hoạch không được chứa con số nào"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "An agent cannot plan for payments",
+            "vi": "Agent không lập kế hoạch cho thanh toán được"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The manager must write the plan",
+            "vi": "Quản lý phải là người viết kế hoạch"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A plan shows how to meet a requirement. Here a part of the requirement is missing, and only a person can supply it.",
+          "vi": "Kế hoạch cho thấy làm thế nào để đạt yêu cầu. Ở đây chính yêu cầu còn thiếu, và chỉ con người mới bổ sung được."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "They often do, as long as someone decided on them.",
+            "vi": "Kế hoạch thường có số, miễn là đã có người quyết."
+          },
+          "c": {
+            "en": "It can, once the rules are known.",
+            "vi": "Lập được, khi đã biết quy tắc."
+          },
+          "d": {
+            "en": "The manager only has to answer the question.",
+            "vi": "Quản lý chỉ cần trả lời câu hỏi thôi."
+          }
+        },
+        "reread": {
+          "anchor": "4-plan-first-or-just-do-it",
+          "label": {
+            "en": "Plan first, or just do it?",
+            "vi": "Lập kế hoạch trước hay làm luôn?"
+          }
+        },
+        "say": {
+          "en": "Missing requirement: ask a person first, plan afterwards.",
+          "vi": "Thiếu yêu cầu thì hỏi người trước, lập kế hoạch sau."
+        }
+      },
+      "ref": "Plan first, or just do it?"
+    },
+    {
+      "id": "s04q2",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "why",
+      "topic": "Give it the right context",
+      "stem": {
+        "en": "The request says: \"Follow the way the membership type is changed.\" Why does this help?",
+        "vi": "Yêu cầu ghi: \"Làm theo cách đang dùng để đổi loại gói tập.\" Vì sao câu này có ích?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It lets the agent skip the tests for pausing",
+            "vi": "Nó cho phép agent bỏ qua test cho việc tạm ngưng"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It proves that pausing has no special cases",
+            "vi": "Nó chứng minh tạm ngưng không có trường hợp riêng"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It shows a pattern the team already accepts",
+            "vi": "Nó chỉ ra một mẫu mà nhóm đã chấp nhận"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It replaces the goal of the whole request",
+            "vi": "Nó thay cho mục tiêu của cả lời yêu cầu"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "One real example carries structure, naming and error handling that would take paragraphs to describe.",
+          "vi": "Một ví dụ thật mang theo cả cấu trúc, cách đặt tên và cách xử lý lỗi, mô tả bằng lời thì phải mất nhiều đoạn."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A similar feature does not test the new one.",
+            "vi": "Tính năng tương tự không kiểm tra thay cho tính năng mới."
+          },
+          "b": {
+            "en": "Pausing can still differ, for example in payments.",
+            "vi": "Tạm ngưng vẫn có thể khác, ví dụ ở phần thu tiền."
+          },
+          "d": {
+            "en": "You still have to say what pausing should do.",
+            "vi": "Bạn vẫn phải nói tạm ngưng thì phải làm gì."
+          }
+        },
+        "reread": {
+          "anchor": "3-give-it-the-right-context",
+          "label": {
+            "en": "Give it the right context",
+            "vi": "Đưa đúng ngữ cảnh"
+          }
+        },
+        "say": {
+          "en": "I point to an existing example instead of describing the style.",
+          "vi": "Mình chỉ vào ví dụ có sẵn thay vì tả phong cách."
+        }
+      },
+      "ref": "Give it the right context"
+    },
+    {
+      "id": "s04q3",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "The same task, asked in two ways",
+      "stem": {
+        "en": "The pause works, but the member is still charged. The agent's report never mentions payments. What does this point to?",
+        "vi": "Tạm ngưng chạy được, nhưng hội viên vẫn bị thu tiền. Báo cáo của agent không hề nhắc tới thanh toán. Điều này cho thấy gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The payment provider ignored the new version",
+            "vi": "Bên thanh toán đã bỏ qua phiên bản mới"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The request did not name payments as affected",
+            "vi": "Yêu cầu chưa nêu rằng thanh toán bị ảnh hưởng"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The member pressed the button more than once",
+            "vi": "Hội viên đã bấm nút tạm ngưng nhiều hơn một lần"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The agent hid a problem that it knew about",
+            "vi": "Agent đã giấu một vấn đề mà nó biết rõ"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The effect on scheduled payments was known to the team and not stated. A rule nobody mentions is easy to miss.",
+          "vi": "Nhóm biết việc này ảnh hưởng tới lịch thu tiền nhưng không nói ra. Quy tắc không ai nhắc thì rất dễ bị sót."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It was never told to stop, so it did its normal work.",
+            "vi": "Không ai báo nó dừng, nên nó vẫn làm việc bình thường."
+          },
+          "c": {
+            "en": "That would not explain why payments are missing from the report.",
+            "vi": "Điều đó không giải thích vì sao báo cáo thiếu phần thanh toán."
+          },
+          "d": {
+            "en": "More likely it did not see the link at all.",
+            "vi": "Nhiều khả năng nó không hề thấy mối liên hệ này."
+          }
+        },
+        "reread": {
+          "anchor": "2-the-same-task-asked-in-two-ways",
+          "label": {
+            "en": "The same task, asked in two ways",
+            "vi": "Cùng một việc, hai cách giao"
+          }
+        },
+        "say": {
+          "en": "I list what else the change affects, above all money.",
+          "vi": "Mình nêu những phần khác bị ảnh hưởng, nhất là tiền."
+        }
+      },
+      "ref": "The same task, asked in two ways"
+    },
+    {
+      "id": "s04q4",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "predict",
+      "topic": "Split large work into parts you can check",
+      "stem": {
+        "en": "The work is split into three parts. Which part, placed first, will most likely save the team the most rework?",
+        "vi": "Công việc được chia làm ba phần. Đặt phần nào lên đầu thì nhiều khả năng đỡ phải làm lại nhất?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Choosing an icon and a colour for the button",
+            "vi": "Chọn biểu tượng và màu sắc cho cái nút"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Writing the help text about pausing for members",
+            "vi": "Viết phần hướng dẫn tạm ngưng cho hội viên"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Sending a friendly message when the pause ends",
+            "vi": "Gửi tin nhắn thân thiện khi hết thời gian ngưng"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Stopping and restarting scheduled payments",
+            "vi": "Dừng và chạy lại các khoản thu theo lịch"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "It is the least certain part, and the others rely on it. A surprise here is cheap only while nothing is built on top.",
+          "vi": "Đây là phần ít chắc chắn nhất, và các phần khác dựa vào nó. Bất ngờ ở đây chỉ rẻ khi chưa có gì được xây lên trên."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Cheap to change at any time.",
+            "vi": "Đổi lúc nào cũng được mà không tốn gì."
+          },
+          "b": {
+            "en": "The text depends on rules that are still open.",
+            "vi": "Phần này phụ thuộc vào các quy tắc còn chưa chốt."
+          },
+          "c": {
+            "en": "Useful, but little else depends on it.",
+            "vi": "Có ích, nhưng ít phần nào khác dựa vào nó."
+          }
+        },
+        "reread": {
+          "anchor": "5-split-large-work-into-parts-you-can-check",
+          "label": {
+            "en": "Split large work into parts you can check",
+            "vi": "Chia việc lớn thành phần kiểm tra được"
+          }
+        },
+        "say": {
+          "en": "The riskiest part goes first.",
+          "vi": "Phần rủi ro nhất làm trước."
+        }
+      },
+      "ref": "Split large work into parts you can check"
+    },
+    {
+      "id": "s04q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 5,
+      "kind": "whatif",
+      "topic": "Plan first, or just do it?",
+      "stem": {
+        "en": "What if the manager answers \"I don't know, you decide\"? Which two steps are sensible?",
+        "vi": "Nếu quản lý trả lời \"Tôi không biết, bạn quyết đi\" thì sao? Hai bước nào hợp lý?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Leave it open and see which limit the code gets",
+            "vi": "Cứ bỏ ngỏ rồi xem code ra giới hạn nào"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Ask three times and take the most frequent number",
+            "vi": "Hỏi AI ba lần rồi lấy con số xuất hiện nhiều nhất"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Let the AI list options with their consequences",
+            "vi": "Để AI liệt kê các phương án và hệ quả"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Build all possible limits and let members choose one",
+            "vi": "Làm hết mọi giới hạn rồi để hội viên tự chọn"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "Write down the chosen rule and have it confirmed",
+            "vi": "Ghi lại quy tắc đã chọn rồi nhờ xác nhận"
+          }
+        }
+      ],
+      "answer": [
+        "c",
+        "e"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "AI is good at laying out options. A person makes the choice, and writing it down makes it a requirement that can be tested.",
+          "vi": "AI giỏi bày ra các phương án. Con người chọn, và khi được ghi lại thì nó thành yêu cầu kiểm tra được."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Then nobody chose it, and nobody may notice.",
+            "vi": "Khi đó không ai chọn cả, và có thể không ai để ý."
+          },
+          "b": {
+            "en": "Repeating a guess does not turn it into a decision.",
+            "vi": "Lặp lại phỏng đoán không biến nó thành quyết định."
+          },
+          "d": {
+            "en": "That adds much work and still avoids the decision.",
+            "vi": "Vừa thêm nhiều việc vừa vẫn né quyết định."
+          }
+        },
+        "reread": {
+          "anchor": "4-plan-first-or-just-do-it",
+          "label": {
+            "en": "Plan first, or just do it?",
+            "vi": "Lập kế hoạch trước hay làm luôn?"
+          }
+        },
+        "say": {
+          "en": "AI prepares the decision; a person makes it.",
+          "vi": "AI chuẩn bị cho quyết định, con người đưa ra quyết định."
+        }
+      },
+      "ref": "Plan first, or just do it?"
+    }
+  ]
+}

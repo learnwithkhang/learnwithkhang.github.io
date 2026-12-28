@@ -1,0 +1,33 @@
+---
+import '../../styles/fe-figures.css';
+import FeArrow from './FeArrow.astro';
+---
+<figure class="fef">
+  <div class="fef-scroll">
+    <svg viewBox="0 0 760 134" role="img" aria-label="Four groups of posts: how it works, using it at work, the interview answer, building with it.">
+      <rect x="10" y="16" width="170" height="104" rx="10" class="box " />
+      <text x="95" y="44" text-anchor="middle" class="muted"><tspan data-lang-en>Posts 1-2</tspan><tspan data-lang-vi>Bài 1-2</tspan></text>
+      <text x="95" y="70" text-anchor="middle" class="strong"><tspan data-lang-en>How it works</tspan><tspan data-lang-vi>Nó chạy thế nào</tspan></text>
+      <text x="95" y="96" text-anchor="middle" class="muted"><tspan data-lang-en>LLM, agent</tspan><tspan data-lang-vi>LLM, agent</tspan></text>
+      <FeArrow x1={181} y1={68} x2={199} y2={68} />
+      <rect x="200" y="16" width="170" height="104" rx="10" class="box " />
+      <text x="285" y="44" text-anchor="middle" class="muted"><tspan data-lang-en>Posts 3-7</tspan><tspan data-lang-vi>Bài 3-7</tspan></text>
+      <text x="285" y="70" text-anchor="middle" class="strong"><tspan data-lang-en>Using it at work</tspan><tspan data-lang-vi>Dùng vào việc thật</tspan></text>
+      <text x="285" y="96" text-anchor="middle" class="muted"><tspan data-lang-en>ask, set up, check, protect</tspan><tspan data-lang-vi>giao việc, kiểm tra, rủi ro</tspan></text>
+      <FeArrow x1={371} y1={68} x2={389} y2={68} />
+      <rect x="390" y="16" width="170" height="104" rx="10" class="box gold" />
+      <text x="475" y="44" text-anchor="middle" class="muted"><tspan data-lang-en>Post 8</tspan><tspan data-lang-vi>Bài 8</tspan></text>
+      <text x="475" y="70" text-anchor="middle" class="strong"><tspan data-lang-en>The interview answer</tspan><tspan data-lang-vi>Trả lời phỏng vấn</tspan></text>
+      <text x="475" y="96" text-anchor="middle" class="muted"><tspan data-lang-en>your own story</tspan><tspan data-lang-vi>chuyện của chính bạn</tspan></text>
+      <FeArrow x1={561} y1={68} x2={579} y2={68} />
+      <rect x="580" y="16" width="170" height="104" rx="10" class="box " />
+      <text x="665" y="44" text-anchor="middle" class="muted"><tspan data-lang-en>Posts 9-11</tspan><tspan data-lang-vi>Bài 9-11</tspan></text>
+      <text x="665" y="70" text-anchor="middle" class="strong"><tspan data-lang-en>Building with it</tspan><tspan data-lang-vi>Xây tính năng có AI</tspan></text>
+      <text x="665" y="96" text-anchor="middle" class="muted"><tspan data-lang-en>API, RAG, production</tspan><tspan data-lang-vi>API, RAG, production</tspan></text>
+    </svg>
+  </div>
+  <figcaption>
+    <span data-lang-en>Everything before post 8 supplies material for the answer in post 8.</span>
+    <span data-lang-vi>Mọi bài trước bài 8 đều góp chất liệu cho câu trả lời ở bài 8.</span>
+  </figcaption>
+</figure>

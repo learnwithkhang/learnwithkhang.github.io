@@ -1,0 +1,423 @@
+{
+  "id": "set-03",
+  "title": {
+    "en": "Pharmacy stock",
+    "vi": "Kho thuốc của nhà thuốc"
+  },
+  "context": {
+    "text": {
+      "en": "A pharmacy chain maintains its stock system with a coding agent.\n• The file dosage.csv is approved by a pharmacist and must not be edited by anyone else\n• Every stock change must be written to the history\n• Three developers work with the agent, each on their own laptop",
+      "vi": "Một chuỗi nhà thuốc dùng coding agent để phát triển hệ thống kho.\n• File dosage.csv do dược sĩ duyệt, không ai khác được sửa\n• Mọi thay đổi tồn kho phải được ghi vào lịch sử\n• Ba lập trình viên cùng dùng agent, mỗi người trên máy của mình"
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ05Set3",
+        "alt": {
+          "en": "The stock service reads the medicine list and records every change of stock.",
+          "vi": "Dịch vụ kho đọc danh mục thuốc và ghi lại mọi thay đổi tồn kho."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s03q1",
+      "level": "understand",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "CLAUDE.md: what every session should know",
+      "stem": {
+        "en": "The team writes \"Every stock change must be recorded in the history\" into the shared instruction file. Why is that line worth its space?",
+        "vi": "Nhóm ghi \"Mọi thay đổi tồn kho phải được lưu vào lịch sử\" vào file chỉ dẫn chung. Vì sao dòng này đáng có?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It makes it impossible to forget the history",
+            "vi": "Có dòng đó thì không thể nào quên ghi lịch sử"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It teaches the model what a stock system is",
+            "vi": "Nó dạy cho model biết hệ thống kho là như thế nào"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It replaces the tests for the stock history",
+            "vi": "Nó thay thế được các test về lịch sử tồn kho"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It is a decision that the code may not show",
+            "vi": "Đó là một quyết định mà đọc code chưa chắc thấy"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "An agent can read what the code does. That something must always be done is a rule made by people.",
+          "vi": "Agent đọc được code đang làm gì. Còn việc gì đó luôn phải được làm là quy tắc do con người đặt ra."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It makes forgetting less likely. A test would catch the rest.",
+            "vi": "Nó làm giảm khả năng quên. Phần còn lại phải nhờ test."
+          },
+          "b": {
+            "en": "The model knows that in general. The rule of this team is what it lacks.",
+            "vi": "Model biết điều đó rồi. Thứ nó thiếu là quy tắc của nhóm này."
+          },
+          "c": {
+            "en": "A sentence proves nothing about the code.",
+            "vi": "Một câu chữ không chứng minh được gì về code."
+          }
+        },
+        "reread": {
+          "anchor": "1-claudemd-what-every-session-should-know",
+          "label": {
+            "en": "CLAUDE.md: what every session should know",
+            "vi": "CLAUDE.md: điều phiên nào cũng cần biết"
+          }
+        },
+        "say": {
+          "en": "Write down decisions, not what the code already says.",
+          "vi": "Ghi lại các quyết định, đừng ghi điều code đã nói."
+        }
+      },
+      "ref": "CLAUDE.md: what every session should know"
+    },
+    {
+      "id": "s03q2",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Which one should you use?",
+      "stem": {
+        "en": "One developer adds a hook that protects `dosage.csv`, but only in the settings on their own laptop. What will happen?",
+        "vi": "Một lập trình viên thêm hook bảo vệ `dosage.csv`, nhưng chỉ trong cài đặt trên máy của mình. Điều gì sẽ xảy ra?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The hook spreads to the other two laptops by itself",
+            "vi": "Hook sẽ tự động được chép sang máy hai người còn lại"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The other two can still have the file edited",
+            "vi": "Hai người kia vẫn có thể để agent sửa file đó"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The file is now protected on the Git server",
+            "vi": "File đó giờ cũng được bảo vệ luôn trên máy chủ Git"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The agent refuses to work on that laptop",
+            "vi": "Agent sẽ từ chối làm mọi việc trên chiếc máy đó"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Personal settings protect one person's sessions. For the team, the rule belongs in the settings that are committed with the project.",
+          "vi": "Cài đặt cá nhân chỉ bảo vệ phiên của một người. Muốn cả nhóm có thì luật phải nằm trong cài đặt được commit cùng dự án."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Only settings committed to the repository are shared.",
+            "vi": "Chỉ cài đặt được commit vào repo mới dùng chung."
+          },
+          "c": {
+            "en": "A local hook has no effect on the server.",
+            "vi": "Hook ở máy cá nhân không có tác dụng gì trên máy chủ."
+          },
+          "d": {
+            "en": "Only edits to that one file are blocked.",
+            "vi": "Chỉ việc sửa đúng file đó bị chặn."
+          }
+        },
+        "reread": {
+          "anchor": "7-which-one-should-you-use",
+          "label": {
+            "en": "Which one should you use?",
+            "vi": "Nên dùng cái nào?"
+          }
+        },
+        "say": {
+          "en": "Team rules live in the repository, not on a laptop.",
+          "vi": "Luật của nhóm nằm trong repo, không nằm trên máy cá nhân."
+        }
+      },
+      "ref": "Which one should you use?"
+    },
+    {
+      "id": "s03q3",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "whatif",
+      "topic": "Hooks and deny rules",
+      "stem": {
+        "en": "What if the hook watches only the edit tools, and the agent runs a shell command that rewrites `dosage.csv`?",
+        "vi": "Nếu hook chỉ theo dõi các tool sửa file, mà agent lại chạy một lệnh shell ghi đè `dosage.csv` thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The hook runs, since it protects the file itself",
+            "vi": "Hook vẫn chạy, vì nó bảo vệ chính bản thân file đó"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The shell refuses any command given by an agent",
+            "vi": "Shell sẽ từ chối mọi lệnh do agent đưa ra"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The hook does not run, so the file may change",
+            "vi": "Hook không chạy, nên file có thể bị thay đổi"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The change is undone when the session ends",
+            "vi": "Thay đổi sẽ tự được hoàn tác khi phiên kết thúc"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A hook covers what it is attached to. A second barrier, such as required approval for this file on the server, closes the gap.",
+          "vi": "Hook chỉ bao phủ đúng chỗ nó được gắn. Lớp chặn thứ hai, như bắt buộc duyệt file này trên máy chủ, sẽ lấp chỗ hở."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It reacts to chosen tools, not to the file as such.",
+            "vi": "Nó phản ứng với các tool đã chọn, không gắn với bản thân file."
+          },
+          "b": {
+            "en": "A shell runs what it is given, unless something blocks it.",
+            "vi": "Shell chạy lệnh nhận được, trừ khi có thứ gì đó chặn lại."
+          },
+          "d": {
+            "en": "Nothing undoes it by itself. Git shows it in the diff.",
+            "vi": "Không có gì tự hoàn tác. Git sẽ hiện nó trong diff."
+          }
+        },
+        "reread": {
+          "anchor": "3-hooks-and-deny-rules",
+          "label": {
+            "en": "Hooks and deny rules",
+            "vi": "Hook và luật deny"
+          }
+        },
+        "say": {
+          "en": "Know what your barrier does not cover.",
+          "vi": "Phải biết lớp chặn của mình không che được chỗ nào."
+        }
+      },
+      "ref": "Hooks and deny rules"
+    },
+    {
+      "id": "s03q4",
+      "level": "analyze",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Hooks and deny rules",
+      "stem": {
+        "en": "A request asked for a new dose and matching tests. The hook blocked `dosage.csv`, and now the tests fail. Which two statements are correct?",
+        "vi": "Yêu cầu là đổi liều dùng và sửa test cho khớp. Hook đã chặn `dosage.csv`, và giờ test bị lỗi. Hai câu nào đúng?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The tests were changed, the protected file was not",
+            "vi": "Test đã bị đổi, còn file được bảo vệ thì chưa"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The hook has a bug, since it should have fixed the tests",
+            "vi": "Hook bị lỗi, vì đáng ra nó phải sửa lại luôn các test"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A person must now finish or undo the change",
+            "vi": "Giờ cần có người làm nốt hoặc hoàn tác thay đổi"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The failing tests show that the medicine list is damaged",
+            "vi": "Test bị lỗi chứng tỏ danh mục thuốc đã bị hỏng"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "The tests should be deleted, so that everything is green",
+            "vi": "Nên xóa các test đó đi để mọi thứ xanh trở lại"
+          }
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A block can leave work half done. The diff shows what was changed before and after the block.",
+          "vi": "Việc chặn có thể để lại công việc dở dang. Diff cho thấy những gì đã đổi trước và sau khi bị chặn."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "It stops one action. Tidying up is not its job.",
+            "vi": "Nó chỉ chặn một thao tác. Dọn dẹp không phải việc của nó."
+          },
+          "d": {
+            "en": "The list is unchanged. The tests expect a value it does not have.",
+            "vi": "Danh mục vẫn nguyên. Test đang chờ một giá trị chưa có trong đó."
+          },
+          "e": {
+            "en": "That would hide the half-finished state.",
+            "vi": "Làm vậy là che đi tình trạng mới xong một nửa."
+          }
+        },
+        "reread": {
+          "anchor": "3-hooks-and-deny-rules",
+          "label": {
+            "en": "Hooks and deny rules",
+            "vi": "Hook và luật deny"
+          }
+        },
+        "say": {
+          "en": "After a block, read the diff before anything else.",
+          "vi": "Sau khi bị chặn, việc đầu tiên là đọc diff."
+        }
+      },
+      "ref": "Hooks and deny rules"
+    },
+    {
+      "id": "s03q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "whatif",
+      "topic": "A request is not a rule",
+      "stem": {
+        "en": "A manager asks: \"What if we simply write the dosage rule in capital letters instead of building a hook?\" What is the best reply?",
+        "vi": "Quản lý hỏi: \"Nếu chỉ viết hoa quy tắc về liều dùng, khỏi làm hook, thì sao?\" Trả lời nào hợp lý nhất?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Capitals are enough if they are used only once",
+            "vi": "Viết hoa là đủ, miễn là chỉ dùng cho đúng một dòng"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "One miss could harm a patient, so enforce it",
+            "vi": "Sai một lần là có thể hại bệnh nhân, nên phải ép buộc"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Neither helps, so the agent must not be used",
+            "vi": "Cách nào cũng vô ích, nên không được dùng agent nữa"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A hook is better, as it makes reviews unnecessary",
+            "vi": "Hook tốt hơn, vì có hook thì không cần review nữa"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The choice depends on the cost of a single miss. Here it is a health risk, so the rule must not depend on what the model decides.",
+          "vi": "Chọn cách nào là tùy cái giá của một lần sai. Ở đây là rủi ro sức khỏe, nên không thể để model tự quyết."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Emphasis may help a little. It still gives no guarantee.",
+            "vi": "Nhấn mạnh có thể giúp đôi chút nhưng không đảm bảo gì."
+          },
+          "c": {
+            "en": "A hook together with approval on the server handles this risk well.",
+            "vi": "Hook kết hợp với duyệt trên máy chủ xử lý tốt rủi ro này."
+          },
+          "d": {
+            "en": "A hook covers one rule. Reviews remain necessary.",
+            "vi": "Hook chỉ lo một quy tắc. Vẫn phải review."
+          }
+        },
+        "reread": {
+          "anchor": "2-a-request-is-not-a-rule",
+          "label": {
+            "en": "A request is not a rule",
+            "vi": "Lời dặn không phải là luật"
+          }
+        },
+        "say": {
+          "en": "Ask what one violation would cost, then choose the barrier.",
+          "vi": "Hỏi xem vi phạm một lần thì mất gì, rồi mới chọn lớp chặn."
+        }
+      },
+      "ref": "A request is not a rule"
+    }
+  ]
+}

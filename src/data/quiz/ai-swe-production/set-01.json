@@ -1,0 +1,405 @@
+{
+  "id": "set-01",
+  "title": {
+    "en": "Must-know: measuring quality",
+    "vi": "Bắt buộc nắm: đo chất lượng"
+  },
+  "context": {
+    "text": {
+      "en": "Direct questions on evals and on a model as judge.",
+      "vi": "Câu hỏi thẳng về eval và về việc dùng model làm giám khảo."
+    }
+  },
+  "questions": [
+    {
+      "id": "s01q1",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "Test questions with expected answers",
+      "stem": {
+        "en": "What does an eval for an LLM feature consist of?",
+        "vi": "Một bộ eval cho tính năng dùng LLM gồm những gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Fixed questions and the exact sentence that must come back each time",
+            "vi": "Các câu hỏi cố định và đúng từng chữ câu trả lời phải nhận được"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Fixed questions and what each answer must contain",
+            "vi": "Các câu hỏi cố định và ý mà câu trả lời phải có"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A demo for the managers",
+            "vi": "Một buổi demo cho quản lý"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A list of the errors that the servers reported last month",
+            "vi": "Danh sách các lỗi mà server đã báo trong tháng vừa qua"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The questions stay the same, so two versions can be compared. The check looks at the content and leaves the wording free.",
+          "vi": "Câu hỏi giữ nguyên nên so được hai phiên bản. Phần chấm chỉ nhìn nội dung, còn cách viết thì để tự do."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The same fact can be written in many correct ways.",
+            "vi": "Cùng một ý có thể viết đúng theo nhiều cách."
+          },
+          "c": {
+            "en": "A demo shows that it can work, not how often.",
+            "vi": "Demo cho thấy nó chạy được, không cho biết chạy đúng bao nhiêu lần."
+          },
+          "d": {
+            "en": "Those show failures of the system, not wrong answers.",
+            "vi": "Đó là lỗi hệ thống, không phải câu trả lời sai."
+          }
+        },
+        "reread": {
+          "anchor": "1-test-questions-with-expected-answers",
+          "label": {
+            "en": "Test questions with expected answers",
+            "vi": "Bộ câu hỏi có đáp án"
+          }
+        },
+        "say": {
+          "en": "I check the content, not the wording.",
+          "vi": "Mình chấm nội dung, không chấm câu chữ."
+        }
+      },
+      "ref": "Test questions with expected answers"
+    },
+    {
+      "id": "s01q2",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "A model as judge",
+      "stem": {
+        "en": "Which part of an answer should a program check, without asking a model?",
+        "vi": "Phần nào của câu trả lời nên để chương trình kiểm tra, không cần hỏi model?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Whether the explanation is easy to follow for a beginner",
+            "vi": "Phần giải thích có dễ hiểu với người mới bắt đầu hay không"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The friendly tone",
+            "vi": "Giọng văn thân thiện"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Nothing, because each answer is written in different words",
+            "vi": "Không phần nào, vì mỗi lần câu trả lời lại viết một kiểu"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Anything with a clear rule, such as a number",
+            "vi": "Phần có quy tắc rõ ràng, ví dụ một con số"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A program is quick, costs next to nothing and gives the same result each time. Keep the model for what is left.",
+          "vi": "Chương trình thì nhanh, gần như miễn phí và lần nào cũng cho cùng kết quả. Phần còn lại mới dùng tới model."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "There is no simple rule for that. A judge or a person is needed.",
+            "vi": "Việc này không có quy tắc đơn giản, cần giám khảo hoặc con người."
+          },
+          "b": {
+            "en": "Tone cannot be compared with a fixed value.",
+            "vi": "Giọng văn không so với một giá trị cố định được."
+          },
+          "c": {
+            "en": "The words differ, but the right number is still in there.",
+            "vi": "Câu chữ khác nhau, nhưng con số đúng vẫn phải nằm trong đó."
+          }
+        },
+        "reread": {
+          "anchor": "2-a-model-as-judge",
+          "label": {
+            "en": "A model as judge",
+            "vi": "Dùng model để chấm"
+          }
+        },
+        "say": {
+          "en": "Program first, model as judge for the rest.",
+          "vi": "Chương trình trước, phần còn lại mới dùng model chấm."
+        }
+      },
+      "ref": "A model as judge"
+    },
+    {
+      "id": "s01q3",
+      "level": "understand",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "A model as judge",
+      "stem": {
+        "en": "Why does a model that grades answers need the expected answer?",
+        "vi": "Vì sao model đi chấm bài lại cần có đáp án mong đợi?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Without it, the judge mostly rates the style",
+            "vi": "Không có thì nó chủ yếu chấm cách viết"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A request to the API is rejected if this field is missing",
+            "vi": "Request gửi tới API sẽ bị từ chối nếu thiếu mất trường này"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It makes grading free",
+            "vi": "Để chấm không mất tiền"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The judge would otherwise remember its grades from yesterday",
+            "vi": "Nếu không thì nó sẽ nhớ lại điểm đã chấm ngày hôm qua"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A polite, fluent answer looks good even when the main fact is missing. With the expected answer, the judge has something to compare.",
+          "vi": "Câu trả lời lịch sự, trôi chảy trông vẫn hay dù thiếu ý chính. Có đáp án thì giám khảo mới có cái để so."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "The API knows no such field. The request would go through.",
+            "vi": "API không có trường nào như vậy, request vẫn chạy."
+          },
+          "c": {
+            "en": "It even adds a few tokens.",
+            "vi": "Thêm đáp án còn tốn thêm vài token."
+          },
+          "d": {
+            "en": "Separate requests share no memory.",
+            "vi": "Các request riêng không có trí nhớ chung."
+          }
+        },
+        "reread": {
+          "anchor": "2-a-model-as-judge",
+          "label": {
+            "en": "A model as judge",
+            "vi": "Dùng model để chấm"
+          }
+        },
+        "say": {
+          "en": "I give the judge a yardstick, not a question of taste.",
+          "vi": "Mình đưa giám khảo thước đo, không hỏi gu của nó."
+        }
+      },
+      "ref": "A model as judge"
+    },
+    {
+      "id": "s01q4",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "whatif",
+      "topic": "Test questions with expected answers",
+      "stem": {
+        "en": "You expected a new prompt to help. On 40 test questions, the old and the new one both pass 36. What if you announce that the answers are now better?",
+        "vi": "Bạn nghĩ prompt mới sẽ tốt hơn. Trên 40 câu kiểm tra, prompt cũ và mới đều đạt 36. Nếu bạn vẫn thông báo là câu trả lời đã tốt hơn thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "That is fine, because a prompt with more rules is always the better one",
+            "vi": "Không sao, vì prompt có nhiều quy tắc hơn thì bao giờ cũng tốt hơn"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "That is fine, 36 is high",
+            "vi": "Không sao, 36 là cao rồi"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "You claim a gain that the test did not show",
+            "vi": "Bạn khoe một cải thiện mà bộ kiểm tra không thấy"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "You prove that the new prompt is worse than the one you had",
+            "vi": "Bạn chứng minh rằng prompt mới còn tệ hơn cả cái đang dùng"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Perhaps the new prompt helps in cases that the questions do not cover. Then add such cases and measure again, or keep the simpler prompt.",
+          "vi": "Có thể prompt mới giúp ở những trường hợp bộ câu hỏi chưa có. Vậy thì thêm trường hợp đó rồi đo lại, hoặc giữ prompt đơn giản hơn."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "More rules can also do nothing or even harm.",
+            "vi": "Nhiều quy tắc hơn cũng có thể vô ích, thậm chí có hại."
+          },
+          "b": {
+            "en": "The level is the same as before the change.",
+            "vi": "Mức đó vẫn bằng trước khi đổi."
+          },
+          "d": {
+            "en": "An equal result does not show a loss either.",
+            "vi": "Kết quả bằng nhau cũng không cho thấy là tệ hơn."
+          }
+        },
+        "reread": {
+          "anchor": "1-test-questions-with-expected-answers",
+          "label": {
+            "en": "Test questions with expected answers",
+            "vi": "Bộ câu hỏi có đáp án"
+          }
+        },
+        "say": {
+          "en": "No difference in the eval means no claim from me.",
+          "vi": "Eval không thấy khác thì mình không nói là tốt hơn."
+        }
+      },
+      "ref": "Test questions with expected answers"
+    },
+    {
+      "id": "s01q5",
+      "level": "analyze",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "A model as judge",
+      "stem": {
+        "en": "A judge model passes 19 of 20 answers. Two colleagues read the same answers and pass only 11. What is the most likely problem?",
+        "vi": "Model giám khảo cho đạt 19 trên 20 câu trả lời. Hai đồng nghiệp đọc đúng các câu đó và chỉ cho đạt 11. Vấn đề có khả năng nhất là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The colleagues are too strict, since a model has no opinion of its own",
+            "vi": "Hai đồng nghiệp quá khắt khe, vì model thì không có ý kiến riêng"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The judge uses another yardstick than the people",
+            "vi": "Giám khảo dùng thước đo khác với con người"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "20 answers are too many",
+            "vi": "20 câu là quá nhiều"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The answers changed between the first and the second reading",
+            "vi": "Các câu trả lời đã thay đổi giữa lần đọc đầu và lần đọc sau"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Look at the eight answers where they differ. Usually the question to the judge is too vague or the expected answer is missing.",
+          "vi": "Hãy xem các câu mà hai bên chấm khác nhau. Thường là câu hỏi cho giám khảo quá mơ hồ hoặc thiếu đáp án."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Models do have preferences, for example for long and polite text.",
+            "vi": "Model vẫn có thiên vị, ví dụ thích câu dài và lịch sự."
+          },
+          "c": {
+            "en": "It is a small number for a comparison.",
+            "vi": "Để so sánh thì con số này còn nhỏ."
+          },
+          "d": {
+            "en": "Both sides graded the same stored answers.",
+            "vi": "Cả hai bên chấm cùng các câu đã lưu."
+          }
+        },
+        "reread": {
+          "anchor": "2-a-model-as-judge",
+          "label": {
+            "en": "A model as judge",
+            "vi": "Dùng model để chấm"
+          }
+        },
+        "say": {
+          "en": "I compare the judge with people before I trust it.",
+          "vi": "Mình so giám khảo với người chấm rồi mới tin."
+        }
+      },
+      "ref": "A model as judge"
+    }
+  ]
+}
