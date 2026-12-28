@@ -38,7 +38,6 @@ const viAnchor = slugPairs[reread.anchor] ?? reread.anchor;
   <header class="quiz-q-head">
     <span class="quiz-q-num">{n}</span>
     <span class="quiz-tag quiz-tag-level"><T en={LEVEL_LABELS[q.level].en} vi={LEVEL_LABELS[q.level].vi} /></span>
-    <span class="quiz-diff-label" aria-hidden="true"><T en="Difficulty" vi="Độ khó" /></span>
     <span class="quiz-diff" role="img" aria-label={`Difficulty ${q.difficulty} of 5`} title={`${q.difficulty}/5`}>
       {[1, 2, 3, 4, 5].map((d) => <span class={d <= q.difficulty ? 'is-on' : ''}></span>)}
     </span>

@@ -125,8 +125,7 @@ body:has(.mast.is-in-view) .nav-brand { opacity: 0; visibility: hidden; }
 .quiz-q-head { margin-bottom: 10px; gap: 12px; }
 .quiz-q-head .quiz-tag { padding: 0; border: 0; background: none; font-size: 14.5px; color: var(--text-muted); }
 /* rising bars, like signal strength: dots already mean "question" in the progress bar above */
-.quiz-diff-label { margin-left: 12px; font-size: 14.5px; color: var(--text-muted); }
-.quiz-diff { align-items: flex-end; gap: 3px; margin-left: -4px; }
+.quiz-diff { align-items: flex-end; gap: 3px; margin-left: 0; }
 .quiz-diff span { width: 4px; height: 6px; border-radius: 1px; background: color-mix(in srgb, var(--text-muted) 32%, transparent); }
 .quiz-diff span:nth-child(2) { height: 9px; }
 .quiz-diff span:nth-child(3) { height: 12px; }
