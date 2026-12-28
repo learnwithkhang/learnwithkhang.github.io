@@ -1,0 +1,423 @@
+{
+  "id": "set-03",
+  "title": {
+    "en": "Library loans",
+    "vi": "Mượn sách thư viện"
+  },
+  "context": {
+    "text": {
+      "en": "A public library changes its loan system with a coding agent.\n• The ticket says only: \"Limit loans per reader\"\n• Staff agreed on five books, or ten for teachers\n• That agreement is in nobody's code or documents",
+      "vi": "Một thư viện công cộng dùng coding agent để sửa hệ thống mượn sách.\n• Ticket chỉ ghi: \"Giới hạn số sách mỗi người được mượn\"\n• Nhân viên đã thống nhất năm cuốn, riêng giáo viên mười cuốn\n• Thỏa thuận đó không có trong code hay tài liệu nào"
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ04Set3",
+        "alt": {
+          "en": "Readers borrow books, the loan service applies the rules, and the loans are stored.",
+          "vi": "Bạn đọc mượn sách, dịch vụ mượn áp dụng quy tắc rồi lưu lại lượt mượn."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s03q1",
+      "level": "understand",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "Give it the right context",
+      "stem": {
+        "en": "Why must the rule for teachers be written into the request?",
+        "vi": "Vì sao quy tắc cho giáo viên phải được ghi vào yêu cầu?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Agents cannot handle two limits at once",
+            "vi": "Agent không xử lý được hai giới hạn cùng lúc"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Longer requests always give better code",
+            "vi": "Yêu cầu dài hơn lúc nào cũng cho code tốt hơn"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Teachers read the request before it runs",
+            "vi": "Giáo viên sẽ đọc yêu cầu trước khi nó chạy"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The agent has no place where it can look",
+            "vi": "Agent không có chỗ nào để tự tìm ra điều đó"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "It can search the repository, but this agreement was only spoken. Without it, one limit for everybody is the likely result.",
+          "vi": "Nó tìm được trong repo, nhưng thỏa thuận này chỉ nói miệng. Thiếu nó thì kết quả dễ gặp là một giới hạn cho tất cả."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Two limits are easy to code, once they are known.",
+            "vi": "Hai giới hạn rất dễ viết, miễn là biết tới chúng."
+          },
+          "b": {
+            "en": "Length does not help. The missing fact does.",
+            "vi": "Độ dài không giúp gì, thông tin còn thiếu mới giúp."
+          },
+          "c": {
+            "en": "They are not part of this work.",
+            "vi": "Họ không tham gia vào việc này."
+          }
+        },
+        "reread": {
+          "anchor": "3-give-it-the-right-context",
+          "label": {
+            "en": "Give it the right context",
+            "vi": "Đưa đúng ngữ cảnh"
+          }
+        },
+        "say": {
+          "en": "Spoken decisions have to be written down for the AI.",
+          "vi": "Quyết định nói miệng phải được viết ra cho AI."
+        }
+      },
+      "ref": "Give it the right context"
+    },
+    {
+      "id": "s03q2",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "whatif",
+      "topic": "What a good request contains",
+      "stem": {
+        "en": "What if the request is only the sentence from the ticket?",
+        "vi": "Nếu yêu cầu chỉ là đúng câu trong ticket thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The agent finds the five books in old loans",
+            "vi": "Agent tìm ra con số năm cuốn trong lượt mượn cũ"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The agent chooses a number that seems usual",
+            "vi": "Agent tự chọn một con số nghe quen thuộc"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The agent refuses to touch the loan system",
+            "vi": "Agent từ chối đụng vào hệ thống mượn sách"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The agent leaves the rule for the staff to add",
+            "vi": "Agent để nhân viên tự thêm quy tắc này vào sau"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The number is missing, so it takes a likely one. The code will look complete, and the wrong limit may go unnoticed.",
+          "vi": "Thiếu con số nên nó lấy một con số hợp lý. Code trông vẫn đầy đủ, và giới hạn sai có thể không ai để ý."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Old loans had no limit, so they do not show it.",
+            "vi": "Lượt mượn cũ chưa có giới hạn nên không cho thấy điều đó."
+          },
+          "c": {
+            "en": "A short request is not a reason to refuse.",
+            "vi": "Yêu cầu ngắn không phải lý do để từ chối."
+          },
+          "d": {
+            "en": "It usually fills the gap and goes on.",
+            "vi": "Nó thường tự điền chỗ trống rồi làm tiếp."
+          }
+        },
+        "reread": {
+          "anchor": "1-what-a-good-request-contains",
+          "label": {
+            "en": "What a good request contains",
+            "vi": "Một yêu cầu tốt gồm những gì"
+          }
+        },
+        "say": {
+          "en": "A gap in the request becomes a guess in the code.",
+          "vi": "Chỗ trống trong yêu cầu thành phỏng đoán trong code."
+        }
+      },
+      "ref": "What a good request contains"
+    },
+    {
+      "id": "s03q3",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "What a good request contains",
+      "stem": {
+        "en": "The new request adds: \"Done means a teacher can take a tenth book but not an eleventh.\" What does this sentence achieve?",
+        "vi": "Yêu cầu mới ghi thêm: \"Xong nghĩa là giáo viên mượn được cuốn thứ mười nhưng không được cuốn thứ mười một.\" Câu này mang lại điều gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A guarantee that the agent makes no mistake at all",
+            "vi": "Một bảo đảm rằng agent sẽ không mắc lỗi nào cả"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A smaller change, since teachers are now left out",
+            "vi": "Một thay đổi nhỏ hơn, vì giáo viên không còn liên quan"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A test at the limit that shows if the rule holds",
+            "vi": "Một test ngay tại giới hạn cho biết quy tắc đúng chưa"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A reason to stop checking the loans of other readers",
+            "vi": "Một lý do để thôi kiểm tra lượt mượn của người khác"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "It describes behaviour exactly at the boundary, so it can be turned into a test with a clear result.",
+          "vi": "Nó mô tả hành vi ngay tại ranh giới, nên biến được thành một test có kết quả rõ ràng."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It makes this mistake visible. Others are still possible.",
+            "vi": "Nó làm lộ ra lỗi này. Các lỗi khác vẫn có thể có."
+          },
+          "b": {
+            "en": "Teachers are included. They have their own limit.",
+            "vi": "Giáo viên vẫn được tính, và có giới hạn riêng."
+          },
+          "d": {
+            "en": "Other readers still need their own check at five.",
+            "vi": "Bạn đọc khác vẫn cần được kiểm tra ở mức năm cuốn."
+          }
+        },
+        "reread": {
+          "anchor": "1-what-a-good-request-contains",
+          "label": {
+            "en": "What a good request contains",
+            "vi": "Một yêu cầu tốt gồm những gì"
+          }
+        },
+        "say": {
+          "en": "I describe done at the boundary, not in general words.",
+          "vi": "Mình mô tả \"xong\" ngay tại ranh giới, không nói chung chung."
+        }
+      },
+      "ref": "What a good request contains"
+    },
+    {
+      "id": "s03q4",
+      "level": "analyze",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "When the result is wrong, improve the request",
+      "stem": {
+        "en": "The first version blocks readers who are returning a book while they hold five. Two more corrections changed the wrong function. Which two statements describe the situation well?",
+        "vi": "Bản đầu tiên chặn cả người đang giữ năm cuốn mà tới trả sách. Hai lần chỉnh sau đó đều sửa sai hàm. Hai nhận định nào đúng?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The request never said that returning must stay possible",
+            "vi": "Yêu cầu chưa hề nói việc trả sách phải luôn làm được"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The limit of five was chosen badly by the library staff",
+            "vi": "Con số năm cuốn là do nhân viên thư viện chọn không khéo"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The conversation now carries two attempts at the wrong place",
+            "vi": "Cuộc trò chuyện đang mang theo hai lần sửa sai chỗ"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The model needs more time before it can find the function",
+            "vi": "Model cần thêm thời gian thì mới tìm ra đúng hàm"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "The loan data has been damaged by the two corrections",
+            "vi": "Dữ liệu mượn sách đã bị hai lần chỉnh sửa làm hỏng"
+          }
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "One gap in the request and a history full of wrong turns. Start again: name the function and say that returning is always allowed.",
+          "vi": "Vừa thiếu một ý trong yêu cầu, vừa có lịch sử đầy bước sai. Hãy làm lại: chỉ rõ tên hàm và nói việc trả sách luôn được phép."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "The number works. It is applied to the wrong action.",
+            "vi": "Con số không sai. Nó bị áp dụng vào sai thao tác."
+          },
+          "d": {
+            "en": "Waiting changes nothing. Naming the function does.",
+            "vi": "Chờ đợi không thay đổi gì. Chỉ đúng tên hàm mới có tác dụng."
+          },
+          "e": {
+            "en": "Nothing suggests that. Only code was edited.",
+            "vi": "Không có dấu hiệu nào như vậy. Chỉ có code được sửa."
+          }
+        },
+        "reread": {
+          "anchor": "6-when-the-result-is-wrong-improve-the-request",
+          "label": {
+            "en": "When the result is wrong, improve the request",
+            "vi": "Kết quả sai thì sửa lời yêu cầu"
+          }
+        },
+        "say": {
+          "en": "I fix the request, then restart with what I learned.",
+          "vi": "Mình sửa lại yêu cầu rồi làm lại, kèm điều đã rút ra."
+        }
+      },
+      "ref": "When the result is wrong, improve the request"
+    },
+    {
+      "id": "s03q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "whatif",
+      "topic": "Split large work into parts you can check",
+      "stem": {
+        "en": "What if the team asks for limits, reservations, late fees and reminders in one request?",
+        "vi": "Nếu nhóm yêu cầu cả giới hạn, đặt trước, phí trễ hạn và nhắc nhở trong một lần thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The result is safer, as all parts fit together",
+            "vi": "Kết quả an toàn hơn, vì mọi phần khớp với nhau"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The diff gets too large to be reviewed with enough care",
+            "vi": "Diff sẽ quá lớn để có thể đọc lại cho thật kỹ"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The agent works faster, so nothing is lost by it",
+            "vi": "Agent làm nhanh hơn, nên cách này không mất gì"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The tests become unnecessary, since it is one unit",
+            "vi": "Không cần test nữa, vì tất cả đã là một khối"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Four features with different rules belong in separate parts, each with its own check, starting with the least certain one.",
+          "vi": "Bốn tính năng với quy tắc khác nhau nên tách thành các phần riêng, mỗi phần có cách kiểm tra, làm phần chưa chắc chắn trước."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "They may fit, but one early mistake runs through all of them.",
+            "vi": "Có thể khớp, nhưng một lỗi ở đầu sẽ lan qua tất cả."
+          },
+          "c": {
+            "en": "Writing is quick. Understanding the result is what takes time.",
+            "vi": "Viết thì nhanh. Hiểu được kết quả mới tốn thời gian."
+          },
+          "d": {
+            "en": "More rules at once need more tests, not fewer.",
+            "vi": "Càng nhiều quy tắc cùng lúc thì càng cần test."
+          }
+        },
+        "reread": {
+          "anchor": "5-split-large-work-into-parts-you-can-check",
+          "label": {
+            "en": "Split large work into parts you can check",
+            "vi": "Chia việc lớn thành phần kiểm tra được"
+          }
+        },
+        "say": {
+          "en": "If nobody can review it in one sitting, I split it.",
+          "vi": "Không ai review nổi trong một lần ngồi thì mình chia nhỏ."
+        }
+      },
+      "ref": "Split large work into parts you can check"
+    }
+  ]
+}

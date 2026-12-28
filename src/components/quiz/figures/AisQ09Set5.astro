@@ -1,0 +1,18 @@
+---
+// Set map for the quiz of ai-swe-calling-the-api.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={180}
+  labelEn="A nightly job sends reviews to the LLM."
+  labelVi="Job chạy đêm gửi các đánh giá cho LLM."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Nightly review summaries</tspan><tspan data-lang-vi>Tóm tắt đánh giá ban đêm</tspan></text>
+  <Node x={10} y={56} w={166} icon="doc" en="Reviews" vi="Đánh giá" />
+  <Node x={208} y={56} w={190} icon="doc" en="Nightly job" vi="Job chạy đêm" />
+  <Node x={430} y={56} w={160} icon="doc" en="LLM" vi="LLM" />
+  <Edge pts={[[180,82],[204,82]]} />
+  <Edge pts={[[402,82],[426,82]]} />
+  <text x={16} y={140} class="t-note"><tspan data-lang-en>Managers read the summaries at 8 a.m.</tspan><tspan data-lang-vi>Quản lý đọc bản tóm tắt lúc 8 giờ sáng</tspan></text>
+</Frame>

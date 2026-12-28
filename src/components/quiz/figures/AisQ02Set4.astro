@@ -1,0 +1,18 @@
+---
+// Set map for the quiz of ai-swe-from-llm-to-agent.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={180}
+  labelEn="The model asks, the harness acts on the photo archive."
+  labelVi="Model yêu cầu, harness thực hiện trên kho ảnh."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Museum photo archive</tspan><tspan data-lang-vi>Kho ảnh của bảo tàng</tspan></text>
+  <Node x={10} y={56} w={140} icon="model" en="Model" vi="Model" />
+  <Node x={190} y={56} w={160} icon="doc" en="Harness" vi="Harness" />
+  <Node x={390} y={56} w={200} icon="doc" en="Photo archive" vi="Kho ảnh" />
+  <Edge pts={[[154,82],[186,82]]} />
+  <Edge pts={[[354,82],[386,82]]} />
+  <text x={16} y={140} class="t-note"><tspan data-lang-en>A script checks that every file name matches the pattern</tspan><tspan data-lang-vi>Một script kiểm tra mọi tên file có đúng mẫu không</tspan></text>
+</Frame>

@@ -1,0 +1,423 @@
+{
+  "id": "set-04",
+  "title": {
+    "en": "Case: insurance claims from free text",
+    "vi": "Tình huống: đơn bồi thường viết tự do"
+  },
+  "context": {
+    "text": {
+      "en": "Customers of an insurance company describe a damage in their own words. An LLM turns the text into fields: type of damage, date and amount. A clerk works with these fields.",
+      "vi": "Khách của công ty bảo hiểm mô tả thiệt hại bằng lời của mình. LLM chuyển đoạn đó thành các trường: loại thiệt hại, ngày và số tiền. Nhân viên làm việc trên các trường này."
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ09Set4",
+        "alt": {
+          "en": "A free text is turned into fields by an LLM and shown to a clerk.",
+          "vi": "LLM chuyển đoạn chữ tự do thành các trường và đưa cho nhân viên."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s04q1",
+      "level": "understand",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "Answers as data",
+      "stem": {
+        "en": "In the first version, the prompt says \"answer in JSON\", and the code reads the text. It fails for a few claims per day. Why does a schema help here?",
+        "vi": "Ở bản đầu, prompt ghi \"trả lời bằng JSON\" rồi code đọc đoạn chữ đó. Mỗi ngày có vài đơn bị lỗi. Vì sao dùng schema thì đỡ hơn?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The form is enforced, not just requested",
+            "vi": "Hình thức được ép buộc, không chỉ là lời dặn"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The model reads the customers' texts more carefully with it",
+            "vi": "Nhờ nó mà model đọc lời của khách kỹ hơn"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It is quicker",
+            "vi": "Vì nó nhanh hơn"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The clerk no longer needs to look at any of the claims",
+            "vi": "Nhân viên không còn phải xem lại đơn nào nữa"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A sentence in the prompt is usually followed. With a schema, a complete answer has the agreed fields.",
+          "vi": "Một câu trong prompt thì thường được làm theo. Có schema thì câu trả lời đầy đủ sẽ có đúng các trường đã định."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "It fixes the form of the answer, not the reading.",
+            "vi": "Nó cố định hình thức câu trả lời, không phải cách đọc."
+          },
+          "c": {
+            "en": "Speed was not the problem.",
+            "vi": "Tốc độ không phải là vấn đề ở đây."
+          },
+          "d": {
+            "en": "Values can still be wrong.",
+            "vi": "Giá trị vẫn có thể sai."
+          }
+        },
+        "reread": {
+          "anchor": "4-answers-as-data",
+          "label": {
+            "en": "Answers as data",
+            "vi": "Trả lời dưới dạng dữ liệu"
+          }
+        },
+        "say": {
+          "en": "For code I use a schema, not a polite request.",
+          "vi": "Khi code là bên đọc, mình dùng schema chứ không chỉ dặn."
+        }
+      },
+      "ref": "Answers as data"
+    },
+    {
+      "id": "s04q2",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Answers as data",
+      "stem": {
+        "en": "A customer writes: \"The window broke, I do not know what it costs.\" The schema requires \"amount\" as a number, with no way to say \"unknown\". What will probably be in the field?",
+        "vi": "Khách viết: \"Cửa sổ bị vỡ, tôi không biết hết bao nhiêu tiền.\" Schema bắt buộc \"amount\" là số và không có cách nào ghi \"không rõ\". Trong trường đó nhiều khả năng sẽ là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The text \"unknown\", because the model prefers the truth",
+            "vi": "Chữ \"không rõ\", vì model ưu tiên sự thật"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "An empty field",
+            "vi": "Để trống"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A number that nobody has given",
+            "vi": "Một con số không ai đưa ra"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The average price that the company usually pays for windows",
+            "vi": "Mức giá trung bình công ty thường trả cho cửa sổ"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The form forces a number, for example 0 or a guess. Allow \"unknown\", and such claims go to a person.",
+          "vi": "Hình thức buộc phải có số, ví dụ 0 hoặc một con số đoán. Hãy cho phép \"không rõ\" để những đơn đó tới tay người xử lý."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The schema allows only a number.",
+            "vi": "Schema chỉ cho phép một con số."
+          },
+          "b": {
+            "en": "The field is required.",
+            "vi": "Trường này là bắt buộc."
+          },
+          "d": {
+            "en": "The model does not know the company's payments.",
+            "vi": "Model không biết công ty đã trả những gì."
+          }
+        },
+        "reread": {
+          "anchor": "4-answers-as-data",
+          "label": {
+            "en": "Answers as data",
+            "vi": "Trả lời dưới dạng dữ liệu"
+          }
+        },
+        "say": {
+          "en": "A required field without a way out invites invention.",
+          "vi": "Trường bắt buộc mà không có lối thoát thì dễ sinh ra số bịa."
+        }
+      },
+      "ref": "Answers as data"
+    },
+    {
+      "id": "s04q3",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "whatif",
+      "topic": "What is in a request?",
+      "stem": {
+        "en": "A very long claim is cut off, and the answer stops with \"max_tokens\". What if the code saves the fields without looking at the stop reason?",
+        "vi": "Một đơn rất dài bị cắt, câu trả lời dừng vì \"max_tokens\". Nếu code lưu luôn các trường mà không xem lý do dừng thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The schema completes the missing fields with the right values",
+            "vi": "Schema tự điền nốt các trường còn thiếu bằng giá trị đúng"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It is saved normally",
+            "vi": "Đơn được lưu bình thường"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The API sends the rest of the answer a few seconds later",
+            "vi": "Vài giây sau API sẽ gửi nốt phần còn lại của câu trả lời"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It may fail or save an incomplete claim",
+            "vi": "Có thể bị lỗi hoặc lưu đơn thiếu dữ liệu"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Cut-off JSON is not usable. Look at the stop reason first, then raise the limit or hand the claim to a person.",
+          "vi": "JSON bị cắt thì không dùng được. Xem lý do dừng trước, rồi tăng giới hạn hoặc chuyển đơn cho người xử lý."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A schema describes the form. It fills nothing in.",
+            "vi": "Schema mô tả hình thức, không tự điền gì cả."
+          },
+          "b": {
+            "en": "The answer ended before it was complete.",
+            "vi": "Câu trả lời đã dừng khi chưa đủ."
+          },
+          "c": {
+            "en": "A response that ended does not continue on its own.",
+            "vi": "Response đã kết thúc thì không tự viết tiếp."
+          }
+        },
+        "reread": {
+          "anchor": "1-what-is-in-a-request",
+          "label": {
+            "en": "What is in a request?",
+            "vi": "Một request gồm những gì?"
+          }
+        },
+        "say": {
+          "en": "First the stop reason, then the content.",
+          "vi": "Xem lý do dừng trước, rồi mới tới nội dung."
+        }
+      },
+      "ref": "What is in a request?"
+    },
+    {
+      "id": "s04q4",
+      "level": "analyze",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Answers as data",
+      "stem": {
+        "en": "A claim about 1,500,000 VND was saved as 15,000,000. The schema was satisfied and the clerk noticed nothing. Which TWO changes would catch such mistakes?",
+        "vi": "Một đơn 1.500.000 đồng bị lưu thành 15.000.000. Schema vẫn hợp lệ và nhân viên không nhận ra. HAI thay đổi nào sẽ bắt được lỗi kiểu này?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Send the same claim to the model with a much higher limit for the tokens",
+            "vi": "Gửi lại đơn đó cho model với giới hạn token cao hơn nhiều"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Show the original sentence next to the amount",
+            "vi": "Hiện câu gốc của khách ngay cạnh số tiền"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Stream the answer",
+            "vi": "Dùng streaming"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Check that the amount occurs in the customer's text",
+            "vi": "Kiểm tra số tiền có trong lời khách viết hay không"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "Rename the field",
+            "vi": "Đổi tên trường"
+          }
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The form was right and the value wrong. Compare the value with its source, by code and by a person.",
+          "vi": "Hình thức đúng mà giá trị sai. Hãy đối chiếu giá trị với nguồn, bằng code và bằng người."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The answer was not cut off. It was wrong.",
+            "vi": "Câu trả lời không bị cắt, mà là bị sai."
+          },
+          "c": {
+            "en": "The wrong number would only appear sooner.",
+            "vi": "Con số sai chỉ hiện ra sớm hơn thôi."
+          },
+          "e": {
+            "en": "Another name does not check the value.",
+            "vi": "Đổi tên không kiểm tra được giá trị."
+          }
+        },
+        "reread": {
+          "anchor": "4-answers-as-data",
+          "label": {
+            "en": "Answers as data",
+            "vi": "Trả lời dưới dạng dữ liệu"
+          }
+        },
+        "say": {
+          "en": "I validate model output like user input.",
+          "vi": "Mình kiểm tra kết quả của model như dữ liệu người dùng nhập."
+        }
+      },
+      "ref": "Answers as data"
+    },
+    {
+      "id": "s04q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "whatif",
+      "topic": "When a call fails",
+      "stem": {
+        "en": "The LLM service is down for two hours on a Monday. Proposal: block the claims form until it is back. What do you recommend instead?",
+        "vi": "Sáng thứ Hai, dịch vụ LLM sập hai tiếng. Đề xuất: khóa form gửi đơn tới khi có lại. Bạn khuyên làm gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Block it, since half a claim is worse than no claim",
+            "vi": "Cứ khóa, vì nhận đơn dở dang còn tệ hơn không nhận"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Repeat each call until it works",
+            "vi": "Gọi lại liên tục tới khi được"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Accept the text now and fill the fields later",
+            "vi": "Cứ nhận đơn, điền các trường sau"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Let the customers call the LLM service from their browsers",
+            "vi": "Cho khách tự gọi dịch vụ LLM từ trình duyệt của họ"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Taking in a claim does not depend on the LLM. The fields can be filled in afterwards, by the model or by a clerk.",
+          "vi": "Việc nhận đơn không phụ thuộc vào LLM. Các trường có thể điền sau, bằng model hoặc nhân viên."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The customer's text is complete. Only the fields are missing.",
+            "vi": "Lời khách viết vẫn đủ, chỉ thiếu các trường."
+          },
+          "b": {
+            "en": "Two hours of repeated calls help nobody.",
+            "vi": "Gọi lại suốt hai tiếng thì không giúp được ai."
+          },
+          "d": {
+            "en": "It is down for them as well, and the key would be public.",
+            "vi": "Với họ thì nó cũng sập, mà key lại bị lộ."
+          }
+        },
+        "reread": {
+          "anchor": "6-when-a-call-fails",
+          "label": {
+            "en": "When a call fails",
+            "vi": "Khi gọi bị lỗi"
+          }
+        },
+        "say": {
+          "en": "The core of the service works without the model.",
+          "vi": "Phần cốt lõi vẫn chạy khi không có model."
+        }
+      },
+      "ref": "When a call fails"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais01AttentionDemo.tsx';
+interface Props { lang: "en" | "vi" }
+const { lang } = Astro.props;
+---
+<DemoFrame title="Which earlier words does it look at?" titleVi="Nó nhìn vào từ nào phía trước?">
+  <Demo client:visible lang={lang} />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Cancelled it: the order. Sold them: the shares.</span><span data-lang-vi>Hủy nó: nó là lệnh. Bán nó: nó là cổ phiếu.</span></p>
+  </noscript>
+</DemoFrame>

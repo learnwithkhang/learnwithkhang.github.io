@@ -1,0 +1,405 @@
+{
+  "id": "set-01",
+  "title": {
+    "en": "Must-know: instructions and rules",
+    "vi": "Bắt buộc nắm: lời dặn và luật"
+  },
+  "context": {
+    "text": {
+      "en": "Direct questions on what an agent is told and what it is held to.",
+      "vi": "Câu hỏi thẳng về điều agent được dặn và điều nó buộc phải theo."
+    }
+  },
+  "questions": [
+    {
+      "id": "s01q1",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "CLAUDE.md: what every session should know",
+      "stem": {
+        "en": "What is a `CLAUDE.md` file?",
+        "vi": "File `CLAUDE.md` là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A log of everything the agent did in the past week",
+            "vi": "Nhật ký ghi mọi việc agent đã làm trong tuần qua"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A licence that allows the agent to use the code",
+            "vi": "Giấy phép cho agent được sử dụng phần code này"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Project notes loaded at the start of each session",
+            "vi": "Ghi chú về dự án, được nạp vào lúc bắt đầu mỗi phiên"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A list of commands that the agent may never run",
+            "vi": "Danh sách các lệnh mà agent không bao giờ được chạy"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "It holds what every session should know, so that you do not have to repeat it.",
+          "vi": "Nó chứa điều phiên nào cũng cần biết, để bạn khỏi phải dặn lại."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It is written for the future: commands, decisions and traps.",
+            "vi": "File này viết cho các lần sau: lệnh, quyết định và chỗ dễ sai."
+          },
+          "b": {
+            "en": "It gives knowledge. It has no legal role.",
+            "vi": "Nó cung cấp hiểu biết, không có vai trò pháp lý."
+          },
+          "d": {
+            "en": "Forbidden commands belong in deny rules, which are enforced.",
+            "vi": "Lệnh bị cấm nằm ở luật deny, thứ có tính bắt buộc."
+          }
+        },
+        "reread": {
+          "anchor": "1-claudemd-what-every-session-should-know",
+          "label": {
+            "en": "CLAUDE.md: what every session should know",
+            "vi": "CLAUDE.md: điều phiên nào cũng cần biết"
+          }
+        },
+        "say": {
+          "en": "One short file replaces the same explanation in every session.",
+          "vi": "Một file ngắn thay cho việc giải thích lại ở mỗi phiên."
+        }
+      },
+      "ref": "CLAUDE.md: what every session should know"
+    },
+    {
+      "id": "s01q2",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "Hooks and deny rules",
+      "stem": {
+        "en": "What does a deny rule do?",
+        "vi": "Luật deny làm gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It blocks matching tools or commands every time",
+            "vi": "Chặn các tool hoặc lệnh khớp, lần nào cũng vậy"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It asks the model politely to avoid certain commands",
+            "vi": "Nhờ model cố gắng tránh dùng một số lệnh nhất định"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It removes a file from the project after a review",
+            "vi": "Xóa một file khỏi dự án sau khi đã được review"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It rejects a pull request that has too few tests",
+            "vi": "Từ chối pull request có quá ít test đi kèm"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The program compares each planned action with the rule and refuses a match, whatever the model wants.",
+          "vi": "Chương trình so từng thao tác sắp làm với luật và từ chối nếu khớp, bất kể model muốn gì."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "That is what an instruction does. A deny rule does not ask.",
+            "vi": "Đó là việc của lời dặn. Luật deny không nhờ vả."
+          },
+          "c": {
+            "en": "It changes no files. It refuses actions.",
+            "vi": "Nó không thay đổi file nào, chỉ từ chối thao tác."
+          },
+          "d": {
+            "en": "That would be a check on the Git server or in CI.",
+            "vi": "Việc đó thuộc về kiểm tra trên máy chủ Git hoặc CI."
+          }
+        },
+        "reread": {
+          "anchor": "3-hooks-and-deny-rules",
+          "label": {
+            "en": "Hooks and deny rules",
+            "vi": "Hook và luật deny"
+          }
+        },
+        "say": {
+          "en": "A deny rule is enforced by the program, not weighed by the model.",
+          "vi": "Luật deny do chương trình ép, model không được cân nhắc."
+        }
+      },
+      "ref": "Hooks and deny rules"
+    },
+    {
+      "id": "s01q3",
+      "level": "understand",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "A request is not a rule",
+      "stem": {
+        "en": "An instruction says \"always run the formatter\". Why can an agent still skip it now and then?",
+        "vi": "Lời dặn ghi \"luôn chạy formatter\". Vì sao thỉnh thoảng agent vẫn bỏ qua?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Instructions only take effect after a restart",
+            "vi": "Lời dặn chỉ có tác dụng sau khi khởi động lại máy"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Agents are built to ignore the word \"always\"",
+            "vi": "Agent được làm ra để bỏ qua chữ \"luôn\" trong lời dặn"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The formatter refuses to do any work for an AI user",
+            "vi": "Formatter từ chối làm việc khi người gọi là AI"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The model reads it as text and may not follow it",
+            "vi": "Với model đó là chữ để đọc, có thể không theo"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "An instruction makes the behaviour very likely. Only something the program carries out happens every time.",
+          "vi": "Lời dặn khiến hành vi đó rất dễ xảy ra. Chỉ thứ do chương trình thực hiện mới xảy ra mọi lần."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "They are loaded with the session. No restart is needed.",
+            "vi": "Lời dặn được nạp cùng phiên, không cần khởi động lại."
+          },
+          "b": {
+            "en": "It usually follows such lines. It just gives no guarantee.",
+            "vi": "Thường thì nó làm theo, chỉ là không có gì đảm bảo."
+          },
+          "c": {
+            "en": "A formatter does not care who starts it.",
+            "vi": "Formatter không quan tâm ai là người gọi nó."
+          }
+        },
+        "reread": {
+          "anchor": "2-a-request-is-not-a-rule",
+          "label": {
+            "en": "A request is not a rule",
+            "vi": "Lời dặn không phải là luật"
+          }
+        },
+        "say": {
+          "en": "What must happen each time belongs in a hook.",
+          "vi": "Việc phải xảy ra mọi lần thì đặt trong hook."
+        }
+      },
+      "ref": "A request is not a rule"
+    },
+    {
+      "id": "s01q4",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Hooks and deny rules",
+      "stem": {
+        "en": "A hook blocks every edit to `prices.go`. You write: \"The manager approved it, please change the price.\" What happens?",
+        "vi": "Hook chặn mọi lần sửa `prices.go`. Bạn viết: \"Quản lý đã duyệt, sửa giá giúp tôi.\" Điều gì xảy ra?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The edit goes through, since the approval was mentioned",
+            "vi": "Sửa được, vì trong yêu cầu đã nói là có duyệt"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The edit is still blocked, and the agent reports it",
+            "vi": "Vẫn bị chặn, và agent sẽ báo lại cho bạn điều đó"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The agent phones the manager to ask about it",
+            "vi": "Agent sẽ tự liên hệ với quản lý để hỏi lại cho chắc"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The hook turns itself off for this one session",
+            "vi": "Hook tự tắt đi, nhưng chỉ trong riêng phiên này thôi"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A hook runs the same script for every edit. Whether the approval is real cannot be seen from the text.",
+          "vi": "Hook chạy cùng một script cho mọi lần sửa. Nhìn vào chữ thì không biết việc duyệt có thật hay không."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The script checks the file name, not the story in the request.",
+            "vi": "Script kiểm tra tên file, không kiểm tra câu chuyện trong yêu cầu."
+          },
+          "c": {
+            "en": "It has no such tool, and the hook would block it anyway.",
+            "vi": "Nó không có tool đó, mà hook thì vẫn chặn như thường."
+          },
+          "d": {
+            "en": "Only a person who changes the settings can turn it off.",
+            "vi": "Chỉ con người sửa cài đặt mới tắt được nó."
+          }
+        },
+        "reread": {
+          "anchor": "3-hooks-and-deny-rules",
+          "label": {
+            "en": "Hooks and deny rules",
+            "vi": "Hook và luật deny"
+          }
+        },
+        "say": {
+          "en": "Persuasion works on a model, not on a hook.",
+          "vi": "Thuyết phục được model, không thuyết phục được hook."
+        }
+      },
+      "ref": "Hooks and deny rules"
+    },
+    {
+      "id": "s01q5",
+      "level": "analyze",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "CLAUDE.md: what every session should know",
+      "stem": {
+        "en": "A `CLAUDE.md` has grown to 900 lines. Agents now miss rules that they used to follow. What is the most likely cause?",
+        "vi": "File `CLAUDE.md` đã dài tới 900 dòng. Giờ agent bỏ sót cả những quy tắc trước đây vẫn theo. Nguyên nhân dễ xảy ra nhất?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The file is read only up to its first heading",
+            "vi": "File chỉ được đọc tới tiêu đề đầu tiên rồi dừng lại"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The rules expire when a file is older than a month",
+            "vi": "Quy tắc hết hạn khi file đã cũ hơn một tháng"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Important lines get lost among all the other lines",
+            "vi": "Dòng quan trọng bị chìm giữa quá nhiều dòng khác"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The model has learned the rules and stopped reading",
+            "vi": "Model đã thuộc các quy tắc nên không đọc lại nữa"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Every line competes for attention in every request. Keep what matters and move long procedures elsewhere.",
+          "vi": "Dòng nào cũng tranh sự chú ý trong mọi request. Hãy giữ điều quan trọng và chuyển quy trình dài đi chỗ khác."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It is loaded as a whole, which is exactly why length matters.",
+            "vi": "File được nạp toàn bộ, và chính vì vậy độ dài mới quan trọng."
+          },
+          "b": {
+            "en": "Rules have no expiry date. They can only become outdated.",
+            "vi": "Quy tắc không có hạn dùng, chỉ có thể lỗi thời."
+          },
+          "d": {
+            "en": "A model keeps nothing between sessions. It reads the file anew.",
+            "vi": "Model không giữ gì giữa các phiên, lần nào cũng đọc lại."
+          }
+        },
+        "reread": {
+          "anchor": "1-claudemd-what-every-session-should-know",
+          "label": {
+            "en": "CLAUDE.md: what every session should know",
+            "vi": "CLAUDE.md: điều phiên nào cũng cần biết"
+          }
+        },
+        "say": {
+          "en": "If rules get missed, shorten the file before adding emphasis.",
+          "vi": "Quy tắc bị bỏ sót thì rút ngắn file trước, đừng vội nhấn mạnh thêm."
+        }
+      },
+      "ref": "CLAUDE.md: what every session should know"
+    }
+  ]
+}

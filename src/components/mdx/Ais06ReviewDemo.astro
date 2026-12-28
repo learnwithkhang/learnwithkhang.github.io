@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais06ReviewDemo.tsx';
+---
+<DemoFrame title="Green tests, and still a hole" titleVi="Test xanh mà vẫn có lỗ hổng">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>A fresh reviewer found that anyone can cancel any order and that a retry places an order twice.</span><span data-lang-vi>Người review mới phát hiện ai cũng hủy được lệnh của người khác, và gửi lại thì lệnh bị đặt hai lần.</span></p>
+  </noscript>
+</DemoFrame>

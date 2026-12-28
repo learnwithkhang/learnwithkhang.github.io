@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais05SkillDemo.tsx';
+---
+<DemoFrame title="A skill finds a planted bug" titleVi="Skill tìm ra lỗi được cài vào">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>The skill found the missing fee on cancel and a missing test for rejected orders.</span><span data-lang-vi>Skill tìm ra phần phí bị thiếu khi hủy lệnh và một test còn thiếu cho lệnh bị từ chối.</span></p>
+  </noscript>
+</DemoFrame>

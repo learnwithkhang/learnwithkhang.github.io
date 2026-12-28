@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais02LoopDemo.tsx';
+---
+<DemoFrame title="One task, eight steps" titleVi="Một việc, tám bước">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Search, read, edit, check, see the failure, read the fee, fix, check again.</span><span data-lang-vi>Tìm, đọc, sửa, kiểm tra, thấy lỗi, đọc phần phí, sửa lại, kiểm tra lại.</span></p>
+  </noscript>
+</DemoFrame>

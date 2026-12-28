@@ -1,0 +1,18 @@
+---
+// Set map for the quiz of ai-swe-interview-answers.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={180}
+  labelEn="A candidate uses an AI tool to write a streak function."
+  labelVi="Ứng viên dùng công cụ AI để viết hàm tính chuỗi ngày."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Live coding round</tspan><tspan data-lang-vi>Buổi live coding</tspan></text>
+  <Node x={10} y={56} w={166} icon="phone" en="Candidate" vi="Ứng viên" />
+  <Node x={208} y={56} w={190} icon="doc" en="AI tool" vi="Công cụ AI" />
+  <Node x={430} y={56} w={160} icon="doc" en="Streak" vi="Chuỗi ngày" />
+  <Edge pts={[[180,82],[204,82]]} />
+  <Edge pts={[[402,82],[426,82]]} />
+  <text x={16} y={140} class="t-note"><tspan data-lang-en>AI is allowed, and the interviewer watches</tspan><tspan data-lang-vi>Được dùng AI, và người phỏng vấn ngồi xem</tspan></text>
+</Frame>

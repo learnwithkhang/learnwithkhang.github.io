@@ -1,0 +1,672 @@
+---
+title: "Using Claude Code in daily work"
+title_vi: "Dùng Claude Code trong công việc hằng ngày"
+description: "One real task from start to finish: understand a repository, plan, build, fix a bug, review the diff, and stay in control with permissions and undo."
+description_vi: "Một việc thật từ đầu đến cuối: hiểu repo, lập kế hoạch, làm, sửa bug, đọc diff, và giữ quyền kiểm soát bằng phân quyền và hoàn tác."
+date: 2026-12-28
+category: "ai"
+tags: ["ai", "claude-code", "workflow", "testing", "interview"]
+cover: "../../assets/series/cover-ai-swe-command-module.jpg"
+cover_alt: "Margaret Hamilton smiling at the camera from a seat in the Apollo command module, one hand on a panel full of switches."
+sources:
+  - { title: "Quickstart", author: "Claude Code Docs", url: "https://code.claude.com/docs/en/quickstart" }
+  - { title: "Best practices", author: "Claude Code Docs", url: "https://code.claude.com/docs/en/best-practices" }
+  - { title: "Choose a permission mode", author: "Claude Code Docs", url: "https://code.claude.com/docs/en/permission-modes" }
+  - { title: "Checkpointing", author: "Claude Code Docs", url: "https://code.claude.com/docs/en/checkpointing" }
+  - { title: "Commands", author: "Claude Code Docs", url: "https://code.claude.com/docs/en/commands" }
+---
+
+import Ais03CashDemo from '../../components/mdx/Ais03CashDemo.astro';
+import Ais03Day from '../../components/mdx/Ais03Day.astro';
+import Ais03PermDemo from '../../components/mdx/Ais03PermDemo.astro';
+import Ais03PlanDemo from '../../components/mdx/Ais03PlanDemo.astro';
+import Ais03Review from '../../components/mdx/Ais03Review.astro';
+import Ais03SessionDemo from '../../components/mdx/Ais03SessionDemo.astro';
+import Ais03UndoDemo from '../../components/mdx/Ais03UndoDemo.astro';
+import En from '../../components/mdx/En.astro';
+import InterviewQ from '../../components/mdx/InterviewQ.astro';
+import Vi from '../../components/mdx/Vi.astro';
+
+<En>
+
+[The previous post](/ai-swe-from-llm-to-agent/) explained what a coding agent is made of. Now we give one a real task.
+
+The repository is a small order service in Go. It can place and cancel orders. The task is the same as before: **reject a buy order when the customer cannot pay for it.** The replies and test results in this post come from sessions run on 28 December 2026 with Claude Code 2.1.358, shortened to the important lines. The service has no login and keeps everything in memory, so it is for learning only.
+
+<Ais03Day />
+
+## 1. Your first session
+
+> A session is one conversation with Claude Code inside one folder. It starts with an empty context window and ends when you leave or clear it.
+
+Install it in a terminal, on macOS or Linux:
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+claude --version
+```
+
+Then go to your project and start it:
+
+```bash
+cd orders
+claude
+```
+
+The folder matters, because Claude Code works on the files in it. It also runs inside editors such as VS Code and JetBrains, in a desktop app and on the web. The ideas in this post are the same everywhere.
+
+Two habits before the first request:
+
+- **Start from a clean git state.** Commit or set aside your own work, so that everything in the diff afterwards comes from this session.
+- **Know the command that proves things work.** Here it is `go test ./...`. The previous post showed why the loop needs it.
+
+> **Say it in an interview:** I start in a clean branch and make sure there is a test command. Then every change can be seen, checked and undone.
+
+The session is open. Should the first message already be the task?
+
+## 2. Ask before you change
+
+> Exploring means letting Claude read and explain the code before anything is edited, so that you both start from the same facts.
+
+In an unfamiliar repository, ask a question first:
+
+```text
+Explain how an order goes from POST /orders to the store.
+Which checks run today, and what happens to the customer's cash?
+Do not change anything.
+```
+
+The answer began like this:
+
+> Nothing happens to the customer's cash. It isn't checked against the order value, reserved or debited. `POST /orders` only uses it to confirm that the account exists.
+
+It then listed each check with its file and line, for example `handler.go:28`. That is what makes the answer useful: open a few of those lines and see whether they say what Claude claims. If they do, you have understood the flow in minutes. If they do not, you have found the error before any code depends on it.
+
+Good questions for a new repository:
+
+- Where does this request enter, and which files does it pass through?
+- Which function already does something similar?
+- What is not checked today?
+- Which tests cover this part, and what do they miss?
+
+> **Say it in an interview:** In unfamiliar code I first ask for the flow with file and line references, then open the important ones myself. It is a faster way to read code, not a replacement for reading.
+
+You know the current behaviour. How do you make sure the change is the one you want?
+
+## 3. Plan, approve, build
+
+> A plan is a short written description of the change that you approve before the code is written.
+
+A wrong idea costs a minute to correct in a plan and much longer in a finished diff. In plan mode, Claude explores and proposes while edits to your files are normally held back. Press `Shift+Tab` to switch modes, or start a request with `/plan`.
+
+```text
+Plan this change, do not edit yet: reject a buy order with status 422
+when the customer's cash does not cover the order value plus the fee.
+Sell orders are not affected.
+Reply with files, the rule, and the test cases.
+```
+
+Read the plan it returned and decide what to do with each point:
+
+<Ais03PlanDemo />
+
+The last point is the most valuable one. Claude followed the request and also said what the request did not cover. Approving a plan means making such decisions, not only checking that it sounds good.
+
+We left the reservation out, on purpose, and asked for the tests first:
+
+```text
+Good plan. Implement it as written. Leave the reservation out for now.
+Write the tests first, run them to see them fail,
+then make the change and run them again.
+```
+
+Why see them fail? A new test that passes before the change proves nothing about the change. Follow the whole session here:
+
+<Ais03SessionDemo />
+
+> **Say it in an interview:** For anything larger than a small fix I ask for a plan, decide the open questions, and have the tests written first. I want to see them fail before the change and pass after it.
+
+The feature works as planned. But the plan named a gap, and now somebody reports it as a bug.
+
+## 4. Fix a bug: reproduce it first
+
+> Reproducing a bug means having a test or a command that fails because of it. When it passes, the bug is gone.
+
+The report: a customer with 20,000,000 VND places two buy orders of 12,018,000 VND each, and both are accepted. Try it:
+
+<Ais03CashDemo />
+
+For a bug, ask for three things in order: **reproduce, explain, fix.**
+
+```text
+Bug: an account with 20,000,000 VND can place two buy orders
+of 100 shares at 120,000 and both are accepted.
+First write a test that reproduces it and show me that it fails.
+Then explain the cause.
+Then fix it, and make cancelling a buy order give the money back.
+```
+
+The test failed, as it should:
+
+```text
+--- FAIL: TestSecondBuyCannotReuseCash (0.00s)
+    handler_test.go:67: second buy status = 201, want 422
+```
+
+The explanation had two parts, and the second is easy to miss:
+
+1. Accepting an order never reduced the cash, so every order was compared with the full amount.
+2. The check and the save took the lock separately. Even with a deduction, two requests at the same moment could both pass.
+
+So the fix put the check, the deduction and the save under one lock:
+
+```go
+s.mu.Lock()
+defer s.mu.Unlock()
+// ... find the account, then for a buy order:
+if o.Price > cash/o.Qty || o.Qty*o.Price+Fee(o.Qty*o.Price) > cash {
+	return Order{}, ErrInsufficientCash
+}
+o.reserved = o.Qty*o.Price + Fee(o.Qty*o.Price)
+s.cash[o.AccountID] = cash - o.reserved
+```
+
+It also added a test that sends 50 buys at the same time and expects exactly one to be accepted.
+
+Asking for the cause is not a formality. A fix without a cause often hides the symptom: here, one could have deducted the cash and left the second problem in place. If the explanation does not account for everything you saw, do not accept the fix yet.
+
+> **Say it in an interview:** I ask for a failing test first, then the cause, then the fix. If the cause does not explain the symptom, I keep looking. The test stays, so the bug cannot return unnoticed.
+
+The tests are green. Is it ready to merge?
+
+## 5. Review, commit, open the pull request
+
+> The diff is the exact list of changed lines. It is what you are responsible for once your name is on the commit.
+
+<Ais03Review />
+
+Read the diff with `git diff`, or with `/diff` inside the session. For this change, these were the questions worth asking:
+
+| Question | What the diff shows |
+|---|---|
+| Does it do only what was asked? | Three files changed, all needed. |
+| Are the edge cases there? | Exact amount, 1 VND short, fee forgotten, sell order. |
+| Can money appear or disappear? | A second cancel returns nothing, and there is a test for it. |
+| Is anything still missing? | No order can be filled yet, so reserved money is never finally spent. |
+
+If you cannot explain a line, ask about it. If you still cannot explain it, it should not be merged.
+
+For a second opinion, `/code-review` checks the diff with a fresh subagent that has not seen your conversation, so it is less attached to the choices made there. Post 6 looks at checking in detail.
+
+Then let it write the commit and the pull request, and correct the text yourself:
+
+```text
+Commit this. The message should say why the reservation is needed.
+Then open a pull request and list what it does not cover.
+```
+
+> **Say it in an interview:** Claude writes the diff, but I own it. I read every line, check that the tests cover the risky cases, and do not merge what I cannot explain.
+
+Up to now we have trusted it to edit files and run commands. How much may it do without asking?
+
+## 6. Permissions: how much it may do alone
+
+> A permission mode decides which actions Claude Code runs without asking you first.
+
+<Ais03PermDemo />
+
+| Mode | Runs without asking | Fits |
+|---|---|---|
+| Manual | Reading files in the project | Sensitive or unfamiliar code |
+| Accept edits | Also file edits and simple file commands | Work whose diff you review |
+| Plan | Reading and exploring | Before a larger change |
+| Auto | Most actions, while a second model checks them | Longer tasks with a clear goal |
+| Bypass permissions | Nearly everything | Isolated containers and virtual machines only |
+
+`Shift+Tab` switches modes during a session. In recent versions, a session in the terminal starts in auto mode, so check the mode shown on the screen instead of assuming that it will ask.
+
+On top of the mode you can set rules for single tools and commands. A **deny** rule applies in every mode. The next posts use them for things that must never happen.
+
+When a question does appear, read the command. Say no when:
+
+- it reaches outside the project, for example a server or a shared database
+- it deletes or overwrites something that is not in git
+- you do not understand it. Ask for an explanation first.
+
+> **Say it in an interview:** I choose the mode by risk: manual for sensitive code, accepting edits when I review the diff, and bypass only in an isolated machine. What must never happen gets a deny rule.
+
+Even with good settings, it will sometimes go in the wrong direction. What then?
+
+## 7. When it goes wrong: stop, steer, undo
+
+> Steering means correcting the work while it runs. Undoing means returning files or the conversation to an earlier point.
+
+You have three controls, from small to large:
+
+1. **`Esc` stops it.** What was done so far stays. Say what should be different and continue.
+2. **`/rewind` goes back** to one of your earlier messages. You can restore the code, the conversation, or both.
+3. **`/clear` starts again** with an empty context.
+
+Watch the first minute, because a wrong direction is cheapest to correct there. And count your corrections: after two failed attempts at the same problem, the conversation is full of wrong versions that are read again every time. Clear it and write one better request that includes what you learned.
+
+`/rewind` does not bring everything back. Guess first:
+
+<Ais03UndoDemo />
+
+Checkpoints cover files that Claude changed with its editing tools. For the rest there is git, so commit whenever something works.
+
+> **Say it in an interview:** I stop it early when it drifts. After two failed corrections I start a new session with a better request. Rewind is for quick undo, git is the real safety net.
+
+One more habit keeps the answers good over a whole day.
+
+## 8. Keep sessions clean
+
+> One session per task. What the next task does not need should not be in the context window.
+
+Every request carries the whole conversation. If a session has collected three unrelated tasks, the fourth pays for them too, and they compete for attention.
+
+| Situation | Use | What happens |
+|---|---|---|
+| The next task is unrelated | `/clear` | Empty context; the old session can still be opened |
+| Same task, long history | `/compact keep the test commands` | A summary replaces the history |
+| A quick side question | `/btw` | An answer that is not added to the conversation |
+| Continue yesterday's work | `claude --continue` | Opens the latest session in this folder |
+| Go back to an older session | `/resume` | Choose from a list |
+| What is using the space? | `/context` | Shows how the window is filled |
+
+A summary can lose details. Before compacting, make sure that important decisions are written down somewhere permanent, such as the code, a test or the project instructions.
+
+> **Say it in an interview:** I use one session per task and clear between tasks. It keeps answers focused and costs down. Decisions that must last go into the repository.
+
+You can now do a full task. Let us practise talking about it.
+
+## 9. Tell it in an interview
+
+> When asked "How do you use AI at work?", tell one task from start to finish: what you gave it, what you checked, and what you decided yourself.
+
+**An example** (made up from the task in this post, not a real project):
+
+> "I had to add a buying-power check to an order service. I first asked Claude Code to explain the current flow, and checked the lines it pointed to. Then I had it write a plan. The plan pointed out that two open orders could spend the same money, so we split that into a second change. For both, the tests came first and I saw them fail. In the review I looked at rounding, the exact-amount case and cancelling twice. The AI wrote most of the code. The scope, the edge cases and the approval were mine."
+
+Why it works: there is a concrete task, a check at each step, a problem that was found, and a clear line between what the AI did and what you did.
+
+**Your turn.** Fill this in with a real task, and leave out anything confidential:
+
+| Part | Your words |
+|---|---|
+| Task: what had to change, and why | |
+| Before: what did you ask it to explain? | |
+| Plan: what did you change or decide? | |
+| Proof: which test or command showed it worked? | |
+| Problem: what did it get wrong, and how did you notice? | |
+| Result: what can you state honestly? | |
+
+If you have no numbers, say so. "I did not measure it, but the review found two edge cases" is stronger than an invented percentage.
+
+You can now run a task from start to finish. Yet two people can use the same tool and get very different results. The difference is often in the request itself, and that is the next post.
+
+## Remember this
+
+1. Start in a clean git state, with a command that proves things work.
+2. Explore first: ask for the flow with files and lines, then open a few.
+3. Approve a plan by deciding its open questions.
+4. For a feature, see the tests fail and then pass. For a bug: reproduce, explain, fix.
+5. You own the diff. Do not merge what you cannot explain.
+6. Choose the permission mode by risk, and block what must never happen.
+7. `Esc` to stop, `/rewind` to go back, `/clear` after two failed corrections. Git for everything else.
+
+## Asked in interviews
+
+<InterviewQ q="How do you use AI in your daily work?" label="Suggested answer">
+- I name one real task and go through it: explore, plan, tests, change, review.
+- I say what I checked at each step, and one thing the AI got wrong or left out.
+- I make clear which decisions were mine: scope, edge cases and approval.
+</InterviewQ>
+
+<InterviewQ q="You join a team with a large, unfamiliar codebase. How does AI help in the first week?" label="Suggested answer">
+- I ask for the path of one request through the code, with file and line references, and verify the key points.
+- I ask what is tested and what is not, then confirm my picture with a teammate.
+- I start with a small change that has tests before taking a larger one.
+</InterviewQ>
+
+<InterviewQ q="A customer reports a bug that you cannot reproduce yet. Do you let the agent fix it?" label="Suggested answer">
+- Not yet. Without a reproduction, neither of us can tell whether a fix works.
+- I use it to read logs and code and to list possible causes, then to turn the most likely one into a failing test.
+- Once the test fails for the right reason, it can fix it, and the test stays.
+</InterviewQ>
+
+<InterviewQ q="After the third correction the agent still gets it wrong. What do you do?" label="Suggested answer">
+- I stop. The conversation is now full of failed attempts.
+- I start a new session with one better request: the goal, the relevant files, what did not work and how to check it.
+- If it is still stuck, the problem may be unclear to me too. I split it or solve the hard part myself.
+</InterviewQ>
+
+<InterviewQ q="Which permissions do you give a coding agent?" label="Suggested answer">
+- It depends on the risk. I confirm each step in sensitive code, and accept edits when I will review the diff.
+- Commands that reach production, push or delete need my approval or are denied by a rule.
+- Skipping all checks is only for an isolated machine without real data or credentials.
+</InterviewQ>
+
+</En>
+
+<Vi>
+
+[Bài trước](/ai-swe-from-llm-to-agent/) đã giải thích coding agent gồm những phần nào. Giờ ta giao cho nó một việc thật.
+
+Repo là một hệ thống đặt lệnh nhỏ viết bằng Go, đặt lệnh và hủy lệnh được. Việc cần làm vẫn như trước: **từ chối lệnh mua khi khách không đủ tiền trả.** Các câu trả lời và kết quả test trong bài lấy từ những phiên chạy ngày 28/12/2026 với Claude Code 2.1.358, rút gọn còn những dòng quan trọng và dịch sang tiếng Việt khi cần. Hệ thống này không có đăng nhập và chỉ lưu trong bộ nhớ, nên chỉ dùng để học.
+
+<Ais03Day />
+
+## 1. Phiên làm việc đầu tiên
+
+> Một phiên là một cuộc trò chuyện với Claude Code trong một thư mục. Nó bắt đầu với context window trống, và kết thúc khi bạn thoát hoặc xóa đi.
+
+Cài đặt trong terminal, với macOS hoặc Linux:
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+claude --version
+```
+
+Sau đó vào dự án và khởi động:
+
+```bash
+cd orders
+claude
+```
+
+Đứng ở thư mục nào là điều quan trọng, vì Claude Code làm việc với các file trong đó. Nó cũng chạy được trong editor như VS Code và JetBrains, trong ứng dụng desktop và trên web. Những ý trong bài này thì ở đâu cũng vậy.
+
+Hai thói quen trước khi yêu cầu điều gì:
+
+- **Bắt đầu khi git đang sạch.** Commit hoặc cất phần việc của bạn đi, để mọi thứ trong diff sau đó đều là của phiên này.
+- **Biết lệnh nào chứng minh code chạy đúng.** Ở đây là `go test ./...`. Bài trước đã cho thấy vì sao vòng lặp cần nó.
+
+> **Nói khi phỏng vấn:** Mình bắt đầu trên một nhánh sạch và đảm bảo có lệnh chạy test. Nhờ vậy thay đổi nào cũng nhìn thấy được, kiểm tra được và hoàn tác được.
+
+Phiên đã mở. Có nên giao việc ngay ở tin nhắn đầu tiên không?
+
+## 2. Hỏi trước khi sửa
+
+> Tìm hiểu nghĩa là để Claude đọc và giải thích code trước khi sửa bất cứ gì, để hai bên cùng xuất phát từ một sự thật.
+
+Trong một repo lạ, hãy hỏi trước:
+
+```text
+Giải thích một lệnh đi từ POST /orders tới chỗ lưu như thế nào.
+Hiện có những bước kiểm tra nào, và tiền của khách thì sao?
+Đừng thay đổi gì.
+```
+
+Câu trả lời mở đầu như sau:
+
+> Tiền của khách không bị đụng tới. Nó không được so với giá trị lệnh, không được giữ lại, cũng không bị trừ. `POST /orders` chỉ dùng nó để xác nhận tài khoản có tồn tại.
+
+Sau đó nó liệt kê từng bước kiểm tra kèm file và số dòng, ví dụ `handler.go:28`. Đây chính là phần làm câu trả lời có giá trị: mở vài dòng đó ra xem có đúng như Claude nói không. Nếu đúng, bạn đã hiểu luồng xử lý chỉ trong vài phút. Nếu sai, bạn phát hiện ra trước khi có đoạn code nào dựa vào nó.
+
+Các câu nên hỏi khi vào repo mới:
+
+- Request này đi vào ở đâu, và qua những file nào?
+- Đã có hàm nào làm việc tương tự chưa?
+- Hiện tại điều gì chưa được kiểm tra?
+- Test nào bao phủ phần này, và còn thiếu gì?
+
+> **Nói khi phỏng vấn:** Với code lạ, mình hỏi luồng xử lý kèm file và số dòng, rồi tự mở những chỗ quan trọng. Đó là cách đọc code nhanh hơn, không phải để khỏi đọc.
+
+Bạn đã biết code hiện chạy ra sao. Làm sao chắc rằng thay đổi sắp tới đúng là thứ bạn muốn?
+
+## 3. Lập kế hoạch, duyệt, rồi làm
+
+> Kế hoạch là bản mô tả ngắn về thay đổi, được bạn duyệt trước khi viết code.
+
+Một ý sai thì sửa trong kế hoạch chỉ mất một phút, sửa trong diff đã xong thì lâu hơn nhiều. Ở plan mode, Claude tìm hiểu và đề xuất, còn việc sửa file thường bị giữ lại. Nhấn `Shift+Tab` để đổi chế độ, hoặc mở đầu yêu cầu bằng `/plan`.
+
+```text
+Lập kế hoạch cho thay đổi này, chưa sửa vội: từ chối lệnh mua với mã 422
+khi tiền của khách không đủ trả giá trị lệnh cộng phí.
+Lệnh bán không bị ảnh hưởng.
+Trả lời gồm: các file, quy tắc, và các trường hợp test.
+```
+
+Hãy đọc kế hoạch nó trả về và quyết định từng điểm:
+
+<Ais03PlanDemo />
+
+Điểm cuối là điểm giá trị nhất. Claude làm theo yêu cầu, đồng thời nói rõ yêu cầu chưa bao gồm điều gì. Duyệt kế hoạch là đưa ra những quyết định như vậy, không chỉ là xem nó nghe có ổn không.
+
+Ta chủ động để phần giữ tiền lại sau, và yêu cầu viết test trước:
+
+```text
+Kế hoạch tốt. Làm đúng như vậy. Phần giữ tiền thì để sau.
+Viết test trước, chạy để thấy test lỗi,
+rồi mới sửa code và chạy lại.
+```
+
+Sao phải thấy test lỗi? Vì một test mới mà đã qua từ trước khi sửa thì không chứng minh gì về phần sửa. Xem lại cả phiên ở đây:
+
+<Ais03SessionDemo />
+
+> **Nói khi phỏng vấn:** Việc nào lớn hơn một chỗ sửa nhỏ thì mình yêu cầu kế hoạch, tự quyết các điểm còn mở, và cho viết test trước. Mình muốn thấy test lỗi trước khi sửa và qua sau khi sửa.
+
+Tính năng chạy đúng kế hoạch. Nhưng kế hoạch đã nêu một lỗ hổng, và giờ có người báo đó là bug.
+
+## 4. Sửa bug: tái hiện trước đã
+
+> Tái hiện bug là có một test hoặc một lệnh bị lỗi vì chính bug đó. Khi nó chạy qua thì bug đã hết.
+
+Báo lỗi: khách có 20.000.000 đồng, đặt hai lệnh mua, mỗi lệnh 12.018.000 đồng, và cả hai đều được nhận. Bạn thử xem:
+
+<Ais03CashDemo />
+
+Với bug, hãy yêu cầu ba việc theo đúng thứ tự: **tái hiện, giải thích, sửa.**
+
+```text
+Bug: tài khoản có 20.000.000 đồng đặt được hai lệnh mua
+100 cổ phiếu giá 120.000, và cả hai đều được nhận.
+Trước hết viết một test tái hiện lỗi và cho tôi thấy nó lỗi.
+Sau đó giải thích nguyên nhân.
+Rồi mới sửa, và khi hủy lệnh mua thì phải trả lại tiền.
+```
+
+Test bị lỗi, đúng như mong đợi:
+
+```text
+--- FAIL: TestSecondBuyCannotReuseCash (0.00s)
+    handler_test.go:67: second buy status = 201, want 422
+```
+
+Phần giải thích có hai ý, ý thứ hai rất dễ bỏ sót:
+
+1. Nhận lệnh xong không hề trừ tiền, nên lệnh nào cũng được so với toàn bộ số tiền.
+2. Bước kiểm tra và bước lưu khóa riêng từng lần. Dù có trừ tiền, hai request tới cùng lúc vẫn có thể cùng qua.
+
+Vì vậy bản sửa gom việc kiểm tra, trừ tiền và lưu lệnh vào trong cùng một lần khóa:
+
+```go
+s.mu.Lock()
+defer s.mu.Unlock()
+// ... tìm tài khoản, rồi với lệnh mua:
+if o.Price > cash/o.Qty || o.Qty*o.Price+Fee(o.Qty*o.Price) > cash {
+	return Order{}, ErrInsufficientCash
+}
+o.reserved = o.Qty*o.Price + Fee(o.Qty*o.Price)
+s.cash[o.AccountID] = cash - o.reserved
+```
+
+Nó còn thêm một test gửi 50 lệnh mua cùng lúc và yêu cầu chỉ đúng một lệnh được nhận.
+
+Hỏi nguyên nhân không phải cho có. Sửa mà không rõ nguyên nhân thường chỉ che được triệu chứng: ở đây, hoàn toàn có thể chỉ thêm bước trừ tiền rồi để nguyên vấn đề thứ hai. Nếu lời giải thích chưa khớp với mọi điều bạn thấy, khoan nhận bản sửa.
+
+> **Nói khi phỏng vấn:** Mình yêu cầu một test bị lỗi trước, rồi tới nguyên nhân, rồi mới sửa. Nguyên nhân mà không giải thích được triệu chứng thì mình tìm tiếp. Test đó được giữ lại, nên bug quay lại là biết ngay.
+
+Test đã xanh. Vậy merge được chưa?
+
+## 5. Đọc diff, commit, mở pull request
+
+> Diff là danh sách chính xác các dòng đã đổi. Khi commit mang tên bạn, đó là phần bạn chịu trách nhiệm.
+
+<Ais03Review />
+
+Đọc diff bằng `git diff`, hoặc bằng `/diff` ngay trong phiên. Với thay đổi này, đây là những câu đáng hỏi:
+
+| Câu hỏi | Diff cho thấy |
+|---|---|
+| Nó có chỉ làm đúng việc được giao không? | Ba file thay đổi, file nào cũng cần. |
+| Có đủ trường hợp biên chưa? | Vừa đủ tiền, thiếu 1 đồng, quên phí, lệnh bán. |
+| Tiền có tự sinh ra hay mất đi không? | Hủy lần hai không được trả thêm, và có test cho việc này. |
+| Còn thiếu gì không? | Chưa có bước khớp lệnh, nên tiền đang giữ chưa bao giờ được chi hẳn. |
+
+Dòng nào bạn không giải thích được thì hỏi. Hỏi rồi vẫn không giải thích được thì chưa nên merge.
+
+Muốn có thêm một góc nhìn, `/code-review` kiểm tra diff bằng một subagent mới, chưa hề xem cuộc trò chuyện của bạn, nên ít bị ảnh hưởng bởi các lựa chọn trong đó. Bài 6 nói kỹ về việc kiểm tra.
+
+Sau đó để nó viết commit và pull request, còn bạn tự sửa lại câu chữ:
+
+```text
+Commit đi. Nội dung commit phải nói vì sao cần giữ tiền.
+Sau đó mở pull request và liệt kê những gì nó chưa làm.
+```
+
+> **Nói khi phỏng vấn:** Claude viết diff, nhưng người chịu trách nhiệm là mình. Mình đọc từng dòng, xem test có bao phủ các trường hợp rủi ro không, và không merge thứ mình không giải thích được.
+
+Tới giờ ta vẫn để nó sửa file và chạy lệnh. Vậy nó được tự làm tới đâu mà không cần hỏi?
+
+## 6. Phân quyền: nó được tự làm tới đâu
+
+> Permission mode quyết định những thao tác nào Claude Code được chạy mà không cần hỏi bạn trước.
+
+<Ais03PermDemo />
+
+| Chế độ | Chạy mà không hỏi | Hợp với |
+|---|---|---|
+| Manual | Đọc file trong dự án | Code nhạy cảm hoặc còn lạ |
+| Accept edits | Thêm việc sửa file và các lệnh file đơn giản | Việc mà bạn sẽ đọc lại diff |
+| Plan | Đọc và tìm hiểu | Trước một thay đổi lớn |
+| Auto | Hầu hết thao tác, có model thứ hai kiểm tra | Việc dài, mục tiêu rõ |
+| Bypass permissions | Gần như mọi thứ | Chỉ dùng trong container hoặc máy ảo tách biệt |
+
+Trong phiên, nhấn `Shift+Tab` để đổi chế độ. Ở các phiên bản gần đây, phiên trong terminal bắt đầu ở auto mode, nên hãy nhìn chế độ đang hiện trên màn hình, đừng mặc định là nó sẽ hỏi.
+
+Ngoài chế độ, bạn có thể đặt luật cho từng tool và từng lệnh. Luật **deny** có tác dụng ở mọi chế độ. Các bài sau sẽ dùng nó cho những việc tuyệt đối không được xảy ra.
+
+Khi nó hỏi, hãy đọc kỹ lệnh. Từ chối khi:
+
+- lệnh chạm ra ngoài dự án, ví dụ một server hay database dùng chung
+- lệnh xóa hoặc ghi đè thứ không có trong git
+- bạn không hiểu lệnh đó. Hãy yêu cầu giải thích trước.
+
+> **Nói khi phỏng vấn:** Mình chọn chế độ theo rủi ro: manual cho code nhạy cảm, cho nó tự sửa file khi mình sẽ đọc lại diff, còn bypass chỉ dùng trên máy tách biệt. Việc tuyệt đối cấm thì đặt luật deny.
+
+Dù cài đặt tốt, đôi lúc nó vẫn đi sai hướng. Khi đó thì sao?
+
+## 7. Khi nó làm sai: dừng, chỉnh hướng, hoàn tác
+
+> Chỉnh hướng là sửa lại trong lúc nó đang làm. Hoàn tác là đưa file hoặc cuộc trò chuyện về một thời điểm trước đó.
+
+Bạn có ba cách, từ nhẹ tới mạnh:
+
+1. **`Esc` để dừng.** Phần đã làm vẫn còn. Nói rõ cần khác đi thế nào rồi tiếp tục.
+2. **`/rewind` để quay lại** một tin nhắn trước đó của bạn. Có thể khôi phục code, cuộc trò chuyện, hoặc cả hai.
+3. **`/clear` để làm lại** với context trống.
+
+Hãy theo dõi phút đầu tiên, vì sai hướng lúc đó sửa là rẻ nhất. Và đếm số lần bạn sửa: sau hai lần chỉnh cùng một chỗ mà vẫn sai, cuộc trò chuyện đã đầy những bản sai, lần nào cũng bị đọc lại. Hãy xóa đi và viết một yêu cầu tốt hơn, gồm cả những gì bạn vừa rút ra.
+
+`/rewind` không lấy lại được mọi thứ. Bạn đoán thử trước nhé:
+
+<Ais03UndoDemo />
+
+Checkpoint chỉ bao gồm các file Claude sửa bằng tool sửa file của nó. Phần còn lại phải nhờ git, nên cứ có gì chạy đúng là commit.
+
+> **Nói khi phỏng vấn:** Thấy nó lệch hướng là mình dừng sớm. Chỉnh hai lần vẫn sai thì mở phiên mới với yêu cầu tốt hơn. Rewind để hoàn tác nhanh, còn lưới an toàn thật sự là git.
+
+Còn một thói quen nữa giúp câu trả lời tốt suốt cả ngày.
+
+## 8. Giữ phiên làm việc gọn gàng
+
+> Mỗi phiên một việc. Việc sau không cần tới thì đừng để trong context window.
+
+Request nào cũng mang theo toàn bộ cuộc trò chuyện. Nếu một phiên đã gom ba việc không liên quan, việc thứ tư cũng phải trả tiền cho chúng, và chúng làm loãng phần quan trọng.
+
+| Tình huống | Dùng | Điều xảy ra |
+|---|---|---|
+| Việc kế tiếp không liên quan | `/clear` | Context trống; phiên cũ vẫn mở lại được |
+| Vẫn việc đó, lịch sử đã dài | `/compact giữ lại các lệnh test` | Bản tóm tắt thay cho lịch sử |
+| Hỏi nhanh ngoài lề | `/btw` | Có câu trả lời mà không thêm vào cuộc trò chuyện |
+| Làm tiếp việc hôm qua | `claude --continue` | Mở phiên gần nhất trong thư mục này |
+| Quay lại một phiên cũ hơn | `/resume` | Chọn từ danh sách |
+| Cái gì đang chiếm chỗ? | `/context` | Cho thấy cửa sổ đang chứa những gì |
+
+Tóm tắt có thể làm rơi chi tiết. Trước khi compact, hãy chắc rằng các quyết định quan trọng đã được ghi ở chỗ lâu dài, như trong code, trong test hoặc trong file chỉ dẫn của dự án.
+
+> **Nói khi phỏng vấn:** Mình dùng mỗi phiên cho một việc và xóa context giữa các việc. Nhờ vậy câu trả lời đúng trọng tâm và đỡ tốn. Quyết định cần giữ lâu thì đưa vào repo.
+
+Giờ bạn đã làm trọn được một việc. Ta cùng tập kể lại nó.
+
+## 9. Kể khi phỏng vấn
+
+> Khi được hỏi "Bạn dùng AI trong công việc thế nào?", hãy kể một việc từ đầu đến cuối: bạn giao gì, kiểm tra gì, và tự quyết điều gì.
+
+**Ví dụ** (dựng từ việc trong bài này, không phải dự án thật):
+
+> "Mình cần thêm bước kiểm tra sức mua vào hệ thống đặt lệnh. Đầu tiên mình nhờ Claude Code giải thích luồng hiện tại, rồi kiểm lại các dòng nó chỉ ra. Sau đó mình cho nó viết kế hoạch. Kế hoạch chỉ ra rằng hai lệnh đang mở có thể tiêu cùng một khoản tiền, nên tụi mình tách phần đó thành thay đổi thứ hai. Cả hai lần đều viết test trước và mình thấy test lỗi. Lúc review mình xem phần làm tròn, trường hợp vừa đủ tiền và hủy lệnh hai lần. AI viết phần lớn code. Còn phạm vi, trường hợp biên và việc duyệt là của mình."
+
+Vì sao câu này tốt: có một việc cụ thể, bước nào cũng có kiểm tra, có một vấn đề được phát hiện, và phân rõ AI làm gì, bạn làm gì.
+
+**Tới lượt bạn.** Điền bằng một việc có thật, và bỏ những gì cần giữ bí mật:
+
+| Phần | Lời của bạn |
+|---|---|
+| Việc: cần đổi gì, vì sao | |
+| Trước khi làm: bạn nhờ nó giải thích gì? | |
+| Kế hoạch: bạn đã sửa hoặc quyết điều gì? | |
+| Bằng chứng: test hay lệnh nào cho thấy nó chạy đúng? | |
+| Vấn đề: nó sai chỗ nào, và bạn phát hiện ra sao? | |
+| Kết quả: bạn nói được điều gì một cách trung thực? | |
+
+Không có số liệu thì cứ nói thẳng. "Mình chưa đo, nhưng lúc review tìm ra hai trường hợp biên" có sức nặng hơn một con số phần trăm tự nghĩ ra.
+
+Giờ bạn đã làm được một việc từ đầu đến cuối. Nhưng cùng một công cụ, hai người dùng có thể ra kết quả rất khác nhau. Khác biệt thường nằm ở chính lời yêu cầu, và đó là bài tiếp theo.
+
+## Cần nhớ
+
+1. Bắt đầu khi git đang sạch, và có một lệnh chứng minh code chạy đúng.
+2. Tìm hiểu trước: hỏi luồng xử lý kèm file và số dòng, rồi mở vài chỗ ra xem.
+3. Duyệt kế hoạch là quyết các điểm còn mở trong đó.
+4. Với tính năng, phải thấy test lỗi rồi mới qua. Với bug: tái hiện, giải thích, sửa.
+5. Bạn chịu trách nhiệm về diff. Không giải thích được thì không merge.
+6. Chọn chế độ quyền theo rủi ro, và chặn việc tuyệt đối không được xảy ra.
+7. `Esc` để dừng, `/rewind` để quay lại, `/clear` sau hai lần chỉnh không được. Phần còn lại nhờ git.
+
+## Câu hỏi phỏng vấn
+
+<InterviewQ q="Bạn dùng AI trong công việc hằng ngày như thế nào?" label="Gợi ý trả lời">
+- Kể một việc có thật và đi qua từng bước: tìm hiểu, kế hoạch, test, sửa, review.
+- Nói ở mỗi bước mình kiểm tra gì, và một chỗ AI làm sai hoặc bỏ sót.
+- Nói rõ phần nào do mình quyết: phạm vi, trường hợp biên và việc duyệt.
+</InterviewQ>
+
+<InterviewQ q="Bạn vào một team có codebase lớn và lạ. Tuần đầu AI giúp được gì?" label="Gợi ý trả lời">
+- Mình hỏi đường đi của một request qua code, kèm file và số dòng, rồi kiểm lại các điểm chính.
+- Mình hỏi phần nào có test, phần nào chưa, rồi xác nhận lại cách hiểu với đồng nghiệp.
+- Mình bắt đầu bằng một thay đổi nhỏ có test, sau đó mới nhận việc lớn hơn.
+</InterviewQ>
+
+<InterviewQ q="Khách báo một bug mà bạn chưa tái hiện được. Bạn có để agent sửa luôn không?" label="Gợi ý trả lời">
+- Chưa. Chưa tái hiện được thì cả mình lẫn nó đều không biết bản sửa có tác dụng hay không.
+- Mình dùng nó để đọc log, đọc code và liệt kê các nguyên nhân có thể, rồi biến khả năng cao nhất thành một test bị lỗi.
+- Khi test lỗi đúng lý do rồi thì nó sửa được, và test đó được giữ lại.
+</InterviewQ>
+
+<InterviewQ q="Sửa tới lần thứ ba mà agent vẫn làm sai. Bạn làm gì?" label="Gợi ý trả lời">
+- Mình dừng lại. Cuộc trò chuyện lúc này đầy những lần thử sai.
+- Mình mở phiên mới với một yêu cầu tốt hơn: mục tiêu, file liên quan, điều gì đã thử mà không được, và cách kiểm tra.
+- Nếu vẫn bế tắc, có thể chính mình cũng chưa rõ vấn đề. Mình chia nhỏ ra, hoặc tự làm phần khó.
+</InterviewQ>
+
+<InterviewQ q="Bạn cấp quyền gì cho coding agent?" label="Gợi ý trả lời">
+- Tùy rủi ro. Code nhạy cảm thì mình xác nhận từng bước, còn khi sẽ đọc lại diff thì cho nó tự sửa file.
+- Lệnh chạm tới production, lệnh push hoặc xóa thì phải được mình duyệt, hoặc bị luật deny chặn.
+- Bỏ qua mọi kiểm tra thì chỉ dùng trên máy tách biệt, không có dữ liệu thật hay thông tin đăng nhập.
+</InterviewQ>
+
+</Vi>

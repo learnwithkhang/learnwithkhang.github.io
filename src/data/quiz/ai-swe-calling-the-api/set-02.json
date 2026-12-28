@@ -1,0 +1,405 @@
+{
+  "id": "set-02",
+  "title": {
+    "en": "Must-know: streaming, data and errors",
+    "vi": "Bắt buộc nắm: streaming, dữ liệu và lỗi"
+  },
+  "context": {
+    "text": {
+      "en": "Direct questions on streaming, schemas and failed calls.",
+      "vi": "Câu hỏi thẳng về streaming, schema và lần gọi bị lỗi."
+    }
+  },
+  "questions": [
+    {
+      "id": "s02q1",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "Streaming: show text as it is written",
+      "stem": {
+        "en": "What does streaming change for the person who asked?",
+        "vi": "Streaming thay đổi điều gì với người đặt câu hỏi?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The answer contains fewer mistakes than without it",
+            "vi": "Câu trả lời có ít lỗi hơn so với khi không dùng"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The first words appear sooner",
+            "vi": "Những chữ đầu tiên hiện ra sớm hơn"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It becomes free",
+            "vi": "Không còn tốn tiền"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The complete answer is ready in half of the time",
+            "vi": "Toàn bộ câu trả lời xong chỉ trong nửa thời gian"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Pieces are passed on while the model is still writing, so nobody stares at an empty box.",
+          "vi": "Từng mẩu được chuyển đi trong lúc model còn đang viết, nên không ai phải nhìn ô trống."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The same model writes the same kind of text.",
+            "vi": "Vẫn model đó, viết vẫn như vậy."
+          },
+          "c": {
+            "en": "The same tokens are paid for.",
+            "vi": "Vẫn trả tiền cho từng đó token."
+          },
+          "d": {
+            "en": "The end comes at about the same moment.",
+            "vi": "Thời điểm xong vẫn gần như cũ."
+          }
+        },
+        "reread": {
+          "anchor": "3-streaming-show-text-as-it-is-written",
+          "label": {
+            "en": "Streaming: show text as it is written",
+            "vi": "Streaming: viết tới đâu hiện tới đó"
+          }
+        },
+        "say": {
+          "en": "Streaming shortens the wait for the reader.",
+          "vi": "Streaming giúp người đọc đỡ phải chờ."
+        }
+      },
+      "ref": "Streaming: show text as it is written"
+    },
+    {
+      "id": "s02q2",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "Answers as data",
+      "stem": {
+        "en": "What does a schema guarantee for an answer that is complete?",
+        "vi": "Với một câu trả lời đầy đủ, schema đảm bảo điều gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The values match what the customer really meant",
+            "vi": "Giá trị đúng với điều khách thật sự muốn nói"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Nothing",
+            "vi": "Không gì cả"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The answer never differs when the same text is sent again",
+            "vi": "Gửi lại cùng một đoạn thì câu trả lời không bao giờ khác"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The fields and their types are right",
+            "vi": "Đúng các trường và đúng kiểu"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Code can rely on the form. The content still has to be checked.",
+          "vi": "Code dựa vào được phần hình thức. Nội dung thì vẫn phải kiểm tra."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A wrong number can have the right type.",
+            "vi": "Con số sai vẫn có thể đúng kiểu."
+          },
+          "b": {
+            "en": "The form is worth a lot to code.",
+            "vi": "Hình thức đúng đã rất có ích cho code."
+          },
+          "c": {
+            "en": "The form stays, the values may still differ.",
+            "vi": "Hình thức giữ nguyên, giá trị vẫn có thể khác."
+          }
+        },
+        "reread": {
+          "anchor": "4-answers-as-data",
+          "label": {
+            "en": "Answers as data",
+            "vi": "Trả lời dưới dạng dữ liệu"
+          }
+        },
+        "say": {
+          "en": "A schema gives me form, not truth.",
+          "vi": "Schema cho mình hình thức, không cho sự thật."
+        }
+      },
+      "ref": "Answers as data"
+    },
+    {
+      "id": "s02q3",
+      "level": "understand",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "Answers as data",
+      "stem": {
+        "en": "A schema lets the model choose between \"invoice\", \"delivery\" and \"other\". Why is \"other\" useful?",
+        "vi": "Schema cho model chọn giữa \"invoice\", \"delivery\" và \"other\". Vì sao cần có \"other\"?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Unfitting messages need a place to go",
+            "vi": "Tin nhắn không khớp cần có chỗ để vào"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A list of allowed values must have at least three entries",
+            "vi": "Danh sách giá trị cho phép phải có ít nhất ba mục"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It costs less",
+            "vi": "Để rẻ hơn"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The model picks the last entry when it is overloaded",
+            "vi": "Khi quá tải thì model sẽ chọn mục cuối cùng"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Without a way out, a complaint about the website is forced into invoice or delivery, and the statistics look clean but are wrong.",
+          "vi": "Không có lối thoát thì lời phàn nàn về trang web sẽ bị ép vào hóa đơn hoặc giao hàng, thống kê trông gọn mà sai."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "Two values are allowed as well.",
+            "vi": "Hai giá trị vẫn được."
+          },
+          "c": {
+            "en": "One more word makes no real difference.",
+            "vi": "Thêm một chữ thì không khác bao nhiêu."
+          },
+          "d": {
+            "en": "Overload is reported as an error.",
+            "vi": "Quá tải thì được báo bằng lỗi."
+          }
+        },
+        "reread": {
+          "anchor": "4-answers-as-data",
+          "label": {
+            "en": "Answers as data",
+            "vi": "Trả lời dưới dạng dữ liệu"
+          }
+        },
+        "say": {
+          "en": "I always give the model a way out.",
+          "vi": "Mình luôn để cho model một lối thoát."
+        }
+      },
+      "ref": "Answers as data"
+    },
+    {
+      "id": "s02q4",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "When a call fails",
+      "stem": {
+        "en": "A library makes at most 3 attempts per call. A developer wraps the call in a loop of 3 attempts. The service stays overloaded. How many requests does one question cause?",
+        "vi": "Thư viện gọi tối đa 3 lần cho mỗi lệnh gọi. Một lập trình viên bọc thêm vòng lặp 3 lần bên ngoài. Dịch vụ vẫn quá tải. Một câu hỏi gây ra bao nhiêu request?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "6 requests, 3 from the loop and 3 from the library",
+            "vi": "6 request, gồm 3 từ vòng lặp và 3 từ thư viện"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "3 requests",
+            "vi": "3 request"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "9 requests, 3 in each round",
+            "vi": "9 request, mỗi vòng 3 request"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "1 request, because the service is known to be overloaded",
+            "vi": "1 request, vì đã biết là dịch vụ đang quá tải"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "3 rounds times 3 attempts, at the very moment when the service can least use them.",
+          "vi": "3 vòng nhân 3 lần thử, đúng lúc dịch vụ kham không nổi nhất."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The attempts multiply. They do not add up.",
+            "vi": "Số lần thử nhân với nhau chứ không cộng."
+          },
+          "b": {
+            "en": "Each round of the loop starts the library again.",
+            "vi": "Mỗi vòng lặp lại khởi động thư viện từ đầu."
+          },
+          "d": {
+            "en": "Neither the loop nor the library stops after one failure.",
+            "vi": "Cả vòng lặp lẫn thư viện đều không dừng sau một lần lỗi."
+          }
+        },
+        "reread": {
+          "anchor": "6-when-a-call-fails",
+          "label": {
+            "en": "When a call fails",
+            "vi": "Khi gọi bị lỗi"
+          }
+        },
+        "say": {
+          "en": "One layer retries, never two.",
+          "vi": "Chỉ một lớp được thử lại, không bao giờ hai."
+        }
+      },
+      "ref": "When a call fails"
+    },
+    {
+      "id": "s02q5",
+      "level": "analyze",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "When a call fails",
+      "stem": {
+        "en": "A service retries every failed call five times. After a release, all calls fail with 400 and the log is five times as long as usual. What is wrong with the retry rule?",
+        "vi": "Một service thử lại năm lần cho mọi lần gọi lỗi. Sau một bản phát hành, lần gọi nào cũng lỗi 400 và log dài gấp năm bình thường. Quy tắc thử lại sai ở đâu?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It repeats requests that stay wrong",
+            "vi": "Nó gửi lại cả những request vốn đã sai"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Five attempts are too few for this kind of error",
+            "vi": "Năm lần thử là quá ít đối với loại lỗi này"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It is too slow",
+            "vi": "Nó chạy quá chậm"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The pauses between the attempts should be much longer",
+            "vi": "Khoảng nghỉ giữa các lần thử phải dài hơn nhiều"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "400 means that the request itself is faulty. Only temporary errors such as overload, rate limits or a lost connection deserve another attempt.",
+          "vi": "400 nghĩa là chính request bị sai. Chỉ lỗi tạm thời như quá tải, vượt tần suất hay mất kết nối mới đáng thử lại."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "A hundred attempts would fail in the same way.",
+            "vi": "Thử một trăm lần thì vẫn lỗi y như vậy."
+          },
+          "c": {
+            "en": "Speed does not turn a wrong request into a right one.",
+            "vi": "Nhanh hay chậm cũng không làm request sai thành đúng."
+          },
+          "d": {
+            "en": "Waiting helps with overload, not with a wrong field.",
+            "vi": "Chờ thì có ích khi quá tải, không có ích khi trường bị sai."
+          }
+        },
+        "reread": {
+          "anchor": "6-when-a-call-fails",
+          "label": {
+            "en": "When a call fails",
+            "vi": "Khi gọi bị lỗi"
+          }
+        },
+        "say": {
+          "en": "I repeat temporary errors, not wrong requests.",
+          "vi": "Mình thử lại lỗi tạm thời, không gửi lại request sai."
+        }
+      },
+      "ref": "When a call fails"
+    }
+  ]
+}

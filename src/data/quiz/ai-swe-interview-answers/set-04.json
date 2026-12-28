@@ -1,0 +1,423 @@
+{
+  "id": "set-04",
+  "title": {
+    "en": "A farming sensor company",
+    "vi": "Một công ty cảm biến nông nghiệp"
+  },
+  "context": {
+    "text": {
+      "en": "A company sells soil sensors to farms. Minh leads five developers and is applying for a lead position elsewhere.\n• The team shares a rules file for AI in the repository\n• For 40 tasks they wrote down the time, with and without AI\n• Change in time with AI: −12%, range −30% to +6%",
+      "vi": "Một công ty bán cảm biến đất cho nông trại. Minh dẫn dắt năm lập trình viên và đang ứng tuyển vị trí trưởng nhóm ở nơi khác.\n• Cả nhóm dùng chung một file quy tắc cho AI trong repo\n• Họ đã ghi thời gian của 40 việc, có AI và không có AI\n• Thay đổi về thời gian khi có AI: −12%, khoảng −30% tới +6%"
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ08Set4",
+        "alt": {
+          "en": "A team wrote down task times with and without AI and reports a change with a range.",
+          "vi": "Một nhóm ghi lại thời gian làm việc khi có và không có AI, rồi báo cáo mức thay đổi kèm khoảng."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s04q1",
+      "level": "understand",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "At team level",
+      "stem": {
+        "en": "Asked about the team, Minh talks about shared rules and unchanged reviews, not about the tool. Why is this a good choice?",
+        "vi": "Khi được hỏi về nhóm, Minh nói về quy tắc chung và việc review không đổi, không nói về công cụ. Vì sao đó là lựa chọn tốt?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Tool names are confidential",
+            "vi": "Tên công cụ là bí mật"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A lead should not know in detail how the tools work",
+            "vi": "Trưởng nhóm thì không nên biết quá rõ các công cụ hoạt động ra sao"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Agreements are what a lead contributes",
+            "vi": "Đặt ra thỏa thuận chung là phần việc của trưởng nhóm"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Reviews are easier to describe",
+            "vi": "Kể về review thì dễ hơn"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Anybody can install a tool. Shared knowledge, shared limits and clear responsibility take leadership.",
+          "vi": "Cài công cụ thì ai cũng làm được. Hiểu biết chung, giới hạn chung và trách nhiệm rõ ràng mới cần người dẫn dắt."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "They rarely are. They are just not the point.",
+            "vi": "Hiếm khi là bí mật. Chỉ là chúng không phải trọng tâm."
+          },
+          "b": {
+            "en": "Knowing them helps when setting rules.",
+            "vi": "Biết rõ thì đặt quy tắc mới tốt."
+          },
+          "d": {
+            "en": "Easy or not, it must answer the question.",
+            "vi": "Dễ hay không thì cũng phải trả lời đúng câu hỏi."
+          }
+        },
+        "reread": {
+          "anchor": "4-at-team-level",
+          "label": {
+            "en": "At team level",
+            "vi": "Ở mức nhóm"
+          }
+        },
+        "say": {
+          "en": "The important part was what we agreed on.",
+          "vi": "Phần quan trọng là những gì tụi mình đã thống nhất."
+        }
+      },
+      "ref": "At team level"
+    },
+    {
+      "id": "s04q2",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "\"Are you really faster?\"",
+      "stem": {
+        "en": "Minh says: \"We are 12% faster with AI, that is proven.\" A listener asks for the uncertainty. What happens to the claim?",
+        "vi": "Minh nói: \"Có AI thì tụi mình nhanh hơn 12%, đã chứng minh rồi.\" Có người hỏi về mức không chắc chắn. Lời khẳng định đó sẽ ra sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It falls, as the range includes zero",
+            "vi": "Không đứng vững, vì khoảng có chứa số 0"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It holds, because 40 tasks are plenty",
+            "vi": "Vẫn đứng vững, vì 40 việc là đủ nhiều rồi"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It becomes 30%",
+            "vi": "Nó thành 30%"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It holds, because most of the range is on the faster side",
+            "vi": "Vẫn đứng vững, vì phần lớn khoảng nằm về phía nhanh hơn"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "From −30% to +6% means: a clear saving is possible, and so is none.",
+          "vi": "Từ −30% tới +6% nghĩa là: có thể tiết kiệm rõ rệt, mà cũng có thể không."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "The wide range shows that 40 were not enough here.",
+            "vi": "Khoảng rộng cho thấy ở đây 40 việc là chưa đủ."
+          },
+          "c": {
+            "en": "That is one end of the range, not a result.",
+            "vi": "Đó là một đầu của khoảng, không phải kết quả."
+          },
+          "d": {
+            "en": "That is a hint. Proof would need the whole range on one side.",
+            "vi": "Đó là một gợi ý. Muốn chứng minh thì cả khoảng phải nằm về một phía."
+          }
+        },
+        "reread": {
+          "anchor": "6-are-you-really-faster",
+          "label": {
+            "en": "\"Are you really faster?\"",
+            "vi": "\"Có nhanh hơn thật không?\""
+          }
+        },
+        "say": {
+          "en": "Our numbers lean towards faster, but they are not proof.",
+          "vi": "Số liệu của tụi mình nghiêng về nhanh hơn, nhưng chưa phải bằng chứng."
+        }
+      },
+      "ref": "\"Are you really faster?\""
+    },
+    {
+      "id": "s04q3",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "diagnose",
+      "topic": "\"Are you really faster?\"",
+      "stem": {
+        "en": "Minh's developers only noted the time until the code was written. Fixes in the following week were left out. What is wrong with the measurement?",
+        "vi": "Nhóm của Minh chỉ ghi thời gian tới lúc viết xong code. Phần sửa trong tuần sau đó không được tính. Phép đo này sai ở đâu?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It should have been done by one person only",
+            "vi": "Đáng ra chỉ nên để đúng một người đo từ đầu tới cuối"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Times cannot be noted by hand",
+            "vi": "Không ghi tay được"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Nothing, fixes are a separate task",
+            "vi": "Không sai, sửa là việc riêng"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It measures writing, not the finished work",
+            "vi": "Nó đo việc viết, không đo cả công việc"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "If AI writes fast but causes more repairs, this measurement would hide exactly that.",
+          "vi": "Nếu AI viết nhanh nhưng phải sửa nhiều hơn thì cách đo này giấu đúng điều đó."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "More people make the result broader, not worse.",
+            "vi": "Nhiều người thì kết quả bao quát hơn, không tệ hơn."
+          },
+          "b": {
+            "en": "Simple notes are fine for a start.",
+            "vi": "Ghi chép đơn giản là đủ để bắt đầu."
+          },
+          "c": {
+            "en": "They belong to the same code and cost real time.",
+            "vi": "Phần sửa thuộc về chính code đó và tốn thời gian thật."
+          }
+        },
+        "reread": {
+          "anchor": "6-are-you-really-faster",
+          "label": {
+            "en": "\"Are you really faster?\"",
+            "vi": "\"Có nhanh hơn thật không?\""
+          }
+        },
+        "say": {
+          "en": "I count the time until it really works.",
+          "vi": "Mình tính thời gian tới khi nó thật sự chạy đúng."
+        }
+      },
+      "ref": "\"Are you really faster?\""
+    },
+    {
+      "id": "s04q4",
+      "level": "analyze",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "At team level",
+      "stem": {
+        "en": "Minh says: \"We introduced AI rules.\" Asked for details, Minh cannot say who wrote them or what they contain. Which TWO conclusions are reasonable?",
+        "vi": "Minh nói: \"Tụi mình đã đưa ra quy tắc dùng AI.\" Khi hỏi kỹ, Minh không nói được ai viết và trong đó có gì. HAI kết luận nào hợp lý?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The team has no rules",
+            "vi": "Nhóm không có quy tắc"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Minh's own part is unclear",
+            "vi": "Chưa rõ phần đóng góp của Minh"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Rules for AI are useless in a team of five people",
+            "vi": "Quy tắc dùng AI là vô ích với một nhóm chỉ có năm người"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The rules may not be used much",
+            "vi": "Có thể quy tắc ít được dùng"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "Minh should have said \"I\" for the whole team",
+            "vi": "Đáng ra Minh phải nói \"tôi\" thay cho cả nhóm"
+          }
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "\"I wrote the review checklist, and we use it on each change\" would have answered both doubts.",
+          "vi": "\"Mình viết checklist review, và thay đổi nào cũng dùng tới nó\" sẽ giải đáp cả hai nghi ngờ."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "They may exist. Minh just does not know them.",
+            "vi": "Có thể vẫn có, chỉ là Minh không nắm."
+          },
+          "c": {
+            "en": "A small team benefits from them as well.",
+            "vi": "Nhóm nhỏ cũng có lợi từ quy tắc chung."
+          },
+          "e": {
+            "en": "Taking credit for others would make it worse.",
+            "vi": "Nhận công của người khác thì còn tệ hơn."
+          }
+        },
+        "reread": {
+          "anchor": "4-at-team-level",
+          "label": {
+            "en": "At team level",
+            "vi": "Ở mức nhóm"
+          }
+        },
+        "say": {
+          "en": "My part was the review checklist.",
+          "vi": "Phần của mình là checklist review."
+        }
+      },
+      "ref": "At team level"
+    },
+    {
+      "id": "s04q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "whatif",
+      "topic": "Difficult questions",
+      "stem": {
+        "en": "Minh hears the question: \"Will AI replace your developers?\" What if Minh answers with a firm forecast for the next ten years?",
+        "vi": "Minh gặp câu hỏi: \"AI có thay lập trình viên của bạn không?\" Nếu Minh đưa ra một dự đoán chắc nịch cho mười năm tới thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It shows vision, which every lead position requires first of all",
+            "vi": "Cho thấy tầm nhìn, thứ mà vị trí trưởng nhóm nào cũng cần trước hết"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It ends the topic",
+            "vi": "Nó khép lại chủ đề"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It sounds sure about things nobody knows",
+            "vi": "Nghe chắc chắn về điều không ai biết được"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It is what they want",
+            "vi": "Đó là điều họ cần"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Stronger: say which work in the team has changed and where people spend their time now.",
+          "vi": "Mạnh hơn: nói việc nào trong nhóm đã thay đổi và giờ mọi người dành thời gian cho phần nào."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A forecast without a basis is not vision.",
+            "vi": "Dự đoán không có cơ sở thì không phải tầm nhìn."
+          },
+          "b": {
+            "en": "It rather invites the next difficult question.",
+            "vi": "Nó còn mời thêm câu hỏi khó tiếp theo."
+          },
+          "d": {
+            "en": "They want to know how Minh sees the team's work.",
+            "vi": "Họ muốn biết Minh nhìn công việc của nhóm thế nào."
+          }
+        },
+        "reread": {
+          "anchor": "7-difficult-questions",
+          "label": {
+            "en": "Difficult questions",
+            "vi": "Câu hỏi xoáy"
+          }
+        },
+        "say": {
+          "en": "I cannot predict that. I can tell you what changed in our work.",
+          "vi": "Mình không đoán được. Mình kể được điều gì đã thay đổi trong công việc của nhóm."
+        }
+      },
+      "ref": "Difficult questions"
+    }
+  ]
+}

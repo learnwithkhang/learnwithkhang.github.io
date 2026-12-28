@@ -1,0 +1,29 @@
+---
+import '../../styles/fe-figures.css';
+import FeArrow from './FeArrow.astro';
+---
+<figure class="fef">
+  <div class="fef-scroll">
+    <svg viewBox="0 0 760 182" role="img" aria-label="Claude Code speaks MCP to a ticket server, an error server and a database server, each offering tools.">
+      <rect x="14" y="60" width="160" height="64" rx="10" class="box gold" />
+      <text x="94" y="98" text-anchor="middle" class="strong">Claude Code</text>
+      <rect x="330" y="8" width="170" height="46" rx="10" class="box " />
+      <text x="415" y="37" text-anchor="middle" class="strong"><tspan data-lang-en>Ticket server</tspan><tspan data-lang-vi>Server ticket</tspan></text>
+      <text x="520" y="37" text-anchor="start" class="muted"><tspan data-lang-en>read a ticket</tspan><tspan data-lang-vi>đọc ticket</tspan></text>
+      <FeArrow x1={176} y1={92} x2={326} y2={31} />
+      <rect x="330" y="68" width="170" height="46" rx="10" class="box " />
+      <text x="415" y="97" text-anchor="middle" class="strong"><tspan data-lang-en>Error server</tspan><tspan data-lang-vi>Server lỗi</tspan></text>
+      <text x="520" y="97" text-anchor="start" class="muted"><tspan data-lang-en>list recent errors</tspan><tspan data-lang-vi>liệt kê lỗi mới</tspan></text>
+      <FeArrow x1={176} y1={92} x2={326} y2={91} />
+      <rect x="330" y="128" width="170" height="46" rx="10" class="box " />
+      <text x="415" y="157" text-anchor="middle" class="strong"><tspan data-lang-en>Database server</tspan><tspan data-lang-vi>Server database</tspan></text>
+      <text x="520" y="157" text-anchor="start" class="muted"><tspan data-lang-en>run a read-only query</tspan><tspan data-lang-vi>truy vấn chỉ đọc</tspan></text>
+      <FeArrow x1={176} y1={92} x2={326} y2={151} />
+      <text x="240" y="30" text-anchor="middle" class="h">MCP</text>
+    </svg>
+  </div>
+  <figcaption>
+    <span data-lang-en>Each server offers tools. The model asks for them in the same way as for reading a file.</span>
+    <span data-lang-vi>Mỗi server cung cấp các tool. Model yêu cầu dùng chúng giống như yêu cầu đọc file.</span>
+  </figcaption>
+</figure>

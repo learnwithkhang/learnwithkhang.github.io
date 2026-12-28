@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais06AlmostDemo.tsx';
+---
+<DemoFrame title="Five versions that look right" titleVi="Năm bản trông đều đúng">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>With only the two obvious tests, all five versions are green. Four of them have a bug.</span><span data-lang-vi>Chỉ với hai test hiển nhiên thì cả năm bản đều xanh. Bốn bản trong đó có bug.</span></p>
+  </noscript>
+</DemoFrame>

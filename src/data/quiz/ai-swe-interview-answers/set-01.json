@@ -1,0 +1,405 @@
+{
+  "id": "set-01",
+  "title": {
+    "en": "Must-know: the question behind the question",
+    "vi": "Bắt buộc nắm: điều họ thật sự muốn hỏi"
+  },
+  "context": {
+    "text": {
+      "en": "Direct questions on how to answer when somebody asks about your work with AI.",
+      "vi": "Câu hỏi thẳng về cách trả lời khi có người hỏi bạn làm việc với AI thế nào."
+    }
+  },
+  "questions": [
+    {
+      "id": "s01q1",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "What the interviewer wants to know",
+      "stem": {
+        "en": "A company wants to hear how you use AI at work. What does it mainly want to find out?",
+        "vi": "Một công ty muốn nghe bạn dùng AI trong công việc thế nào. Điều chính họ muốn biết là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Which tools you know",
+            "vi": "Bạn biết công cụ nào"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Whether they can trust the code you submit",
+            "vi": "Có tin được code bạn nộp hay không"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Whether you can explain how a language model is trained",
+            "vi": "Bạn có giải thích được cách huấn luyện một model hay không"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "How many hours a day you use it",
+            "vi": "Mỗi ngày bạn dùng mấy tiếng"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Real use, control and understanding of your own code all lead to one question: is your work reliable?",
+          "vi": "Dùng thật, kiểm soát được và hiểu code của mình đều dẫn tới một câu: có tin được việc bạn làm không?"
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A list of names says nothing about how you work.",
+            "vi": "Một loạt tên công cụ không nói lên bạn làm việc thế nào."
+          },
+          "c": {
+            "en": "That is a knowledge question. This one is about your work.",
+            "vi": "Đó là câu hỏi kiến thức. Câu này hỏi về cách bạn làm việc."
+          },
+          "d": {
+            "en": "Hours show use, but not control or understanding.",
+            "vi": "Số giờ cho thấy có dùng, không cho thấy kiểm soát được hay hiểu được."
+          }
+        },
+        "reread": {
+          "anchor": "1-what-the-interviewer-wants-to-know",
+          "label": {
+            "en": "What the interviewer wants to know",
+            "vi": "Người phỏng vấn muốn biết gì"
+          }
+        },
+        "say": {
+          "en": "I use AI and stay responsible for the result.",
+          "vi": "Mình dùng AI và vẫn chịu trách nhiệm về kết quả."
+        }
+      },
+      "ref": "What the interviewer wants to know"
+    },
+    {
+      "id": "s01q2",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "A frame for two minutes",
+      "stem": {
+        "en": "You tell a story about a task done with AI in two minutes. Which part should get the most time?",
+        "vi": "Bạn kể trong hai phút về một việc đã làm cùng AI. Phần nào nên được nhiều thời gian nhất?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The company and its history",
+            "vi": "Công ty và lịch sử của nó"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The exact wording of every prompt that you wrote that day",
+            "vi": "Nguyên văn từng câu prompt mà bạn đã viết trong ngày hôm đó"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The version of the tool",
+            "vi": "Phiên bản công cụ"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "What you checked and what you found",
+            "vi": "Bạn đã kiểm tra gì và phát hiện gì"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The check is the hardest part to invent, and it proves that you were in control.",
+          "vi": "Phần kiểm tra khó bịa nhất, và nó chứng minh bạn đã kiểm soát được."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "One sentence of background is enough.",
+            "vi": "Một câu bối cảnh là đủ."
+          },
+          "b": {
+            "en": "Wording is a detail. Your judgement is what counts.",
+            "vi": "Câu chữ chỉ là chi tiết. Cái đáng nói là cách bạn cân nhắc."
+          },
+          "c": {
+            "en": "It will be outdated soon and shows nothing about you.",
+            "vi": "Nó sẽ sớm cũ đi và không cho biết gì về bạn."
+          }
+        },
+        "reread": {
+          "anchor": "2-a-frame-for-two-minutes",
+          "label": {
+            "en": "A frame for two minutes",
+            "vi": "Khung trả lời hai phút"
+          }
+        },
+        "say": {
+          "en": "Let me tell you what was wrong and how I noticed.",
+          "vi": "Để mình kể chỗ nào đã sai và mình phát hiện ra sao."
+        }
+      },
+      "ref": "A frame for two minutes"
+    },
+    {
+      "id": "s01q3",
+      "level": "understand",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "Examples from every stage",
+      "stem": {
+        "en": "Why is it wise to prepare two examples and not just one?",
+        "vi": "Vì sao nên chuẩn bị hai ví dụ chứ không chỉ một?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A follow-up shows whether the first was rehearsed",
+            "vi": "Câu hỏi thêm cho thấy ví dụ đầu có học thuộc không"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The first one is always forgotten during the interview",
+            "vi": "Ví dụ đầu lúc nào cũng bị quên mất ngay trong buổi phỏng vấn"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Two examples fill the time",
+            "vi": "Hai ví dụ thì lấp đủ giờ"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "One must be about failure",
+            "vi": "Một cái phải là thất bại"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "\"Do you have another one?\" is a common question. A second real task answers it easily.",
+          "vi": "\"Còn ví dụ nào khác không?\" là câu rất hay gặp. Có việc thật thứ hai thì trả lời dễ dàng."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "You may forget it, but that is not the main reason.",
+            "vi": "Có thể bạn quên, nhưng đó không phải lý do chính."
+          },
+          "c": {
+            "en": "Filling time does not help you.",
+            "vi": "Lấp thời gian không giúp gì cho bạn."
+          },
+          "d": {
+            "en": "One good story can already contain a mistake.",
+            "vi": "Một câu chuyện tốt đã có thể chứa một lần sai rồi."
+          }
+        },
+        "reread": {
+          "anchor": "3-examples-from-every-stage",
+          "label": {
+            "en": "Examples from every stage",
+            "vi": "Ví dụ ở từng khâu"
+          }
+        },
+        "say": {
+          "en": "I have a second example, from testing.",
+          "vi": "Mình còn một ví dụ khác, về phần test."
+        }
+      },
+      "ref": "Examples from every stage"
+    },
+    {
+      "id": "s01q4",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "whatif",
+      "topic": "Examples from every stage",
+      "stem": {
+        "en": "You have only used AI in a private project so far. What if you present it as experience from your job?",
+        "vi": "Tới giờ bạn mới dùng AI trong dự án cá nhân. Nếu bạn kể nó như kinh nghiệm đi làm thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Nothing, private and paid work are the same",
+            "vi": "Không sao, việc riêng và việc công ty như nhau"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It makes the example stronger",
+            "vi": "Ví dụ sẽ mạnh hơn"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "One question about the team can expose it",
+            "vi": "Một câu hỏi về nhóm là có thể lộ"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It is fine as long as the code was good",
+            "vi": "Miễn code tốt thì được"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Say that it was a private project. The way you worked still counts, and your word stays reliable.",
+          "vi": "Hãy nói đó là dự án cá nhân. Cách bạn làm việc vẫn có giá trị, và lời bạn vẫn đáng tin."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The method can be the same, the claim is not.",
+            "vi": "Cách làm có thể giống, nhưng lời bạn nói thì không đúng."
+          },
+          "b": {
+            "en": "It only sounds stronger until somebody asks for details.",
+            "vi": "Chỉ nghe mạnh hơn cho tới khi có người hỏi chi tiết."
+          },
+          "d": {
+            "en": "Good code does not make a false statement true.",
+            "vi": "Code tốt không biến lời nói sai thành đúng."
+          }
+        },
+        "reread": {
+          "anchor": "3-examples-from-every-stage",
+          "label": {
+            "en": "Examples from every stage",
+            "vi": "Ví dụ ở từng khâu"
+          }
+        },
+        "say": {
+          "en": "This was a private project, but I worked the same way.",
+          "vi": "Đây là dự án cá nhân, nhưng mình làm việc theo đúng cách đó."
+        }
+      },
+      "ref": "Examples from every stage"
+    },
+    {
+      "id": "s01q5",
+      "level": "analyze",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Weak and strong",
+      "stem": {
+        "en": "A candidate says: \"I use AI for everything, it makes me ten times faster.\" The listeners look doubtful. What is the main weakness?",
+        "vi": "Một ứng viên nói: \"Mình dùng AI cho mọi thứ, nhanh gấp mười lần.\" Người nghe tỏ vẻ nghi ngờ. Điểm yếu chính là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It is too short",
+            "vi": "Nó quá ngắn"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It admits that AI was used, which should be kept secret",
+            "vi": "Nó thừa nhận đã dùng AI, điều đáng ra phải giấu"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It should have mentioned the names of several tools",
+            "vi": "Đáng ra nó phải kể thêm tên của vài công cụ"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Nothing in it can be checked",
+            "vi": "Không có gì kiểm chứng được"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "No task, no check and a number without a source: anybody could say this sentence.",
+          "vi": "Không có việc cụ thể, không nói kiểm tra ra sao, con số không có nguồn: ai cũng nói được câu này."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A short answer can be good if it names something real.",
+            "vi": "Câu ngắn vẫn tốt nếu nêu được điều có thật."
+          },
+          "b": {
+            "en": "Saying that you use AI is fine.",
+            "vi": "Nói mình dùng AI thì không sao cả."
+          },
+          "c": {
+            "en": "More names would not make it more believable.",
+            "vi": "Thêm tên công cụ cũng không làm nó đáng tin hơn."
+          }
+        },
+        "reread": {
+          "anchor": "5-weak-and-strong",
+          "label": {
+            "en": "Weak and strong",
+            "vi": "Yếu và mạnh"
+          }
+        },
+        "say": {
+          "en": "I would rather describe one task than give a big number.",
+          "vi": "Mình muốn kể một việc cụ thể hơn là nêu một con số to."
+        }
+      },
+      "ref": "Weak and strong"
+    }
+  ]
+}

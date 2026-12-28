@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais04RequestDemo.tsx';
+---
+<DemoFrame title="What is left open?" titleVi="Còn bỏ ngỏ điều gì?">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Each part you leave out becomes a decision of the AI.</span><span data-lang-vi>Phần nào bạn không nói thì AI sẽ tự quyết.</span></p>
+  </noscript>
+</DemoFrame>

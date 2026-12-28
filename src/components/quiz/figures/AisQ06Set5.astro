@@ -1,0 +1,18 @@
+---
+// Set map for the quiz of ai-swe-checking-code.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={180}
+  labelEn="Answers are graded and the grades go to the school record."
+  labelVi="Bài làm được chấm và điểm được ghi vào học bạ."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Online exams</tspan><tspan data-lang-vi>Thi trực tuyến</tspan></text>
+  <Node x={10} y={56} w={166} icon="doc" en="Exam answers" vi="Bài làm" />
+  <Node x={208} y={56} w={190} icon="doc" en="Grading tool" vi="Công cụ chấm" />
+  <Node x={430} y={56} w={160} icon="doc" en="Record" vi="Học bạ" />
+  <Edge pts={[[180,82],[204,82]]} />
+  <Edge pts={[[402,82],[426,82]]} />
+  <text x={16} y={140} class="t-note"><tspan data-lang-en>Pass from 50 points; half points are allowed</tspan><tspan data-lang-vi>Từ 50 điểm là đạt; có điểm lẻ nửa điểm</tspan></text>
+</Frame>

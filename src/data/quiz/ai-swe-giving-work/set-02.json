@@ -1,0 +1,405 @@
+{
+  "id": "set-02",
+  "title": {
+    "en": "Must-know: plan, split and correct",
+    "vi": "Bắt buộc nắm: lập kế hoạch, chia nhỏ và chỉnh lại"
+  },
+  "context": {
+    "text": {
+      "en": "Direct questions on choosing how to start and what to do when a result is wrong.",
+      "vi": "Câu hỏi thẳng về cách bắt đầu và cách xử lý khi kết quả sai."
+    }
+  },
+  "questions": [
+    {
+      "id": "s02q1",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "Plan first, or just do it?",
+      "stem": {
+        "en": "Which task gains the most from a plan before any code is written?",
+        "vi": "Việc nào đáng lập kế hoạch nhất trước khi viết code?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Correcting one wrong word on a web page",
+            "vi": "Sửa một chữ viết sai trên một trang web"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Changing how the stored payments are kept",
+            "vi": "Đổi cách lưu các khoản thanh toán"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Adding one more test to an existing file",
+            "vi": "Thêm một test nữa vào một file đang có"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Renaming a variable inside one function",
+            "vi": "Đổi tên một biến bên trong một hàm"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Stored data is hard to undo, and existing records need a decision. A wrong direction would be expensive.",
+          "vi": "Dữ liệu đã lưu thì khó hoàn tác, và phải quyết định xử lý dữ liệu cũ. Đi sai hướng sẽ rất tốn kém."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "One line, and easy to undo.",
+            "vi": "Chỉ một dòng, lại dễ hoàn tác."
+          },
+          "c": {
+            "en": "Small, with an immediate result.",
+            "vi": "Việc nhỏ, có kết quả ngay."
+          },
+          "d": {
+            "en": "It affects a few lines in one place.",
+            "vi": "Chỉ ảnh hưởng vài dòng ở một chỗ."
+          }
+        },
+        "reread": {
+          "anchor": "4-plan-first-or-just-do-it",
+          "label": {
+            "en": "Plan first, or just do it?",
+            "vi": "Lập kế hoạch trước hay làm luôn?"
+          }
+        },
+        "say": {
+          "en": "Hard to undo means plan first.",
+          "vi": "Khó hoàn tác thì lập kế hoạch trước."
+        }
+      },
+      "ref": "Plan first, or just do it?"
+    },
+    {
+      "id": "s02q2",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "Split large work into parts you can check",
+      "stem": {
+        "en": "What makes one part of a large task a good part?",
+        "vi": "Một phần của công việc lớn thế nào là chia tốt?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It has the same number of lines as all the other parts",
+            "vi": "Nó có số dòng code bằng đúng với mọi phần còn lại"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It contains the simplest work, so that it is done first",
+            "vi": "Nó gồm việc dễ nhất, để được làm trước tiên"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It can be tested only after all other parts are finished",
+            "vi": "Nó chỉ kiểm tra được sau khi mọi phần khác đã xong"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It leaves the system working and comes with its own check",
+            "vi": "Xong thì hệ thống vẫn chạy, có cách kiểm tra riêng"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A part like this can be merged alone, and a mistake is found before anything is built on it.",
+          "vi": "Phần như vậy merge riêng được, và lỗi bị phát hiện trước khi có gì được xây lên trên."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Equal size does not make parts easier to verify.",
+            "vi": "Bằng nhau về độ dài không giúp dễ kiểm tra hơn."
+          },
+          "b": {
+            "en": "Easy first can hide the risky part until late.",
+            "vi": "Làm phần dễ trước có thể che phần rủi ro tới tận cuối."
+          },
+          "c": {
+            "en": "Then a mistake stays hidden until the end.",
+            "vi": "Như vậy lỗi sẽ bị giấu cho tới cuối."
+          }
+        },
+        "reread": {
+          "anchor": "5-split-large-work-into-parts-you-can-check",
+          "label": {
+            "en": "Split large work into parts you can check",
+            "vi": "Chia việc lớn thành phần kiểm tra được"
+          }
+        },
+        "say": {
+          "en": "Each part works alone and has its own proof.",
+          "vi": "Phần nào cũng tự chạy được và có bằng chứng riêng."
+        }
+      },
+      "ref": "Split large work into parts you can check"
+    },
+    {
+      "id": "s02q3",
+      "level": "understand",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "When the result is wrong, improve the request",
+      "stem": {
+        "en": "Why can a new session work better than a third correction in the old one?",
+        "vi": "Vì sao mở phiên mới có thể tốt hơn sửa lần thứ ba trong phiên cũ?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The failed attempts are no longer read each time",
+            "vi": "Các lần làm hỏng không còn bị đọc lại mỗi lần"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A new session always starts with a stronger model",
+            "vi": "Phiên mới lúc nào cũng dùng một model mạnh hơn"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The model has learned from the errors in the meantime",
+            "vi": "Trong lúc đó model đã học được từ các lỗi vừa rồi"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The old session deletes the code when it is corrected",
+            "vi": "Phiên cũ sẽ xóa mất code mỗi khi được chỉnh sửa"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Wrong versions stay in the conversation and influence what comes next. A fresh start with a better request removes them.",
+          "vi": "Các bản sai nằm lại trong cuộc trò chuyện và ảnh hưởng tới phần sau. Bắt đầu lại với yêu cầu tốt hơn sẽ bỏ được chúng."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "The model can be exactly the same.",
+            "vi": "Model có thể vẫn y như cũ."
+          },
+          "c": {
+            "en": "It learns nothing between sessions. You have to pass on the lesson.",
+            "vi": "Giữa các phiên nó không học gì. Bạn phải tự mang bài học theo."
+          },
+          "d": {
+            "en": "Corrections do not delete the code.",
+            "vi": "Chỉnh sửa không làm mất code."
+          }
+        },
+        "reread": {
+          "anchor": "6-when-the-result-is-wrong-improve-the-request",
+          "label": {
+            "en": "When the result is wrong, improve the request",
+            "vi": "Kết quả sai thì sửa lời yêu cầu"
+          }
+        },
+        "say": {
+          "en": "Two failed corrections, then a fresh start with what I learned.",
+          "vi": "Chỉnh hai lần không được thì làm lại, kèm điều đã rút ra."
+        }
+      },
+      "ref": "When the result is wrong, improve the request"
+    },
+    {
+      "id": "s02q4",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "The same task, asked in two ways",
+      "stem": {
+        "en": "You send the same precise request in three new sessions. What do you expect?",
+        "vi": "Bạn gửi cùng một yêu cầu chính xác trong ba phiên mới. Bạn chờ đợi điều gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Exactly the same code, down to the last character",
+            "vi": "Code giống hệt nhau, tới từng ký tự cuối cùng"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Three unrelated solutions with different features",
+            "vi": "Ba lời giải không liên quan, tính năng khác nhau"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Similar changes, with small differences in the code",
+            "vi": "Các thay đổi giống nhau, code khác đôi chút"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A better result each time, as the model improves",
+            "vi": "Lần sau tốt hơn lần trước, vì model tiến bộ dần"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A clear scope and clear rules make the results agree in what matters. The wording of the code can still vary.",
+          "vi": "Phạm vi và quy tắc rõ khiến kết quả giống nhau ở điều quan trọng. Cách viết code vẫn có thể khác."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Generated text varies from run to run.",
+            "vi": "Văn bản sinh ra mỗi lần chạy có thể khác nhau."
+          },
+          "b": {
+            "en": "That is more likely when the request leaves a lot open.",
+            "vi": "Điều đó dễ xảy ra hơn khi yêu cầu bỏ ngỏ nhiều chỗ."
+          },
+          "d": {
+            "en": "Runs do not teach the model anything.",
+            "vi": "Các lần chạy không dạy model điều gì."
+          }
+        },
+        "reread": {
+          "anchor": "2-the-same-task-asked-in-two-ways",
+          "label": {
+            "en": "The same task, asked in two ways",
+            "vi": "Cùng một việc, hai cách giao"
+          }
+        },
+        "say": {
+          "en": "Precision narrows the outcome; it does not freeze it.",
+          "vi": "Nói chính xác thì kết quả hẹp lại, chứ không đứng yên."
+        }
+      },
+      "ref": "The same task, asked in two ways"
+    },
+    {
+      "id": "s02q5",
+      "level": "analyze",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "The same task, asked in two ways",
+      "stem": {
+        "en": "A request said \"improve the search page\". The result works, but also changes the menu and the colours. What is the root of the problem?",
+        "vi": "Yêu cầu ghi \"cải thiện trang tìm kiếm\". Kết quả chạy được nhưng đổi luôn cả menu và màu sắc. Gốc của vấn đề là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The model ignored a clear limit",
+            "vi": "Model bỏ qua một giới hạn đã rõ ràng"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The page had too few tests before",
+            "vi": "Trang này trước đó có quá ít test"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The session contained too much text",
+            "vi": "Phiên làm việc chứa quá nhiều chữ"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Nobody said what \"improve\" covers",
+            "vi": "Không ai nói \"cải thiện\" gồm những gì"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "\"Improve\" leaves goal and scope open, so the AI decided both. Its decisions were reasonable, but they were not yours.",
+          "vi": "\"Cải thiện\" bỏ ngỏ cả mục tiêu lẫn phạm vi, nên AI quyết cả hai. Quyết định đó hợp lý, nhưng không phải của bạn."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "No limit was given that it could have ignored.",
+            "vi": "Không có giới hạn nào được đưa ra để mà bỏ qua."
+          },
+          "b": {
+            "en": "Tests show whether it works, not whether it was wanted.",
+            "vi": "Test cho biết nó có chạy không, không cho biết có ai cần không."
+          },
+          "c": {
+            "en": "Nothing here points to a long session.",
+            "vi": "Không có gì ở đây cho thấy phiên quá dài."
+          }
+        },
+        "reread": {
+          "anchor": "2-the-same-task-asked-in-two-ways",
+          "label": {
+            "en": "The same task, asked in two ways",
+            "vi": "Cùng một việc, hai cách giao"
+          }
+        },
+        "say": {
+          "en": "If the diff surprises me, I check what I left open.",
+          "vi": "Diff làm mình bất ngờ thì mình xem lại đã bỏ ngỏ chỗ nào."
+        }
+      },
+      "ref": "The same task, asked in two ways"
+    }
+  ]
+}

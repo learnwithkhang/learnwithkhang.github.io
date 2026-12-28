@@ -1,0 +1,37 @@
+---
+import '../../styles/fe-figures.css';
+import FeArrow from './FeArrow.astro';
+---
+<figure class="fef">
+  <div class="fef-scroll">
+    <svg viewBox="0 0 760 158" role="img" aria-label="One large request is checked once at the end. Five parts are each checked.">
+      <text x="16" y="40" text-anchor="start" class="strong"><tspan data-lang-en>One request</tspan><tspan data-lang-vi>Một yêu cầu</tspan></text>
+      <rect x="150" y="16" width="590" height="40" rx="10" class="box " />
+      <text x="445" y="42" text-anchor="middle" class="muted"><tspan data-lang-en>everything, checked once at the end</tspan><tspan data-lang-vi>làm hết, kiểm tra một lần ở cuối</tspan></text>
+      <text x="16" y="104" text-anchor="start" class="strong"><tspan data-lang-en>Five parts</tspan><tspan data-lang-vi>Năm phần</tspan></text>
+      <rect x="150" y="80" width="96" height="40" rx="10" class="box gold" />
+      <text x="198" y="106" text-anchor="middle" class="strong">1</text>
+      <text x="198" y="142" text-anchor="middle" class="muted"><tspan data-lang-en>check</tspan><tspan data-lang-vi>kiểm tra</tspan></text>
+      <FeArrow x1={248} y1={100} x2={268} y2={100} />
+      <rect x="270" y="80" width="96" height="40" rx="10" class="box gold" />
+      <text x="318" y="106" text-anchor="middle" class="strong">2</text>
+      <text x="318" y="142" text-anchor="middle" class="muted"><tspan data-lang-en>check</tspan><tspan data-lang-vi>kiểm tra</tspan></text>
+      <FeArrow x1={368} y1={100} x2={388} y2={100} />
+      <rect x="390" y="80" width="96" height="40" rx="10" class="box gold" />
+      <text x="438" y="106" text-anchor="middle" class="strong">3</text>
+      <text x="438" y="142" text-anchor="middle" class="muted"><tspan data-lang-en>check</tspan><tspan data-lang-vi>kiểm tra</tspan></text>
+      <FeArrow x1={488} y1={100} x2={508} y2={100} />
+      <rect x="510" y="80" width="96" height="40" rx="10" class="box gold" />
+      <text x="558" y="106" text-anchor="middle" class="strong">4</text>
+      <text x="558" y="142" text-anchor="middle" class="muted"><tspan data-lang-en>check</tspan><tspan data-lang-vi>kiểm tra</tspan></text>
+      <FeArrow x1={608} y1={100} x2={628} y2={100} />
+      <rect x="630" y="80" width="96" height="40" rx="10" class="box gold" />
+      <text x="678" y="106" text-anchor="middle" class="strong">5</text>
+      <text x="678" y="142" text-anchor="middle" class="muted"><tspan data-lang-en>check</tspan><tspan data-lang-vi>kiểm tra</tspan></text>
+    </svg>
+  </div>
+  <figcaption>
+    <span data-lang-en>A mistake in part 2 is found in part 2, before anything is built on it.</span>
+    <span data-lang-vi>Sai ở phần 2 thì phát hiện ngay ở phần 2, trước khi có gì được xây lên trên.</span>
+  </figcaption>
+</figure>

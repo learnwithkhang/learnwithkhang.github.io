@@ -1,0 +1,431 @@
+{
+  "id": "set-04",
+  "title": {
+    "en": "A school timetable tool",
+    "vi": "Công cụ xếp thời khóa biểu của trường học"
+  },
+  "context": {
+    "text": {
+      "en": "A school uses a small tool to build its weekly timetable.\n• The rules are in code, the room lists are in files\n• A developer changes the rules with a coding agent\n• The laptop can also reach the live school database",
+      "vi": "Một trường học dùng công cụ nhỏ để xếp thời khóa biểu hằng tuần.\n• Quy tắc nằm trong code, danh sách phòng nằm trong file\n• Lập trình viên sửa quy tắc cùng một coding agent\n• Máy đang dùng cũng kết nối được tới database thật của trường"
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ03Set4",
+        "alt": {
+          "en": "A developer and a coding agent work on timetable rules and a folder of room lists, on a laptop that can also reach the live school database.",
+          "vi": "Lập trình viên và coding agent làm việc với quy tắc xếp lịch và thư mục danh sách phòng, trên máy có thể kết nối tới database thật của trường."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s04q1",
+      "level": "understand",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "Your first session",
+      "stem": {
+        "en": "The developer has half-finished work of their own in the folder. Why commit or set it aside before the agent starts?",
+        "vi": "Trong thư mục đang có phần việc làm dở của chính lập trình viên. Vì sao nên commit hoặc cất đi trước khi agent bắt đầu?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "So that the agent is unable to read the older code",
+            "vi": "Để agent không đọc được phần code cũ hơn nữa"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "So that the context window has room for new files",
+            "vi": "Để context window còn chỗ cho các file mới thêm"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "So that the diff shows only the agent's changes",
+            "vi": "Để diff chỉ còn lại những thay đổi của agent thôi"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "So that the agent is allowed to run the test command",
+            "vi": "Để agent được phép chạy lệnh test của dự án này"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Mixed changes are hard to review and hard to undo. With a clean start, each changed line has one origin.",
+          "vi": "Thay đổi lẫn lộn thì khó đọc lại, cũng khó hoàn tác. Bắt đầu sạch thì dòng nào đổi cũng rõ là do ai."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It can still read committed code, and it should.",
+            "vi": "Nó vẫn đọc được code đã commit, và cũng nên đọc."
+          },
+          "b": {
+            "en": "Files on disk take no space until they are read.",
+            "vi": "File trên ổ đĩa không chiếm chỗ cho tới khi được đọc."
+          },
+          "d": {
+            "en": "Permissions decide that, not the state of git.",
+            "vi": "Việc đó do quyền quyết định, không phải do trạng thái git."
+          }
+        },
+        "reread": {
+          "anchor": "1-your-first-session",
+          "label": {
+            "en": "Your first session",
+            "vi": "Phiên làm việc đầu tiên"
+          }
+        },
+        "say": {
+          "en": "Clean git state first, then the agent.",
+          "vi": "Git sạch trước, rồi mới tới agent."
+        }
+      },
+      "ref": "Your first session"
+    },
+    {
+      "id": "s04q2",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "whatif",
+      "topic": "When it goes wrong: stop, steer, undo",
+      "stem": {
+        "en": "A shell command run by the agent deleted the room lists. The agent had never edited those files. What if the developer uses the session's rewind?",
+        "vi": "Một lệnh shell do agent chạy đã xóa danh sách phòng. Trước đó agent chưa từng sửa các file này. Nếu lập trình viên dùng rewind của phiên thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The files stay gone, and git must bring them back",
+            "vi": "File vẫn mất, phải nhờ tới git thì mới lấy lại được"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The files return, as rewind restores the whole folder",
+            "vi": "File trở lại, vì rewind khôi phục toàn bộ thư mục"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The files return, once the conversation is restored too",
+            "vi": "File trở lại, miễn là khôi phục cả cuộc trò chuyện"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The files are lost for good, whatever else was saved",
+            "vi": "File mất hẳn, bất kể trước đó đã lưu những gì khác"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Rewind covers edits made with the agent's own file tools. Everything else depends on commits and backups.",
+          "vi": "Rewind chỉ bao gồm các chỗ sửa bằng tool sửa file của agent. Còn lại phải trông vào commit và bản sao lưu."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "It tracks files changed with the editing tools, not the folder.",
+            "vi": "Nó chỉ theo dõi file được sửa bằng tool sửa file, không phải cả thư mục."
+          },
+          "c": {
+            "en": "The conversation holds text. It does not hold those files.",
+            "vi": "Cuộc trò chuyện chỉ chứa chữ, không chứa các file đó."
+          },
+          "d": {
+            "en": "If they were committed, git still has them.",
+            "vi": "Nếu đã commit thì git vẫn còn giữ."
+          }
+        },
+        "reread": {
+          "anchor": "7-when-it-goes-wrong-stop-steer-undo",
+          "label": {
+            "en": "When it goes wrong: stop, steer, undo",
+            "vi": "Khi nó làm sai: dừng, chỉnh hướng, hoàn tác"
+          }
+        },
+        "say": {
+          "en": "Rewind is quick undo. Git is the safety net.",
+          "vi": "Rewind để hoàn tác nhanh. Git mới là lưới an toàn."
+        }
+      },
+      "ref": "When it goes wrong: stop, steer, undo"
+    },
+    {
+      "id": "s04q3",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "When it goes wrong: stop, steer, undo",
+      "stem": {
+        "en": "In the first minute the agent starts rewriting the whole rule file, although only the lunch break should change. The developer lets it continue. What is most likely?",
+        "vi": "Ngay phút đầu, agent viết lại toàn bộ file quy tắc, dù chỉ cần đổi giờ nghỉ trưa. Lập trình viên cứ để nó làm tiếp. Điều gì dễ xảy ra nhất?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The agent notices the scope and goes back by itself",
+            "vi": "Agent tự nhận ra phạm vi rồi tự quay lại từ đầu"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A better file, since a full rewrite removes old errors",
+            "vi": "Một file tốt hơn, vì viết lại sẽ hết mọi lỗi cũ"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "No change at all, as the session will time out first",
+            "vi": "Không có gì đổi, vì phiên sẽ hết giờ trước đó rồi"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A large diff that takes a long time to check or redo",
+            "vi": "Một diff lớn, tốn thời gian đọc hoặc làm lại"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A wrong direction is cheapest to correct at the start. Stop it, name the one rule to change, and continue.",
+          "vi": "Sai hướng thì sửa lúc đầu là rẻ nhất. Hãy dừng nó lại, nói rõ chỉ đổi một quy tắc nào, rồi cho làm tiếp."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It may, but nothing in its context tells it that it is wrong.",
+            "vi": "Có thể, nhưng trong context không có gì báo là nó đang sai."
+          },
+          "b": {
+            "en": "A rewrite can also bring new errors into rules that worked.",
+            "vi": "Viết lại còn có thể đưa lỗi mới vào các quy tắc đang chạy tốt."
+          },
+          "c": {
+            "en": "There is no reason to expect a time-out.",
+            "vi": "Không có lý do gì để nghĩ là phiên sẽ hết giờ."
+          }
+        },
+        "reread": {
+          "anchor": "7-when-it-goes-wrong-stop-steer-undo",
+          "label": {
+            "en": "When it goes wrong: stop, steer, undo",
+            "vi": "Khi nó làm sai: dừng, chỉnh hướng, hoàn tác"
+          }
+        },
+        "say": {
+          "en": "I watch the first minute and stop early.",
+          "vi": "Mình theo dõi phút đầu và dừng sớm khi cần."
+        }
+      },
+      "ref": "When it goes wrong: stop, steer, undo"
+    },
+    {
+      "id": "s04q4",
+      "level": "analyze",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Keep sessions clean",
+      "stem": {
+        "en": "After four hours the agent suggests a room rule that was rejected in the morning. The session has covered exams, rooms and printing, and was summarised once. Which two causes fit?",
+        "vi": "Sau bốn giờ, agent lại đề xuất một quy tắc phòng học đã bị bác từ sáng. Phiên này đã làm cả lịch thi, phòng học lẫn in ấn, và đã được tóm tắt một lần. Hai nguyên nhân nào phù hợp?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The model has changed its opinion about the rule",
+            "vi": "Model đã đổi ý về quy tắc phòng học này rồi"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The summary left out the rejection",
+            "vi": "Bản tóm tắt đã bỏ sót việc bác bỏ đó"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The room files were locked while they were printing",
+            "vi": "Các file phòng học bị khóa trong lúc đang in ra"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Notes on other tasks bury what matters",
+            "vi": "Chuyện của các việc khác che mất ý chính"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "The session had too few permissions to remember it",
+            "vi": "Phiên có quá ít quyền nên không nhớ được việc đó"
+          }
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Both come from one long session. Separate sessions, and a note of the decision in the repository, would prevent them.",
+          "vi": "Cả hai đều do dồn mọi việc vào một phiên dài. Tách phiên và ghi quyết định vào repo sẽ tránh được."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It holds no opinion between calls. It uses the text it has.",
+            "vi": "Nó không giữ ý kiến giữa các lần gọi, chỉ dùng văn bản đang có."
+          },
+          "c": {
+            "en": "A locked file would cause an error, not an old idea.",
+            "vi": "File bị khóa thì gây ra lỗi, không làm xuất hiện lại ý cũ."
+          },
+          "e": {
+            "en": "Permissions limit actions. They have nothing to do with memory.",
+            "vi": "Quyền giới hạn thao tác, không liên quan tới trí nhớ."
+          }
+        },
+        "reread": {
+          "anchor": "8-keep-sessions-clean",
+          "label": {
+            "en": "Keep sessions clean",
+            "vi": "Giữ phiên làm việc gọn gàng"
+          }
+        },
+        "say": {
+          "en": "Decisions that must last go into the repository.",
+          "vi": "Quyết định cần giữ lâu thì đưa vào repo."
+        }
+      },
+      "ref": "Keep sessions clean"
+    },
+    {
+      "id": "s04q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 5,
+      "kind": "whatif",
+      "topic": "Permissions: how much it may do alone",
+      "stem": {
+        "en": "A teammate wants to let the agent run without any checks on this laptop. What if it misreads one request? Which two arguments matter most?",
+        "vi": "Đồng nghiệp muốn cho agent chạy không cần kiểm tra gì trên máy này. Nếu nó hiểu sai một yêu cầu thì sao? Hai lập luận nào quan trọng nhất?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It would answer more slowly than it does in other modes",
+            "vi": "Nó sẽ trả lời chậm hơn so với khi ở các chế độ khác"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It would write code in a style that differs from the team",
+            "vi": "Nó sẽ viết code theo phong cách khác với cả nhóm"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It could change the live school database",
+            "vi": "Nó có thể làm thay đổi database thật của trường"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It would fill its context window sooner than it does now",
+            "vi": "Nó sẽ làm đầy context window sớm hơn so với bây giờ"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "Nobody would see the command beforehand",
+            "vi": "Không ai nhìn thấy lệnh trước khi nó chạy"
+          }
+        }
+      ],
+      "answer": [
+        "c",
+        "e"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Running without checks belongs on an isolated machine that has no real data and no access to live systems.",
+          "vi": "Chạy không kiểm tra chỉ hợp với máy tách biệt, không có dữ liệu thật và không chạm được tới hệ thống thật."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Without questions it would be faster. That is the temptation.",
+            "vi": "Không phải hỏi thì nó còn nhanh hơn. Đó mới là chỗ hấp dẫn."
+          },
+          "b": {
+            "en": "Style can be corrected in review. Lost data cannot.",
+            "vi": "Phong cách thì sửa được lúc review. Dữ liệu mất thì không."
+          },
+          "d": {
+            "en": "Permissions hardly change how much text is read.",
+            "vi": "Quyền hầu như không ảnh hưởng tới lượng chữ được đọc."
+          }
+        },
+        "reread": {
+          "anchor": "6-permissions-how-much-it-may-do-alone",
+          "label": {
+            "en": "Permissions: how much it may do alone",
+            "vi": "Phân quyền: nó được tự làm tới đâu"
+          }
+        },
+        "say": {
+          "en": "How much freedom I give depends on what the machine can reach.",
+          "vi": "Mình cho tự do tới đâu là tùy máy đó chạm được tới những gì."
+        }
+      },
+      "ref": "Permissions: how much it may do alone"
+    }
+  ]
+}

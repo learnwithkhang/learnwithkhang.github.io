@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais04PlanDemo.tsx';
+---
+<DemoFrame title="How do you start?" titleVi="Bắt đầu thế nào?">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Small changes: do them. Stored data and moves across files: plan. Missing requirement: clarify.</span><span data-lang-vi>Việc nhỏ: làm luôn. Đổi dữ liệu đã lưu, chuyển code qua nhiều file: lập kế hoạch. Thiếu yêu cầu: làm rõ trước.</span></p>
+  </noscript>
+</DemoFrame>

@@ -1,0 +1,461 @@
+---
+title: "Giving work to an AI"
+title_vi: "Giao việc cho AI"
+description: "The same task, asked vaguely and clearly, three times each: what changed in the code, and how to write requests, add context and split large work."
+description_vi: "Cùng một việc, giao mơ hồ và giao rõ, mỗi kiểu ba lần: code khác nhau ra sao, và cách viết yêu cầu, đưa ngữ cảnh, chia việc lớn."
+date: 2026-12-28
+category: "ai"
+tags: ["ai", "claude-code", "prompting", "workflow", "interview"]
+cover: "../../assets/series/cover-ai-swe-command-module.jpg"
+cover_alt: "Margaret Hamilton smiling at the camera from a seat in the Apollo command module, one hand on a panel full of switches."
+sources:
+  - { title: "Best practices", author: "Claude Code Docs", url: "https://code.claude.com/docs/en/best-practices" }
+  - { title: "Common workflows", author: "Claude Code Docs", url: "https://code.claude.com/docs/en/common-workflows" }
+  - { title: "Prompting best practices", author: "Claude Docs", url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" }
+  - { title: "Effective context engineering for AI agents", author: "Anthropic, 2025", url: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" }
+---
+
+import Ais04CompareDemo from '../../components/mdx/Ais04CompareDemo.astro';
+import Ais04ContextDemo from '../../components/mdx/Ais04ContextDemo.astro';
+import Ais04Parts from '../../components/mdx/Ais04Parts.astro';
+import Ais04PlanDemo from '../../components/mdx/Ais04PlanDemo.astro';
+import Ais04RequestDemo from '../../components/mdx/Ais04RequestDemo.astro';
+import Ais04Slices from '../../components/mdx/Ais04Slices.astro';
+import Ais04SplitDemo from '../../components/mdx/Ais04SplitDemo.astro';
+import En from '../../components/mdx/En.astro';
+import InterviewQ from '../../components/mdx/InterviewQ.astro';
+import Vi from '../../components/mdx/Vi.astro';
+
+<En>
+
+[The previous post](/ai-swe-using-claude-code/) took one task from start to finish. The tool did good work, partly because the request said what was wanted. This post looks at that part: how to hand over a task so that you get what you meant.
+
+You already know why it matters. The model writes what is likely, given the text it can see. What your request leaves open, it fills with a likely choice, and that choice may not be yours.
+
+## 1. What a good request contains
+
+> A good request says what should be different afterwards, where the limits are, and how both of you will know that it is done.
+
+<Ais04Parts />
+
+Four parts are enough for most tasks:
+
+- **Goal:** what should be true afterwards. "Reject a buy order that the customer cannot pay for."
+- **Scope:** where to work, and what to leave alone. "Only `handler.go` and its test."
+- **Constraints:** rules it cannot guess. "Include the fee. The exact amount is enough. Sell orders are not affected."
+- **Done:** a check with a clear result. "`go test ./...` passes."
+
+Switch parts off and see what is left for the AI to decide:
+
+<Ais04RequestDemo />
+
+You do not need a template or special words. Imagine a capable new colleague who joined this morning. They write good code but were not in yesterday's meeting. What you would tell them, tell the AI.
+
+> **Say it in an interview:** I give a goal, a scope, the rules it cannot see in the code, and a check that proves it is done. It is the same briefing I would give a new colleague.
+
+Does it really make a difference, if today's models are so capable?
+
+## 2. The same task, asked in two ways
+
+> A vague request does not always give bad code. It gives code whose decisions were made by the AI instead of you.
+
+We tried it. Starting from the same commit, the order service got one of two requests, three times each, in fresh sessions with the same model.
+
+**Vague:** "Add a balance check to the order API."
+
+**Clear:** a request with the four parts from above, including "Do not add a reservation, that comes later."
+
+<Ais04CompareDemo />
+
+The vague version did not fail. All three results included the fee, worked, and came with tests. But each of them also built a reservation: money held by open orders, and a new way of saving them. Nobody had asked for that. It is a sensible idea, and it is also a larger change that you now have to understand and review.
+
+The clear version gave the same small change three times, in two files. Each time the report also mentioned what had been left out on purpose.
+
+Six runs with one model on one small service prove nothing in general. They do show what to look for: compare **who made the decisions**, not only whether the code runs.
+
+Sometimes a vague request is exactly right. "What would you improve in this file?" is a good question when you want ideas. Be precise when you want a particular result.
+
+> **Say it in an interview:** With a vague request the model decides the scope for me. That is fine when I explore. When I want a specific change, I state the scope and what to leave out, because that keeps the diff small and reviewable.
+
+A clear request says what you want. What does the AI need to see to deliver it?
+
+## 3. Give it the right context
+
+> Context is everything the AI can see while it works. Add what it cannot find by itself, and skip what it can.
+
+An agent finds files, reads code and picks up conventions by itself. It cannot know what was never in the repository:
+
+- **The exact error,** copied in full instead of described. "It crashes sometimes" gives nothing to search for.
+- **An example to follow.** "Do it like `cancelOrder` in `handler.go`" says more than a paragraph about style.
+- **Decisions from people.** "The business team wants the exact amount to be accepted."
+- **How to reproduce the problem,** with input, expected result and actual result.
+
+In Claude Code, type `@` and a path to add a file, paste an image of an error, or send command output directly:
+
+```bash
+go test ./... 2>&1 | claude -p "Explain why these tests fail"
+```
+
+What would you include for this bug: "Cancelling a buy order returns too little money"?
+
+<Ais04ContextDemo />
+
+> **Say it in an interview:** I give it the exact error, a way to reproduce it, a similar piece of code and any decision that is not in the repository. I do not paste everything, because unrelated text costs money and hides what matters.
+
+With goal and context in place, should it start at once?
+
+## 4. Plan first, or just do it?
+
+> A plan pays off when a wrong direction would be expensive. For a change you could describe in one sentence, it only adds waiting.
+
+The previous post used plan mode. You do not need it every time. Ask yourself:
+
+1. Will it touch several files, or a public interface?
+2. Are there two reasonable ways, and do I care which one?
+3. Is it hard to undo, such as a change to stored data?
+
+If all three answers are no, let it work and read the diff. If one is yes, ask for a plan.
+
+<Ais04PlanDemo />
+
+There is a third case: you do not know exactly what you want. Then let the AI ask the questions:
+
+```text
+Orders should expire at the end of the day, but I have not thought it through.
+Interview me until you could write the spec, then write it to SPEC.md.
+```
+
+Afterwards, start a new session and build from that file. The questions and detours stay behind, and the decisions come along.
+
+> **Say it in an interview:** Small and reversible: do it and review the diff. Several files, several options or hard to undo: plan first. When the requirement is unclear, I let it interview me and write a short spec.
+
+Some work is too large even for one good plan.
+
+## 5. Split large work into parts you can check
+
+> A good part changes one thing, leaves the system working, and has its own check.
+
+"Build order management with reservations, partial fills and expiry" is not one request. The result would be a diff that nobody can read properly, and a mistake at the start would run through everything after it.
+
+<Ais04Slices />
+
+Cut it so that each part can be merged alone:
+
+<Ais04SplitDemo />
+
+A useful test for each part: can you name the command or the action that proves it works? If you cannot, cut differently.
+
+Order matters too. Put the riskiest or least certain part early. If the reservation turns out to be harder than expected, you want to know before three other parts depend on it.
+
+> **Say it in an interview:** I split work into parts that each leave the system working and have their own test. Each part gets its own session and a diff that a teammate can review in one sitting.
+
+Even a good request sometimes leads to a bad result. What then?
+
+## 6. When the result is wrong, improve the request
+
+> Repeated corrections pile up in the conversation. After two that did not help, a new session with a better request usually works better than a third.
+
+First ask why it went wrong. The cause tells you what to change:
+
+| What you see | Likely cause | What to do |
+|---|---|---|
+| It built more than you wanted | Scope was open | Say what to leave out |
+| It broke a rule | The rule was not visible | State the rule, or put it where every session sees it |
+| It uses functions that do not exist | It did not see the real ones | Point to the file |
+| It says "done", but it does not work | There was no check | Give it a command that fails |
+| It keeps repeating a wrong idea | The conversation is full of it | Start again, and include what you learned |
+
+Then write the improved request. Here is one after two failed attempts at the refund bug:
+
+```text
+Cancelling a buy order must return exactly what was taken when it was placed:
+value plus fee. See Place and Cancel in store.go.
+Do not calculate the fee again when cancelling; the rate may have changed.
+Write a failing test first: buy 100 at 120,000, cancel, cash is back to 20,000,000.
+```
+
+The third line is what the failed attempts taught you. It would not have been in the first version, and that is normal.
+
+> **Say it in an interview:** I treat a bad result as feedback on my request. I look for what was missing, start a new session, and include what I learned.
+
+## 7. Tell it in an interview
+
+> "How do you give work to an AI?" is a question about clear thinking. Show how you turn an unclear wish into something that can be checked.
+
+**An example** (made up from the task in this post, not a real project):
+
+> "The ticket only said 'check the balance before an order'. Before asking the AI, I clarified three things: does the fee count, is the exact amount enough, and what about sell orders. Then I wrote the request with those rules, the files in scope and the test cases. I left the reservation out on purpose and made it the next ticket. The change came back in two files, and the review was quick, because I knew what should be there."
+
+Notice where the value is. The three questions came from a person who understood the domain. The AI would have answered them silently.
+
+**Your turn.** Take a real task, without confidential details:
+
+| Part | Your words |
+|---|---|
+| What did the ticket say at first? | |
+| Which questions did you clarify before starting? | |
+| Which rules or examples did you give the AI? | |
+| What did you leave out on purpose? | |
+| How did you know it was done? | |
+
+There is one annoyance left. You told it that money is never a float, which command runs the tests, and that fees need approval. Tomorrow, in a new session, you will have to say it all again. The next post fixes that.
+
+## Remember this
+
+1. Goal, scope, constraints, done. Four parts cover most tasks.
+2. What you leave open, the AI decides. That is fine for ideas, not for a specific change.
+3. Add what is not in the repository: errors, decisions, examples, steps to reproduce.
+4. Plan when a wrong direction is expensive. Otherwise do it and read the diff.
+5. Split work so that each part works alone and has its own check.
+6. A wrong result is feedback on the request. After two failed corrections, start again with what you learned.
+
+## Asked in interviews
+
+<InterviewQ q="What makes a good request to a coding agent?" label="Suggested answer">
+- The goal, the scope, the rules it cannot see, and a check that proves it is done.
+- An example from the same codebase often says more than a description.
+- I also say what to leave out, because that keeps the change small.
+</InterviewQ>
+
+<InterviewQ q="You get a ticket with one vague sentence. How do you involve AI?" label="Suggested answer">
+- I clarify the requirement first. AI can list the open questions and edge cases, and a person answers them.
+- I write the answers down as a short spec with test cases.
+- Then I start a fresh session to build from that spec.
+</InterviewQ>
+
+<InterviewQ q="How would you use AI for a feature that takes two weeks?" label="Suggested answer">
+- I split it into parts that each leave the system working and have their own test.
+- The riskiest part comes early, and each part gets its own session and pull request.
+- I plan the whole at a high level, and in detail only for the next part.
+</InterviewQ>
+
+<InterviewQ q="The agent delivered working code, but twice as much as you asked for. What do you do?" label="Suggested answer">
+- I do not merge it just because it works. Each extra line has to be understood and maintained.
+- I take out what was not asked for, or keep it as a separate change if it is useful.
+- Next time I state the scope and what to leave out.
+</InterviewQ>
+
+<InterviewQ q="Is prompt writing still a skill, now that models are so good?" label="Suggested answer">
+- Special phrases matter little. Understanding the problem matters a lot.
+- The model cannot know the decisions made in a meeting or which of two options I prefer.
+- So the skill is to state requirements precisely and to define how to check them. That was valuable before AI as well.
+</InterviewQ>
+
+</En>
+
+<Vi>
+
+[Bài trước](/ai-swe-using-claude-code/) đã đi trọn một việc từ đầu đến cuối. Công cụ làm tốt, một phần vì lời yêu cầu đã nói rõ cần gì. Bài này nói về chính phần đó: giao việc thế nào để nhận lại đúng ý mình.
+
+Bạn đã biết vì sao điều này quan trọng. Model viết ra thứ hợp lý nhất với những gì nó nhìn thấy. Chỗ nào yêu cầu bỏ ngỏ, nó tự điền một lựa chọn hợp lý, và đó chưa chắc là lựa chọn của bạn.
+
+## 1. Một yêu cầu tốt gồm những gì
+
+> Yêu cầu tốt nói rõ sau khi làm xong thì điều gì phải khác, giới hạn ở đâu, và làm sao cả hai bên biết là đã xong.
+
+<Ais04Parts />
+
+Với phần lớn công việc, bốn phần là đủ:
+
+- **Mục tiêu:** sau khi xong thì điều gì phải đúng. "Từ chối lệnh mua khi khách không đủ tiền trả."
+- **Phạm vi:** làm ở đâu, và để yên chỗ nào. "Chỉ `handler.go` và file test của nó."
+- **Ràng buộc:** những quy tắc nó không đoán được. "Tính cả phí. Vừa đủ tiền là được. Lệnh bán không bị ảnh hưởng."
+- **Thế nào là xong:** một phép kiểm tra có kết quả rõ ràng. "`go test ./...` chạy qua."
+
+Thử tắt từng phần để xem AI phải tự quyết những gì:
+
+<Ais04RequestDemo />
+
+Bạn không cần khuôn mẫu hay câu thần chú nào. Hãy hình dung một đồng nghiệp giỏi vừa vào làm sáng nay. Họ viết code tốt nhưng không dự cuộc họp hôm qua. Bạn sẽ dặn họ điều gì thì dặn AI điều đó.
+
+> **Nói khi phỏng vấn:** Mình đưa mục tiêu, phạm vi, những quy tắc không thấy được trong code, và cách kiểm tra để biết đã xong. Giống như mình giao việc cho một đồng nghiệp mới.
+
+Nhưng model bây giờ giỏi như vậy, viết rõ có thật sự tạo ra khác biệt không?
+
+## 2. Cùng một việc, hai cách giao
+
+> Yêu cầu mơ hồ không phải lúc nào cũng ra code dở. Nó ra code mà các quyết định là của AI, không phải của bạn.
+
+Ta thử thật. Xuất phát từ cùng một commit, hệ thống đặt lệnh nhận một trong hai yêu cầu, mỗi loại ba lần, trong các phiên mới và cùng một model.
+
+**Mơ hồ:** "Thêm bước kiểm tra số dư vào API đặt lệnh."
+
+**Rõ ràng:** yêu cầu có đủ bốn phần ở trên, kèm câu "Chưa làm phần giữ tiền, phần đó để sau."
+
+<Ais04CompareDemo />
+
+Bản mơ hồ không hề thất bại. Cả ba kết quả đều tính phí, chạy đúng và có test. Nhưng lần nào nó cũng làm luôn phần giữ tiền: tiền bị các lệnh đang mở giữ lại, và một cách lưu lệnh mới. Không ai yêu cầu điều đó. Ý này hợp lý, nhưng cũng là một thay đổi lớn hơn mà bạn phải hiểu và review.
+
+Bản rõ ràng cho ra cùng một thay đổi nhỏ cả ba lần, trong hai file. Lần nào báo cáo cũng nhắc tới phần được chủ động để lại.
+
+Sáu lần chạy, một model, một hệ thống nhỏ thì không chứng minh được điều gì tổng quát. Nhưng nó cho thấy nên nhìn vào đâu: hãy so **ai là người ra quyết định**, đừng chỉ xem code có chạy không.
+
+Có lúc yêu cầu mơ hồ lại đúng là thứ bạn cần. "Bạn sẽ cải thiện gì trong file này?" là câu hỏi hay khi bạn đang tìm ý tưởng. Còn khi muốn một kết quả cụ thể thì hãy nói cho chính xác.
+
+> **Nói khi phỏng vấn:** Yêu cầu mơ hồ thì model quyết phạm vi thay mình. Lúc đang tìm hiểu thì không sao. Khi cần một thay đổi cụ thể, mình nói rõ phạm vi và phần không làm, để diff nhỏ và dễ review.
+
+Yêu cầu rõ ràng nói bạn muốn gì. Vậy AI cần nhìn thấy gì để làm được?
+
+## 3. Đưa đúng ngữ cảnh
+
+> Ngữ cảnh là mọi thứ AI nhìn thấy trong lúc làm. Hãy đưa những gì nó không tự tìm được, và bỏ qua những gì nó tự tìm được.
+
+Agent tự tìm file, tự đọc code và tự nhận ra quy ước. Nó không thể biết những điều chưa từng có trong repo:
+
+- **Lỗi nguyên văn,** chép đầy đủ thay vì kể lại. "Thỉnh thoảng nó bị lỗi" thì chẳng có gì để tìm.
+- **Một ví dụ để làm theo.** "Làm giống `cancelOrder` trong `handler.go`" nói được nhiều hơn cả một đoạn văn về phong cách code.
+- **Quyết định của con người.** "Bên nghiệp vụ muốn vừa đủ tiền thì vẫn nhận lệnh."
+- **Cách tái hiện lỗi,** gồm đầu vào, kết quả mong đợi và kết quả thực tế.
+
+Trong Claude Code, gõ `@` và đường dẫn để thêm file, dán ảnh chụp lỗi, hoặc gửi thẳng kết quả của một lệnh:
+
+```bash
+go test ./... 2>&1 | claude -p "Giải thích vì sao các test này lỗi"
+```
+
+Với bug "Hủy lệnh mua nhưng trả lại thiếu tiền", bạn sẽ đưa vào những gì?
+
+<Ais04ContextDemo />
+
+> **Nói khi phỏng vấn:** Mình đưa lỗi nguyên văn, cách tái hiện, một đoạn code tương tự và những quyết định không có trong repo. Mình không dán hết mọi thứ, vì chữ thừa vừa tốn tiền vừa che mất điều quan trọng.
+
+Có mục tiêu và ngữ cảnh rồi, có nên cho nó bắt đầu ngay không?
+
+## 4. Lập kế hoạch trước hay làm luôn?
+
+> Kế hoạch đáng công khi đi sai hướng sẽ tốn kém. Thay đổi mô tả được trong một câu thì lập kế hoạch chỉ thêm thời gian chờ.
+
+Bài trước đã dùng plan mode. Không phải lúc nào cũng cần tới nó. Hãy tự hỏi:
+
+1. Nó có đụng tới nhiều file, hoặc một interface mà nơi khác đang dùng không?
+2. Có hai cách làm đều hợp lý, và mình có quan tâm chọn cách nào không?
+3. Có khó hoàn tác không, ví dụ thay đổi dữ liệu đã lưu?
+
+Cả ba đều là không thì cứ để nó làm rồi đọc diff. Có một câu là có thì yêu cầu kế hoạch.
+
+<Ais04PlanDemo />
+
+Còn trường hợp thứ ba: chính bạn chưa biết rõ mình muốn gì. Khi đó hãy để AI hỏi:
+
+```text
+Lệnh phải hết hạn vào cuối ngày, nhưng tôi chưa nghĩ kỹ.
+Hãy phỏng vấn tôi cho tới khi đủ để viết spec, rồi ghi vào SPEC.md.
+```
+
+Sau đó mở phiên mới và làm theo file đó. Các câu hỏi và đoạn đi vòng ở lại phía sau, còn các quyết định thì đi theo.
+
+> **Nói khi phỏng vấn:** Việc nhỏ và hoàn tác được: làm luôn rồi đọc diff. Nhiều file, nhiều cách làm hoặc khó hoàn tác: lập kế hoạch trước. Khi yêu cầu chưa rõ, mình để nó phỏng vấn mình rồi viết ra một spec ngắn.
+
+Có những việc lớn tới mức một kế hoạch tốt cũng chưa đủ.
+
+## 5. Chia việc lớn thành phần kiểm tra được
+
+> Một phần tốt chỉ thay đổi một điều, làm xong hệ thống vẫn chạy, và có cách kiểm tra riêng.
+
+"Làm phần quản lý lệnh có giữ tiền, khớp một phần và hết hạn" không phải là một yêu cầu. Kết quả sẽ là một diff mà không ai đọc kỹ nổi, và một chỗ sai ở đầu sẽ kéo theo mọi thứ phía sau.
+
+<Ais04Slices />
+
+Hãy cắt sao cho phần nào cũng merge riêng được:
+
+<Ais04SplitDemo />
+
+Với mỗi phần, hãy tự hỏi: mình có nói được lệnh nào hoặc thao tác nào chứng minh nó chạy đúng không? Không nói được thì cắt lại.
+
+Thứ tự cũng quan trọng. Đưa phần rủi ro nhất hoặc chưa chắc chắn nhất lên sớm. Nếu việc giữ tiền khó hơn dự tính, bạn muốn biết trước khi ba phần khác đã dựa vào nó.
+
+> **Nói khi phỏng vấn:** Mình chia việc thành các phần mà phần nào xong hệ thống cũng vẫn chạy và có test riêng. Mỗi phần một phiên, một diff đủ nhỏ để đồng nghiệp review trong một lần ngồi.
+
+Yêu cầu tốt đôi khi vẫn ra kết quả tệ. Khi đó thì sao?
+
+## 6. Kết quả sai thì sửa lời yêu cầu
+
+> Những lần chỉnh sửa cứ chồng lên trong cuộc trò chuyện. Chỉnh hai lần chưa được thì mở phiên mới với yêu cầu tốt hơn thường hiệu quả hơn chỉnh lần ba.
+
+Trước hết hãy hỏi vì sao nó sai. Nguyên nhân cho biết cần đổi gì:
+
+| Bạn thấy | Nguyên nhân hay gặp | Cách làm |
+|---|---|---|
+| Nó làm nhiều hơn bạn muốn | Phạm vi bị bỏ ngỏ | Nói rõ phần không làm |
+| Nó phá một quy tắc | Nó không nhìn thấy quy tắc đó | Nói ra, hoặc đặt ở chỗ phiên nào cũng thấy |
+| Nó dùng hàm không tồn tại | Nó chưa thấy hàm thật | Chỉ cho nó file cần xem |
+| Nó báo "xong" nhưng không chạy | Không có cách kiểm tra | Cho nó một lệnh đang bị lỗi |
+| Nó cứ lặp lại một ý sai | Cuộc trò chuyện đầy ý đó | Làm lại từ đầu, kèm điều vừa rút ra |
+
+Sau đó viết lại yêu cầu. Đây là bản viết sau hai lần sửa hỏng cái bug hoàn tiền:
+
+```text
+Hủy lệnh mua phải trả lại đúng số đã trừ khi đặt lệnh:
+giá trị lệnh cộng phí. Xem Place và Cancel trong store.go.
+Đừng tính lại phí lúc hủy, vì mức phí có thể đã đổi.
+Viết test lỗi trước: mua 100 giá 120.000, hủy, tiền phải về lại 20.000.000.
+```
+
+Dòng thứ ba là điều hai lần hỏng đã dạy bạn. Bản đầu tiên không có dòng đó, và như vậy là bình thường.
+
+> **Nói khi phỏng vấn:** Kết quả tệ thì mình coi đó là phản hồi về lời yêu cầu. Mình tìm xem còn thiếu gì, mở phiên mới, và đưa điều vừa rút ra vào.
+
+## 7. Kể khi phỏng vấn
+
+> "Bạn giao việc cho AI thế nào?" thật ra là câu hỏi về tư duy rõ ràng. Hãy cho thấy bạn biến một mong muốn mơ hồ thành thứ kiểm tra được ra sao.
+
+**Ví dụ** (dựng từ việc trong bài này, không phải dự án thật):
+
+> "Ticket chỉ ghi 'kiểm tra số dư trước khi đặt lệnh'. Trước khi giao cho AI, mình làm rõ ba điều: có tính phí không, vừa đủ tiền thì có nhận không, và lệnh bán thì sao. Sau đó mình viết yêu cầu gồm các quy tắc đó, những file được sửa và các trường hợp test. Phần giữ tiền mình chủ động để lại thành ticket sau. Thay đổi trả về gói trong hai file, review rất nhanh vì mình đã biết phải có gì trong đó."
+
+Hãy để ý giá trị nằm ở đâu. Ba câu hỏi đó đến từ người hiểu nghiệp vụ. Nếu không hỏi, AI đã âm thầm tự trả lời.
+
+**Tới lượt bạn.** Lấy một việc có thật, bỏ những chi tiết cần giữ bí mật:
+
+| Phần | Lời của bạn |
+|---|---|
+| Ban đầu ticket ghi gì? | |
+| Bạn đã làm rõ những câu nào trước khi bắt đầu? | |
+| Bạn đưa cho AI quy tắc hay ví dụ nào? | |
+| Bạn chủ động để lại phần nào? | |
+| Dựa vào đâu bạn biết là đã xong? | |
+
+Còn một chuyện khó chịu. Bạn đã dặn nó tiền không bao giờ dùng float, lệnh nào chạy test, và đổi phí thì phải được duyệt. Ngày mai, trong phiên mới, bạn lại phải dặn từ đầu. Bài tiếp theo giải quyết chuyện này.
+
+## Cần nhớ
+
+1. Mục tiêu, phạm vi, ràng buộc, thế nào là xong. Bốn phần này đủ cho phần lớn công việc.
+2. Bạn bỏ ngỏ chỗ nào thì AI quyết chỗ đó. Tìm ý tưởng thì được, cần thay đổi cụ thể thì không.
+3. Đưa thứ không có trong repo: lỗi nguyên văn, quyết định, ví dụ, cách tái hiện.
+4. Lập kế hoạch khi đi sai hướng sẽ tốn kém. Còn lại thì làm luôn rồi đọc diff.
+5. Chia việc sao cho phần nào cũng tự chạy được và có cách kiểm tra riêng.
+6. Kết quả sai là phản hồi về lời yêu cầu. Chỉnh hai lần không được thì làm lại, kèm điều đã rút ra.
+
+## Câu hỏi phỏng vấn
+
+<InterviewQ q="Một yêu cầu tốt cho coding agent gồm những gì?" label="Gợi ý trả lời">
+- Mục tiêu, phạm vi, những quy tắc nó không thấy được, và cách kiểm tra để biết đã xong.
+- Một ví dụ lấy từ chính codebase thường nói được nhiều hơn lời mô tả.
+- Mình cũng nói rõ phần không làm, để thay đổi được gọn.
+</InterviewQ>
+
+<InterviewQ q="Bạn nhận một ticket chỉ có một câu mơ hồ. Bạn đưa AI vào như thế nào?" label="Gợi ý trả lời">
+- Mình làm rõ yêu cầu trước. AI có thể liệt kê các câu còn mở và trường hợp biên, còn người trả lời phải là con người.
+- Mình ghi các câu trả lời thành một spec ngắn kèm trường hợp test.
+- Sau đó mình mở phiên mới để làm theo spec đó.
+</InterviewQ>
+
+<InterviewQ q="Với một tính năng cần hai tuần, bạn dùng AI ra sao?" label="Gợi ý trả lời">
+- Mình chia thành các phần, phần nào xong hệ thống cũng vẫn chạy và có test riêng.
+- Phần rủi ro nhất làm sớm, mỗi phần một phiên và một pull request.
+- Mình lên kế hoạch tổng thể ở mức cao, còn chi tiết thì chỉ cho phần sắp làm.
+</InterviewQ>
+
+<InterviewQ q="Agent làm ra code chạy được, nhưng nhiều gấp đôi thứ bạn yêu cầu. Bạn làm gì?" label="Gợi ý trả lời">
+- Mình không merge chỉ vì nó chạy. Dòng code thừa nào cũng phải có người hiểu và bảo trì.
+- Mình bỏ phần không yêu cầu ra, hoặc nếu hữu ích thì tách thành thay đổi riêng.
+- Lần sau mình nói rõ phạm vi và phần không làm.
+</InterviewQ>
+
+<InterviewQ q="Model giờ giỏi vậy rồi, viết prompt còn là một kỹ năng không?" label="Gợi ý trả lời">
+- Câu chữ đặc biệt thì ít tác dụng. Hiểu rõ vấn đề mới có tác dụng nhiều.
+- Model không thể biết quyết định trong một cuộc họp, hay mình thích cách nào trong hai cách.
+- Vậy nên kỹ năng ở đây là nói yêu cầu cho chính xác và định ra cách kiểm tra. Trước khi có AI thì việc này cũng đã quý rồi.
+</InterviewQ>
+
+</Vi>

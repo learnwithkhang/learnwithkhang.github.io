@@ -1,0 +1,29 @@
+---
+import '../../styles/fe-figures.css';
+import FeArrow from './FeArrow.astro';
+---
+<figure class="fef">
+  <div class="fef-scroll">
+    <svg viewBox="0 0 760 196" role="img" aria-label="Only what the agent reads is sent to the model provider with every request. The session log stays on your computer.">
+      <rect x="14" y="14" width="330" height="166" rx="10" class="box " />
+      <text x="179" y="40" text-anchor="middle" class="h"><tspan data-lang-en>Your computer</tspan><tspan data-lang-vi>Máy của bạn</tspan></text>
+      <rect x="34" y="56" width="128" height="44" rx="10" class="box " />
+      <text x="98" y="83" text-anchor="middle" class=""><tspan data-lang-en>All files</tspan><tspan data-lang-vi>Mọi file</tspan></text>
+      <rect x="196" y="56" width="128" height="44" rx="10" class="box gold" />
+      <text x="260" y="83" text-anchor="middle" class="strong"><tspan data-lang-en>What was read</tspan><tspan data-lang-vi>Phần đã đọc</tspan></text>
+      <FeArrow x1={164} y1={78} x2={193} y2={78} />
+      <rect x="196" y="120" width="128" height="44" rx="10" class="box " />
+      <text x="260" y="147" text-anchor="middle" class=""><tspan data-lang-en>Session log</tspan><tspan data-lang-vi>Nhật ký phiên</tspan></text>
+      <FeArrow x1={260} y1={102} x2={260} y2={117} />
+      <rect x="500" y="56" width="246" height="62" rx="10" class="box " />
+      <text x="623" y="84" text-anchor="middle" class="strong"><tspan data-lang-en>The model provider</tspan><tspan data-lang-vi>Bên cung cấp model</tspan></text>
+      <text x="623" y="105" text-anchor="middle" class="muted"><tspan data-lang-en>terms depend on the account</tspan><tspan data-lang-vi>điều khoản tùy loại tài khoản</tspan></text>
+      <FeArrow x1={328} y1={78} x2={496} y2={78} />
+      <text x="420" y="64" text-anchor="middle" class="muted"><tspan data-lang-en>every request</tspan><tspan data-lang-vi>mỗi request</tspan></text>
+    </svg>
+  </div>
+  <figcaption>
+    <span data-lang-en>What the agent has read leaves your computer. What it has not read stays.</span>
+    <span data-lang-vi>Phần agent đã đọc sẽ rời khỏi máy. Phần chưa đọc thì ở lại.</span>
+  </figcaption>
+</figure>

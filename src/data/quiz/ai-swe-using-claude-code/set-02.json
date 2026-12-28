@@ -1,0 +1,405 @@
+{
+  "id": "set-02",
+  "title": {
+    "en": "Must-know: bugs, diffs and sessions",
+    "vi": "Bắt buộc nắm: bug, diff và phiên làm việc"
+  },
+  "context": {
+    "text": {
+      "en": "Direct questions on proving a fix, owning a change and keeping a session useful.",
+      "vi": "Câu hỏi thẳng về cách chứng minh bản sửa, chịu trách nhiệm về thay đổi và giữ phiên làm việc hiệu quả."
+    }
+  },
+  "questions": [
+    {
+      "id": "s02q1",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "Fix a bug: reproduce it first",
+      "stem": {
+        "en": "What does it mean to reproduce a bug?",
+        "vi": "Tái hiện một bug nghĩa là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "To copy the faulty code into a second file for study",
+            "vi": "Chép đoạn code bị lỗi sang file khác để nghiên cứu"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "To ask the customer to describe the problem again",
+            "vi": "Nhờ khách hàng mô tả lại vấn đề thêm lần nữa"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "To have a test or command that fails because of it",
+            "vi": "Có một test hoặc lệnh bị lỗi vì chính bug đó"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "To write the fix twice and compare the two versions",
+            "vi": "Viết bản sửa hai lần rồi so sánh hai bản với nhau"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Once you can make it fail on purpose, you can also show that it no longer fails.",
+          "vi": "Khi chủ động làm nó lỗi được, bạn cũng chứng minh được là nó hết lỗi."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A copy does not show when or why it fails.",
+            "vi": "Bản chép không cho biết nó lỗi khi nào và vì sao."
+          },
+          "b": {
+            "en": "A better description helps, but it does not make the bug happen.",
+            "vi": "Mô tả rõ hơn thì có ích, nhưng chưa làm bug xảy ra lại."
+          },
+          "d": {
+            "en": "There is nothing to compare against until the failure is visible.",
+            "vi": "Chưa thấy được lỗi thì chưa có gì để đối chiếu."
+          }
+        },
+        "reread": {
+          "anchor": "4-fix-a-bug-reproduce-it-first",
+          "label": {
+            "en": "Fix a bug: reproduce it first",
+            "vi": "Sửa bug: tái hiện trước đã"
+          }
+        },
+        "say": {
+          "en": "First make it fail on demand, then fix it.",
+          "vi": "Làm cho nó lỗi theo ý mình trước, rồi mới sửa."
+        }
+      },
+      "ref": "Fix a bug: reproduce it first"
+    },
+    {
+      "id": "s02q2",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "Review, commit, open the pull request",
+      "stem": {
+        "en": "What does a diff show?",
+        "vi": "Diff cho thấy điều gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The exact lines that were changed in each file",
+            "vi": "Chính xác những dòng đã được thay đổi"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The reasons behind each of the changes",
+            "vi": "Lý do đằng sau từng chỗ thay đổi"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The parts of the code that have no tests",
+            "vi": "Những phần code chưa có test nào cả"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The errors that customers have reported so far",
+            "vi": "Các lỗi mà khách hàng đã báo từ trước tới giờ"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "It compares two versions line by line, so it is the most reliable picture of what the agent really did.",
+          "vi": "Nó so hai phiên bản theo từng dòng, nên phản ánh đúng nhất agent đã thật sự làm gì."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "Reasons go into the commit message or the pull request.",
+            "vi": "Lý do nằm ở nội dung commit hoặc pull request."
+          },
+          "c": {
+            "en": "That is what a coverage report is for.",
+            "vi": "Việc đó là của báo cáo độ phủ test."
+          },
+          "d": {
+            "en": "Those are in an issue tracker, not in a diff.",
+            "vi": "Các lỗi đó nằm ở công cụ quản lý công việc, không nằm trong diff."
+          }
+        },
+        "reread": {
+          "anchor": "5-review-commit-open-the-pull-request",
+          "label": {
+            "en": "Review, commit, open the pull request",
+            "vi": "Đọc diff, commit, mở pull request"
+          }
+        },
+        "say": {
+          "en": "I judge the change by the diff, not by the summary.",
+          "vi": "Mình đánh giá thay đổi qua diff, không qua lời tóm tắt."
+        }
+      },
+      "ref": "Review, commit, open the pull request"
+    },
+    {
+      "id": "s02q3",
+      "level": "understand",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "Plan, approve, build",
+      "stem": {
+        "en": "Why is it cheaper to correct a wrong idea in a plan than in finished code?",
+        "vi": "Vì sao sửa một ý sai trong kế hoạch thì rẻ hơn sửa khi code đã xong?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A plan is written by a cheaper model",
+            "vi": "Kế hoạch do một model rẻ tiền hơn viết ra"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A plan can never contain any mistakes",
+            "vi": "Trong kế hoạch thì không thể có sai sót"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Finished code can no longer be edited",
+            "vi": "Code viết xong rồi thì không sửa lại được nữa"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Nothing has been built on the idea yet",
+            "vi": "Chưa có gì được xây dựa trên ý sai đó cả"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "In a plan you change one line of text. In finished work the code, the tests and the review all have to be redone.",
+          "vi": "Trong kế hoạch, bạn chỉ đổi một dòng chữ. Khi đã làm xong thì phải làm lại cả code, test lẫn phần review."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It can be the same model. The saving is in the work.",
+            "vi": "Có thể vẫn là model đó. Cái tiết kiệm được là công sức."
+          },
+          "b": {
+            "en": "It can. That is why you read it.",
+            "vi": "Vẫn có thể sai. Vì vậy bạn mới cần đọc."
+          },
+          "c": {
+            "en": "It can be edited, but tests and other files must follow.",
+            "vi": "Vẫn sửa được, nhưng phải kéo theo test và các file khác."
+          }
+        },
+        "reread": {
+          "anchor": "3-plan-approve-build",
+          "label": {
+            "en": "Plan, approve, build",
+            "vi": "Lập kế hoạch, duyệt, rồi làm"
+          }
+        },
+        "say": {
+          "en": "Decide in the plan, where a mistake costs one minute.",
+          "vi": "Quyết định ngay ở kế hoạch, nơi một ý sai chỉ tốn một phút."
+        }
+      },
+      "ref": "Plan, approve, build"
+    },
+    {
+      "id": "s02q4",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Keep sessions clean",
+      "stem": {
+        "en": "One session has handled three unrelated tasks. You start a fourth in it. What is the likely effect?",
+        "vi": "Một phiên đã làm ba việc không liên quan nhau. Bạn làm tiếp việc thứ tư ngay trong đó. Điều gì dễ xảy ra?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It is faster, since the agent has warmed up by now",
+            "vi": "Nhanh hơn, vì lúc này agent đã quen việc rồi"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It costs more, and old details can still mislead it",
+            "vi": "Tốn hơn, và chi tiết cũ có thể làm nó lạc hướng"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It makes no difference, as old messages are ignored",
+            "vi": "Không khác gì, vì các tin nhắn cũ đều bị bỏ qua"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It is more accurate, since it has seen more of your code",
+            "vi": "Chính xác hơn, vì nó đã xem nhiều code của bạn hơn"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Every request carries the whole conversation, whether the new task needs it or not.",
+          "vi": "Request nào cũng mang theo toàn bộ cuộc trò chuyện, dù việc mới có cần hay không."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Nothing warms up. There is only more text to read.",
+            "vi": "Không có chuyện quen việc, chỉ có thêm chữ phải đọc."
+          },
+          "c": {
+            "en": "Earlier messages are sent again with every request.",
+            "vi": "Tin nhắn cũ được gửi lại trong mọi request."
+          },
+          "d": {
+            "en": "Code from other tasks mostly distracts.",
+            "vi": "Code của các việc khác phần lớn chỉ gây nhiễu."
+          }
+        },
+        "reread": {
+          "anchor": "8-keep-sessions-clean",
+          "label": {
+            "en": "Keep sessions clean",
+            "vi": "Giữ phiên làm việc gọn gàng"
+          }
+        },
+        "say": {
+          "en": "One task, one session.",
+          "vi": "Mỗi việc một phiên."
+        }
+      },
+      "ref": "Keep sessions clean"
+    },
+    {
+      "id": "s02q5",
+      "level": "analyze",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 4,
+      "kind": "why",
+      "topic": "Permissions: how much it may do alone",
+      "stem": {
+        "en": "A command must never run. Why is a deny rule better than answering \"no\" each time you are asked?",
+        "vi": "Có một lệnh tuyệt đối không được chạy. Vì sao đặt luật deny tốt hơn việc lần nào cũng bấm \"không\"?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It teaches the model that the command is dangerous",
+            "vi": "Nó dạy cho model biết rằng lệnh đó rất nguy hiểm"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It also protects against people who type the command",
+            "vi": "Nó còn ngăn được cả đồng nghiệp tự gõ lệnh đó"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It holds even when you are tired or nobody asks you",
+            "vi": "Vẫn có tác dụng cả khi bạn mệt hoặc không được hỏi"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It makes all of the other commands safe to approve",
+            "vi": "Nhờ nó mà mọi lệnh khác đều có thể duyệt thoải mái"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Your attention varies, and some modes do not ask at all. A rule works the same way every time.",
+          "vi": "Sự tập trung của bạn lúc có lúc không, và có chế độ không hề hỏi. Luật thì lần nào cũng như nhau."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The model learns nothing. The command is simply blocked.",
+            "vi": "Model không học gì cả. Lệnh chỉ đơn giản là bị chặn."
+          },
+          "b": {
+            "en": "It limits the agent only. People need other controls.",
+            "vi": "Luật chỉ giới hạn agent. Với con người thì cần cách khác."
+          },
+          "d": {
+            "en": "Each other command still needs its own judgement.",
+            "vi": "Các lệnh khác vẫn phải được xem xét riêng."
+          }
+        },
+        "reread": {
+          "anchor": "6-permissions-how-much-it-may-do-alone",
+          "label": {
+            "en": "Permissions: how much it may do alone",
+            "vi": "Phân quyền: nó được tự làm tới đâu"
+          }
+        },
+        "say": {
+          "en": "What must never happen should not depend on my attention.",
+          "vi": "Việc tuyệt đối cấm thì không nên phụ thuộc vào sự tập trung của mình."
+        }
+      },
+      "ref": "Permissions: how much it may do alone"
+    }
+  ]
+}

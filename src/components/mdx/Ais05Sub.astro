@@ -1,0 +1,26 @@
+---
+import '../../styles/fe-figures.css';
+import FeArrow from './FeArrow.astro';
+---
+<figure class="fef">
+  <div class="fef-scroll">
+    <svg viewBox="0 0 760 160" role="img" aria-label="The main session gives a task to a subagent, which reads thirty files in its own context and returns five lines.">
+      <rect x="14" y="20" width="250" height="120" rx="10" class="box gold" />
+      <text x="139" y="48" text-anchor="middle" class="strong"><tspan data-lang-en>Main session</tspan><tspan data-lang-vi>Phiên chính</tspan></text>
+      <text x="139" y="78" text-anchor="middle" class="muted"><tspan data-lang-en>your conversation</tspan><tspan data-lang-vi>cuộc trò chuyện của bạn</tspan></text>
+      <text x="139" y="106" text-anchor="middle" class=""><tspan data-lang-en>+ 5 lines</tspan><tspan data-lang-vi>+ 5 dòng</tspan></text>
+      <rect x="470" y="20" width="276" height="120" rx="10" class="box " />
+      <text x="608" y="48" text-anchor="middle" class="strong">Subagent</text>
+      <text x="608" y="78" text-anchor="middle" class="muted"><tspan data-lang-en>own context window</tspan><tspan data-lang-vi>context window riêng</tspan></text>
+      <text x="608" y="106" text-anchor="middle" class=""><tspan data-lang-en>30 files read</tspan><tspan data-lang-vi>đã đọc 30 file</tspan></text>
+      <FeArrow x1={268} y1={60} x2={466} y2={60} />
+      <text x="367" y="50" text-anchor="middle" class="muted"><tspan data-lang-en>one clear task</tspan><tspan data-lang-vi>một việc rõ ràng</tspan></text>
+      <FeArrow x1={466} y1={110} x2={268} y2={110} />
+      <text x="367" y="130" text-anchor="middle" class="muted"><tspan data-lang-en>only a summary</tspan><tspan data-lang-vi>chỉ bản tóm tắt</tspan></text>
+    </svg>
+  </div>
+  <figcaption>
+    <span data-lang-en>The thirty files never enter the main window.</span>
+    <span data-lang-vi>Ba mươi file đó không hề vào cửa sổ của phiên chính.</span>
+  </figcaption>
+</figure>

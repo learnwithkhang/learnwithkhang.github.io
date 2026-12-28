@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais03PlanDemo.tsx';
+---
+<DemoFrame title="Review the plan" titleVi="Duyệt kế hoạch">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>The equal-cash rule and the shared-money gap need your decision. The other two points are fine.</span><span data-lang-vi>Quy tắc vừa đủ tiền và lỗ hổng dùng chung tiền cần bạn quyết. Hai điểm còn lại ổn.</span></p>
+  </noscript>
+</DemoFrame>

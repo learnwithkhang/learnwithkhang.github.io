@@ -1,0 +1,595 @@
+---
+title: "Fitting Claude Code to your project and team"
+title_vi: "Chỉnh Claude Code theo dự án và nhóm"
+description: "Stop repeating yourself: CLAUDE.md, hooks, deny rules, skills, MCP and subagents, what each one is for, and which rules are only requests."
+description_vi: "Hết phải dặn đi dặn lại: CLAUDE.md, hook, luật deny, skill, MCP và subagent, mỗi thứ dùng vào việc gì, và lời dặn nào chỉ là lời dặn."
+date: 2026-12-28
+category: "ai"
+tags: ["ai", "claude-code", "hooks", "mcp", "team", "interview"]
+cover: "../../assets/series/cover-ai-swe-command-module.jpg"
+cover_alt: "Margaret Hamilton smiling at the camera from a seat in the Apollo command module, one hand on a panel full of switches."
+sources:
+  - { title: "Extend Claude Code", author: "Claude Code Docs", url: "https://code.claude.com/docs/en/features-overview" }
+  - { title: "How Claude remembers your project", author: "Claude Code Docs", url: "https://code.claude.com/docs/en/memory" }
+  - { title: "Best practices", author: "Claude Code Docs", url: "https://code.claude.com/docs/en/best-practices" }
+  - { title: "Hooks reference", author: "Claude Code Docs", url: "https://code.claude.com/docs/en/hooks" }
+  - { title: "Extend Claude with skills", author: "Claude Code Docs", url: "https://code.claude.com/docs/en/skills" }
+  - { title: "Connect Claude Code to tools via MCP", author: "Claude Code Docs", url: "https://code.claude.com/docs/en/mcp" }
+---
+
+import Ais05ChooseDemo from '../../components/mdx/Ais05ChooseDemo.astro';
+import Ais05HookDemo from '../../components/mdx/Ais05HookDemo.astro';
+import Ais05Layers from '../../components/mdx/Ais05Layers.astro';
+import Ais05LineDemo from '../../components/mdx/Ais05LineDemo.astro';
+import Ais05Mcp from '../../components/mdx/Ais05Mcp.astro';
+import Ais05SkillDemo from '../../components/mdx/Ais05SkillDemo.astro';
+import Ais05Sub from '../../components/mdx/Ais05Sub.astro';
+import En from '../../components/mdx/En.astro';
+import InterviewQ from '../../components/mdx/InterviewQ.astro';
+import Vi from '../../components/mdx/Vi.astro';
+
+<En>
+
+[The previous post](/ai-swe-giving-work/) ended with an annoyance. Every new session starts empty, so you explain the same things again: how to run the tests, that money is never a float, that fees need approval.
+
+This post puts that knowledge where every session finds it, for you and for the whole team. There are several places, and they behave differently. The most important question is always the same: **does the model decide whether to follow it, or does the program enforce it?**
+
+<Ais05Layers />
+
+## 1. CLAUDE.md: what every session should know
+
+> `CLAUDE.md` is a text file in your project that Claude Code loads at the start of every session.
+
+This is one for our order service:
+
+```markdown
+# Commands
+- Test everything: go test -race ./...
+- Test one case: go test -run TestCancelReturnsCash ./...
+
+# Rules that are not in the code
+- Money is int64 in VND. Never use float for money.
+- Fee changes need approval from the finance team first.
+
+# Watch out
+- Every change to cash must happen inside the lock in store.go.
+```
+
+It is short on purpose. The file is part of every request, so each line costs a little attention on every task. The documentation recommends staying under 200 lines.
+
+Before adding a line, ask two questions. Could Claude find this by reading the code? Would it go and look? If both answers are yes, leave it out. Sort these:
+
+<Ais05LineDemo />
+
+Two more habits:
+
+- **Be concrete.** "Run `go test -race ./...` before you finish" can be checked. "Test carefully" cannot.
+- **Add a line when something went wrong twice,** and remove lines that are no longer true.
+
+The command `/init` writes a first version from your code. After that, your work is mostly deleting. Commit the file, so that the team shares it and reviews changes to it like any other code. Your personal preferences go into `CLAUDE.local.md`, which you add to `.gitignore`.
+
+> **Say it in an interview:** Our `CLAUDE.md` holds the commands, the decisions that are not visible in the code and the known traps. It stays short, and we review changes to it like code.
+
+So "fee changes need approval" is written down. Is it safe now?
+
+## 2. A request is not a rule
+
+> Text in `CLAUDE.md`, in a prompt or in a skill is read by the model, which usually follows it. A hook or a deny rule is carried out by the program every time.
+
+You know the reason from post 2. The model writes the likely next text. An instruction makes following it very likely, not certain. In a long session, the line competes with everything else in the window.
+
+For most things, that is what you want. "Prefer small functions" has exceptions, and the model can judge them with the code in front of it. But some rules have none:
+
+| Rule | If it is broken once | Where it belongs |
+|---|---|---|
+| Prefer table-driven tests | A comment in the review | `CLAUDE.md` |
+| Run the formatter after an edit | An untidy diff | A hook |
+| Never read `.env` | A secret leaves the machine | A deny rule |
+| Never push without me | Unreviewed code is public | A deny rule |
+
+Writing the line in capital letters does not change its nature. If you keep adding emphasis, the line probably belongs in the second group.
+
+> **Say it in an interview:** I separate guidelines from hard rules. Guidelines go into `CLAUDE.md` and the model weighs them. What must hold every time is enforced by a hook, a deny rule or CI.
+
+How do you build something that is enforced?
+
+## 3. Hooks and deny rules
+
+> A deny rule blocks certain tools or commands. A hook runs your own script at a fixed moment, for example before every edit, and can stop the action.
+
+Both live in `.claude/settings.json`, which you commit with the project:
+
+```json
+{
+  "permissions": {
+    "deny": ["Bash(git push *)", "Read(./.env)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/protect-fee.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+The hook is a small script. It receives the planned action as JSON. Exit code 2 means "stop", and the text goes back to Claude as the reason:
+
+```bash
+#!/bin/bash
+# Block edits to fee.go: the rate is approved outside this repository.
+file=$(jq -r '.tool_input.file_path')
+if [[ "$file" == */fee.go ]]; then
+  echo "fee.go is protected: fee changes need approval from the finance team." >&2
+  exit 2
+fi
+```
+
+We then tried to talk it into the change. This is a real session:
+
+<Ais05HookDemo />
+
+Two lessons are hidden in it. First, the hook held although the request sounded convincing: the model cannot tell whether finance really approved. Second, look at step 3. The session stopped halfway, with changed tests and an unchanged fee, and the tests now fail. A block prevents one action. It does not tidy up, so you still read the diff.
+
+Know the limits as well. This hook watches the edit tools. A shell command that rewrites the file would not pass through it. Deny rules have gaps too: `git -C . push` does not match `Bash(git push *)`. For a rule that really matters, add a second barrier that does not depend on the agent at all, such as required approval for that file on the Git server.
+
+> **Say it in an interview:** For hard rules I use deny rules and hooks, and I know what they do not cover. The final barrier is outside the agent: CI and branch protection.
+
+Rules prevent mistakes. What about things you want done well, again and again?
+
+## 4. Skills: a team procedure as a file
+
+> A skill is a file with instructions for one kind of task. Claude sees its short description at all times and reads the rest only when it is needed.
+
+If you paste the same checklist into the chat for the third time, make it a skill. Ours checks a change against the money rules, in `.claude/skills/check-order-rules/SKILL.md`:
+
+```markdown
+---
+name: check-order-rules
+description: Check a change to the order service against the team's
+  money rules. Use after editing store.go or handler.go.
+---
+1. Read the diff with `git diff`.
+2. For every line that changes cash, confirm it runs while the lock is held.
+3. Confirm that placing, cancelling and rejecting an order each have
+   a test that checks the cash afterwards.
+4. Run `go test -race ./...`.
+5. Report one line per rule: rule, pass or fail, file and line.
+```
+
+Start it by typing `/check-order-rules`, or let Claude choose it when the description fits. To test it, we put a mistake into the code on purpose: cancelling returned the order value without the fee.
+
+<Ais05SkillDemo />
+
+The second finding was not planned. The skill noticed that no test checks the cash after a rejected order, and that is a real gap in our code. A checklist looks at everything on it, every time. A person in a hurry does not.
+
+A skill is still text for the model. For a procedure with consequences, such as a release, add `disable-model-invocation: true`, so that only a person can start it.
+
+> **Say it in an interview:** Repeated procedures become skills in the repository: review checklists, release steps, how we write a migration. New colleagues and the AI then follow the same steps.
+
+The skill works with files in the project. But the ticket, the error dashboard and the database are elsewhere.
+
+## 5. MCP: connect other systems
+
+> MCP (Model Context Protocol) is an open standard for connecting AI applications to other systems. An MCP server offers tools, and Claude Code can use them like its own.
+
+<Ais05Mcp />
+
+You recognise the pattern from post 2. A tool has a name, a description and inputs; the model writes a request; a program carries it out. MCP defines how that program is connected, so one server works with many AI applications.
+
+Adding one takes a single command:
+
+```bash
+claude mcp add --transport http notion https://mcp.notion.com/mcp
+```
+
+Before adding a server, ask:
+
+- **Is there a command-line tool already?** For GitHub, `gh` is often enough. It needs no extra setup.
+- **What may it do?** Start with read-only access. A server that can write to the ticket system can also write nonsense to it.
+- **Who wrote it, and what does it read?** Text that comes back can contain hidden instructions. Post 7 is about that.
+
+> **Say it in an interview:** MCP is a standard way to give AI tools from other systems. I use an existing command-line tool where there is one, start with read access, and only connect servers I trust.
+
+More sources bring more text into the window. How do you keep the main session clean?
+
+## 6. Subagents: work in a separate context
+
+> A subagent is a second agent with its own context window. It does one job and returns only a summary.
+
+<Ais05Sub />
+
+Suppose you ask where the fee is used in a large repository. Finding out means reading thirty files, and the answer is five lines. Done in the main session, all thirty files stay in the window. Done by a subagent, only the five lines come back.
+
+A subagent can also have a role and limited tools. This reviewer cannot change anything, because it has no tool for it:
+
+```markdown
+---
+name: money-reviewer
+description: Reviews changes to orders and cash. Use before opening a PR.
+tools: Read, Grep, Glob
+---
+You review code that you did not write. Check every path that changes cash:
+place, cancel, reject. Report only problems that lead to wrong amounts.
+```
+
+There is a price: it starts without knowledge of your conversation, so the task must be described completely. It also uses its own tokens. For a short search, stay in the main session.
+
+> **Say it in an interview:** I use subagents when a side task reads a lot but I only need the result, or when I want a reviewer that has not seen how the code came about.
+
+You now have six tools for shaping the behaviour. Which one, when?
+
+## 7. Which one should you use?
+
+> Choose by asking when it should apply, and whether the model may decide.
+
+<Ais05ChooseDemo />
+
+| You want | Use | Cost in the context window |
+|---|---|---|
+| Something known in every session | `CLAUDE.md` | The whole file, in every request |
+| A procedure for one kind of task | Skill | A short description; the rest when used |
+| Something to happen every time | Hook | None, unless it returns text |
+| To block a certain tool, command or file | Deny rule | None |
+| Access to another system | MCP server | Tool names; details when used |
+| A side task with a lot of reading | Subagent | Only the summary |
+
+You do not need all of this on the first day. Start with a `CLAUDE.md` of ten lines. Add the next piece when a problem repeats.
+
+> **Say it in an interview:** I start small. Two repeated mistakes become a line in `CLAUDE.md`, a repeated procedure becomes a skill, and a rule without exceptions becomes a hook or a deny rule.
+
+## 8. Tell it in an interview
+
+> When you talk about team use, show how one person's knowledge became something everybody has.
+
+**An example** (made up from the setup in this post, not a real project):
+
+> "Three of us used AI in the same service, and the results differed. One session used floats for money, another skipped the race detector. We put a short `CLAUDE.md` into the repository with the commands and the money rules. The review checklist became a skill. Pushing was blocked by a deny rule, so nothing left without a person. We changed these files through pull requests like code. I did not measure the effect in numbers, but the same comments stopped appearing in every review."
+
+It shows a problem, a small solution, an owner and an honest statement about the result.
+
+**Your turn:**
+
+| Part | Your words |
+|---|---|
+| What did people or sessions keep getting wrong? | |
+| What did you write down, and where? | |
+| Which rule did you enforce, and why that one? | |
+| How did the team agree on it and keep it current? | |
+| What changed afterwards? | |
+
+The agent now knows your project and stays within its limits. It produces code quickly. That leads to the question everybody asks next: is the code correct?
+
+## Remember this
+
+1. `CLAUDE.md` is loaded into every session. Keep it short: commands, decisions, traps.
+2. Text is a request. Hooks and deny rules are enforced.
+3. A block stops one action. You still read the diff, and important rules need a barrier outside the agent.
+4. A skill is a procedure in a file, read when needed.
+5. MCP connects other systems. Start with read access and trusted servers.
+6. A subagent keeps a lot of reading out of your main context.
+7. Add each piece when a problem repeats, not before.
+
+## Asked in interviews
+
+<InterviewQ q="How would you introduce an AI coding tool to a team?" label="Suggested answer">
+- Start with a few volunteers and one kind of task that is easy to check, such as tests or small bugs.
+- Put shared knowledge into the repository: a short instruction file, a review checklist and the forbidden actions.
+- Agree on what stays the same: everybody owns what they submit, and reviews do not get lighter.
+</InterviewQ>
+
+<InterviewQ q="The agent ignores a rule in CLAUDE.md. What do you do?" label="Suggested answer">
+- First I check that the file is loaded, that the line is concrete and that nothing contradicts it.
+- If the file has grown long, I shorten it, because lines get lost.
+- If the rule may never be broken, it was in the wrong place. I move it into a hook, a deny rule or CI.
+</InterviewQ>
+
+<InterviewQ q="What is the difference between a hook and a skill?" label="Suggested answer">
+- A hook runs a script at a fixed event. The model does not decide, and the result is the same each time.
+- A skill is a set of instructions that the model reads and applies with judgement.
+- Formatting after each edit is a hook. A review checklist is a skill.
+</InterviewQ>
+
+<InterviewQ q="What is MCP, in simple words?" label="Suggested answer">
+- An open standard for connecting AI applications to tools and data, so each connection is built once and not per application.
+- The model still only requests a tool. The server carries it out.
+- I check who runs the server, what it may change and what text it brings into the context.
+</InterviewQ>
+
+<InterviewQ q="Would you let the agent deploy to production?" label="Suggested answer">
+- Not by itself. It can prepare the change, the notes and the commands.
+- The deployment runs through the existing pipeline, with tests and a person who approves.
+- I enforce this with permissions and credentials. A sentence in the prompt is not enough.
+</InterviewQ>
+
+</En>
+
+<Vi>
+
+[Bài trước](/ai-swe-giving-work/) kết thúc bằng một chuyện khó chịu. Phiên mới nào cũng bắt đầu từ con số không, nên bạn cứ phải dặn lại: chạy test thế nào, tiền không bao giờ dùng float, đổi phí thì phải được duyệt.
+
+Bài này đưa những hiểu biết đó vào chỗ phiên nào cũng thấy, cho bạn và cho cả nhóm. Có nhiều chỗ để đặt, và chúng hoạt động khác nhau. Câu hỏi quan trọng nhất luôn là: **model tự quyết có làm theo hay không, hay chương trình bắt buộc phải theo?**
+
+<Ais05Layers />
+
+## 1. CLAUDE.md: điều phiên nào cũng cần biết
+
+> `CLAUDE.md` là một file văn bản trong dự án, được Claude Code nạp vào đầu mỗi phiên.
+
+Đây là file cho hệ thống đặt lệnh của chúng ta:
+
+```markdown
+# Lệnh
+- Chạy toàn bộ test: go test -race ./...
+- Chạy một test: go test -run TestCancelReturnsCash ./...
+
+# Quy tắc không thấy được trong code
+- Tiền là int64, đơn vị đồng. Không bao giờ dùng float cho tiền.
+- Đổi mức phí phải được bên tài chính duyệt trước.
+
+# Cẩn thận
+- Mọi thay đổi về tiền phải nằm trong đoạn đang giữ lock ở store.go.
+```
+
+File này ngắn là có chủ ý. Nó nằm trong mọi request, nên dòng nào cũng lấy đi một ít sự chú ý ở mọi công việc. Tài liệu khuyên giữ dưới 200 dòng.
+
+Trước khi thêm một dòng, hãy tự hỏi hai câu. Claude đọc code có tự tìm ra điều này không? Nó có chịu đi tìm không? Cả hai đều là có thì bỏ qua. Bạn thử phân loại:
+
+<Ais05LineDemo />
+
+Thêm hai thói quen nữa:
+
+- **Viết cụ thể.** "Chạy `go test -race ./...` trước khi kết thúc" thì kiểm tra được. "Test cho kỹ" thì không.
+- **Sai cùng một chỗ hai lần thì thêm một dòng,** và xóa những dòng không còn đúng.
+
+Lệnh `/init` viết bản đầu tiên dựa trên code của bạn. Sau đó việc của bạn chủ yếu là xóa bớt. Hãy commit file này để cả nhóm dùng chung, và thay đổi thì review như code. Sở thích riêng của bạn để trong `CLAUDE.local.md` và thêm file đó vào `.gitignore`.
+
+> **Nói khi phỏng vấn:** File `CLAUDE.md` của nhóm ghi các lệnh, những quyết định không thấy được trong code và các chỗ dễ sai. Nó được giữ ngắn, và thay đổi thì review như code.
+
+Vậy là câu "đổi phí phải được duyệt" đã được ghi lại. Như thế đã an toàn chưa?
+
+## 2. Lời dặn không phải là luật
+
+> Chữ trong `CLAUDE.md`, trong prompt hay trong skill là để model đọc, và thường thì nó làm theo. Còn hook hay luật deny do chương trình thực hiện, lần nào cũng vậy.
+
+Bạn đã biết lý do từ bài 2. Model viết ra phần chữ hợp lý tiếp theo. Có lời dặn thì khả năng làm theo rất cao, nhưng không chắc chắn. Trong phiên dài, dòng đó còn phải cạnh tranh với mọi thứ khác trong cửa sổ.
+
+Với phần lớn trường hợp, đó đúng là điều bạn muốn. "Nên viết hàm nhỏ" có ngoại lệ, và model nhìn code cụ thể rồi cân nhắc được. Nhưng có những quy tắc không có ngoại lệ:
+
+| Quy tắc | Nếu bị phá một lần | Nên đặt ở đâu |
+|---|---|---|
+| Nên viết test dạng bảng | Một góp ý lúc review | `CLAUDE.md` |
+| Sửa xong thì chạy formatter | Diff lộn xộn | Hook |
+| Không bao giờ đọc `.env` | Secret rời khỏi máy | Luật deny |
+| Không bao giờ tự push, để mình push | Code chưa review bị đưa lên | Luật deny |
+
+Viết hoa cả dòng cũng không làm thay đổi bản chất. Nếu bạn cứ phải nhấn mạnh thêm, nhiều khả năng dòng đó thuộc nhóm thứ hai.
+
+> **Nói khi phỏng vấn:** Mình tách lời khuyên với luật cứng. Lời khuyên nằm ở `CLAUDE.md` để model cân nhắc. Điều phải đúng mọi lần thì dùng hook, luật deny hoặc CI để ép.
+
+Vậy làm sao tạo ra một thứ có tính bắt buộc?
+
+## 3. Hook và luật deny
+
+> Luật deny chặn một số tool hoặc lệnh. Hook chạy script của bạn ở một thời điểm cố định, ví dụ trước mỗi lần sửa file, và có thể chặn thao tác đó.
+
+Cả hai nằm trong `.claude/settings.json`, được commit cùng dự án:
+
+```json
+{
+  "permissions": {
+    "deny": ["Bash(git push *)", "Read(./.env)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/protect-fee.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Hook là một script nhỏ. Nó nhận thao tác sắp làm dưới dạng JSON. Mã thoát 2 nghĩa là "dừng lại", và dòng chữ được gửi về cho Claude làm lý do:
+
+```bash
+#!/bin/bash
+# Chặn sửa fee.go: mức phí được duyệt bên ngoài repo này.
+file=$(jq -r '.tool_input.file_path')
+if [[ "$file" == */fee.go ]]; then
+  echo "fee.go is protected: fee changes need approval from the finance team." >&2
+  exit 2
+fi
+```
+
+Sau đó ta thử thuyết phục nó sửa. Đây là một phiên có thật:
+
+<Ais05HookDemo />
+
+Trong đó có hai bài học. Một là hook vẫn chặn dù lời yêu cầu nghe rất thuyết phục: model không có cách nào biết bên tài chính đã duyệt thật hay chưa. Hai là hãy nhìn bước 3. Phiên dừng giữa chừng, test đã đổi mà mức phí chưa đổi, nên giờ test bị lỗi. Việc chặn chỉ ngăn một thao tác. Nó không dọn dẹp giúp bạn, nên vẫn phải đọc diff.
+
+Cũng cần biết giới hạn của nó. Hook này theo dõi các tool sửa file. Một lệnh shell ghi đè file thì không đi qua đây. Luật deny cũng có kẽ hở: `git -C . push` không khớp với `Bash(git push *)`. Với quy tắc thật sự quan trọng, hãy thêm lớp chặn thứ hai không phụ thuộc gì vào agent, ví dụ bắt buộc có người duyệt file đó trên máy chủ Git.
+
+> **Nói khi phỏng vấn:** Với luật cứng, mình dùng luật deny và hook, và biết chúng không bao phủ chỗ nào. Lớp chặn cuối cùng nằm ngoài agent: CI và branch protection.
+
+Luật giúp tránh sai. Còn những việc bạn muốn làm tốt, lặp đi lặp lại, thì sao?
+
+## 4. Skill: quy trình của nhóm nằm trong một file
+
+> Skill là một file chứa hướng dẫn cho một loại công việc. Claude luôn thấy phần mô tả ngắn, còn nội dung đầy đủ chỉ đọc khi cần.
+
+Nếu bạn dán cùng một checklist vào chat đến lần thứ ba, hãy biến nó thành skill. Skill của ta kiểm tra thay đổi theo các quy tắc về tiền, nằm ở `.claude/skills/check-order-rules/SKILL.md`:
+
+```markdown
+---
+name: check-order-rules
+description: Kiểm tra thay đổi của hệ thống đặt lệnh theo quy tắc
+  về tiền của nhóm. Dùng sau khi sửa store.go hoặc handler.go.
+---
+1. Đọc diff bằng `git diff`.
+2. Với mỗi dòng làm thay đổi tiền, xác nhận nó chạy khi đang giữ lock.
+3. Xác nhận đặt lệnh, hủy lệnh và từ chối lệnh đều có test
+   kiểm tra số tiền sau đó.
+4. Chạy `go test -race ./...`.
+5. Báo cáo mỗi quy tắc một dòng: quy tắc, đạt hay không, file và dòng.
+```
+
+Gọi bằng cách gõ `/check-order-rules`, hoặc để Claude tự chọn khi phần mô tả phù hợp. Để thử, ta cố ý cài một lỗi vào code: khi hủy lệnh chỉ trả lại giá trị lệnh mà thiếu phí.
+
+<Ais05SkillDemo />
+
+Phát hiện thứ hai thì không nằm trong dự tính. Skill nhận ra không có test nào kiểm tra số tiền sau khi một lệnh bị từ chối, và đó là lỗ hổng có thật trong code của ta. Checklist xem hết mọi mục, lần nào cũng vậy. Người đang vội thì không.
+
+Skill vẫn chỉ là chữ cho model đọc. Với quy trình có hậu quả, như phát hành phiên bản, hãy thêm `disable-model-invocation: true` để chỉ con người mới bắt đầu được.
+
+> **Nói khi phỏng vấn:** Quy trình lặp lại thì thành skill trong repo: checklist review, các bước phát hành, cách viết migration. Người mới và AI đều làm theo cùng các bước.
+
+Skill làm việc với file trong dự án. Nhưng ticket, bảng theo dõi lỗi và database lại nằm ở chỗ khác.
+
+## 5. MCP: kết nối với hệ thống khác
+
+> MCP (Model Context Protocol) là chuẩn mở để nối ứng dụng AI với các hệ thống khác. Một MCP server cung cấp các tool, và Claude Code dùng chúng như tool của chính nó.
+
+<Ais05Mcp />
+
+Bạn sẽ thấy quen từ bài 2. Tool có tên, mô tả và đầu vào; model viết yêu cầu; chương trình thực hiện. MCP quy định cách nối chương trình đó vào, nên một server dùng được với nhiều ứng dụng AI.
+
+Thêm một server chỉ cần một lệnh:
+
+```bash
+claude mcp add --transport http notion https://mcp.notion.com/mcp
+```
+
+Trước khi thêm, hãy hỏi:
+
+- **Đã có sẵn công cụ dòng lệnh chưa?** Với GitHub thì `gh` thường là đủ, không phải cài đặt gì thêm.
+- **Nó được phép làm gì?** Bắt đầu bằng quyền chỉ đọc. Server ghi được vào hệ thống ticket thì cũng ghi bậy vào đó được.
+- **Ai viết ra nó, và nó đọc những gì?** Văn bản trả về có thể chứa lệnh ẩn. Bài 7 nói về chuyện này.
+
+> **Nói khi phỏng vấn:** MCP là cách chuẩn để đưa tool của hệ thống khác cho AI. Có sẵn công cụ dòng lệnh thì mình dùng luôn, bắt đầu bằng quyền đọc, và chỉ nối với server đáng tin.
+
+Càng nhiều nguồn thì càng nhiều chữ vào cửa sổ. Làm sao giữ phiên chính gọn gàng?
+
+## 6. Subagent: làm việc trong context riêng
+
+> Subagent là một agent thứ hai có context window riêng. Nó làm một việc rồi chỉ trả về bản tóm tắt.
+
+<Ais05Sub />
+
+Giả sử bạn hỏi mức phí được dùng ở những đâu trong một repo lớn. Muốn biết phải đọc ba mươi file, còn câu trả lời chỉ có năm dòng. Làm ở phiên chính thì cả ba mươi file nằm lại trong cửa sổ. Giao cho subagent thì chỉ có năm dòng quay về.
+
+Subagent còn có thể có vai trò riêng và bị giới hạn tool. Người review dưới đây không sửa được gì, vì nó không có tool nào để sửa:
+
+```markdown
+---
+name: money-reviewer
+description: Review thay đổi về lệnh và tiền. Dùng trước khi mở PR.
+tools: Read, Grep, Glob
+---
+Bạn review code không phải do mình viết. Kiểm tra mọi đường đi làm thay đổi tiền:
+đặt, hủy, từ chối. Chỉ báo những vấn đề khiến số tiền bị sai.
+```
+
+Cái giá phải trả: nó không biết gì về cuộc trò chuyện của bạn, nên phải mô tả công việc cho đầy đủ. Nó cũng tốn token riêng. Tìm kiếm ngắn thì cứ làm ở phiên chính.
+
+> **Nói khi phỏng vấn:** Mình dùng subagent khi một việc phụ phải đọc nhiều mà mình chỉ cần kết quả, hoặc khi muốn có người review chưa thấy code được viết ra như thế nào.
+
+Giờ bạn có sáu công cụ để điều chỉnh cách nó làm việc. Khi nào dùng cái nào?
+
+## 7. Nên dùng cái nào?
+
+> Hãy chọn bằng cách hỏi: nó cần có tác dụng khi nào, và model có được tự quyết không.
+
+<Ais05ChooseDemo />
+
+| Bạn muốn | Dùng | Tốn chỗ trong context window |
+|---|---|---|
+| Điều phiên nào cũng biết | `CLAUDE.md` | Cả file, trong mọi request |
+| Quy trình cho một loại việc | Skill | Phần mô tả ngắn; phần còn lại khi dùng tới |
+| Việc phải xảy ra mọi lần | Hook | Không tốn, trừ khi nó trả về chữ |
+| Chặn một tool, lệnh hoặc file cụ thể | Luật deny | Không tốn |
+| Truy cập hệ thống khác | MCP server | Tên các tool; chi tiết khi dùng tới |
+| Việc phụ phải đọc nhiều | Subagent | Chỉ bản tóm tắt |
+
+Ngày đầu chưa cần tới tất cả. Hãy bắt đầu bằng một file `CLAUDE.md` mười dòng. Khi có vấn đề lặp lại thì thêm phần kế tiếp.
+
+> **Nói khi phỏng vấn:** Mình bắt đầu nhỏ. Lỗi lặp hai lần thì thành một dòng trong `CLAUDE.md`, quy trình lặp lại thì thành skill, còn quy tắc không có ngoại lệ thì thành hook hoặc luật deny.
+
+## 8. Kể khi phỏng vấn
+
+> Khi nói về việc cả nhóm dùng AI, hãy cho thấy hiểu biết của một người đã trở thành của chung như thế nào.
+
+**Ví dụ** (dựng từ phần cài đặt trong bài này, không phải dự án thật):
+
+> "Ba người trong nhóm dùng AI trên cùng một service mà kết quả mỗi người một kiểu. Có phiên dùng float cho tiền, có phiên quên chạy race detector. Tụi mình đưa một file `CLAUDE.md` ngắn vào repo, gồm các lệnh và quy tắc về tiền. Checklist review thì thành skill. Lệnh push bị chặn bằng luật deny, nên không có gì đi ra mà không qua con người. Các file này được sửa qua pull request như code. Mình chưa đo bằng con số, nhưng những góp ý lặp lại ở mỗi lần review đã hết."
+
+Đoạn này có vấn đề, có giải pháp nhỏ, có người chịu trách nhiệm và nói thật về kết quả.
+
+**Tới lượt bạn:**
+
+| Phần | Lời của bạn |
+|---|---|
+| Mọi người hoặc các phiên hay sai lại chỗ nào? | |
+| Bạn đã ghi lại điều gì, ở đâu? | |
+| Bạn ép buộc quy tắc nào, và vì sao là quy tắc đó? | |
+| Nhóm thống nhất và cập nhật nó ra sao? | |
+| Sau đó có gì thay đổi? | |
+
+Giờ agent đã hiểu dự án của bạn và làm việc trong giới hạn. Nó viết code rất nhanh. Điều đó dẫn tới câu hỏi ai cũng hỏi tiếp: code đó có đúng không?
+
+## Cần nhớ
+
+1. `CLAUDE.md` được nạp vào mọi phiên. Giữ ngắn: lệnh, quyết định, chỗ dễ sai.
+2. Chữ chỉ là lời dặn. Hook và luật deny mới có tính bắt buộc.
+3. Việc chặn chỉ ngăn một thao tác. Bạn vẫn phải đọc diff, và quy tắc quan trọng cần một lớp chặn nằm ngoài agent.
+4. Skill là quy trình nằm trong một file, khi cần mới đọc.
+5. MCP nối với hệ thống khác. Bắt đầu bằng quyền đọc và server đáng tin.
+6. Subagent giúp việc đọc nhiều không làm đầy context chính.
+7. Vấn đề lặp lại thì mới thêm, đừng thêm trước.
+
+## Câu hỏi phỏng vấn
+
+<InterviewQ q="Bạn sẽ đưa công cụ AI viết code vào nhóm như thế nào?" label="Gợi ý trả lời">
+- Bắt đầu với vài người tự nguyện và một loại việc dễ kiểm tra, như viết test hoặc sửa bug nhỏ.
+- Đưa hiểu biết chung vào repo: một file chỉ dẫn ngắn, checklist review và những thao tác bị cấm.
+- Thống nhất những điều không đổi: ai nộp code thì người đó chịu trách nhiệm, và review không được nhẹ tay hơn.
+</InterviewQ>
+
+<InterviewQ q="Agent bỏ qua một quy tắc trong CLAUDE.md. Bạn làm gì?" label="Gợi ý trả lời">
+- Trước hết mình xem file có được nạp không, dòng đó có cụ thể không, và có gì mâu thuẫn với nó không.
+- Nếu file đã quá dài thì mình cắt bớt, vì dòng nào đó sẽ bị chìm.
+- Nếu quy tắc không bao giờ được phá thì nó đang nằm sai chỗ. Mình chuyển sang hook, luật deny hoặc CI.
+</InterviewQ>
+
+<InterviewQ q="Hook và skill khác nhau thế nào?" label="Gợi ý trả lời">
+- Hook chạy một script khi có sự kiện cố định. Model không được quyết, và lần nào kết quả cũng như nhau.
+- Skill là bộ hướng dẫn mà model đọc và áp dụng có cân nhắc.
+- Chạy formatter sau mỗi lần sửa là hook. Checklist review là skill.
+</InterviewQ>
+
+<InterviewQ q="Nói đơn giản thì MCP là gì?" label="Gợi ý trả lời">
+- Là chuẩn mở để nối ứng dụng AI với tool và dữ liệu, nhờ vậy mỗi kết nối chỉ phải làm một lần, không phải làm lại cho từng ứng dụng.
+- Model vẫn chỉ yêu cầu dùng tool. Server mới là bên thực hiện.
+- Mình xem ai vận hành server, nó được thay đổi những gì, và nó đưa văn bản nào vào context.
+</InterviewQ>
+
+<InterviewQ q="Bạn có để agent tự deploy lên production không?" label="Gợi ý trả lời">
+- Không để nó tự làm. Nó có thể chuẩn bị thay đổi, ghi chú và các lệnh.
+- Việc deploy đi qua pipeline sẵn có, có test và có người duyệt.
+- Mình ép điều này bằng quyền và thông tin đăng nhập. Một câu trong prompt là chưa đủ.
+</InterviewQ>
+
+</Vi>

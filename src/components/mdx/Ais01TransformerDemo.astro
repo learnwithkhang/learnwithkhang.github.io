@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais01TransformerDemo.tsx';
+---
+<DemoFrame title="Follow one token through the transformer" titleVi="Đi theo một token qua transformer">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Numbers, position, attention, feed-forward, more blocks, then scores for the next token.</span><span data-lang-vi>Đổi thành số, thêm vị trí, attention, feed-forward, qua nhiều khối, rồi chấm điểm token tiếp theo.</span></p>
+  </noscript>
+</DemoFrame>

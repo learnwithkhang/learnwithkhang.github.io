@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais11CacheDemo.tsx';
+---
+<DemoFrame title="What does caching save?" titleVi="Cache tiết kiệm được bao nhiêu?">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Repeated beginnings of requests become much cheaper from the second request on.</span><span data-lang-vi>Phần đầu lặp lại của request rẻ đi nhiều kể từ request thứ hai.</span></p>
+  </noscript>
+</DemoFrame>

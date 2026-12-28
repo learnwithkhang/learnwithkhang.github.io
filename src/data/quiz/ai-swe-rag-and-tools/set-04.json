@@ -1,0 +1,423 @@
+{
+  "id": "set-04",
+  "title": {
+    "en": "Case: advice in a camera shop",
+    "vi": "Tình huống: tư vấn ở tiệm máy ảnh"
+  },
+  "context": {
+    "text": {
+      "en": "An online camera shop has an assistant. It searches 3,000 manual and guide passages and can look up stock and price with a tool.",
+      "vi": "Một tiệm máy ảnh online có trợ lý. Nó tìm trong 3.000 đoạn hướng dẫn và tra được tồn kho, giá bằng một tool."
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ10Set4",
+        "alt": {
+          "en": "The assistant uses passages from manuals and a stock tool.",
+          "vi": "Trợ lý dùng các đoạn hướng dẫn và một tool tra tồn kho."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s04q1",
+      "level": "understand",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "RAG: search first, then answer",
+      "stem": {
+        "en": "Next to each answer, the shop shows a link to the manual page it came from. What is the main benefit?",
+        "vi": "Cạnh mỗi câu trả lời, tiệm hiện đường dẫn tới trang hướng dẫn đã dùng. Lợi ích chính là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The model takes more care when it knows that a link will be shown",
+            "vi": "Model sẽ cẩn thận hơn khi biết đường dẫn được hiện ra cho khách"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Fewer tokens",
+            "vi": "Ít token hơn"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Answers with a link are guaranteed to be free of mistakes",
+            "vi": "Câu trả lời có kèm đường dẫn thì chắc chắn không còn lỗi nào"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Customers can check the answer",
+            "vi": "Khách tự kiểm tra được câu trả lời"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "With RAG you know which text was used. The source makes a mistake visible.",
+          "vi": "Với RAG bạn biết đoạn nào đã được dùng. Có nguồn thì sai sẽ lộ ra."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The link helps people, not the model.",
+            "vi": "Đường dẫn có ích cho người đọc, không phải cho model."
+          },
+          "b": {
+            "en": "A link does not shorten the request.",
+            "vi": "Đường dẫn không làm request ngắn lại."
+          },
+          "c": {
+            "en": "The model may still misread the page.",
+            "vi": "Model vẫn có thể hiểu sai trang đó."
+          }
+        },
+        "reread": {
+          "anchor": "2-rag-search-first-then-answer",
+          "label": {
+            "en": "RAG: search first, then answer",
+            "vi": "RAG: tìm trước, trả lời sau"
+          }
+        },
+        "say": {
+          "en": "An answer from documents names its source.",
+          "vi": "Trả lời từ tài liệu thì phải nêu nguồn."
+        }
+      },
+      "ref": "RAG: search first, then answer"
+    },
+    {
+      "id": "s04q2",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Searching by meaning",
+      "stem": {
+        "en": "In a test with 100 questions, the right passage came first in 70 cases and second in 20. The shop sends only the first passage. For how many questions does the model see the right text, and how many with two passages?",
+        "vi": "Thử với 100 câu hỏi, đoạn đúng đứng đầu ở 70 câu và đứng thứ hai ở 20 câu. Tiệm chỉ gửi đoạn đầu. Model thấy đoạn đúng ở bao nhiêu câu, và nếu gửi hai đoạn thì bao nhiêu?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "70 with one, 70 with two",
+            "vi": "Cả hai cách đều 70"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "70 with one, 90 with two passages",
+            "vi": "Một đoạn thì 70, hai đoạn thì 90"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "70 and 100",
+            "vi": "70 và 100"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "90 with one, and only 20 with two, because the second one distracts",
+            "vi": "Một đoạn thì 90, hai đoạn chỉ còn 20, vì đoạn thứ hai làm phân tâm"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The second passage adds the 20 cases. The remaining 10 need a better search.",
+          "vi": "Đoạn thứ hai thêm được 20 câu. 10 câu còn lại cần tìm kiếm tốt hơn."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The model reads both passages.",
+            "vi": "Model đọc cả hai đoạn."
+          },
+          "c": {
+            "en": "In 10 cases, the right passage is in neither place.",
+            "vi": "Có 10 câu mà đoạn đúng không ở cả hai vị trí."
+          },
+          "d": {
+            "en": "The first position alone gives 70.",
+            "vi": "Riêng vị trí đầu đã là 70."
+          }
+        },
+        "reread": {
+          "anchor": "3-searching-by-meaning",
+          "label": {
+            "en": "Searching by meaning",
+            "vi": "Tìm theo nghĩa"
+          }
+        },
+        "say": {
+          "en": "I take several passages and measure how often the right one is among them.",
+          "vi": "Mình lấy vài đoạn và đo xem đoạn đúng có trong đó thường xuyên không."
+        }
+      },
+      "ref": "Searching by meaning"
+    },
+    {
+      "id": "s04q3",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "whatif",
+      "topic": "RAG, tool, both or neither?",
+      "stem": {
+        "en": "Prices change several times a day. What happens if they are written into the passages once a week and the tool is removed?",
+        "vi": "Giá thay đổi vài lần mỗi ngày. Nếu mỗi tuần ghi giá vào các đoạn văn một lần rồi bỏ tool đi thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The model notices the change and corrects the price on its own",
+            "vi": "Model nhận ra giá đã thay đổi và tự sửa lại cho đúng"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "No change",
+            "vi": "Không khác gì"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The assistant quotes outdated prices",
+            "vi": "Trợ lý báo giá đã cũ"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The search returns nothing, since prices cannot be stored as text",
+            "vi": "Tìm kiếm không ra gì, vì giá thì không lưu dưới dạng chữ được"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Data that depends on the moment belongs in a tool. Documents suit texts that rarely change.",
+          "vi": "Dữ liệu phụ thuộc thời điểm thì dùng tool. Tài liệu hợp với văn bản ít thay đổi."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It sees only the passage.",
+            "vi": "Nó chỉ thấy đoạn văn."
+          },
+          "b": {
+            "en": "A weekly copy is wrong most of the time.",
+            "vi": "Bản chép mỗi tuần thì phần lớn thời gian là sai."
+          },
+          "d": {
+            "en": "They can. They are just not current.",
+            "vi": "Lưu được chứ, chỉ là không còn đúng."
+          }
+        },
+        "reread": {
+          "anchor": "6-rag-tool-both-or-neither",
+          "label": {
+            "en": "RAG, tool, both or neither?",
+            "vi": "RAG, tool, cả hai hay không cần?"
+          }
+        },
+        "say": {
+          "en": "Texts for all: RAG. Live data: a tool.",
+          "vi": "Văn bản chung thì RAG, dữ liệu hiện tại thì tool."
+        }
+      },
+      "ref": "RAG, tool, both or neither?"
+    },
+    {
+      "id": "s04q4",
+      "level": "analyze",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Tool use: asking for live data",
+      "stem": {
+        "en": "For \"Is the X20 in stock?\", the assistant calls the stock tool again and again and never answers. The tool returns an empty text each time. Which TWO changes help?",
+        "vi": "Với câu \"X20 còn hàng không?\", trợ lý gọi tool tồn kho hết lần này tới lần khác mà không trả lời. Lần nào tool cũng trả về chuỗi rỗng. HAI thay đổi nào có ích?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Return a clear text such as \"X20 not found\"",
+            "vi": "Trả về chữ rõ ràng, như \"không có mã X20\""
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Raise the token limit, so that the model can call the tool more often",
+            "vi": "Tăng giới hạn token để model gọi được tool nhiều lần hơn nữa"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Stop after a fixed number of steps",
+            "vi": "Dừng lại sau một số bước nhất định"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Search more manuals",
+            "vi": "Tìm thêm tài liệu"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "Hide the tool's name",
+            "vi": "Giấu tên tool đi"
+          }
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "An empty result tells the model nothing, so it tries again. The limit protects you when something else goes wrong.",
+          "vi": "Kết quả rỗng không nói gì cho model nên nó thử lại. Giới hạn số bước bảo vệ bạn khi có chuyện khác xảy ra."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "More of the same calls bring no new information.",
+            "vi": "Gọi thêm y như vậy cũng không có thông tin mới."
+          },
+          "d": {
+            "en": "Manuals do not contain the stock.",
+            "vi": "Tài liệu hướng dẫn không có số tồn kho."
+          },
+          "e": {
+            "en": "The model needs the name to ask for it.",
+            "vi": "Model cần tên thì mới yêu cầu được."
+          }
+        },
+        "reread": {
+          "anchor": "5-tool-use-asking-for-live-data",
+          "label": {
+            "en": "Tool use: asking for live data",
+            "vi": "Tool use: hỏi dữ liệu hiện tại"
+          }
+        },
+        "say": {
+          "en": "Clear errors and a step limit end the loop.",
+          "vi": "Lỗi rõ ràng và giới hạn số bước sẽ kết thúc vòng lặp."
+        }
+      },
+      "ref": "Tool use: asking for live data"
+    },
+    {
+      "id": "s04q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "whatif",
+      "topic": "Tool use: asking for live data",
+      "stem": {
+        "en": "The shop wants the assistant to cancel orders as well, directly from the chat. What do you recommend as a first version?",
+        "vi": "Tiệm muốn trợ lý hủy được cả đơn hàng, ngay trong khung chat. Bản đầu tiên bạn khuyên làm thế nào?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It cancels every order at once",
+            "vi": "Nó hủy đơn ngay lập tức"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It may never do that",
+            "vi": "Cấm hẳn việc này"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It asks \"Are you sure?\" in the chat and cancels after any friendly reply",
+            "vi": "Nó hỏi \"Bạn chắc chưa?\" trong khung chat rồi hủy khi khách trả lời gì đó"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It prepares, the customer presses a button",
+            "vi": "Nó chuẩn bị, khách bấm nút xác nhận"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The model may misunderstand. A button in the app is a clear decision by the logged-in customer.",
+          "vi": "Model có thể hiểu nhầm. Một nút bấm trong app là quyết định rõ ràng của khách đang đăng nhập."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "One misunderstood sentence would cancel a real order.",
+            "vi": "Hiểu nhầm một câu là mất luôn một đơn thật."
+          },
+          "b": {
+            "en": "With a confirmation in the app, it is a reasonable feature.",
+            "vi": "Có bước xác nhận trong app thì tính năng này hợp lý."
+          },
+          "c": {
+            "en": "The model would have to interpret the reply.",
+            "vi": "Khi đó model phải tự đoán ý câu trả lời."
+          }
+        },
+        "reread": {
+          "anchor": "5-tool-use-asking-for-live-data",
+          "label": {
+            "en": "Tool use: asking for live data",
+            "vi": "Tool use: hỏi dữ liệu hiện tại"
+          }
+        },
+        "say": {
+          "en": "For changes, a person confirms outside the chat.",
+          "vi": "Việc làm thay đổi dữ liệu thì con người xác nhận ở ngoài khung chat."
+        }
+      },
+      "ref": "Tool use: asking for live data"
+    }
+  ]
+}

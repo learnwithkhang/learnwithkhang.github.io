@@ -1,0 +1,29 @@
+---
+import '../../styles/fe-figures.css';
+import FeArrow from './FeArrow.astro';
+---
+<figure class="fef">
+  <div class="fef-scroll">
+    <svg viewBox="0 0 760 190" role="img" aria-label="Goal, scope, constraints and done lead to a change that can be judged.">
+      <rect x="16" y="20" width="176" height="72" rx="10" class="box gold" />
+      <text x="104" y="50" text-anchor="middle" class="strong"><tspan data-lang-en>Goal</tspan><tspan data-lang-vi>Mục tiêu</tspan></text>
+      <text x="104" y="76" text-anchor="middle" class="muted"><tspan data-lang-en>what will be true</tspan><tspan data-lang-vi>điều gì phải đúng</tspan></text>
+      <rect x="200" y="20" width="176" height="72" rx="10" class="box " />
+      <text x="288" y="50" text-anchor="middle" class="strong"><tspan data-lang-en>Scope</tspan><tspan data-lang-vi>Phạm vi</tspan></text>
+      <text x="288" y="76" text-anchor="middle" class="muted"><tspan data-lang-en>where, and where not</tspan><tspan data-lang-vi>làm ở đâu, chừa chỗ nào</tspan></text>
+      <rect x="384" y="20" width="176" height="72" rx="10" class="box " />
+      <text x="472" y="50" text-anchor="middle" class="strong"><tspan data-lang-en>Constraints</tspan><tspan data-lang-vi>Ràng buộc</tspan></text>
+      <text x="472" y="76" text-anchor="middle" class="muted"><tspan data-lang-en>rules it cannot see</tspan><tspan data-lang-vi>quy tắc nó không thấy</tspan></text>
+      <rect x="568" y="20" width="176" height="72" rx="10" class="box gold" />
+      <text x="656" y="50" text-anchor="middle" class="strong"><tspan data-lang-en>Done</tspan><tspan data-lang-vi>Xong</tspan></text>
+      <text x="656" y="76" text-anchor="middle" class="muted"><tspan data-lang-en>the check to pass</tspan><tspan data-lang-vi>phép kiểm tra phải qua</tspan></text>
+      <FeArrow x1={380} y1={96} x2={380} y2={126} />
+      <rect x="180" y="130" width="400" height="44" rx="10" class="box " />
+      <text x="380" y="157" text-anchor="middle" class=""><tspan data-lang-en>a change you can recognise as right or wrong</tspan><tspan data-lang-vi>thay đổi mà bạn biết ngay là đúng hay sai</tspan></text>
+    </svg>
+  </div>
+  <figcaption>
+    <span data-lang-en>The first part says why. The last part says how you will know.</span>
+    <span data-lang-vi>Phần đầu nói vì sao làm. Phần cuối nói dựa vào đâu để biết đã xong.</span>
+  </figcaption>
+</figure>

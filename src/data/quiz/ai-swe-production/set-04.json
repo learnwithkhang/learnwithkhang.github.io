@@ -1,0 +1,423 @@
+{
+  "id": "set-04",
+  "title": {
+    "en": "Case: help with the tax form",
+    "vi": "Tình huống: giúp điền tờ khai thuế"
+  },
+  "context": {
+    "text": {
+      "en": "An assistant explains the fields of a tax form. Each request contains 6,000 tokens of fixed instructions, a few passages from the guide and the question.",
+      "vi": "Một trợ lý giải thích các ô trên tờ khai thuế. Mỗi request gồm 6.000 token chỉ dẫn cố định, vài đoạn trong tài liệu hướng dẫn và câu hỏi."
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ11Set4",
+        "alt": {
+          "en": "A request consists of instructions, passages and the question.",
+          "vi": "Một request gồm chỉ dẫn, các đoạn tài liệu và câu hỏi."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s04q1",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Cost and waiting time",
+      "stem": {
+        "en": "The team turns on prompt caching. The first line of each request is \"Now: 14:03:27\", with the current second. How much of the 6,000 fixed tokens after it will be read from the cache?",
+        "vi": "Nhóm bật prompt caching. Dòng đầu của mỗi request là \"Bây giờ: 14:03:27\", đúng tới từng giây. Trong 6.000 token cố định phía sau, bao nhiêu sẽ được đọc từ cache?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "All 6,000, because the instructions themselves have not changed",
+            "vi": "Đủ 6.000, vì bản thân phần chỉ dẫn không có gì thay đổi"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "About half of them",
+            "vi": "Khoảng một nửa"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "All of them, but only for customers who ask the same question",
+            "vi": "Đủ cả, nhưng chỉ với những khách hỏi cùng một câu hỏi"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Practically nothing, the start is always new",
+            "vi": "Gần như không có gì, vì phần đầu luôn mới"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Move the time to the end, next to the question. Then all requests begin with the same 6,000 tokens.",
+          "vi": "Hãy chuyển giờ xuống cuối, cạnh câu hỏi. Khi đó request nào cũng bắt đầu bằng cùng 6.000 token."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "What comes before them has changed, and that is enough.",
+            "vi": "Phần đứng trước nó đã đổi, vậy là đủ hỏng."
+          },
+          "b": {
+            "en": "There is no partial reuse after a difference.",
+            "vi": "Sau chỗ khác nhau thì không dùng lại phần nào."
+          },
+          "c": {
+            "en": "The question comes later and does not matter here.",
+            "vi": "Câu hỏi nằm phía sau nên ở đây không liên quan."
+          }
+        },
+        "reread": {
+          "anchor": "3-cost-and-waiting-time",
+          "label": {
+            "en": "Cost and waiting time",
+            "vi": "Chi phí và thời gian chờ"
+          }
+        },
+        "say": {
+          "en": "A time stamp on line one kills the cache.",
+          "vi": "Để giờ ở dòng đầu là hỏng cache."
+        }
+      },
+      "ref": "Cost and waiting time"
+    },
+    {
+      "id": "s04q2",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "whatif",
+      "topic": "Test questions with expected answers",
+      "stem": {
+        "en": "A test stores the sentence \"The deadline is 31 March.\" and compares it word for word. What if the assistant answers \"You have until 31 March\"?",
+        "vi": "Một bài kiểm tra lưu câu \"Hạn chót là 31 tháng 3.\" và so từng chữ. Nếu trợ lý trả lời \"Bạn có thời gian tới 31 tháng 3\" thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The test passes, because it understands that both mean the same",
+            "vi": "Bài kiểm tra báo đạt, vì nó hiểu được hai câu có cùng một nghĩa"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The test fails, although the answer is right",
+            "vi": "Bài kiểm tra báo sai dù câu trả lời đúng"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The test is skipped",
+            "vi": "Bài kiểm tra bị bỏ qua"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The test fails, and rightly, because the wording is prescribed",
+            "vi": "Bài kiểm tra báo sai, và đúng là sai, vì câu chữ đã quy định rồi"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Check whether \"31 March\" is in the answer. Otherwise the team soon ignores red tests.",
+          "vi": "Chỉ cần kiểm tra trong câu trả lời có \"31 tháng 3\" không. Nếu không, nhóm sẽ sớm quen với việc bỏ qua test đỏ."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A plain comparison of text understands nothing.",
+            "vi": "So chữ thuần túy thì không hiểu gì cả."
+          },
+          "c": {
+            "en": "It runs and compares two different texts.",
+            "vi": "Nó vẫn chạy và so hai đoạn chữ khác nhau."
+          },
+          "d": {
+            "en": "The user needs the date, not one fixed sentence.",
+            "vi": "Người dùng cần ngày, không cần đúng một câu cố định."
+          }
+        },
+        "reread": {
+          "anchor": "1-test-questions-with-expected-answers",
+          "label": {
+            "en": "Test questions with expected answers",
+            "vi": "Bộ câu hỏi có đáp án"
+          }
+        },
+        "say": {
+          "en": "I look for the fact, not for the sentence.",
+          "vi": "Mình tìm thông tin đúng, không tìm đúng câu chữ."
+        }
+      },
+      "ref": "Test questions with expected answers"
+    },
+    {
+      "id": "s04q3",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "A model as judge",
+      "stem": {
+        "en": "A judge model was asked \"Is this a good answer?\" It prefers version 2, whose long, polite answers often leave out the deadline. Why did it choose the worse version?",
+        "vi": "Model giám khảo được hỏi \"Câu trả lời này có tốt không?\". Nó chọn phiên bản 2, vốn trả lời dài, lịch sự nhưng hay bỏ sót hạn chót. Vì sao nó chọn bản tệ hơn?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Nobody told it what the answer must contain",
+            "vi": "Không ai cho nó biết câu trả lời phải có gì"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It counted the words and always gives the highest grade to the longest",
+            "vi": "Nó đếm số chữ và luôn cho điểm cao nhất với câu dài nhất"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It ran out of credit",
+            "vi": "Nó đã hết tiền"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It had graded too many answers before and therefore became tired",
+            "vi": "Trước đó nó đã phải chấm quá nhiều câu nên bị mệt và chấm ẩu"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Ask one narrow question instead: \"Expected: the deadline is 31 March. Does the answer say this, yes or no?\"",
+          "vi": "Hãy hỏi một câu hẹp hơn: \"Đáp án: hạn chót là 31 tháng 3. Câu trả lời có nói vậy không, có hay không?\""
+        },
+        "whyWrong": {
+          "b": {
+            "en": "It does not count. It judges the impression it gets.",
+            "vi": "Nó không đếm chữ, nó chấm theo ấn tượng."
+          },
+          "c": {
+            "en": "Then there would be no grades.",
+            "vi": "Nếu vậy thì không có điểm nào."
+          },
+          "d": {
+            "en": "Each request starts fresh.",
+            "vi": "Request nào cũng bắt đầu lại từ đầu."
+          }
+        },
+        "reread": {
+          "anchor": "2-a-model-as-judge",
+          "label": {
+            "en": "A model as judge",
+            "vi": "Dùng model để chấm"
+          }
+        },
+        "say": {
+          "en": "Vague question to the judge, vague grade.",
+          "vi": "Hỏi giám khảo mơ hồ thì điểm cũng mơ hồ."
+        }
+      },
+      "ref": "A model as judge"
+    },
+    {
+      "id": "s04q4",
+      "level": "analyze",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Cost and waiting time",
+      "stem": {
+        "en": "The bill has tripled with the same number of users. The log shows 12 passages per request instead of 4, and the whole chat history is sent each time. Which TWO changes should be tried first?",
+        "vi": "Hóa đơn tăng gấp ba trong khi số người dùng không đổi. Log cho thấy mỗi request có 12 đoạn thay vì 4, và lần nào cũng gửi toàn bộ lịch sử chat. Nên thử HAI thay đổi nào trước?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Remove the logging, since it writes a lot of data for every request",
+            "vi": "Bỏ phần ghi log, vì mỗi request nó ghi ra rất nhiều dữ liệu"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Use streaming",
+            "vi": "Dùng streaming"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Send fewer passages and run the eval again",
+            "vi": "Gửi ít đoạn hơn rồi chạy lại eval"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Ask the users to write their questions in fewer words",
+            "vi": "Nhờ người dùng viết câu hỏi bằng ít chữ hơn"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "Shorten the old part of the chat history",
+            "vi": "Rút ngắn phần cũ của lịch sử chat"
+          }
+        }
+      ],
+      "answer": [
+        "c",
+        "e"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Both remove tokens that are paid for with each request. The eval shows whether the right passage is still among those sent.",
+          "vi": "Cả hai đều bỏ bớt số token phải trả tiền ở mỗi request. Eval cho biết đoạn đúng có còn nằm trong số được gửi không."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Log lines are not tokens, and you just used them to find the cause.",
+            "vi": "Dòng log không phải token, và nhờ nó bạn mới tìm ra nguyên nhân."
+          },
+          "b": {
+            "en": "It brings the first words sooner, at the same price.",
+            "vi": "Nó giúp chữ đầu hiện sớm hơn, giá vẫn vậy."
+          },
+          "d": {
+            "en": "The question is the smallest part of the request.",
+            "vi": "Câu hỏi là phần nhỏ nhất của request."
+          }
+        },
+        "reread": {
+          "anchor": "3-cost-and-waiting-time",
+          "label": {
+            "en": "Cost and waiting time",
+            "vi": "Chi phí và thời gian chờ"
+          }
+        },
+        "say": {
+          "en": "I look at what is sent before I change the model.",
+          "vi": "Mình xem đang gửi những gì trước khi nghĩ tới đổi model."
+        }
+      },
+      "ref": "Cost and waiting time"
+    },
+    {
+      "id": "s04q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "whatif",
+      "topic": "Cost and waiting time",
+      "stem": {
+        "en": "A cheaper model passes 47 of 50 test questions, the current one 48. The cheaper one's three mistakes are all wrong deadlines. The current one's two are clumsy sentences. What if the team looks only at 47 and 48?",
+        "vi": "Một model rẻ hơn đạt 47 trên 50 câu kiểm tra, model hiện tại đạt 48. Ba lỗi của model rẻ đều là sai hạn chót. Hai lỗi của model hiện tại chỉ là câu văn vụng. Nếu nhóm chỉ nhìn 47 và 48 thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "They decide well, because a difference of one question means both are equal",
+            "vi": "Họ quyết định đúng, vì hơn kém một câu có nghĩa là hai model như nhau"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "They miss that its mistakes cost users far more",
+            "vi": "Họ bỏ sót rằng lỗi của nó gây hại hơn nhiều"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "They save nothing",
+            "vi": "Họ không tiết kiệm được gì"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "They must keep the current one, since a cheaper model is never acceptable",
+            "vi": "Họ buộc phải giữ model hiện tại, vì model rẻ hơn thì không bao giờ dùng được"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A wrong deadline can mean a fine. Read the failed answers, and mark questions that must never fail.",
+          "vi": "Sai hạn chót có thể khiến người ta bị phạt. Hãy đọc các câu bị sai, và đánh dấu những câu không bao giờ được phép sai."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The numbers are close, the consequences are not.",
+            "vi": "Con số thì gần nhau, hậu quả thì không."
+          },
+          "c": {
+            "en": "The cheaper model would lower the bill.",
+            "vi": "Model rẻ hơn thì hóa đơn vẫn giảm."
+          },
+          "d": {
+            "en": "It may be fine once the deadlines are right.",
+            "vi": "Khi hạn chót đã đúng thì vẫn có thể dùng tốt."
+          }
+        },
+        "reread": {
+          "anchor": "3-cost-and-waiting-time",
+          "label": {
+            "en": "Cost and waiting time",
+            "vi": "Chi phí và thời gian chờ"
+          }
+        },
+        "say": {
+          "en": "I read the failures, not only the score.",
+          "vi": "Mình đọc cả các câu sai, không chỉ nhìn điểm."
+        }
+      },
+      "ref": "Cost and waiting time"
+    }
+  ]
+}

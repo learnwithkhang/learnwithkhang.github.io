@@ -1,0 +1,18 @@
+---
+// Set map for the quiz of ai-swe-risks.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={180}
+  labelEn="Uploaded letters are read by an agent, which writes a summary for the staff."
+  labelVi="Agent đọc thư được tải lên rồi viết bản tóm tắt cho nhân viên."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>University admissions</tspan><tspan data-lang-vi>Tuyển sinh đại học</tspan></text>
+  <Node x={10} y={56} w={166} icon="doc" en="Letter" vi="Thư" />
+  <Node x={208} y={56} w={190} icon="doc" en="AI agent" vi="Agent AI" />
+  <Node x={430} y={56} w={160} icon="phone" en="Staff" vi="Nhân viên" />
+  <Edge pts={[[180,82],[204,82]]} />
+  <Edge pts={[[402,82],[426,82]]} />
+  <text x={16} y={140} class="t-note"><tspan data-lang-en>Its server also holds grades and a mail password</tspan><tspan data-lang-vi>Server của nó có cả điểm số và mật khẩu mail</tspan></text>
+</Frame>

@@ -1,0 +1,405 @@
+{
+  "id": "set-01",
+  "title": {
+    "en": "Must-know: explore, plan and stay in control",
+    "vi": "Bắt buộc nắm: tìm hiểu, lập kế hoạch và giữ quyền kiểm soát"
+  },
+  "context": {
+    "text": {
+      "en": "Direct questions on working with a coding agent, from the first message to a wrong turn.",
+      "vi": "Câu hỏi thẳng về cách làm việc với coding agent, từ tin nhắn đầu tiên tới lúc nó đi sai hướng."
+    }
+  },
+  "questions": [
+    {
+      "id": "s01q1",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "Your first session",
+      "stem": {
+        "en": "What does a new session with a coding agent know about yesterday's conversation?",
+        "vi": "Một phiên mới với coding agent biết gì về cuộc trò chuyện hôm qua?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Everything, since the model has learned it",
+            "vi": "Biết hết, vì model đã học được từ hôm qua"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Nothing at all, unless it is loaded again",
+            "vi": "Không biết gì cả, trừ khi được nạp lại vào"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Only the files that were changed that day",
+            "vi": "Chỉ biết những file đã sửa trong ngày đó"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Only the last answer that it had written",
+            "vi": "Chỉ biết câu trả lời cuối cùng nó đã viết"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Each session starts with an empty conversation. You can reopen an old session, or keep lasting facts in a file.",
+          "vi": "Phiên nào cũng bắt đầu với cuộc trò chuyện trống. Bạn có thể mở lại phiên cũ, hoặc ghi điều cần nhớ lâu vào file."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A conversation does not change the model.",
+            "vi": "Trò chuyện không làm model thay đổi."
+          },
+          "c": {
+            "en": "It can read those files, but it was not told that they changed.",
+            "vi": "Nó đọc được các file đó, nhưng không ai báo cho nó là đã sửa."
+          },
+          "d": {
+            "en": "A new session does not start from the last answer.",
+            "vi": "Phiên mới không bắt đầu từ câu trả lời cuối."
+          }
+        },
+        "reread": {
+          "anchor": "1-your-first-session",
+          "label": {
+            "en": "Your first session",
+            "vi": "Phiên làm việc đầu tiên"
+          }
+        },
+        "say": {
+          "en": "A new session starts empty, so lasting facts belong in the repository.",
+          "vi": "Phiên mới bắt đầu từ con số không, nên điều cần giữ lâu phải nằm trong repo."
+        }
+      },
+      "ref": "Your first session"
+    },
+    {
+      "id": "s01q2",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "Permissions: how much it may do alone",
+      "stem": {
+        "en": "What does the permission mode of a coding agent decide?",
+        "vi": "Permission mode của coding agent quyết định điều gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Which programming languages it can write",
+            "vi": "Nó viết được những ngôn ngữ lập trình nào"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "How long each of its answers is allowed to be",
+            "vi": "Mỗi câu trả lời của nó được dài bao nhiêu"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Who in the team is allowed to read the code",
+            "vi": "Ai trong nhóm được phép đọc phần code này"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Which actions it may run without asking you",
+            "vi": "Thao tác nào được chạy mà không hỏi bạn"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Some modes ask before each edit or command, others let more run by themselves.",
+          "vi": "Có chế độ hỏi trước mỗi lần sửa hay chạy lệnh, có chế độ để nó tự làm nhiều hơn."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "That depends on the model, not on permissions.",
+            "vi": "Điều đó tùy vào model, không liên quan tới quyền."
+          },
+          "b": {
+            "en": "Length is a separate matter. Permissions are about actions.",
+            "vi": "Độ dài là chuyện khác. Quyền là về các thao tác."
+          },
+          "c": {
+            "en": "Access for people is set in the repository, not here.",
+            "vi": "Quyền của con người được đặt ở repo, không phải ở đây."
+          }
+        },
+        "reread": {
+          "anchor": "6-permissions-how-much-it-may-do-alone",
+          "label": {
+            "en": "Permissions: how much it may do alone",
+            "vi": "Phân quyền: nó được tự làm tới đâu"
+          }
+        },
+        "say": {
+          "en": "I choose the permission mode by how much damage a mistake could do.",
+          "vi": "Mình chọn chế độ quyền theo mức thiệt hại nếu có sai sót."
+        }
+      },
+      "ref": "Permissions: how much it may do alone"
+    },
+    {
+      "id": "s01q3",
+      "level": "understand",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "Ask before you change",
+      "stem": {
+        "en": "An agent explains an unfamiliar flow. Why ask for file and line references?",
+        "vi": "Agent giải thích một luồng xử lý lạ. Vì sao nên yêu cầu kèm file và số dòng?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "You can open those lines and check the claim",
+            "vi": "Bạn mở đúng dòng đó ra và tự kiểm tra được ý đó"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The agent reads code faster with line numbers",
+            "vi": "Agent đọc code nhanh hơn khi có số dòng kèm theo"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "An explanation with references is always correct",
+            "vi": "Lời giải thích có tham chiếu thì luôn luôn đúng"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "References stop the agent from editing the files",
+            "vi": "Có tham chiếu thì agent sẽ không sửa file nữa"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "An explanation can sound right and be wrong. Opening a few key lines shows quickly whether it holds.",
+          "vi": "Lời giải thích có thể nghe đúng mà vẫn sai. Mở vài dòng chính ra là biết ngay có khớp không."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "The references are for you, not for its speed.",
+            "vi": "Phần tham chiếu là cho bạn, không phải để nó nhanh hơn."
+          },
+          "c": {
+            "en": "A reference can be wrong too. It only makes checking easy.",
+            "vi": "Tham chiếu cũng có thể sai. Nó chỉ giúp dễ kiểm tra."
+          },
+          "d": {
+            "en": "Permissions limit edits. References do not.",
+            "vi": "Quyền mới giới hạn được việc sửa, tham chiếu thì không."
+          }
+        },
+        "reread": {
+          "anchor": "2-ask-before-you-change",
+          "label": {
+            "en": "Ask before you change",
+            "vi": "Hỏi trước khi sửa"
+          }
+        },
+        "say": {
+          "en": "I ask for references so that I can verify, not so that I can skip reading.",
+          "vi": "Mình xin tham chiếu để kiểm tra, không phải để khỏi đọc."
+        }
+      },
+      "ref": "Ask before you change"
+    },
+    {
+      "id": "s01q4",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "whatif",
+      "topic": "Plan, approve, build",
+      "stem": {
+        "en": "The agent writes a new test for a feature that does not exist yet, and the test passes at once. What follows?",
+        "vi": "Agent viết test cho một tính năng chưa có, và test qua ngay lập tức. Từ đó rút ra điều gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The feature was easy and is now finished",
+            "vi": "Tính năng này dễ và như vậy là đã xong"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The agent has written the feature in secret",
+            "vi": "Agent đã lén viết luôn cả phần tính năng"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The test does not really check the feature",
+            "vi": "Test này chưa kiểm tra được tính năng"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The other tests in the project can be removed",
+            "vi": "Có thể xóa bớt các test khác trong dự án"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A test that passes without the feature would also pass if the feature were wrong. Correct the test until it fails for the right reason.",
+          "vi": "Test qua được khi chưa có tính năng thì cũng sẽ qua khi tính năng sai. Hãy sửa test cho tới khi nó lỗi đúng lý do."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "No code was written for it, so nothing can be finished.",
+            "vi": "Chưa có dòng code nào cho nó, nên không thể xong được."
+          },
+          "b": {
+            "en": "The diff would show that. A weak test is far more likely.",
+            "vi": "Nếu vậy thì diff đã cho thấy. Khả năng cao hơn nhiều là test quá yếu."
+          },
+          "d": {
+            "en": "One doubtful test is no reason to remove others.",
+            "vi": "Một test đáng ngờ không phải lý do để bỏ test khác."
+          }
+        },
+        "reread": {
+          "anchor": "3-plan-approve-build",
+          "label": {
+            "en": "Plan, approve, build",
+            "vi": "Lập kế hoạch, duyệt, rồi làm"
+          }
+        },
+        "say": {
+          "en": "I want to see a new test fail before the change.",
+          "vi": "Mình muốn thấy test mới bị lỗi trước khi sửa code."
+        }
+      },
+      "ref": "Plan, approve, build"
+    },
+    {
+      "id": "s01q5",
+      "level": "analyze",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "When it goes wrong: stop, steer, undo",
+      "stem": {
+        "en": "You corrected the same mistake twice, and the third attempt repeats it. What is the most useful reading of this?",
+        "vi": "Bạn đã chỉnh cùng một lỗi hai lần, tới lần thứ ba nó vẫn lặp lại. Nên hiểu tình huống này thế nào?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The model needs a stricter tone from you",
+            "vi": "Model cần bạn dùng giọng nghiêm khắc hơn hẳn"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The agent has too few permissions to do the task",
+            "vi": "Agent có quá ít quyền nên không làm được việc này"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A fourth identical correction will work at last",
+            "vi": "Chỉnh thêm lần thứ tư y như vậy thì sẽ được"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The conversation is now full of wrong attempts",
+            "vi": "Cuộc trò chuyện giờ đã đầy các lần thử sai"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Failed versions stay in the context and influence the next one. A fresh session with one better request usually works better.",
+          "vi": "Các bản sai nằm lại trong context và ảnh hưởng tới bản sau. Mở phiên mới với một yêu cầu tốt hơn thường có kết quả hơn."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Tone adds no information about what is wrong.",
+            "vi": "Giọng điệu không cho nó biết thêm sai ở đâu."
+          },
+          "b": {
+            "en": "It did act three times. The direction was wrong, not the access.",
+            "vi": "Nó đã làm được ba lần. Sai là ở hướng đi, không phải ở quyền."
+          },
+          "c": {
+            "en": "Each round adds one more failed version to read again.",
+            "vi": "Mỗi lần như vậy lại thêm một bản sai để nó đọc lại."
+          }
+        },
+        "reread": {
+          "anchor": "7-when-it-goes-wrong-stop-steer-undo",
+          "label": {
+            "en": "When it goes wrong: stop, steer, undo",
+            "vi": "Khi nó làm sai: dừng, chỉnh hướng, hoàn tác"
+          }
+        },
+        "say": {
+          "en": "After two failed corrections I start again with a better request.",
+          "vi": "Chỉnh hai lần không được thì mình làm lại với yêu cầu tốt hơn."
+        }
+      },
+      "ref": "When it goes wrong: stop, steer, undo"
+    }
+  ]
+}

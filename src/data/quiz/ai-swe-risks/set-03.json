@@ -1,0 +1,423 @@
+{
+  "id": "set-03",
+  "title": {
+    "en": "A law office's documents",
+    "vi": "Tài liệu của văn phòng luật"
+  },
+  "context": {
+    "text": {
+      "en": "A law office has its own document system.\n• It stores contracts with client names\n• The office approved one AI tool, with a company account\n• Error logs contain file names such as the client's name",
+      "vi": "Một văn phòng luật có hệ thống tài liệu riêng.\n• Hệ thống lưu các hợp đồng có tên khách hàng\n• Văn phòng đã duyệt một công cụ AI, dùng tài khoản công ty\n• Log lỗi có tên file, trong đó có tên khách hàng"
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ07Set3",
+        "alt": {
+          "en": "A developer uses an AI tool on a document system that stores contracts and client names.",
+          "vi": "Một lập trình viên dùng công cụ AI trên hệ thống tài liệu, nơi lưu hợp đồng và tên khách hàng."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s03q1",
+      "level": "understand",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "Secrets and customer data",
+      "stem": {
+        "en": "The AI tool is approved. Why should client names still stay out of the context?",
+        "vi": "Công cụ AI đã được duyệt. Vì sao tên khách hàng vẫn không nên vào context?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The model refuses to work with personal names",
+            "vi": "Model từ chối làm việc với tên người"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Names use up far too many tokens in each request",
+            "vi": "Tên người tốn quá nhiều token trong mỗi request"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It may read only code",
+            "vi": "Nó chỉ được đọc code"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Each extra copy can leak",
+            "vi": "Thêm một bản sao là thêm một chỗ lộ"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The request, the stored session and a later commit are all new places for confidential data.",
+          "vi": "Request, phiên được lưu lại và commit sau này đều là chỗ mới chứa dữ liệu mật."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It will process them. The risk is on our side.",
+            "vi": "Nó vẫn xử lý bình thường. Rủi ro nằm ở phía mình."
+          },
+          "b": {
+            "en": "A few names cost next to nothing.",
+            "vi": "Vài cái tên gần như không tốn gì."
+          },
+          "c": {
+            "en": "Approval sets terms. It does not filter what is read.",
+            "vi": "Việc duyệt chỉ đặt ra điều khoản, không lọc những gì được đọc."
+          }
+        },
+        "reread": {
+          "anchor": "2-secrets-and-customer-data",
+          "label": {
+            "en": "Secrets and customer data",
+            "vi": "Secret và dữ liệu khách hàng"
+          }
+        },
+        "say": {
+          "en": "Approved tool or not, client data stays out if the task does not need it.",
+          "vi": "Công cụ có được duyệt hay không, việc không cần thì mình không đưa dữ liệu khách vào."
+        }
+      },
+      "ref": "Secrets and customer data"
+    },
+    {
+      "id": "s03q2",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "whatif",
+      "topic": "What leaves your computer",
+      "stem": {
+        "en": "What if a developer copies the approved code into a private AI account at home, just to save time?",
+        "vi": "Nếu một lập trình viên mang code đó về dán vào tài khoản AI cá nhân ở nhà cho nhanh thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It is the same, since the code is identical",
+            "vi": "Không khác gì, vì code vẫn y hệt như vậy"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The office has no agreement covering it",
+            "vi": "Văn phòng không có thỏa thuận nào cho việc đó"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It is safer at home",
+            "vi": "Ở nhà thì an toàn hơn"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The tool detects this and blocks the account",
+            "vi": "Công cụ phát hiện ra rồi khóa tài khoản đó lại"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Approval belongs to a tool and an account, not to the file.",
+          "vi": "Việc duyệt gắn với công cụ và tài khoản, không gắn với file."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The code is the same, the contract and settings are not.",
+            "vi": "Code thì giống, nhưng hợp đồng và thiết lập thì khác."
+          },
+          "c": {
+            "en": "The request leaves the home network as well.",
+            "vi": "Request cũng rời khỏi mạng ở nhà."
+          },
+          "d": {
+            "en": "No tool knows what your office has allowed.",
+            "vi": "Không công cụ nào biết văn phòng của bạn cho phép gì."
+          }
+        },
+        "reread": {
+          "anchor": "1-what-leaves-your-computer",
+          "label": {
+            "en": "What leaves your computer",
+            "vi": "Thứ gì rời khỏi máy bạn"
+          }
+        },
+        "say": {
+          "en": "Same file, different contract.",
+          "vi": "Cùng một file, nhưng hợp đồng khác nhau."
+        }
+      },
+      "ref": "What leaves your computer"
+    },
+    {
+      "id": "s03q3",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Secrets and customer data",
+      "stem": {
+        "en": "The agent runs the failing import test. The test prints the full name of the broken file. What is now in the context?",
+        "vi": "Agent chạy test nhập tài liệu đang bị lỗi. Test in ra tên đầy đủ của file hỏng. Giờ trong context có gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The entire contract with all of its pages",
+            "vi": "Toàn bộ hợp đồng với tất cả các trang"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Nothing new at all",
+            "vi": "Không có gì mới cả"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A client's name, though nobody pasted it",
+            "vi": "Tên một khách hàng, dù không ai dán vào"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Only the result \"failed\", without any other text",
+            "vi": "Chỉ có chữ \"lỗi\", không kèm nội dung nào khác"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Command output goes into the window too. Test files with invented names avoid this.",
+          "vi": "Kết quả lệnh cũng vào cửa sổ. Dùng file test với tên giả thì tránh được chuyện này."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Only the printed text is added. That was the file name.",
+            "vi": "Chỉ phần được in ra mới vào context. Ở đây là tên file."
+          },
+          "b": {
+            "en": "The agent reads the output in order to continue.",
+            "vi": "Agent phải đọc kết quả thì mới làm tiếp được."
+          },
+          "d": {
+            "en": "The agent gets the output, not a summary of it.",
+            "vi": "Agent nhận cả phần kết quả, không phải bản tóm tắt."
+          }
+        },
+        "reread": {
+          "anchor": "2-secrets-and-customer-data",
+          "label": {
+            "en": "Secrets and customer data",
+            "vi": "Secret và dữ liệu khách hàng"
+          }
+        },
+        "say": {
+          "en": "I also think about what my tests print.",
+          "vi": "Mình để ý cả những gì test in ra."
+        }
+      },
+      "ref": "Secrets and customer data"
+    },
+    {
+      "id": "s03q4",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Secrets and customer data",
+      "stem": {
+        "en": "A key for the archive service was found in a public repository. The developer deleted the line and committed again. Two days later, strangers still use the key. What was missed?",
+        "vi": "Key của dịch vụ lưu trữ bị phát hiện trong một repo công khai. Lập trình viên xóa dòng đó rồi commit lại. Hai ngày sau người lạ vẫn dùng được key. Đã bỏ sót điều gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The key itself was still valid",
+            "vi": "Bản thân key vẫn còn hiệu lực"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The commit message did not mention the key",
+            "vi": "Nội dung commit không nhắc gì tới key"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "There were too few tests",
+            "vi": "Repo có quá ít test"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The line should have been commented out instead",
+            "vi": "Đáng ra chỉ nên biến dòng đó thành chú thích"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Git keeps the old version, and copies may exist. Only switching off the key ends the access.",
+          "vi": "Git vẫn giữ bản cũ, và có thể đã có bản sao. Chỉ có tắt key mới chấm dứt được truy cập."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "A better message would not stop anyone.",
+            "vi": "Ghi rõ hơn cũng không ngăn được ai."
+          },
+          "c": {
+            "en": "Tests do not switch off a key.",
+            "vi": "Test không tắt được key."
+          },
+          "d": {
+            "en": "Then the key would even be visible in the latest version.",
+            "vi": "Như vậy key còn hiện ngay trong bản mới nhất."
+          }
+        },
+        "reread": {
+          "anchor": "2-secrets-and-customer-data",
+          "label": {
+            "en": "Secrets and customer data",
+            "vi": "Secret và dữ liệu khách hàng"
+          }
+        },
+        "say": {
+          "en": "First replace the key, then clean up.",
+          "vi": "Thay key trước, dọn dẹp sau."
+        }
+      },
+      "ref": "Secrets and customer data"
+    },
+    {
+      "id": "s03q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 5,
+      "kind": "diagnose",
+      "topic": "When not to use it",
+      "stem": {
+        "en": "A lawyer asks the team to let the AI decide which contracts are legally valid and to act on it at once. Which TWO objections are strongest?",
+        "vi": "Một luật sư đề nghị cho AI tự quyết hợp đồng nào có hiệu lực pháp lý và xử lý luôn. HAI lý do phản đối nào mạnh nhất?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "AI is unable to read long documents",
+            "vi": "AI không đọc được tài liệu dài"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Nobody checks the decision",
+            "vi": "Không ai kiểm tra quyết định đó"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The office would need a faster internet connection",
+            "vi": "Văn phòng sẽ cần đường truyền internet nhanh hơn"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A mistake may be hard to undo",
+            "vi": "Sai thì có thể khó sửa lại"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "Lawyers should not use any AI tools at all",
+            "vi": "Luật sư thì hoàn toàn không nên dùng công cụ AI"
+          }
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A likely answer is not a legal decision. AI can prepare the work, and a responsible person decides.",
+          "vi": "Câu trả lời nghe hợp lý không phải là quyết định pháp lý. AI chuẩn bị, còn người có trách nhiệm quyết."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It reads them quite well. Deciding is the problem.",
+            "vi": "Nó đọc khá tốt. Vấn đề nằm ở việc ra quyết định."
+          },
+          "c": {
+            "en": "That can be bought and has nothing to do with the risk.",
+            "vi": "Cái đó mua được, và không liên quan gì tới rủi ro."
+          },
+          "e": {
+            "en": "Too strict. It can prepare a list that a lawyer then checks.",
+            "vi": "Quá khắt khe. Nó có thể chuẩn bị danh sách để luật sư kiểm tra."
+          }
+        },
+        "reread": {
+          "anchor": "7-when-not-to-use-it",
+          "label": {
+            "en": "When not to use it",
+            "vi": "Khi nào không nên dùng"
+          }
+        },
+        "say": {
+          "en": "No AI alone where nobody checks and nothing can be undone.",
+          "vi": "Không để AI tự làm khi không ai kiểm tra và không quay lại được."
+        }
+      },
+      "ref": "When not to use it"
+    }
+  ]
+}

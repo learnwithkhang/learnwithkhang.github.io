@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais04ContextDemo.tsx';
+---
+<DemoFrame title="Include or leave out?" titleVi="Đưa vào hay bỏ qua?">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Include the exact example, the business fact and the function names. Leave out general knowledge and full logs.</span><span data-lang-vi>Đưa ví dụ cụ thể, sự thật nghiệp vụ và tên hàm. Bỏ kiến thức chung và toàn bộ log.</span></p>
+  </noscript>
+</DemoFrame>

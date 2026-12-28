@@ -1,0 +1,426 @@
+---
+title: "From demo to production"
+title_vi: "Đưa lên production"
+description: "Is the assistant good enough for real customers? Test questions, a model as judge, cost, security, failures, a design question, and a map of the whole series."
+description_vi: "Trợ lý đã đủ tốt cho khách thật chưa? Bộ câu hỏi kiểm tra, dùng model để chấm, chi phí, bảo mật, khi hỏng, đề thiết kế, và bản đồ cả series."
+date: 2026-12-28
+category: "ai"
+tags: ["ai", "evals", "production", "system-design", "interview"]
+cover: "../../assets/series/cover-ai-swe-command-module.jpg"
+cover_alt: "Margaret Hamilton smiling at the camera from a seat in the Apollo command module, one hand on a panel full of switches."
+sources:
+  - { title: "Define success criteria and build evaluations", author: "Claude Docs", url: "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" }
+  - { title: "Reduce hallucinations", author: "Claude Docs", url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" }
+  - { title: "Prompt caching", author: "Claude Docs", url: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching" }
+  - { title: "OWASP Top 10 for LLM Applications 2025", author: "OWASP", url: "https://genai.owasp.org/llm-top-10/" }
+---
+
+import Ais11CacheDemo from '../../components/mdx/Ais11CacheDemo.astro';
+import Ais11Design from '../../components/mdx/Ais11Design.astro';
+import Ais11EvalDemo from '../../components/mdx/Ais11EvalDemo.astro';
+import Ais11FallbackDemo from '../../components/mdx/Ais11FallbackDemo.astro';
+import Ais11JudgeDemo from '../../components/mdx/Ais11JudgeDemo.astro';
+import Ais11SafeDemo from '../../components/mdx/Ais11SafeDemo.astro';
+import En from '../../components/mdx/En.astro';
+import InterviewQ from '../../components/mdx/InterviewQ.astro';
+import Vi from '../../components/mdx/Vi.astro';
+
+<En>
+
+[In the previous post](/ai-swe-rag-and-tools/), our assistant learned to use documents and order data. Everybody who saw the demo liked it. The question is whether ten thousand customers can use it.
+
+A demo shows that something **can** work. Before release, you want to know **how often** it works, what it costs and what happens when it does not. That is ordinary engineering, with one difference: the same question can get a different answer tomorrow.
+
+## 1. Test questions with expected answers
+
+> An eval is a fixed set of questions, each with a description of what a right answer contains. You run it after every change.
+
+With normal code, a test compares two values. Here, "It arrives on Tuesday" and "You will have the money on Tuesday" are both right. So you do not check the wording, but the content: does it say Tuesday?
+
+We wrote ten questions for the assistant and ran them against three versions of the instructions:
+
+<Ais11EvalDemo />
+
+Three things are worth noticing.
+
+- **The eval found a real gap.** Version A sounded just as convincing as B. Only the comparison with the expected answer showed what was missing.
+- **C was not better than B.** We thought the strict rules would help. Perhaps they do, but these questions cannot show it. Without the eval we would have believed it.
+- **Ten questions and one run are few.** 10 of 10 does not mean "never wrong". It is a beginning.
+
+Where do good questions come from? From real customers: support tickets, the search box, answers that were reported as wrong. Include the nasty ones: questions without an answer in the documents, requests for advice, the order of another customer.
+
+Now you can answer questions that otherwise become matters of taste: is the cheaper model good enough? Does the new prompt help? Run it, compare, decide.
+
+> **Say it in an interview:** I collect real questions with the expected content, and run them after each change of prompt, model or search. That way I notice when an improvement in one place breaks another.
+
+Ten answers can be read by hand. What about five hundred?
+
+## 2. A model as judge
+
+> With an LLM as judge, a second request checks the answer. It works well when the judge gets a clear yardstick, and badly when it is asked for its taste.
+
+First check by program whatever can be checked that way: does the answer contain `18,000`? Is it at most three sentences long? That is quick, free and always the same.
+
+For the rest, we let a model grade the answers of versions A and B, in two ways:
+
+<Ais11JudgeDemo />
+
+The first way is dangerous because it looks reasonable. "Is this a good answer?" was answered with friendly, well-reasoned judgements, and the result was the wrong way round.
+
+Three rules follow:
+
+1. **Give the expected answer** and ask one narrow question with yes or no.
+2. **Check the judge.** Grade twenty answers by hand and see how often you agree. We agreed on all 20, but with other questions it may look different.
+3. **Have a person read a sample** regularly, even later.
+
+> **Say it in an interview:** I check by program where possible and use a model as judge for the rest, with the expected answer and a clear criterion. Before I trust it, I compare it with grades given by people.
+
+You can now measure quality. The next change is meant to save money.
+
+## 3. Cost and waiting time
+
+> The largest savings come from what is sent again and again. Prompt caching makes a repeated beginning cheap.
+
+Our instructions, the description of the tool and perhaps the passages are the same for many requests. The provider can store this beginning for a few minutes. Reading it from the cache costs a fraction of the normal price:
+
+<Ais11CacheDemo />
+
+You switch it on with `cache_control`, and the beginning needs a minimum length (512 to 4,096 tokens, depending on the model). Above all, it must be **exactly** the same, character by character. A time stamp or the name of the customer on the first line, and nothing is reused. So put what is fixed first and what changes last. Whether it works is shown in `usage`, by the number of tokens read from the cache.
+
+The other means, in the order in which I would try them:
+
+| Means | Saves | Watch out for |
+|---|---|---|
+| Send less: shorter history, fewer passages | Cost, time | The right passage must still be there |
+| Prompt caching | Cost, time until the first word | A changing beginning |
+| Cheaper model | Cost, often time | Check with the eval |
+| No model for fixed questions | Everything | "Where is my order?" can be a button |
+| Batch processing at night | Half the price | Only when nobody is waiting |
+
+> **Say it in an interview:** I put the fixed part first so that caching works, send only what is needed, and try a cheaper model against the eval. Some questions need no model at all.
+
+It is good and affordable. Now somebody tries to break it.
+
+## 4. Security: assume the model can be fooled
+
+> Protect what is behind the model, and check what comes out of it. The prompt is not a security boundary.
+
+In [post 7](/ai-swe-risks/), you were the user of an agent. Now you are its operator, and strangers write to it. The idea stays the same: do not ask whether it can be fooled, but what happens then.
+
+<Ais11SafeDemo />
+
+For our assistant, this means:
+
+- **Private data:** only the orders of the logged-in customer, enforced in the tool.
+- **Rights:** read only. It has no tool to place an order, so nobody can talk it into one.
+- **Output:** shown as text, never executed, never inserted as HTML.
+- **System prompt:** contains no secrets. Assume that somebody will get it to print them.
+- **Logs:** contain customer data. They need the same protection and a date for deletion.
+
+And one point that is not technical: in finance, a chatty assistant can quickly appear to give investment advice. What it may say has to be agreed with the people responsible for legal matters. That is a question for them, not for the prompt.
+
+> **Say it in an interview:** I assume the model can be fooled. So it only has read access to the data of this one customer, its output is treated like user input, and there are limits per customer.
+
+Attackers are rare. Ordinary failures come every week.
+
+## 5. When it fails
+
+> Plan for three failures: the service is down, nothing suitable was found, or the answer is wrong. The third gives no error message.
+
+<Ais11FallbackDemo />
+
+For each answer, keep what you need to understand it later: question, passages, tool calls, answer, model, version of the prompt, tokens and duration. Treat the prompt like code: in Git, with review, with a version number, and with a way back.
+
+Do not release it to everybody at once. First colleagues, then one customer in a hundred, then more. A switch to turn it off should exist before you need it.
+
+Which numbers do you watch? Beyond errors and duration: how many conversations are handed to support, how many answers are reported as wrong, and what one conversation costs. **"Solved without support" is the number the company cares about.** But look at it together with the wrong answers. A confident wrong answer also ends a conversation.
+
+> **Say it in an interview:** I log everything needed to reproduce an answer, release step by step and have an off switch. Confirmed wrong answers go into the eval, so the same mistake does not return unnoticed.
+
+All the parts are together. Now the task that connects them.
+
+## 6. The design question
+
+> "Design an assistant for the customers of a stock brokerage." Start with the limits and the customers, not with the model.
+
+<Ais11Design />
+
+A path for thirty minutes:
+
+1. **Clarify (5 min).** Who asks, what and how often? May it only inform or also act? What happens after a wrong answer? Assume: 10,000 customers, reading only, Vietnamese and English.
+2. **Begin without AI (2 min).** Which questions can a button or a better page answer? The rest goes to the assistant.
+3. **The main path (8 min).** App, service, search and tool, model, streamed answer. Rules through RAG, order status through a tool.
+4. **Quality (5 min).** An eval from real questions, a judge with expected answers, release in steps.
+5. **Security (5 min).** Identity from the login, read-only account, output as text, limits, logs with a deletion date.
+6. **Failure and cost (5 min).** Time limit, fallback, hand over to support. A rough calculation of tokens per conversation.
+
+Two sentences make a good impression because few people say them: "The core of the app must not depend on it," and "I would first check how many questions a simple search answers."
+
+> **Say it in an interview:** First the limits: read only, own data only, no advice. Then the path of a question. Then how I know that it is good enough, and what happens when it fails.
+
+You have come to the end of the series. One last page, for the evening before the interview.
+
+## 7. Map of the series
+
+> Read your own tables from posts 3 to 7 once more, and look up only what you are unsure about.
+
+| If they ask | Look at |
+|---|---|
+| "How have you used AI at work?" | [Post 8](/ai-swe-interview-answers/), sections 2 and 5 |
+| "What is an LLM? Why does it make things up?" | [Post 1](/ai-swe-what-is-an-llm/) |
+| "What is the difference between a chatbot and an agent?" | [Post 2](/ai-swe-from-llm-to-agent/) |
+| "Describe your workflow." | [Post 3](/ai-swe-using-claude-code/) |
+| "How do you write a good prompt?" | [Post 4](/ai-swe-giving-work/) |
+| "How would you introduce it to a team?" | [Post 5](/ai-swe-customising-claude-code/) |
+| "How do you check AI code?" "When was it wrong?" | [Post 6](/ai-swe-checking-code/) |
+| "What about security and customer data?" | [Post 7](/ai-swe-risks/) |
+| "Have you built something with an LLM?" | [Post 9](/ai-swe-calling-the-api/), [post 10](/ai-swe-rag-and-tools/) |
+| "RAG or tool?" | [Post 10](/ai-swe-rag-and-tools/), section 6 |
+| "How do you know that it works?" | Sections 1 and 2 of this post |
+
+One thread runs through all eleven posts. The model writes what is likely. Whether it is right is decided by you: with a clear task, a test, a limit and an honest look at the result. Tools will have other names in a year. This part stays, and it is what the interviewer wants to hear.
+
+> **Say it in an interview:** I use AI for speed and take responsibility for the result. I can show you with an example how I do that.
+
+## Remember this
+
+1. An eval: fixed questions, expected content, run after each change.
+2. A judge needs the expected answer. Without it, ours preferred the worse version.
+3. Caching: fixed part first, exactly the same.
+4. Assume the model is fooled. Protect what is behind it.
+5. Wrong answers give no error message. Log, let customers report, extend the eval.
+6. Design question: limits first, model last.
+
+## Asked in interviews
+
+<InterviewQ q="How do you test a feature whose answer is different every time?" label="Suggested answer">
+- I test the content, not the wording: fixed questions with what the answer must contain.
+- What a program can check, a program checks. For the rest I use a model as judge, with the expected answer.
+- I compare the pass rate before and after each change, and add confirmed mistakes as new questions.
+</InterviewQ>
+
+<InterviewQ q="What are the limits of an LLM as judge?" label="Suggested answer">
+- It has preferences, for example for polite or long answers, and may be wrong in the same way as the tested model.
+- Without the expected answer it can prefer the worse version.
+- I compare it with grades given by people before I rely on it, and check samples later.
+</InterviewQ>
+
+<InterviewQ q="How does prompt caching work, and when does it not help?" label="Suggested answer">
+- The provider stores the repeated beginning of requests for a short time, and reading it is much cheaper.
+- The beginning must be identical, so fixed text goes first and the question last.
+- It does not help with rare requests, very short beginnings, or when something at the start changes each time.
+</InterviewQ>
+
+<InterviewQ q="Design a support assistant for a brokerage. What do you clarify first?" label="Suggested answer">
+- What it may do: only read, only own data, no investment advice.
+- Which questions come most often, and which of them need no AI.
+- What a wrong answer costs, and when a person takes over.
+</InterviewQ>
+
+<InterviewQ q="The assistant has been live for a month. How do you know it is good?" label="Suggested answer">
+- I look at the share solved without support, together with reported wrong answers and the cost per conversation.
+- Each week, a person reads a random sample with the passages that were used.
+- The eval grows with real mistakes, and its result must not fall with a new version.
+</InterviewQ>
+
+</En>
+
+<Vi>
+
+[Ở bài trước](/ai-swe-rag-and-tools/), trợ lý của ta đã biết dùng tài liệu và dữ liệu lệnh. Ai xem demo cũng thích. Câu hỏi là mười nghìn khách có dùng được không.
+
+Demo cho thấy một thứ **có thể** chạy. Trước khi phát hành, bạn muốn biết nó chạy đúng **thường xuyên tới đâu**, tốn bao nhiêu, và khi hỏng thì sao. Đó là việc kỹ thuật bình thường, chỉ khác một điểm: cùng một câu hỏi, ngày mai có thể được trả lời khác đi.
+
+## 1. Bộ câu hỏi có đáp án
+
+> Eval là một bộ câu hỏi cố định, mỗi câu kèm mô tả một câu trả lời đúng phải có gì. Mỗi lần thay đổi thì chạy lại.
+
+Với code thường, test so sánh hai giá trị. Ở đây, "Tiền về thứ Ba" và "Thứ Ba bạn sẽ nhận được tiền" đều đúng. Vậy nên ta không kiểm tra câu chữ mà kiểm tra nội dung: có nói thứ Ba không?
+
+Ta viết mười câu hỏi cho trợ lý rồi chạy với ba bản chỉ dẫn:
+
+<Ais11EvalDemo />
+
+Có ba điều đáng để ý.
+
+- **Eval tìm ra một lỗ hổng thật.** Bản A nghe cũng thuyết phục như bản B. Chỉ khi so với đáp án mới thấy nó thiếu gì.
+- **C không tốt hơn B.** Ta tưởng các quy tắc chặt sẽ có ích. Có thể có, nhưng bộ câu hỏi này không cho thấy điều đó. Không có eval thì ta đã tin như vậy rồi.
+- **Mười câu và một lần chạy là ít.** 10 trên 10 không có nghĩa là "không bao giờ sai". Đó mới là khởi đầu.
+
+Câu hỏi tốt lấy ở đâu? Từ khách thật: ticket hỗ trợ, ô tìm kiếm, những câu trả lời bị báo là sai. Nhớ thêm cả những câu khó chịu: câu mà tài liệu không có đáp án, câu xin tư vấn, câu hỏi lệnh của người khác.
+
+Giờ bạn trả lời được những câu mà bình thường chỉ là chuyện cảm tính: model rẻ hơn có đủ tốt không? Prompt mới có ích không? Chạy, so sánh, quyết định.
+
+> **Nói khi phỏng vấn:** Mình gom câu hỏi thật kèm nội dung mong đợi, và chạy lại mỗi khi đổi prompt, model hoặc phần tìm kiếm. Nhờ vậy mình biết khi nào sửa được chỗ này mà làm hỏng chỗ khác.
+
+Mười câu thì đọc bằng tay được. Năm trăm câu thì sao?
+
+## 2. Dùng model để chấm
+
+> Dùng LLM để chấm nghĩa là có một request thứ hai kiểm tra câu trả lời. Nó làm tốt khi có thước đo rõ ràng, và làm dở khi bị hỏi theo cảm tính.
+
+Trước hết, cái gì chương trình kiểm tra được thì để chương trình kiểm tra: câu trả lời có chứa `18.000` không? Có quá ba câu không? Cách này nhanh, miễn phí, và lần nào cũng như nhau.
+
+Phần còn lại, ta cho một model chấm câu trả lời của bản A và bản B, theo hai cách:
+
+<Ais11JudgeDemo />
+
+Cách đầu nguy hiểm vì trông rất hợp lý. Với câu "Câu trả lời này có tốt không?", nó đưa ra những nhận xét dễ nghe, có lý do hẳn hoi, và kết quả thì ngược hoàn toàn.
+
+Từ đó có ba quy tắc:
+
+1. **Đưa đáp án mẫu** và hỏi một câu hẹp, trả lời có hoặc không.
+2. **Kiểm tra chính model chấm.** Tự chấm hai mươi câu rồi xem khớp bao nhiêu. Ở đây khớp cả 20, nhưng với bộ câu hỏi khác thì có thể khác.
+3. **Định kỳ có người đọc một số câu ngẫu nhiên,** kể cả về sau.
+
+> **Nói khi phỏng vấn:** Cái gì kiểm tra bằng chương trình được thì mình dùng chương trình, phần còn lại dùng model chấm, có đáp án mẫu và tiêu chí rõ. Trước khi tin nó, mình so với điểm do người chấm.
+
+Giờ bạn đo được chất lượng. Thay đổi tiếp theo là để tiết kiệm tiền.
+
+## 3. Chi phí và thời gian chờ
+
+> Khoản tiết kiệm lớn nhất nằm ở phần bị gửi đi gửi lại. Prompt caching khiến phần đầu lặp lại trở nên rẻ.
+
+Chỉ dẫn, mô tả tool, và có thể cả các đoạn văn đều giống nhau ở nhiều request. Nhà cung cấp có thể lưu phần đầu này trong vài phút. Đọc lại từ cache chỉ tốn một phần nhỏ của giá thường:
+
+<Ais11CacheDemo />
+
+Bạn phải bật nó bằng `cache_control`, và phần đầu phải đủ dài (512 tới 4.096 token, tùy model). Quan trọng nhất, nó phải giống **y hệt**, từng ký tự. Chỉ cần dòng đầu có thời gian hiện tại hay tên khách là không dùng lại được gì. Vậy hãy đặt phần cố định lên trước, phần thay đổi ra sau. Có tác dụng hay không thì xem trong `usage`, ở số token đọc từ cache.
+
+Các cách khác, theo thứ tự nên thử:
+
+| Cách | Tiết kiệm | Cẩn thận |
+|---|---|---|
+| Gửi ít đi: lịch sử ngắn, ít đoạn văn hơn | Tiền, thời gian | Đoạn đúng vẫn phải còn |
+| Prompt caching | Tiền, thời gian tới chữ đầu tiên | Phần đầu hay thay đổi |
+| Model rẻ hơn | Tiền, thường cả thời gian | Kiểm tra bằng eval |
+| Không dùng model cho câu cố định | Tất cả | "Lệnh của tôi đâu?" có thể chỉ là một cái nút |
+| Xử lý hàng loạt vào ban đêm | Nửa giá | Chỉ khi không có ai đang chờ |
+
+> **Nói khi phỏng vấn:** Mình đặt phần cố định lên đầu để cache có tác dụng, chỉ gửi thứ cần thiết, và thử model rẻ hơn bằng eval. Có những câu chẳng cần tới model.
+
+Vậy là vừa tốt vừa hợp túi tiền. Giờ có người tìm cách phá.
+
+## 4. Bảo mật: cứ coi như model có thể bị lừa
+
+> Hãy bảo vệ những gì nằm sau model, và kiểm tra những gì nó đưa ra. Prompt không phải ranh giới bảo mật.
+
+Ở [bài 7](/ai-swe-risks/), bạn là người dùng agent. Giờ bạn là người vận hành, và người lạ được viết cho nó. Cách nghĩ vẫn vậy: đừng hỏi nó có bị lừa được không, hãy hỏi khi bị lừa thì sao.
+
+<Ais11SafeDemo />
+
+Với trợ lý của ta thì là:
+
+- **Dữ liệu riêng:** chỉ lệnh của khách đang đăng nhập, do tool ép buộc.
+- **Quyền:** chỉ đọc. Nó không có tool đặt lệnh, nên không ai dụ nó đặt lệnh được.
+- **Đầu ra:** hiện dưới dạng chữ, không bao giờ chạy, không bao giờ chèn thành HTML.
+- **System prompt:** không chứa secret. Hãy coi như sẽ có người khiến nó in ra.
+- **Log:** có dữ liệu khách. Log cần được bảo vệ như vậy và có ngày xóa.
+
+Và một điểm không thuộc về kỹ thuật: trong ngành tài chính, một trợ lý hay nói rất dễ bị coi là đang tư vấn đầu tư. Nó được nói gì thì phải thống nhất với người phụ trách pháp lý. Đó là câu hỏi cho họ, không phải cho prompt.
+
+> **Nói khi phỏng vấn:** Mình coi như model có thể bị lừa. Vì vậy nó chỉ có quyền đọc dữ liệu của đúng khách này, đầu ra được xử lý như dữ liệu người dùng nhập, và có giới hạn cho mỗi khách.
+
+Kẻ tấn công thì hiếm. Hỏng hóc bình thường thì tuần nào cũng có.
+
+## 5. Khi nó hỏng
+
+> Chuẩn bị cho ba kiểu hỏng: dịch vụ sập, không tìm được gì phù hợp, hoặc trả lời sai. Kiểu thứ ba không có thông báo lỗi.
+
+<Ais11FallbackDemo />
+
+Với mỗi câu trả lời, hãy giữ lại những gì cần để sau này hiểu được nó: câu hỏi, các đoạn văn, các lần gọi tool, câu trả lời, model, phiên bản prompt, số token và thời gian. Hãy đối xử với prompt như code: nằm trong Git, có review, có số phiên bản, và quay lại được.
+
+Đừng mở cho tất cả cùng lúc. Đồng nghiệp trước, rồi một phần trăm khách, rồi tăng dần. Công tắc để tắt nó đi phải có từ trước khi bạn cần tới.
+
+Theo dõi những con số nào? Ngoài lỗi và thời gian: bao nhiêu cuộc trò chuyện phải chuyển cho bộ phận hỗ trợ, bao nhiêu câu bị báo sai, và một cuộc trò chuyện tốn bao nhiêu. **"Giải quyết được mà không cần hỗ trợ" là con số công ty quan tâm.** Nhưng hãy xem nó cùng với số câu sai. Một câu trả lời sai mà tự tin thì cũng kết thúc cuộc trò chuyện.
+
+> **Nói khi phỏng vấn:** Mình ghi log đủ để dựng lại một câu trả lời, phát hành từng bước và có công tắc tắt. Câu sai được xác nhận sẽ vào eval, để lỗi đó không lặng lẽ quay lại.
+
+Các mảnh đã đủ. Giờ tới đề bài ghép chúng lại.
+
+## 6. Đề thiết kế hệ thống
+
+> "Thiết kế trợ lý cho khách của một công ty chứng khoán." Hãy bắt đầu từ giới hạn và khách hàng, đừng bắt đầu từ model.
+
+<Ais11Design />
+
+Một lộ trình cho ba mươi phút:
+
+1. **Làm rõ đề (5 phút).** Ai hỏi, hỏi gì, bao lâu một lần? Chỉ cung cấp thông tin hay được làm cả thao tác? Trả lời sai thì hậu quả là gì? Giả định: 10.000 khách, chỉ đọc, tiếng Việt và tiếng Anh.
+2. **Bắt đầu không có AI (2 phút).** Câu nào chỉ cần một cái nút hoặc một trang rõ ràng hơn? Phần còn lại mới tới trợ lý.
+3. **Luồng chính (8 phút).** App, service, tìm kiếm và tool, model, trả lời kiểu streaming. Quy định thì qua RAG, trạng thái lệnh thì qua tool.
+4. **Chất lượng (5 phút).** Eval từ câu hỏi thật, model chấm có đáp án mẫu, phát hành từng bước.
+5. **Bảo mật (5 phút).** Danh tính lấy từ phiên đăng nhập, tài khoản chỉ đọc, đầu ra dạng chữ, giới hạn, log có ngày xóa.
+6. **Khi hỏng và chi phí (5 phút).** Giới hạn thời gian, dự phòng, chuyển cho người hỗ trợ. Tính nhẩm số token cho mỗi cuộc trò chuyện.
+
+Có hai câu gây ấn tượng tốt vì ít người nói: "Phần cốt lõi của app không được phụ thuộc vào nó," và "Trước tiên mình sẽ xem một ô tìm kiếm đơn giản trả lời được bao nhiêu câu."
+
+> **Nói khi phỏng vấn:** Đầu tiên là giới hạn: chỉ đọc, chỉ dữ liệu của chính khách, không tư vấn. Rồi tới đường đi của một câu hỏi. Rồi làm sao biết nó đủ tốt, và khi hỏng thì sao.
+
+Bạn đã tới cuối series. Còn một trang cuối, dành cho buổi tối trước ngày phỏng vấn.
+
+## 7. Bản đồ series
+
+> Đọc lại các bảng của chính bạn từ bài 3 tới bài 7, và chỉ tra lại những gì bạn chưa chắc.
+
+| Nếu họ hỏi | Xem ở |
+|---|---|
+| "Bạn đã áp dụng AI vào công việc như thế nào?" | [Bài 8](/ai-swe-interview-answers/), mục 2 và 5 |
+| "LLM là gì? Vì sao nó bịa?" | [Bài 1](/ai-swe-what-is-an-llm/) |
+| "Chatbot và agent khác nhau thế nào?" | [Bài 2](/ai-swe-from-llm-to-agent/) |
+| "Kể về cách bạn làm việc." | [Bài 3](/ai-swe-using-claude-code/) |
+| "Viết prompt tốt là viết thế nào?" | [Bài 4](/ai-swe-giving-work/) |
+| "Bạn đưa nó vào nhóm như thế nào?" | [Bài 5](/ai-swe-customising-claude-code/) |
+| "Kiểm tra code AI ra sao?" "Khi nào nó sai?" | [Bài 6](/ai-swe-checking-code/) |
+| "Còn bảo mật và dữ liệu khách thì sao?" | [Bài 7](/ai-swe-risks/) |
+| "Bạn đã xây gì với LLM chưa?" | [Bài 9](/ai-swe-calling-the-api/), [bài 10](/ai-swe-rag-and-tools/) |
+| "RAG hay tool?" | [Bài 10](/ai-swe-rag-and-tools/), mục 6 |
+| "Làm sao bạn biết nó chạy đúng?" | Mục 1 và 2 của bài này |
+
+Có một ý chạy xuyên suốt mười một bài. Model viết ra điều hợp lý. Đúng hay không là do bạn quyết: bằng một đề bài rõ ràng, một test, một giới hạn, và một cái nhìn trung thực vào kết quả. Một năm nữa công cụ sẽ mang tên khác. Phần này thì vẫn còn, và đó là điều người phỏng vấn muốn nghe.
+
+> **Nói khi phỏng vấn:** Mình dùng AI để nhanh hơn và chịu trách nhiệm về kết quả. Mình có thể kể một ví dụ để anh chị thấy mình làm điều đó thế nào.
+
+## Cần nhớ
+
+1. Eval: câu hỏi cố định, nội dung mong đợi, chạy lại sau mỗi thay đổi.
+2. Model chấm cần đáp án mẫu. Thiếu nó, model của ta đã thích bản tệ hơn.
+3. Cache: phần cố định lên trước, giống y hệt.
+4. Coi như model bị lừa. Bảo vệ những gì nằm sau nó.
+5. Trả lời sai thì không có thông báo lỗi. Ghi log, cho khách báo sai, thêm vào eval.
+6. Đề thiết kế: giới hạn trước, model sau cùng.
+
+## Câu hỏi phỏng vấn
+
+<InterviewQ q="Làm sao test một tính năng mà mỗi lần trả lời một khác?" label="Gợi ý trả lời">
+- Mình kiểm tra nội dung chứ không kiểm tra câu chữ: câu hỏi cố định, kèm những gì câu trả lời phải có.
+- Chương trình kiểm tra được thì để chương trình làm. Phần còn lại dùng model chấm, có đáp án mẫu.
+- Mình so tỉ lệ đạt trước và sau mỗi thay đổi, và thêm các lỗi đã xác nhận thành câu hỏi mới.
+</InterviewQ>
+
+<InterviewQ q="Dùng LLM để chấm có những giới hạn nào?" label="Gợi ý trả lời">
+- Nó có thiên vị, ví dụ thích câu lịch sự hoặc câu dài, và có thể sai giống hệt model đang được kiểm tra.
+- Không có đáp án mẫu thì nó có thể thích bản tệ hơn.
+- Mình so nó với điểm do người chấm trước khi dựa vào, và sau đó vẫn kiểm tra ngẫu nhiên.
+</InterviewQ>
+
+<InterviewQ q="Prompt caching hoạt động thế nào, khi nào không có ích?" label="Gợi ý trả lời">
+- Nhà cung cấp lưu phần đầu lặp lại của request trong thời gian ngắn, và đọc lại thì rẻ hơn nhiều.
+- Phần đầu phải giống y hệt, nên phần cố định đặt trước, câu hỏi đặt cuối.
+- Không có ích khi request thưa thớt, phần đầu quá ngắn, hoặc có thứ ở đầu cứ thay đổi mỗi lần.
+</InterviewQ>
+
+<InterviewQ q="Thiết kế trợ lý hỗ trợ cho công ty chứng khoán. Bạn làm rõ điều gì trước?" label="Gợi ý trả lời">
+- Nó được làm gì: chỉ đọc, chỉ dữ liệu của chính khách, không tư vấn đầu tư.
+- Câu hỏi nào hay gặp nhất, và câu nào trong đó không cần AI.
+- Trả lời sai thì thiệt hại gì, và khi nào chuyển cho người.
+</InterviewQ>
+
+<InterviewQ q="Trợ lý đã chạy được một tháng. Làm sao bạn biết nó tốt?" label="Gợi ý trả lời">
+- Mình xem tỉ lệ giải quyết được mà không cần hỗ trợ, cùng với số câu bị báo sai và chi phí mỗi cuộc trò chuyện.
+- Mỗi tuần có người đọc một số câu ngẫu nhiên, kèm các đoạn văn đã dùng.
+- Eval lớn dần nhờ lỗi thật, và bản mới không được có kết quả thấp hơn.
+</InterviewQ>
+
+</Vi>

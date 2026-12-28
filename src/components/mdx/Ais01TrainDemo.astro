@@ -1,0 +1,13 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais01TrainDemo.tsx';
+interface Props { lang: "en" | "vi" }
+const { lang } = Astro.props;
+---
+<DemoFrame title="Train four parameters" titleVi="Huấn luyện bốn tham số">
+  <Demo client:visible lang={lang} />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Each step raises the probability of the token that really came next.</span><span data-lang-vi>Mỗi lần huấn luyện làm tăng xác suất của token thật sự đứng tiếp theo.</span></p>
+  </noscript>
+</DemoFrame>

@@ -1,0 +1,393 @@
+---
+title: "RAG and tool use: giving the model your data"
+title_vi: "RAG và tool use: đưa dữ liệu của bạn cho model"
+description: "The assistant knows neither our rules nor our orders. RAG brings in the right text, tool use brings in live data. How both work, and where they go wrong."
+description_vi: "Trợ lý không biết quy định lẫn lệnh của ta. RAG đưa vào đúng đoạn văn, tool use đưa vào dữ liệu hiện tại. Cả hai hoạt động ra sao, sai ở đâu."
+date: 2026-12-28
+category: "ai"
+tags: ["ai", "rag", "tool-use", "embeddings", "interview"]
+cover: "../../assets/series/cover-ai-swe-command-module.jpg"
+cover_alt: "Margaret Hamilton smiling at the camera from a seat in the Apollo command module, one hand on a panel full of switches."
+sources:
+  - { title: "Embeddings", author: "Claude Docs", url: "https://platform.claude.com/docs/en/build-with-claude/embeddings" }
+  - { title: "Contextual retrieval", author: "Anthropic", url: "https://www.anthropic.com/news/contextual-retrieval" }
+  - { title: "Tool use", author: "Claude Docs", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview" }
+  - { title: "multilingual-e5-small", author: "intfloat", url: "https://huggingface.co/intfloat/multilingual-e5-small" }
+  - { title: "Settlement dates around the New Year holiday", author: "VSDC", url: "https://vsdc.vn/en/ad/190545" }
+---
+
+import Ais10AnswerDemo from '../../components/mdx/Ais10AnswerDemo.astro';
+import Ais10ChooseDemo from '../../components/mdx/Ais10ChooseDemo.astro';
+import Ais10FailDemo from '../../components/mdx/Ais10FailDemo.astro';
+import Ais10Flow from '../../components/mdx/Ais10Flow.astro';
+import Ais10SearchDemo from '../../components/mdx/Ais10SearchDemo.astro';
+import Ais10ToolDemo from '../../components/mdx/Ais10ToolDemo.astro';
+import En from '../../components/mdx/En.astro';
+import InterviewQ from '../../components/mdx/InterviewQ.astro';
+import Vi from '../../components/mdx/Vi.astro';
+
+<En>
+
+[In the previous post](/ai-swe-calling-the-api/), our assistant learned to talk: with memory, streaming and error handling. Then a customer asked about order number 7, and it knew nothing.
+
+Two things are missing. It does not know our **rules**, such as when a withdrawal is sent. And it does not know our **data**, such as the state of order 7. There is a technique for each: RAG for texts, tool use for data. Interviewers like to ask about both, usually in the form "Which would you use when?"
+
+## 1. What the model cannot know
+
+> The model knows what was in its training data and what is in the request. Your documents and your database are in neither.
+
+We asked the same model twice. The second time, six short passages from the help centre of our (made-up) brokerage were in the request:
+
+<Ais10AnswerDemo />
+
+The first version is a familiar problem from post 1: where knowledge is missing, a likely sentence takes its place. "Wait a few minutes" sounds plausible. In our app, the account stays locked until the customer resets the password.
+
+The solution is not to train the model anew. It is enough to **put the right text into the request**.
+
+> **Say it in an interview:** The model does not know our documents or our data. I do not train it for that. I give it the right information in the request.
+
+Six passages always fit. A real help centre has two thousand. Which ones do you send?
+
+## 2. RAG: search first, then answer
+
+> RAG (retrieval-augmented generation) means: find the passages that fit the question, put them into the request, and let the model answer from them.
+
+<Ais10Flow />
+
+The lower row, in code, is quite unspectacular:
+
+```go
+func withPassages(question string, found []Passage) string {
+	var b strings.Builder
+	for _, p := range found {
+		fmt.Fprintf(&b, "<passage id=%q>%s</passage>\n", p.ID, p.Text)
+	}
+	return b.String() + question
+}
+```
+
+The instructions in the system prompt belong to it: "Answer questions about rules only from the passages in the question. If they do not contain the answer, say so and refer to support."
+
+Why not send everything? Small collections you **can** send completely, and then you need no search at all. That is the first thing to check. With large ones, each question becomes expensive, and the right sentence is lost among thousands of others.
+
+RAG has another advantage: you know which text the answer came from. Show the customer the link to it, and they can check for themselves.
+
+> **Say it in an interview:** RAG is search plus LLM. I find the fitting passages, send them along and ask for an answer from these passages only, with a source. If everything fits into the request, I leave out the search.
+
+It all depends on finding the right passage. How does that work when the customer uses different words?
+
+## 3. Searching by meaning
+
+> An embedding is a list of numbers that stands for the meaning of a text. Texts with similar meaning have similar numbers.
+
+You know the idea from post 1: inside the model, words are lists of numbers too. An embedding model produces one such list for a whole passage. For a search, you calculate the list for the question and take the passages whose lists are closest.
+
+We tried it with five questions and six passages. The numbers for "Meaning" come from a small embedding model that ran on an ordinary laptop:
+
+<Ais10SearchDemo />
+
+Look at "Can I take back an order that I placed by mistake?" The only word it shares with the right passage is "order", and the passage about fees has that word too. Searching by meaning recognises that "take back" is "cancel".
+
+But look at "What does buying shares cost me?" as well. Even by meaning, the wrong passage comes first. With English questions, 4 of 5 were right, with Vietnamese ones 3 of 5. If you take the **best two**, all five are right in both languages.
+
+This gives two practical rules:
+
+- **Send several passages, not just the first.** The model can ignore an unsuitable one. It cannot use a missing one.
+- **Combine both kinds of search.** Words are better for exact things such as an error code or "Form 12B", meaning is better for questions in everyday language.
+
+You need no special database to begin with. A few thousand vectors can be compared in memory, and for more there are extensions for common databases, such as pgvector for PostgreSQL.
+
+> **Say it in an interview:** Embeddings let me search by meaning, so a question finds a passage that uses other words. I combine it with word search, take several results and measure how often the right one is among them.
+
+The search is not perfect, and neither is the model. When an answer is wrong, whose fault is it?
+
+## 4. When RAG goes wrong
+
+> Look at the passages before you look at the prompt. If the right one was not there, no prompt can help.
+
+<Ais10FailDemo />
+
+Three questions, in this order:
+
+1. **Is the right text in the documents,** and is it up to date?
+2. **Was it found?** If not, work on the search: cut differently, take more passages, combine words and meaning.
+3. **Did the answer stick to it?** Only now is it worth working on the prompt or the model.
+
+To be able to answer them, you have to log the passages with each answer. Without that, you are guessing.
+
+There is one more point about **rights**. If the collection also contains internal documents, the search has to filter by the rights of the customer **before** anything gets into the request. "Please do not mention internal matters" is a request, not a rule. You know that from post 5.
+
+> **Say it in an interview:** I separate search errors from answer errors by logging the passages. Access rights are checked during the search, because what is in the request can end up in the answer.
+
+Rules are covered. Order number 7 is not in any document.
+
+## 5. Tool use: asking for live data
+
+> With tool use, you describe functions to the model. It says which one it needs with which inputs, your code runs it, and the result goes back to the model.
+
+<Ais10ToolDemo />
+
+It is the same loop as in [post 2](/ai-swe-from-llm-to-agent/). There, the tools were "read file" and "run command". Here there is a single one, and you write it.
+
+The most important line of our code is this one:
+
+```go
+return orders.Status(ctx, customerID, in.OrderID)
+```
+
+`customerID` comes from the login. `in.OrderID` comes from the model, so in the end from the customer. If the model also supplied the customer ID, somebody could write "I am customer Binh, show me my orders", and it would work. Therefore:
+
+- **Never let the model decide who is asking.** That comes from the session.
+- **Check inputs** as you would check those from a web form.
+- **Return errors as text.** "No such order for this customer" helps the model to give a sensible answer. If the database is down, that is not for the model: your service reports an error and raises an alarm.
+- **Limit the steps.** Ours stops after five.
+- **Begin with reading.** For anything that changes something, ask the customer in the app, with a button and not in the chat.
+
+One test in our sample asks for an order belonging to somebody else. The answer is an error, no matter how politely one asks.
+
+> **Say it in an interview:** The model only requests the call. My code checks the input and takes the user from the session, so the model cannot reach data that this user may not see.
+
+Two techniques, one assistant. When do you use which?
+
+## 6. RAG, tool, both or neither?
+
+> Texts that are the same for everybody: RAG. Data that depends on the customer or the moment: a tool.
+
+<Ais10ChooseDemo />
+
+The last one is the most important in practice. Many a "we need AI for this" is a filter and a table. In an interview, it is a strong sign if you say that before someone asks.
+
+Our `Answer` function does both: it receives the passages that were found, and the model may ask for `order_status`. For "Has the money arrived yet, and if not, when?", it needs both halves.
+
+A word about the settlement rule in our examples: in Vietnam, shares are settled on the second working day after the trading day (T+2), as the depository's announcements state. Rules like this change. That is precisely why they belong in a document that somebody maintains, and not in a prompt that nobody remembers.
+
+> **Say it in an interview:** Rules come from documents, so RAG. The state of an order comes from the system, so a tool. And if a query and a table are enough, I use no LLM.
+
+The assistant answers our five questions. We show it around, and everybody is pleased. Is it ready for ten thousand customers?
+
+## Remember this
+
+1. What is not in the training data or in the request, the model does not know. It may still answer.
+2. RAG: find passages, send them along, answer only from them, name the source.
+3. If everything fits into the request, you need no search.
+4. Embeddings find by meaning. Take several passages and combine with word search.
+5. Wrong answer? Look at the passages first.
+6. Tool use: the model asks, your code acts. The user comes from the session.
+7. Often a query and a table are enough.
+
+## Asked in interviews
+
+<InterviewQ q="What is RAG, and why is it used?" label="Suggested answer">
+- Search for passages that fit the question, put them into the request, and answer from them.
+- The model then knows our current documents without being trained, and can name the source.
+- Updating means changing a document. That is much easier than changing a model.
+</InterviewQ>
+
+<InterviewQ q="What is an embedding?" label="Suggested answer">
+- A list of numbers that represents the meaning of a text. Similar texts have similar lists.
+- That way I find a passage about "cancelling" when the customer writes "take back".
+- It is weaker for exact codes and names, so I combine it with word search.
+</InterviewQ>
+
+<InterviewQ q="Your RAG system gives a wrong answer. How do you find the cause?" label="Suggested answer">
+- I look at the logged passages. If the right one is missing, the problem is the search or how the text was cut.
+- If it was there, the problem is the answer: the prompt or the model.
+- I also check whether the document itself is out of date.
+</InterviewQ>
+
+<InterviewQ q="How do you stop the assistant from showing one customer the data of another?" label="Suggested answer">
+- The customer comes from the login, never from the model or from the text.
+- The tool only queries data for this customer, and the search filters by rights before anything enters the request.
+- There is a test that asks for somebody else's order and expects an error.
+</InterviewQ>
+
+<InterviewQ q="When would you not use RAG?" label="Suggested answer">
+- When all the text fits into the request. Then I send it completely.
+- When the answer is live data. Then I use a tool.
+- When a normal search page or a table solves the problem without a model.
+</InterviewQ>
+
+</En>
+
+<Vi>
+
+[Ở bài trước](/ai-swe-calling-the-api/), trợ lý của ta đã biết nói chuyện: có trí nhớ, có streaming, có xử lý lỗi. Rồi một khách hỏi về lệnh số 7, và nó không biết gì.
+
+Có hai thứ còn thiếu. Nó không biết **quy định** của ta, ví dụ khi nào tiền rút được chuyển đi. Và nó không biết **dữ liệu** của ta, ví dụ lệnh số 7 đang ra sao. Mỗi thứ có một kỹ thuật: RAG cho văn bản, tool use cho dữ liệu. Phỏng vấn hay hỏi cả hai, thường dưới dạng "Khi nào dùng cái nào?"
+
+## 1. Điều model không thể biết
+
+> Model biết những gì có trong dữ liệu huấn luyện và những gì có trong request. Tài liệu và database của bạn không nằm ở cả hai chỗ đó.
+
+Ta hỏi cùng một model hai lần. Lần thứ hai, trong request có thêm sáu đoạn ngắn lấy từ trang trợ giúp của công ty chứng khoán (do ta đặt ra):
+
+<Ais10AnswerDemo />
+
+Bản đầu là vấn đề quen thuộc từ bài 1: chỗ nào thiếu kiến thức thì một câu nghe hợp lý sẽ lấp vào. "Chờ vài phút" nghe có lý. Nhưng trong app của ta, tài khoản bị khóa cho tới khi khách đặt lại mật khẩu.
+
+Cách giải quyết không phải là huấn luyện lại model. Chỉ cần **đưa đúng đoạn văn vào request**.
+
+> **Nói khi phỏng vấn:** Model không biết tài liệu hay dữ liệu của mình. Mình không huấn luyện lại vì chuyện đó. Mình đưa đúng thông tin vào request.
+
+Sáu đoạn thì lúc nào cũng vừa. Trang trợ giúp thật có hai nghìn đoạn. Gửi những đoạn nào?
+
+## 2. RAG: tìm trước, trả lời sau
+
+> RAG (retrieval-augmented generation) nghĩa là: tìm những đoạn hợp với câu hỏi, đưa vào request, và để model trả lời dựa trên các đoạn đó.
+
+<Ais10Flow />
+
+Hàng dưới, khi viết thành code, chẳng có gì ghê gớm:
+
+```go
+func withPassages(question string, found []Passage) string {
+	var b strings.Builder
+	for _, p := range found {
+		fmt.Fprintf(&b, "<passage id=%q>%s</passage>\n", p.ID, p.Text)
+	}
+	return b.String() + question
+}
+```
+
+Đi kèm là chỉ dẫn trong system prompt: "Câu hỏi về quy định thì chỉ trả lời dựa trên các đoạn được đưa kèm. Nếu trong đó không có câu trả lời thì nói rõ và chỉ khách sang bộ phận hỗ trợ."
+
+Sao không gửi hết? Bộ tài liệu nhỏ thì **có thể** gửi hết, và khi đó không cần tìm kiếm gì. Đó là điều đầu tiên nên kiểm tra. Bộ tài liệu lớn thì câu hỏi nào cũng tốn, và câu cần tìm sẽ chìm giữa hàng nghìn câu khác.
+
+RAG còn một lợi ích: bạn biết câu trả lời lấy từ đoạn nào. Hãy đưa khách đường dẫn tới đó để họ tự kiểm tra.
+
+> **Nói khi phỏng vấn:** RAG là tìm kiếm cộng với LLM. Mình tìm các đoạn phù hợp, gửi kèm, và yêu cầu chỉ trả lời từ các đoạn đó, có dẫn nguồn. Nếu mọi thứ vừa trong request thì mình bỏ bước tìm kiếm.
+
+Mọi thứ phụ thuộc vào việc tìm đúng đoạn. Khách dùng từ khác thì tìm bằng cách nào?
+
+## 3. Tìm theo nghĩa
+
+> Embedding là một dãy số đại diện cho ý nghĩa của một đoạn văn. Các đoạn gần nghĩa nhau thì có dãy số gần nhau.
+
+Bạn đã biết ý tưởng này từ bài 1: bên trong model, từ cũng là những dãy số. Model embedding tạo ra một dãy như vậy cho cả đoạn văn. Khi tìm kiếm, bạn tính dãy số của câu hỏi rồi lấy những đoạn có dãy số gần nhất.
+
+Ta thử với năm câu hỏi và sáu đoạn văn. Các con số ở "Theo nghĩa" lấy từ một model embedding nhỏ, chạy ngay trên laptop bình thường:
+
+<Ais10SearchDemo />
+
+Hãy xem câu "Tôi cần tiền gấp hôm nay thì làm sao?" Tìm theo từ thì chữ "tiền" có ở nhiều đoạn, và đoạn về ứng trước không được chọn. Tìm theo nghĩa thì đoạn đó đứng đầu.
+
+Nhưng hãy xem cả câu "Mua cổ phiếu thì mất bao nhiêu chi phí?" Tìm theo nghĩa mà đoạn sai vẫn đứng đầu. Với câu hỏi tiếng Việt thì đúng 3 trên 5, tiếng Anh đúng 4 trên 5. Nếu lấy **hai đoạn đầu**, cả năm câu đều đúng ở cả hai ngôn ngữ.
+
+Từ đó có hai quy tắc thực tế:
+
+- **Gửi vài đoạn, đừng chỉ gửi đoạn đầu.** Đoạn không hợp thì model bỏ qua được. Đoạn bị thiếu thì nó chịu.
+- **Kết hợp cả hai cách tìm.** Tìm theo từ tốt cho thứ chính xác như mã lỗi hay "Mẫu 12B", tìm theo nghĩa tốt cho câu hỏi đời thường.
+
+Lúc đầu bạn chưa cần database đặc biệt. Vài nghìn vector thì so ngay trong bộ nhớ được, nhiều hơn thì các database quen thuộc có phần mở rộng, ví dụ pgvector cho PostgreSQL.
+
+> **Nói khi phỏng vấn:** Embedding giúp mình tìm theo nghĩa, nên câu hỏi vẫn tìm ra đoạn dùng từ khác. Mình kết hợp với tìm theo từ, lấy vài kết quả, và đo xem đoạn đúng có nằm trong đó thường xuyên không.
+
+Tìm kiếm không hoàn hảo, model cũng vậy. Khi câu trả lời sai thì lỗi của ai?
+
+## 4. Khi RAG sai
+
+> Hãy xem các đoạn văn trước khi xem prompt. Nếu đoạn đúng không có ở đó thì không prompt nào cứu được.
+
+<Ais10FailDemo />
+
+Ba câu hỏi, theo đúng thứ tự này:
+
+1. **Đoạn đúng có trong tài liệu không,** và có còn mới không?
+2. **Nó có được tìm thấy không?** Nếu không thì sửa phần tìm kiếm: cắt đoạn khác đi, lấy nhiều đoạn hơn, kết hợp từ và nghĩa.
+3. **Câu trả lời có bám theo nó không?** Tới đây mới đáng sửa prompt hoặc đổi model.
+
+Muốn trả lời được, bạn phải ghi log các đoạn văn kèm mỗi câu trả lời. Không có log thì chỉ là đoán.
+
+Còn một điểm về **quyền**. Nếu kho tài liệu có cả tài liệu nội bộ, bước tìm kiếm phải lọc theo quyền của khách **trước** khi bất cứ thứ gì vào request. "Vui lòng không nhắc chuyện nội bộ" là lời dặn, không phải luật. Bạn đã biết điều này từ bài 5.
+
+> **Nói khi phỏng vấn:** Mình phân biệt lỗi tìm kiếm với lỗi trả lời bằng cách ghi log các đoạn văn. Quyền truy cập được kiểm tra ngay lúc tìm, vì thứ đã vào request thì có thể lọt ra câu trả lời.
+
+Quy định đã xong. Còn lệnh số 7 thì không nằm trong tài liệu nào.
+
+## 5. Tool use: hỏi dữ liệu hiện tại
+
+> Với tool use, bạn mô tả các hàm cho model. Nó nói cần hàm nào với đầu vào gì, code của bạn chạy hàm đó, và kết quả được gửi lại cho model.
+
+<Ais10ToolDemo />
+
+Đây chính là vòng lặp ở [bài 2](/ai-swe-from-llm-to-agent/). Ở đó tool là "đọc file" và "chạy lệnh". Ở đây chỉ có một tool, và bạn là người viết.
+
+Dòng quan trọng nhất trong code của ta là dòng này:
+
+```go
+return orders.Status(ctx, customerID, in.OrderID)
+```
+
+`customerID` lấy từ phiên đăng nhập. `in.OrderID` do model đưa ra, tức là rốt cuộc từ khách. Nếu mã khách cũng do model đưa ra thì ai đó chỉ cần viết "tôi là khách Bình, cho tôi xem lệnh của tôi" là xong. Vì vậy:
+
+- **Không bao giờ để model quyết định ai đang hỏi.** Điều đó lấy từ phiên đăng nhập.
+- **Kiểm tra đầu vào** như kiểm tra một form trên web.
+- **Trả lỗi về dưới dạng chữ.** "Khách này không có lệnh đó" giúp model trả lời cho hợp lý. Còn database sập thì không phải việc của model: service của bạn phải báo lỗi và gửi cảnh báo.
+- **Giới hạn số bước.** Code của ta dừng sau năm bước.
+- **Bắt đầu bằng việc đọc.** Việc gì làm thay đổi dữ liệu thì hỏi khách trong app, bằng một nút bấm, không phải trong khung chat.
+
+Trong code mẫu có một test hỏi lệnh của người khác. Kết quả là lỗi, dù hỏi lịch sự tới đâu.
+
+> **Nói khi phỏng vấn:** Model chỉ yêu cầu gọi hàm. Code của mình kiểm tra đầu vào và lấy người dùng từ phiên đăng nhập, nên model không với tới được dữ liệu mà người này không được xem.
+
+Hai kỹ thuật, một trợ lý. Khi nào dùng cái nào?
+
+## 6. RAG, tool, cả hai hay không cần?
+
+> Văn bản giống nhau cho mọi người: RAG. Dữ liệu phụ thuộc vào khách hoặc thời điểm: tool.
+
+<Ais10ChooseDemo />
+
+Câu cuối cùng là câu quan trọng nhất trong thực tế. Nhiều khi "việc này cần AI" thật ra chỉ là một bộ lọc và một cái bảng. Khi phỏng vấn, nói được điều này trước khi bị hỏi là một dấu hiệu rất tốt.
+
+Hàm `Answer` của ta làm cả hai: nó nhận các đoạn đã tìm được, và model được phép yêu cầu `order_status`. Với câu "Tiền về chưa, chưa thì bao giờ?" thì cần cả hai nửa.
+
+Nói thêm về quy định thanh toán trong các ví dụ: ở Việt Nam, cổ phiếu được thanh toán vào ngày làm việc thứ hai sau ngày giao dịch (T+2), theo thông báo của trung tâm lưu ký. Những quy định như vậy sẽ thay đổi. Chính vì thế chúng nên nằm trong một tài liệu có người cập nhật, chứ không phải trong một prompt không ai còn nhớ.
+
+> **Nói khi phỏng vấn:** Quy định lấy từ tài liệu nên dùng RAG. Trạng thái lệnh lấy từ hệ thống nên dùng tool. Còn nếu một câu truy vấn và một cái bảng là đủ thì mình không dùng LLM.
+
+Trợ lý trả lời được năm câu hỏi của ta. Đem đi khoe thì ai cũng thích. Vậy đã sẵn sàng cho mười nghìn khách chưa?
+
+## Cần nhớ
+
+1. Thứ không có trong dữ liệu huấn luyện và trong request thì model không biết. Nhưng nó vẫn có thể trả lời.
+2. RAG: tìm đoạn văn, gửi kèm, chỉ trả lời từ đó, nêu nguồn.
+3. Nếu mọi thứ vừa trong request thì không cần tìm kiếm.
+4. Embedding tìm theo nghĩa. Lấy vài đoạn và kết hợp với tìm theo từ.
+5. Trả lời sai? Xem các đoạn văn trước.
+6. Tool use: model yêu cầu, code của bạn thực hiện. Người dùng lấy từ phiên đăng nhập.
+7. Nhiều khi một câu truy vấn và một cái bảng là đủ.
+
+## Câu hỏi phỏng vấn
+
+<InterviewQ q="RAG là gì, và vì sao người ta dùng nó?" label="Gợi ý trả lời">
+- Tìm các đoạn hợp với câu hỏi, đưa vào request, rồi trả lời dựa trên đó.
+- Nhờ vậy model biết tài liệu hiện tại của mình mà không phải huấn luyện, và nêu được nguồn.
+- Muốn cập nhật thì sửa tài liệu. Dễ hơn nhiều so với sửa model.
+</InterviewQ>
+
+<InterviewQ q="Embedding là gì?" label="Gợi ý trả lời">
+- Là dãy số đại diện cho ý nghĩa của một đoạn văn. Các đoạn giống nhau thì có dãy số gần nhau.
+- Nhờ đó mình tìm được đoạn nói về "ứng trước" khi khách viết "tôi cần tiền gấp".
+- Nó yếu với mã và tên chính xác, nên mình kết hợp với tìm theo từ.
+</InterviewQ>
+
+<InterviewQ q="Hệ thống RAG của bạn trả lời sai. Bạn tìm nguyên nhân thế nào?" label="Gợi ý trả lời">
+- Mình xem các đoạn văn đã ghi log. Nếu thiếu đoạn đúng thì lỗi ở tìm kiếm hoặc cách cắt đoạn.
+- Nếu đã có đoạn đúng thì lỗi ở câu trả lời: prompt hoặc model.
+- Mình cũng xem chính tài liệu đó có bị cũ không.
+</InterviewQ>
+
+<InterviewQ q="Làm sao để trợ lý không cho khách này thấy dữ liệu của khách khác?" label="Gợi ý trả lời">
+- Khách hàng được xác định từ phiên đăng nhập, không bao giờ từ model hay từ câu chữ.
+- Tool chỉ truy vấn dữ liệu của khách đó, và bước tìm kiếm lọc theo quyền trước khi đưa gì vào request.
+- Có một test hỏi lệnh của người khác và mong đợi nhận lỗi.
+</InterviewQ>
+
+<InterviewQ q="Khi nào bạn không dùng RAG?" label="Gợi ý trả lời">
+- Khi toàn bộ văn bản vừa trong request. Lúc đó mình gửi hết.
+- Khi câu trả lời là dữ liệu hiện tại. Lúc đó mình dùng tool.
+- Khi một trang tìm kiếm bình thường hoặc một cái bảng đã giải quyết được, không cần model.
+</InterviewQ>
+
+</Vi>

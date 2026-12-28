@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais05LineDemo.tsx';
+---
+<DemoFrame title="Does it belong in CLAUDE.md?" titleVi="Có nên ghi vào CLAUDE.md?">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Write down the exact test command and the approval rule. Leave out what the code shows, empty advice and long procedures.</span><span data-lang-vi>Ghi lệnh test chính xác và quy tắc phải duyệt. Bỏ những gì code đã thể hiện, lời khuyên chung chung và quy trình dài.</span></p>
+  </noscript>
+</DemoFrame>

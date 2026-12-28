@@ -1,0 +1,18 @@
+---
+// Set map for the quiz of ai-swe-from-llm-to-agent.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={180}
+  labelEn="A patient writes in a chat, and the clinic server calls the model."
+  labelVi="Bệnh nhân nhắn trong khung chat, server của phòng khám gọi model."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Clinic chat helper</tspan><tspan data-lang-vi>Trợ lý chat của phòng khám</tspan></text>
+  <Node x={10} y={56} w={160} icon="phone" en="Patient" vi="Bệnh nhân" />
+  <Node x={210} y={56} w={180} icon="doc" en="Clinic server" vi="Server" />
+  <Node x={430} y={56} w={160} icon="model" en="Model" vi="Model" />
+  <Edge pts={[[174,82],[206,82]]} />
+  <Edge pts={[[394,82],[426,82]]} />
+  <text x={16} y={140} class="t-note"><tspan data-lang-en>Appointments are in the clinic’s own database</tspan><tspan data-lang-vi>Lịch hẹn nằm trong database của phòng khám</tspan></text>
+</Frame>

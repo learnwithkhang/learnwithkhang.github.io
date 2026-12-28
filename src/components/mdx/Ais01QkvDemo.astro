@@ -1,0 +1,13 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais01QkvDemo.tsx';
+interface Props { lang: "en" | "vi" }
+const { lang } = Astro.props;
+---
+<DemoFrame title="How a weight is calculated" titleVi="Trọng số được tính thế nào">
+  <Demo client:visible lang={lang} />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>The word whose key matches the query gets most of the weight.</span><span data-lang-vi>Từ có key khớp với query sẽ nhận phần lớn trọng số.</span></p>
+  </noscript>
+</DemoFrame>

@@ -1,0 +1,405 @@
+{
+  "id": "set-01",
+  "title": {
+    "en": "Must-know: data and secrets",
+    "vi": "Bắt buộc nắm: dữ liệu và secret"
+  },
+  "context": {
+    "text": {
+      "en": "Direct questions on what leaves the computer and what should never leave it.",
+      "vi": "Câu hỏi thẳng về thứ gì rời khỏi máy và thứ gì không bao giờ được rời đi."
+    }
+  },
+  "questions": [
+    {
+      "id": "s01q1",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "What leaves your computer",
+      "stem": {
+        "en": "A coding agent works in a project folder. What does it send to the model provider?",
+        "vi": "Một agent viết code làm việc trong thư mục dự án. Nó gửi gì tới bên cung cấp model?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The complete project folder at every start",
+            "vi": "Toàn bộ thư mục dự án mỗi lần khởi động"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Whatever has entered its context window",
+            "vi": "Những gì đã vào context window"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Only the sentences that you typed yourself",
+            "vi": "Chỉ những câu do chính bạn gõ vào"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Nothing, it runs locally",
+            "vi": "Không gì, nó chạy ở máy"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Your messages, the files it read and the output of commands are all part of each request.",
+          "vi": "Tin nhắn của bạn, file nó đã đọc và kết quả lệnh đều nằm trong mỗi request."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Files it never opened are not sent.",
+            "vi": "File nó chưa từng mở thì không được gửi."
+          },
+          "c": {
+            "en": "File contents and command output go along as well.",
+            "vi": "Nội dung file và kết quả lệnh cũng được gửi theo."
+          },
+          "d": {
+            "en": "The program runs locally. The model usually does not.",
+            "vi": "Chương trình chạy trên máy, còn model thường thì không."
+          }
+        },
+        "reread": {
+          "anchor": "1-what-leaves-your-computer",
+          "label": {
+            "en": "What leaves your computer",
+            "vi": "Thứ gì rời khỏi máy bạn"
+          }
+        },
+        "say": {
+          "en": "What the agent reads is sent to the provider.",
+          "vi": "Agent đọc gì thì cái đó được gửi tới nhà cung cấp."
+        }
+      },
+      "ref": "What leaves your computer"
+    },
+    {
+      "id": "s01q2",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "Secrets and customer data",
+      "stem": {
+        "en": "An API key was pasted into a chat by mistake. What is the most important step?",
+        "vi": "Một API key bị dán nhầm vào chat. Bước quan trọng nhất là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Delete the message and close the chat window",
+            "vi": "Xóa tin nhắn đó rồi đóng cửa sổ chat lại"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Ask the AI to forget the key it has just seen",
+            "vi": "Yêu cầu AI quên cái key mà nó vừa nhìn thấy"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Wait and see if it is used",
+            "vi": "Chờ xem có ai dùng"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Create a new key and switch off the old one",
+            "vi": "Tạo key mới và tắt key cũ"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A key that no longer works is worthless to anybody who finds it.",
+          "vi": "Key không còn tác dụng thì ai nhặt được cũng vô ích."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Copies may exist in logs, and the key would still work.",
+            "vi": "Có thể còn bản sao trong log, và key vẫn dùng được."
+          },
+          "b": {
+            "en": "A request like that does not undo that the key was sent.",
+            "vi": "Yêu cầu như vậy không làm cho việc đã gửi biến mất."
+          },
+          "c": {
+            "en": "Then the damage has already begun.",
+            "vi": "Đến lúc đó thì thiệt hại đã bắt đầu rồi."
+          }
+        },
+        "reread": {
+          "anchor": "2-secrets-and-customer-data",
+          "label": {
+            "en": "Secrets and customer data",
+            "vi": "Secret và dữ liệu khách hàng"
+          }
+        },
+        "say": {
+          "en": "A leaked key is replaced, not just deleted.",
+          "vi": "Key đã lộ thì phải thay, không chỉ xóa đi."
+        }
+      },
+      "ref": "Secrets and customer data"
+    },
+    {
+      "id": "s01q3",
+      "level": "understand",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "What leaves your computer",
+      "stem": {
+        "en": "Why does it matter whether you use a personal or a company account for an AI tool?",
+        "vi": "Vì sao dùng tài khoản cá nhân hay tài khoản công ty cho công cụ AI lại quan trọng?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The data terms can be different",
+            "vi": "Điều khoản dữ liệu có thể khác nhau"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Only company accounts are able to read source code",
+            "vi": "Chỉ tài khoản công ty mới đọc được source code"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Personal ones answer wrongly",
+            "vi": "Loại cá nhân hay trả lời sai"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Company accounts keep all data on your laptop",
+            "vi": "Tài khoản công ty giữ mọi dữ liệu trên laptop"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Training use and storage time may differ, and the company has agreed only to its own contract.",
+          "vi": "Việc dùng để huấn luyện và thời gian lưu có thể khác, và công ty chỉ đồng ý với hợp đồng của mình."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "Both can read it. That is why the terms matter.",
+            "vi": "Cả hai đều đọc được. Chính vì vậy điều khoản mới quan trọng."
+          },
+          "c": {
+            "en": "Quality does not depend on who pays the bill.",
+            "vi": "Chất lượng không phụ thuộc vào ai trả tiền."
+          },
+          "d": {
+            "en": "Requests are sent out in both cases.",
+            "vi": "Cả hai trường hợp đều có gửi request ra ngoài."
+          }
+        },
+        "reread": {
+          "anchor": "1-what-leaves-your-computer",
+          "label": {
+            "en": "What leaves your computer",
+            "vi": "Thứ gì rời khỏi máy bạn"
+          }
+        },
+        "say": {
+          "en": "I use the account my company approved.",
+          "vi": "Mình dùng tài khoản mà công ty đã duyệt."
+        }
+      },
+      "ref": "What leaves your computer"
+    },
+    {
+      "id": "s01q4",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "whatif",
+      "topic": "Secrets and customer data",
+      "stem": {
+        "en": "A log line causes a parsing error and contains a real phone number. What if you replace the number by \"XXX\"?",
+        "vi": "Một dòng log gây lỗi khi đọc và có số điện thoại thật. Nếu bạn thay số đó bằng \"XXX\" thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The log becomes a danger to the customer",
+            "vi": "Dòng log trở nên nguy hiểm cho khách hàng"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The model can work out the real phone number",
+            "vi": "Model có thể suy ra được số điện thoại thật"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The error may vanish with the format",
+            "vi": "Lỗi có thể mất theo định dạng"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Nothing changes at all",
+            "vi": "Không có gì thay đổi"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Use a made-up number of the same shape. It protects the person and keeps the bug.",
+          "vi": "Hãy dùng số giả có cùng dạng. Vừa bảo vệ được người đó, vừa giữ được bug."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The real number is gone, so privacy is better than before.",
+            "vi": "Số thật đã mất rồi, nên riêng tư còn tốt hơn trước."
+          },
+          "b": {
+            "en": "Nothing in \"XXX\" points to the number.",
+            "vi": "\"XXX\" không có gì dẫn tới số thật cả."
+          },
+          "d": {
+            "en": "Length, spaces or a leading zero can be the cause.",
+            "vi": "Độ dài, dấu cách hay số 0 ở đầu có thể chính là nguyên nhân."
+          }
+        },
+        "reread": {
+          "anchor": "2-secrets-and-customer-data",
+          "label": {
+            "en": "Secrets and customer data",
+            "vi": "Secret và dữ liệu khách hàng"
+          }
+        },
+        "say": {
+          "en": "I replace the values and keep the format.",
+          "vi": "Mình thay giá trị và giữ nguyên định dạng."
+        }
+      },
+      "ref": "Secrets and customer data"
+    },
+    {
+      "id": "s01q5",
+      "level": "analyze",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Least privilege",
+      "stem": {
+        "en": "A deny rule stops the agent from opening .env. After it ran a test script, a password from that file appears in the output. Why?",
+        "vi": "Luật deny không cho agent mở .env. Sau khi nó chạy một script test, mật khẩu trong file đó lại hiện ra ở kết quả. Vì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The model guessed it",
+            "vi": "Model tự đoán ra"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Deny rules only apply on the first day of use",
+            "vi": "Luật deny chỉ có tác dụng trong ngày đầu dùng"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The rule is read by the model, which ignored it",
+            "vi": "Luật là để model đọc, và model đã bỏ qua nó"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The script opened the file by itself",
+            "vi": "Script đã tự mở file đó"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The rule watches the agent's file tools and known commands. A program that was started can read what the user can read.",
+          "vi": "Luật canh các tool đọc file và những lệnh quen thuộc của agent. Chương trình đã chạy lên thì đọc được mọi thứ mà user đọc được."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Output of a script comes from the script, not from the model.",
+            "vi": "Kết quả của script là do script in ra, không phải model."
+          },
+          "b": {
+            "en": "They apply in each session as long as they are set.",
+            "vi": "Còn thiết lập thì phiên nào cũng có tác dụng."
+          },
+          "c": {
+            "en": "The program enforces it. It simply covers other actions.",
+            "vi": "Luật do chương trình ép buộc. Chỉ là nó bao phủ những thao tác khác."
+          }
+        },
+        "reread": {
+          "anchor": "5-least-privilege",
+          "label": {
+            "en": "Least privilege",
+            "vi": "Quyền tối thiểu"
+          }
+        },
+        "say": {
+          "en": "I know what a barrier misses, and keep real secrets off that machine.",
+          "vi": "Mình biết lớp chặn bỏ sót gì, và không để secret thật trên máy đó."
+        }
+      },
+      "ref": "Least privilege"
+    }
+  ]
+}

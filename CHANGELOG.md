@@ -12,6 +12,14 @@ Không cần đọc lại toàn bộ chat history — file này là nguồn sự
 - **Ai quyết:** Khang (làm hai mảng này trước, duyệt dàn ý). AI: ví dụ trong bài; các bài dạng bài không dùng lại đề của buổi phỏng vấn thử.
 - **Chưa làm:** phỏng vấn hành vi và OOP/SOLID/design pattern, Khang hẹn làm sau.
 
+## 2026-12-28 — Series mới: AI cho software engineer (nhánh `feat/ai-interview-series`)
+
+- **Đã làm:** 11 bài `ai-swe-*` song ngữ có demo và hình, mỗi bài 25 câu quiz. Ba phần: LLM và agent hoạt động thế nào (1–2), dùng Claude Code trong công việc và kể lại khi phỏng vấn (3–8), gọi API, RAG, tool và đưa lên production (9–11). Ví dụ xuyên suốt: phần kiểm tra sức mua của một app chứng khoán.
+- **Code chạy được:** `demo/ai-swe/{agent-loop,orders,assistant}` (Go, có test). Giá và công thức chi phí ở `src/utils/ai-swe-cost.ts`; khi Anthropic đổi giá thì sửa ở đó và chữ trong bài 9, 11.
+- **Số đo thật (chạy ngày 2026-12-28, mỗi câu một lần):** điểm tìm kiếm ở bài 10, kết quả eval và model chấm ở bài 11, bằng Claude Haiku 5.5. Mẫu nhỏ, bài có nói rõ.
+- **Ai quyết:** Khang (hai mảng dùng AI và xây với AI, ưu tiên Claude, trọng tâm là kể việc đã làm, ví dụ chứng khoán, các bài nối nhau). AI: nội dung chi tiết, demo, câu quiz, ảnh bìa.
+- **Chưa chốt:** Khang chưa đọc lại từ bài 3 đến bài 11. Spec và dàn bài: `docs/superpowers/specs/2026-12-28-ai-interview-series-{design,outline}.md`.
+
 ## 2026-12-28 — Giao diện mới kiểu tạp chí (nhánh `feat/magazine-ui`)
 
 - **Đã làm:** làm lại trang chủ, series, chủ đề, bài viết và quiz: chữ tiêu đề lớn (Be Vietnam Pro), ảnh lớn, nhiều khoảng trắng, ít khung viền. Bảng màu giữ nguyên. CSS mới nằm ở `src/styles/magazine.css`, nạp sau `style.css`. Độ khó của câu hỏi là vạch cao dần thay cho chấm tròn, không kèm chữ (Khang yêu cầu).

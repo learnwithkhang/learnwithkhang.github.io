@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais09DataDemo.tsx';
+---
+<DemoFrame title="A sentence or data" titleVi="Câu văn hay dữ liệu">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>With a schema, the answer has the same fields each time.</span><span data-lang-vi>Có schema thì câu trả lời lần nào cũng có đúng các trường đó.</span></p>
+  </noscript>
+</DemoFrame>

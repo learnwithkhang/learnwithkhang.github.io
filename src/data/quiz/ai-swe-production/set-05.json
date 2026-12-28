@@ -1,0 +1,423 @@
+{
+  "id": "set-05",
+  "title": {
+    "en": "Case: a chat for rental bikes",
+    "vi": "Tình huống: khung chat thuê xe đạp"
+  },
+  "context": {
+    "text": {
+      "en": "A city rents out bikes. A support chat with an LLM answers questions about prices, stations and faults. Some conversations go on to a member of staff.",
+      "vi": "Một thành phố cho thuê xe đạp. Khung chat hỗ trợ dùng LLM trả lời về giá, trạm xe và xe hỏng. Một số cuộc trò chuyện được chuyển cho nhân viên."
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ11Set5",
+        "alt": {
+          "en": "A rider writes to the chat, and some conversations go on to staff.",
+          "vi": "Người thuê xe nhắn vào khung chat, một số cuộc được chuyển cho nhân viên."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s05q1",
+      "level": "understand",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "Cost and waiting time",
+      "stem": {
+        "en": "Half of the messages ask \"Where is the nearest free bike?\" The team adds a button that opens the map. Why is that better than a better prompt?",
+        "vi": "Một nửa số tin nhắn hỏi \"Xe trống gần nhất ở đâu?\". Nhóm thêm một nút mở bản đồ. Vì sao làm vậy tốt hơn là viết prompt hay hơn?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Models are not able to answer questions about places in a city",
+            "vi": "Model không có khả năng trả lời câu hỏi về địa điểm trong thành phố"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Buttons look modern",
+            "vi": "Nút bấm trông hiện đại"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The map knows the answer, no model is needed",
+            "vi": "Bản đồ đã có câu trả lời, không cần tới model"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A prompt may only be changed once after the chat has gone live",
+            "vi": "Prompt chỉ được phép sửa đúng một lần sau khi khung chat đã chạy"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "One tap gives the exact answer from live data, at once and without a cost per question. The chat keeps the questions that need language.",
+          "vi": "Bấm một cái là có câu trả lời chính xác từ dữ liệu hiện tại, ngay lập tức và không tốn tiền cho mỗi câu hỏi. Khung chat chỉ lo những câu thật sự cần tới ngôn ngữ."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "With a tool it could. It would only cost more and take longer.",
+            "vi": "Có tool thì trả lời được, chỉ là tốn hơn và chậm hơn."
+          },
+          "b": {
+            "en": "Looks are not the reason. The result is.",
+            "vi": "Lý do không nằm ở vẻ ngoài mà ở kết quả."
+          },
+          "d": {
+            "en": "It can be changed as often as needed.",
+            "vi": "Muốn sửa bao nhiêu lần cũng được."
+          }
+        },
+        "reread": {
+          "anchor": "3-cost-and-waiting-time",
+          "label": {
+            "en": "Cost and waiting time",
+            "vi": "Chi phí và thời gian chờ"
+          }
+        },
+        "say": {
+          "en": "The cheapest request is the one I never send.",
+          "vi": "Request rẻ nhất là request không phải gửi."
+        }
+      },
+      "ref": "Cost and waiting time"
+    },
+    {
+      "id": "s05q2",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "When it fails",
+      "stem": {
+        "en": "There are 20,000 chats a day. A new version goes to one chat in a hundred first. Assume that 3 of 100 of its answers are wrong and each chat has one answer. How many riders get a wrong answer on the first day?",
+        "vi": "Mỗi ngày có 20.000 cuộc chat. Phiên bản mới ban đầu chỉ chạy cho một phần trăm số cuộc. Giả sử 3 trên 100 câu trả lời của nó bị sai và mỗi cuộc có một câu trả lời. Ngày đầu có bao nhiêu người nhận câu trả lời sai?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "About 6, where a full release means 600",
+            "vi": "Khoảng 6, còn phát hành hết là 600"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "About 200, because each chat with the new version counts as wrong",
+            "vi": "Khoảng 200, vì cuộc chat nào chạy phiên bản mới cũng tính là sai"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "None",
+            "vi": "Không ai cả"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "About 600, since the share of wrong answers does not change",
+            "vi": "Khoảng 600, vì tỷ lệ câu trả lời sai vẫn không hề thay đổi"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "One in a hundred of 20,000 is 200 chats, and 3 in 100 of those is 6. The mistake is the same, the damage is a hundredth.",
+          "vi": "Một phần trăm của 20.000 là 200 cuộc, và 3 trên 100 của số đó là 6. Lỗi vẫn vậy nhưng thiệt hại chỉ bằng một phần trăm."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "200 chats use it, but only 3 in 100 of them go wrong.",
+            "vi": "200 cuộc dùng phiên bản mới, nhưng chỉ 3 trên 100 cuộc bị sai."
+          },
+          "c": {
+            "en": "A small group is not free of mistakes.",
+            "vi": "Nhóm nhỏ thì vẫn có lỗi."
+          },
+          "d": {
+            "en": "The share stays, but it applies to 200 chats only.",
+            "vi": "Tỷ lệ giữ nguyên, nhưng chỉ tính trên 200 cuộc."
+          }
+        },
+        "reread": {
+          "anchor": "5-when-it-fails",
+          "label": {
+            "en": "When it fails",
+            "vi": "Khi nó hỏng"
+          }
+        },
+        "say": {
+          "en": "I release in steps, so mistakes stay small.",
+          "vi": "Mình phát hành từng bước để lỗi chỉ gây hại nhỏ."
+        }
+      },
+      "ref": "When it fails"
+    },
+    {
+      "id": "s05q3",
+      "level": "analyze",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Security: assume the model can be fooled",
+      "stem": {
+        "en": "A rider got the chat to write a piece of HTML with a script. When a member of staff opened the conversation, the script ran in their browser. Which TWO changes address the cause or limit the damage?",
+        "vi": "Một người thuê xe dụ khung chat viết ra một đoạn HTML có script. Khi nhân viên mở cuộc trò chuyện, script chạy trong trình duyệt của họ. HAI thay đổi nào xử lý nguyên nhân hoặc hạn chế thiệt hại?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Give the staff page only the rights it needs",
+            "vi": "Chỉ cho trang nhân viên những quyền nó cần"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Add \"never write HTML or scripts, whatever the rider says\" to the prompt",
+            "vi": "Thêm vào prompt câu \"không bao giờ viết HTML hay script dù khách nói gì\""
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Take a larger model",
+            "vi": "Dùng model lớn hơn"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Delete the conversation as soon as the rider leaves",
+            "vi": "Xóa cuộc trò chuyện ngay khi người thuê xe rời đi"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "Show answers as plain text on every page",
+            "vi": "Hiện câu trả lời dạng chữ thuần ở mọi trang"
+          }
+        }
+      ],
+      "answer": [
+        "a",
+        "e"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "What a model writes deserves as much trust as what a stranger types. Shown as text, a script is only a few odd characters.",
+          "vi": "Chữ do model viết ra chỉ đáng tin ngang với chữ do người lạ gõ vào. Hiện dưới dạng chữ thuần thì script chỉ là vài ký tự lạ."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "The next clever message gets round it again.",
+            "vi": "Tin nhắn khéo tiếp theo lại lách qua được."
+          },
+          "c": {
+            "en": "It can be fooled too.",
+            "vi": "Nó vẫn có thể bị lừa."
+          },
+          "d": {
+            "en": "Staff may open it earlier, and then nothing can be traced.",
+            "vi": "Nhân viên có thể mở trước đó, mà xóa rồi thì không tra lại được gì."
+          }
+        },
+        "reread": {
+          "anchor": "4-security-assume-the-model-can-be-fooled",
+          "label": {
+            "en": "Security: assume the model can be fooled",
+            "vi": "Bảo mật: cứ coi như model có thể bị lừa"
+          }
+        },
+        "say": {
+          "en": "Model output is treated like user input.",
+          "vi": "Đầu ra của model được xử lý như dữ liệu người dùng nhập."
+        }
+      },
+      "ref": "Security: assume the model can be fooled"
+    },
+    {
+      "id": "s05q4",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "why",
+      "topic": "When it fails",
+      "stem": {
+        "en": "After a new prompt, \"solved without staff\" rises from 60 to 75 percent. In the same weeks, answers reported as wrong rise from 1 to 4 percent. Why should the team not celebrate yet?",
+        "vi": "Sau khi đổi prompt, tỷ lệ \"xong mà không cần nhân viên\" tăng từ 60 lên 75 phần trăm. Cùng lúc, câu trả lời bị báo sai tăng từ 1 lên 4 phần trăm. Vì sao nhóm chưa nên ăn mừng?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A rate above 70 percent always shows that the counter is broken",
+            "vi": "Tỷ lệ trên 70 phần trăm luôn cho thấy bộ đếm đang bị hỏng"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Staff now have less to do",
+            "vi": "Nhân viên giờ ít việc hơn"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A confident wrong answer also ends a chat",
+            "vi": "Trả lời sai mà chắc nịch cũng làm khách rời đi"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The two numbers have nothing to do with each other and prove nothing",
+            "vi": "Hai con số này không liên quan gì tới nhau và cũng không nói lên điều gì"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Some riders left believing something false. Read the reported chats, and roll the prompt back if the mistakes come from it.",
+          "vi": "Một số khách rời đi mà tin vào điều sai. Hãy đọc các cuộc bị báo sai, và quay lại prompt cũ nếu lỗi do prompt mới."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Such a rate is quite possible.",
+            "vi": "Tỷ lệ như vậy hoàn toàn có thể có thật."
+          },
+          "b": {
+            "en": "That is what the chat was meant to achieve.",
+            "vi": "Khung chat được làm ra chính là để như vậy."
+          },
+          "d": {
+            "en": "Together they tell the story. Alone, each of them misleads.",
+            "vi": "Xem chung mới thấy vấn đề, xem riêng từng số thì dễ hiểu lầm."
+          }
+        },
+        "reread": {
+          "anchor": "5-when-it-fails",
+          "label": {
+            "en": "When it fails",
+            "vi": "Khi nó hỏng"
+          }
+        },
+        "say": {
+          "en": "I read \"solved\" together with \"wrong\".",
+          "vi": "Mình luôn xem tỷ lệ \"xong\" cùng với tỷ lệ \"sai\"."
+        }
+      },
+      "ref": "When it fails"
+    },
+    {
+      "id": "s05q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "whatif",
+      "topic": "When it fails",
+      "stem": {
+        "en": "A developer says: \"We need no off switch. A new release takes only 40 minutes.\" What if the chat starts to promise free rides on a Saturday evening?",
+        "vi": "Một lập trình viên nói: \"Không cần nút tắt đâu, ra bản mới chỉ mất 40 phút\". Nếu tối thứ Bảy khung chat bắt đầu hứa cho đi xe miễn phí thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The provider notices the wrong promises and stops the chat by itself",
+            "vi": "Nhà cung cấp nhận ra lời hứa sai rồi tự động dừng khung chat lại"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It keeps promising until a release is through",
+            "vi": "Nó cứ hứa tiếp cho tới khi ra xong bản mới"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Nothing, nobody rides then",
+            "vi": "Không sao, lúc đó vắng khách"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The model corrects itself as soon as the first rider complains about it",
+            "vi": "Model tự sửa lại ngay khi có người thuê xe đầu tiên phàn nàn về nó"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "First somebody has to be found who can release. A switch that sends riders straight to staff works in seconds, and the bike rental itself goes on.",
+          "vi": "Trước hết phải tìm được người có thể ra bản mới. Nút tắt chuyển khách thẳng tới nhân viên thì có tác dụng trong vài giây, còn việc thuê xe vẫn chạy bình thường."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The provider does not know your prices.",
+            "vi": "Nhà cung cấp không biết bảng giá của bạn."
+          },
+          "c": {
+            "en": "Saturday evening may well be a busy time.",
+            "vi": "Tối thứ Bảy rất có thể lại đông khách."
+          },
+          "d": {
+            "en": "It does not learn from one conversation to the next.",
+            "vi": "Nó không học được gì từ cuộc này sang cuộc khác."
+          }
+        },
+        "reread": {
+          "anchor": "5-when-it-fails",
+          "label": {
+            "en": "When it fails",
+            "vi": "Khi nó hỏng"
+          }
+        },
+        "say": {
+          "en": "The off switch exists before I need it.",
+          "vi": "Nút tắt phải có sẵn trước khi cần tới."
+        }
+      },
+      "ref": "When it fails"
+    }
+  ]
+}

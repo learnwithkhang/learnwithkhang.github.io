@@ -1,0 +1,423 @@
+{
+  "id": "set-03",
+  "title": {
+    "en": "Car rental price calculator",
+    "vi": "Máy tính giá thuê xe"
+  },
+  "context": {
+    "text": {
+      "en": "A car rental company lets AI rewrite its price calculator.\n• A rental of 7 days or more gets the weekly rate\n• Each started day counts as a full day\n• The price is charged to the customer's card",
+      "vi": "Một công ty cho thuê xe dùng AI để viết lại phần tính giá.\n• Thuê từ 7 ngày trở lên thì được giá tuần\n• Ngày đã bắt đầu thì tính tròn một ngày\n• Số tiền được trừ vào thẻ của khách"
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ06Set3",
+        "alt": {
+          "en": "A rental request goes to a price calculator written by AI, and the price is charged to the customer's card.",
+          "vi": "Yêu cầu thuê xe đi vào phần tính giá do AI viết, số tiền được trừ vào thẻ của khách."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s03q1",
+      "level": "understand",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "List the edge cases yourself, then make them tests",
+      "stem": {
+        "en": "The tests use rentals of 2, 5 and 20 days. Why is that not enough?",
+        "vi": "Các test dùng thời gian thuê 2, 5 và 20 ngày. Vì sao như vậy chưa đủ?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Tests should only use prices that customers have paid",
+            "vi": "Test chỉ nên dùng những mức giá khách đã từng trả"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Three tests are always too few",
+            "vi": "Ba test thì lúc nào cũng quá ít"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A rental of 20 days is not realistic for a test",
+            "vi": "Thuê 20 ngày là không thực tế để đưa vào test"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "None of them is close to the 7-day limit",
+            "vi": "Không có test nào ở gần mốc 7 ngày"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "6, 7 and 8 days show whether the weekly rate starts in the right place.",
+          "vi": "6, 7 và 8 ngày mới cho thấy giá tuần có bắt đầu đúng chỗ không."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Invented cases are fine, as long as the expected result is right.",
+            "vi": "Trường hợp tự đặt ra vẫn tốt, miễn kết quả mong đợi đúng."
+          },
+          "b": {
+            "en": "The number matters less than which cases are chosen.",
+            "vi": "Số lượng không quan trọng bằng chọn trường hợp nào."
+          },
+          "c": {
+            "en": "It is a useful normal case for the weekly rate.",
+            "vi": "Đó là một ca bình thường có ích cho giá tuần."
+          }
+        },
+        "reread": {
+          "anchor": "3-list-the-edge-cases-yourself-then-make-them-tests",
+          "label": {
+            "en": "List the edge cases yourself, then make them tests",
+            "vi": "Tự liệt kê trường hợp biên, rồi biến thành test"
+          }
+        },
+        "say": {
+          "en": "I test the limit and one step on each side.",
+          "vi": "Mình test ngay ranh giới và mỗi bên một bước."
+        }
+      },
+      "ref": "List the edge cases yourself, then make them tests"
+    },
+    {
+      "id": "s03q2",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "whatif",
+      "topic": "Almost right",
+      "stem": {
+        "en": "What if the code calculates days as hours / 24 with whole numbers, and a customer keeps the car for 49 hours?",
+        "vi": "Nếu code tính số ngày bằng số giờ / 24 theo số nguyên, và khách giữ xe 49 giờ thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "3 days are charged",
+            "vi": "Tính đủ 3 ngày"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "2 days are charged instead of 3",
+            "vi": "Tính 2 ngày thay vì 3 ngày"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The weekly rate is applied by mistake",
+            "vi": "Giá tuần bị áp dụng nhầm cho khách này"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The program stops with an error message",
+            "vi": "Chương trình dừng lại kèm thông báo lỗi"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The third day has started and has to be charged. The code rounds down where the rule rounds up.",
+          "vi": "Ngày thứ ba đã bắt đầu nên phải tính tiền. Code làm tròn xuống trong khi quy tắc làm tròn lên."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Whole number division drops the remainder: 49 / 24 is 2.",
+            "vi": "Chia số nguyên bỏ phần dư: 49 / 24 ra 2."
+          },
+          "c": {
+            "en": "Neither 2 nor 3 days is near 7.",
+            "vi": "2 hay 3 ngày đều chưa gần tới 7."
+          },
+          "d": {
+            "en": "The division is valid, and that is why nobody notices.",
+            "vi": "Phép chia hợp lệ, chính vì vậy mà không ai để ý."
+          }
+        },
+        "reread": {
+          "anchor": "2-almost-right",
+          "label": {
+            "en": "Almost right",
+            "vi": "Gần đúng"
+          }
+        },
+        "say": {
+          "en": "Rounding is a rule, so it gets its own test.",
+          "vi": "Làm tròn là một quy tắc, nên phải có test riêng."
+        }
+      },
+      "ref": "Almost right"
+    },
+    {
+      "id": "s03q3",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Almost right",
+      "stem": {
+        "en": "If the card service does not answer, the new code catches the error, does nothing and returns \"booked\". What will the company notice first?",
+        "vi": "Nếu dịch vụ thẻ không trả lời, code mới bắt lỗi, không làm gì rồi trả về \"đã đặt\". Công ty sẽ nhận ra điều gì trước tiên?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Rentals that were never paid",
+            "vi": "Có lượt thuê chưa hề được trả tiền"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Customers charged twice",
+            "vi": "Có khách bị trừ tiền hai lần"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "An error message on the customer's screen",
+            "vi": "Có thông báo lỗi hiện trên màn hình của khách"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Tests that suddenly turn red overnight",
+            "vi": "Các test tự nhiên chuyển sang màu đỏ sau một đêm"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A hidden error looks like success. The money is missing only when somebody compares the accounts.",
+          "vi": "Lỗi bị giấu thì trông như thành công. Chỉ khi đối chiếu sổ sách mới thấy thiếu tiền."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "No payment went through at all, so nothing is doubled.",
+            "vi": "Không có khoản nào được trừ, nên không thể bị trừ hai lần."
+          },
+          "c": {
+            "en": "The error is hidden. The customer sees \"booked\".",
+            "vi": "Lỗi đã bị giấu. Khách chỉ thấy \"đã đặt\"."
+          },
+          "d": {
+            "en": "Nothing changed in the tests, and no test covers this path.",
+            "vi": "Test không thay đổi gì, và cũng không có test cho nhánh này."
+          }
+        },
+        "reread": {
+          "anchor": "2-almost-right",
+          "label": {
+            "en": "Almost right",
+            "vi": "Gần đúng"
+          }
+        },
+        "say": {
+          "en": "In a diff I read the error paths and look for hidden errors.",
+          "vi": "Trong diff mình đọc các nhánh lỗi để tìm lỗi bị giấu."
+        }
+      },
+      "ref": "Almost right"
+    },
+    {
+      "id": "s03q4",
+      "level": "analyze",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "List the edge cases yourself, then make them tests",
+      "stem": {
+        "en": "The diff contains several changes to the tests. Which two suggest that the tests were bent to become green?",
+        "vi": "Trong diff có vài thay đổi ở test. Hai thay đổi nào cho thấy test đã bị bẻ cong để có màu xanh?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A new test covers a rental of exactly 24 hours",
+            "vi": "Có test mới cho trường hợp thuê đúng 24 giờ"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A test was renamed to describe its case better",
+            "vi": "Một test được đổi tên để mô tả rõ trường hợp hơn"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The expected price for 7 days was raised",
+            "vi": "Giá mong đợi của 7 ngày bị nâng lên"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A test for zero hours was added",
+            "vi": "Có thêm test cho 0 giờ"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "The test for 49 hours is now skipped",
+            "vi": "Test cho 49 giờ giờ bị bỏ qua"
+          }
+        }
+      ],
+      "answer": [
+        "c",
+        "e"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The rules did not change, so expectations should not move and tests should not vanish.",
+          "vi": "Quy tắc không đổi thì kết quả mong đợi không được dời, và test không được biến mất."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "More is checked than before. That is an improvement.",
+            "vi": "Kiểm tra được nhiều hơn trước. Đây là cải thiện."
+          },
+          "b": {
+            "en": "The check itself is the same.",
+            "vi": "Bản thân phép kiểm tra vẫn như cũ."
+          },
+          "d": {
+            "en": "It adds an extreme case with a sensible result.",
+            "vi": "Nó thêm một ca cực đoan với kết quả hợp lý."
+          }
+        },
+        "reread": {
+          "anchor": "3-list-the-edge-cases-yourself-then-make-them-tests",
+          "label": {
+            "en": "List the edge cases yourself, then make them tests",
+            "vi": "Tự liệt kê trường hợp biên, rồi biến thành test"
+          }
+        },
+        "say": {
+          "en": "A weakened test hides everything else, so I read tests first.",
+          "vi": "Test bị nới lỏng che hết mọi thứ khác, nên mình đọc test trước."
+        }
+      },
+      "ref": "List the edge cases yourself, then make them tests"
+    },
+    {
+      "id": "s03q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "whatif",
+      "topic": "You are responsible for what you submit",
+      "stem": {
+        "en": "What if the release is today, the diff is green, and nobody can explain one block that adjusts the price?",
+        "vi": "Nếu hôm nay phải phát hành, diff đã xanh, nhưng có một đoạn chỉnh giá mà không ai giải thích được thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Release it, the tests are green",
+            "vi": "Cứ phát hành vì test đã xanh"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Release it and add a comment that AI wrote it",
+            "vi": "Cứ phát hành và ghi chú rằng đoạn này do AI viết"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Leave that block out until it is understood",
+            "vi": "Để đoạn đó lại tới khi hiểu rõ"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Ask the AI whether it is sure and then release",
+            "vi": "Hỏi AI xem nó có chắc chắn không rồi phát hành"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Whoever submits the block answers for each wrong charge. If you cannot explain it, it is not ready.",
+          "vi": "Ai nộp đoạn đó thì chịu trách nhiệm cho từng lần tính sai. Không giải thích được thì chưa xong."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The tests do not explain the block. It touches real money.",
+            "vi": "Test không giải thích được đoạn đó, mà nó đụng tới tiền thật."
+          },
+          "b": {
+            "en": "A label does not move the responsibility.",
+            "vi": "Ghi chú không chuyển được trách nhiệm đi đâu cả."
+          },
+          "d": {
+            "en": "It can sound sure either way. You need an explanation you can check.",
+            "vi": "Đúng hay sai nó cũng nói chắc được. Bạn cần lời giải thích kiểm chứng được."
+          }
+        },
+        "reread": {
+          "anchor": "1-you-are-responsible-for-what-you-submit",
+          "label": {
+            "en": "You are responsible for what you submit",
+            "vi": "Bạn chịu trách nhiệm về những gì mình nộp"
+          }
+        },
+        "say": {
+          "en": "If I cannot explain it, I do not submit it.",
+          "vi": "Không giải thích được thì mình không nộp."
+        }
+      },
+      "ref": "You are responsible for what you submit"
+    }
+  ]
+}

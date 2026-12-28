@@ -1,0 +1,405 @@
+{
+  "id": "set-02",
+  "title": {
+    "en": "Must-know: hidden instructions and limits",
+    "vi": "Bắt buộc nắm: chỉ dẫn ẩn và giới hạn"
+  },
+  "context": {
+    "text": {
+      "en": "Direct questions on prompt injection, permissions and company rules.",
+      "vi": "Câu hỏi thẳng về prompt injection, quyền và quy định công ty."
+    }
+  },
+  "questions": [
+    {
+      "id": "s02q1",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "Prompt injection: instructions hidden in content",
+      "stem": {
+        "en": "What is prompt injection?",
+        "vi": "Prompt injection là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A prompt that is too long for the window",
+            "vi": "Prompt quá dài so với context window"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "An attack on a database",
+            "vi": "Kiểu tấn công database"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Content that tries to instruct the model",
+            "vi": "Nội dung tìm cách ra lệnh cho model"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A user who asks the same question many times",
+            "vi": "Người dùng hỏi đi hỏi lại cùng một câu nhiều lần"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The model reads a file, page or message, and the text in it poses as an instruction.",
+          "vi": "Model đọc một file, trang web hay tin nhắn, và đoạn chữ trong đó giả làm chỉ dẫn."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "That is a size problem without any bad intent.",
+            "vi": "Đó là vấn đề kích thước, không có ý đồ xấu nào."
+          },
+          "b": {
+            "en": "That is SQL injection, which targets the database.",
+            "vi": "Đó là SQL injection, nhắm vào database."
+          },
+          "d": {
+            "en": "Repeating a question gives no foreign instruction.",
+            "vi": "Hỏi lại không phải là chỉ dẫn từ người lạ."
+          }
+        },
+        "reread": {
+          "anchor": "3-prompt-injection-instructions-hidden-in-content",
+          "label": {
+            "en": "Prompt injection: instructions hidden in content",
+            "vi": "Prompt injection: chỉ dẫn giấu trong nội dung"
+          }
+        },
+        "say": {
+          "en": "Content the model reads may try to steer it.",
+          "vi": "Nội dung model đọc có thể tìm cách lái nó."
+        }
+      },
+      "ref": "Prompt injection: instructions hidden in content"
+    },
+    {
+      "id": "s02q2",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "The dangerous three",
+      "stem": {
+        "en": "Which three things together let an agent leak data?",
+        "vi": "Ba thứ nào gộp lại khiến agent có thể làm lộ dữ liệu?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Private data, foreign content, a way out",
+            "vi": "Dữ liệu riêng, nội dung lạ, đường ra ngoài"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A large model, a long session and many files",
+            "vi": "Model lớn, phiên làm việc dài và nhiều file"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Code, tests and a repository",
+            "vi": "Code, test và một repo"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A password, a user name and an email address",
+            "vi": "Mật khẩu, tên đăng nhập và địa chỉ email"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Foreign text gives the instruction, private data is the prize, and the way out delivers it.",
+          "vi": "Nội dung lạ đưa ra chỉ dẫn, dữ liệu riêng là thứ bị nhắm tới, và đường ra ngoài để chuyển đi."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "These affect cost and quality, not theft.",
+            "vi": "Những thứ này ảnh hưởng chi phí và chất lượng, không phải trộm dữ liệu."
+          },
+          "c": {
+            "en": "This is every normal project.",
+            "vi": "Dự án bình thường nào cũng vậy."
+          },
+          "d": {
+            "en": "That is private data only. The other two parts are missing.",
+            "vi": "Đó mới chỉ là dữ liệu riêng, còn thiếu hai phần kia."
+          }
+        },
+        "reread": {
+          "anchor": "4-the-dangerous-three",
+          "label": {
+            "en": "The dangerous three",
+            "vi": "Bộ ba nguy hiểm"
+          }
+        },
+        "say": {
+          "en": "I never leave all three together.",
+          "vi": "Mình không bao giờ để đủ cả ba."
+        }
+      },
+      "ref": "The dangerous three"
+    },
+    {
+      "id": "s02q3",
+      "level": "understand",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "Least privilege",
+      "stem": {
+        "en": "Why do constant approval prompts protect less than people expect?",
+        "vi": "Vì sao hỏi xin phép liên tục lại bảo vệ ít hơn người ta tưởng?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The agent can press the approve button itself",
+            "vi": "Agent có thể tự bấm nút đồng ý"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Each approval makes the model less careful",
+            "vi": "Mỗi lần đồng ý khiến model bớt cẩn thận đi"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "They appear too late",
+            "vi": "Câu hỏi hiện quá trễ"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "People stop reading them",
+            "vi": "Người ta không còn đọc nữa"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "After dozens of harmless questions, the dangerous one is approved in the same rhythm.",
+          "vi": "Sau hàng chục câu vô hại, câu nguy hiểm cũng được bấm đồng ý theo quán tính."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The program waits for a person. The person is the weak point.",
+            "vi": "Chương trình chờ người bấm. Điểm yếu nằm ở người."
+          },
+          "b": {
+            "en": "The model does not become careless through approvals.",
+            "vi": "Model không vì được đồng ý mà cẩu thả hơn."
+          },
+          "c": {
+            "en": "They come before it. Otherwise they would be useless.",
+            "vi": "Câu hỏi hiện ra trước đó, nếu không thì vô nghĩa."
+          }
+        },
+        "reread": {
+          "anchor": "5-least-privilege",
+          "label": {
+            "en": "Least privilege",
+            "vi": "Quyền tối thiểu"
+          }
+        },
+        "say": {
+          "en": "I allow harmless commands, so the rest gets my attention.",
+          "vi": "Mình cho phép sẵn lệnh vô hại, để dành sự chú ý cho phần còn lại."
+        }
+      },
+      "ref": "Least privilege"
+    },
+    {
+      "id": "s02q4",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Least privilege",
+      "stem": {
+        "en": "An agent has a database account that can only read a test database. It is tricked into running a delete command. What happens?",
+        "vi": "Agent dùng tài khoản database chỉ đọc được database test. Nó bị lừa chạy một lệnh xóa. Chuyện gì xảy ra?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Production is deleted",
+            "vi": "Mất production"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The database refuses the command",
+            "vi": "Database từ chối lệnh đó"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The test data is deleted, production is safe",
+            "vi": "Dữ liệu test bị xóa, còn production an toàn"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The model notices the trick and says sorry",
+            "vi": "Model nhận ra mình bị lừa rồi xin lỗi"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The right is missing, so it does not matter what the agent was persuaded to do.",
+          "vi": "Không có quyền thì agent bị thuyết phục làm gì cũng không quan trọng."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The account does not even reach production.",
+            "vi": "Tài khoản này còn không vào được production."
+          },
+          "c": {
+            "en": "The account may only read, so the test data stays too.",
+            "vi": "Tài khoản chỉ được đọc, nên dữ liệu test cũng còn nguyên."
+          },
+          "d": {
+            "en": "Possible, but the protection here does not depend on it.",
+            "vi": "Có thể, nhưng lớp bảo vệ ở đây không phụ thuộc vào điều đó."
+          }
+        },
+        "reread": {
+          "anchor": "5-least-privilege",
+          "label": {
+            "en": "Least privilege",
+            "vi": "Quyền tối thiểu"
+          }
+        },
+        "say": {
+          "en": "I limit what the agent can reach, not only what it is told.",
+          "vi": "Mình giới hạn những gì agent với tới, không chỉ dặn nó."
+        }
+      },
+      "ref": "Least privilege"
+    },
+    {
+      "id": "s02q5",
+      "level": "analyze",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 4,
+      "kind": "why",
+      "topic": "Licences and company rules",
+      "stem": {
+        "en": "An AI suggests a package you have never heard of. Its name sounds perfect, but it is three days old. Why be careful?",
+        "vi": "AI gợi ý một thư viện bạn chưa từng nghe. Tên nghe rất hợp, nhưng mới có ba ngày. Vì sao phải cẩn thận?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "New packages run slower",
+            "vi": "Thư viện mới chạy chậm hơn"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "AI may only suggest packages that you know",
+            "vi": "AI chỉ được gợi ý những thư viện bạn đã biết"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Someone may have claimed an invented name",
+            "vi": "Có thể ai đó đã chiếm một cái tên bịa"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Three days are too short for writing a package",
+            "vi": "Ba ngày thì không đủ để viết một thư viện"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Models sometimes invent package names. Attackers register such names and put harmful code there.",
+          "vi": "Model đôi khi bịa ra tên thư viện. Kẻ tấn công đăng ký những tên đó và đặt code độc hại vào."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Age says little about speed.",
+            "vi": "Tuổi đời không nói lên nhiều về tốc độ."
+          },
+          "b": {
+            "en": "Unknown packages can be fine. They need a check.",
+            "vi": "Thư viện lạ vẫn có thể tốt, chỉ là phải kiểm tra."
+          },
+          "d": {
+            "en": "It is enough, for good code and for harmful code.",
+            "vi": "Ba ngày là đủ, cho cả code tốt lẫn code độc hại."
+          }
+        },
+        "reread": {
+          "anchor": "6-licences-and-company-rules",
+          "label": {
+            "en": "Licences and company rules",
+            "vi": "Bản quyền và quy định công ty"
+          }
+        },
+        "say": {
+          "en": "I check a new package before I install it.",
+          "vi": "Mình kiểm tra thư viện mới trước khi cài."
+        }
+      },
+      "ref": "Licences and company rules"
+    }
+  ]
+}

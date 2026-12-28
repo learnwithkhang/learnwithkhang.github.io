@@ -1,0 +1,423 @@
+{
+  "id": "set-03",
+  "title": {
+    "en": "Clinic chat helper",
+    "vi": "Trợ lý chat của phòng khám"
+  },
+  "context": {
+    "text": {
+      "en": "A clinic adds a chat helper to its website.\n• Patients ask about opening hours and appointments\n• Each message goes to the clinic server, which calls a model\n• Appointments are in the clinic's own database",
+      "vi": "Một phòng khám thêm trợ lý chat vào trang web.\n• Bệnh nhân hỏi về giờ mở cửa và lịch hẹn\n• Mỗi tin nhắn tới server của phòng khám, server gọi model\n• Lịch hẹn nằm trong database của phòng khám"
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ02Set3",
+        "alt": {
+          "en": "A patient writes in a chat, the clinic server calls the model, and appointments are kept in a separate database.",
+          "vi": "Bệnh nhân nhắn trong khung chat, server của phòng khám gọi model, lịch hẹn nằm ở database riêng."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s03q1",
+      "level": "understand",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "No memory between calls",
+      "stem": {
+        "en": "A patient writes \"I am allergic to penicillin\". Two messages later the helper asks about allergies again. The server sends only the newest message each time. Why does this happen?",
+        "vi": "Bệnh nhân nhắn \"Tôi dị ứng penicillin\". Hai tin sau trợ lý lại hỏi về dị ứng. Mỗi lần server chỉ gửi tin mới nhất. Vì sao có chuyện này?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The model forgets medical facts on purpose",
+            "vi": "Model cố ý quên các thông tin y tế"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The window was too small for four messages",
+            "vi": "Cửa sổ quá nhỏ, không chứa nổi bốn tin nhắn"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The temperature was set too low to remember anything",
+            "vi": "Temperature đặt quá thấp nên không nhớ được"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The model never received the first message again",
+            "vi": "Model không hề nhận lại tin nhắn đầu tiên"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The model is stateless. It can only use what the server puts into the current request.",
+          "vi": "Model là stateless. Nó chỉ dùng được những gì server đưa vào request hiện tại."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Nothing is forgotten on purpose. The fact was not in the text.",
+            "vi": "Không có chuyện cố ý quên. Thông tin đó không có trong văn bản."
+          },
+          "b": {
+            "en": "A few messages are tiny next to a window of thousands of tokens.",
+            "vi": "Vài tin nhắn là rất nhỏ so với cửa sổ chứa hàng nghìn token."
+          },
+          "c": {
+            "en": "Temperature affects how tokens are chosen, not what is known.",
+            "vi": "Temperature ảnh hưởng cách chọn token, không ảnh hưởng điều nó biết."
+          }
+        },
+        "reread": {
+          "anchor": "2-no-memory-between-calls",
+          "label": {
+            "en": "No memory between calls",
+            "vi": "Không nhớ gì giữa các lần gọi"
+          }
+        },
+        "say": {
+          "en": "If the history is not sent, it does not exist.",
+          "vi": "Lịch sử không được gửi thì coi như không có."
+        }
+      },
+      "ref": "No memory between calls"
+    },
+    {
+      "id": "s03q2",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "whatif",
+      "topic": "No memory between calls",
+      "stem": {
+        "en": "What if the server sent the earlier messages along with each new one?",
+        "vi": "Nếu server gửi kèm các tin nhắn trước cùng với mỗi tin mới thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The model would store them for the next week",
+            "vi": "Model sẽ lưu lại để tuần sau dùng tiếp"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The helper could use what was said before",
+            "vi": "Trợ lý dùng được những điều đã nói trước đó"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Each request would use fewer tokens",
+            "vi": "Mỗi request sẽ tốn ít token hơn"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Nothing, as only the newest one counts",
+            "vi": "Không khác gì, vì chỉ tin mới nhất có tác dụng"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The history becomes part of the text, so the allergy is visible again. Chat applications seem to remember in this way.",
+          "vi": "Lịch sử trở thành một phần văn bản, nên thông tin dị ứng lại hiện ra. Ứng dụng chat tạo cảm giác có trí nhớ bằng cách đó."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It still keeps nothing. They work only because they are sent.",
+            "vi": "Nó vẫn không giữ gì. Có tác dụng là vì được gửi kèm."
+          },
+          "c": {
+            "en": "More text is sent, so each request uses more.",
+            "vi": "Gửi nhiều chữ hơn thì mỗi request tốn nhiều hơn."
+          },
+          "d": {
+            "en": "Everything in the request can be used by attention.",
+            "vi": "Mọi thứ trong request đều được attention dùng tới."
+          }
+        },
+        "reread": {
+          "anchor": "2-no-memory-between-calls",
+          "label": {
+            "en": "No memory between calls",
+            "vi": "Không nhớ gì giữa các lần gọi"
+          }
+        },
+        "say": {
+          "en": "Memory is the job of the application.",
+          "vi": "Trí nhớ là việc của ứng dụng."
+        }
+      },
+      "ref": "No memory between calls"
+    },
+    {
+      "id": "s03q3",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Tools: the model asks, a program acts",
+      "stem": {
+        "en": "The team adds a tool that looks up appointments. A patient asks \"When is my appointment?\". What happens next?",
+        "vi": "Nhóm thêm một tool tra lịch hẹn. Bệnh nhân hỏi \"Lịch hẹn của tôi khi nào?\". Điều gì xảy ra tiếp theo?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The model estimates a date from similar patients",
+            "vi": "Model ước lượng ngày hẹn theo các bệnh nhân khác"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The model logs in to the database by itself",
+            "vi": "Model tự đăng nhập vào database của phòng khám"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The model requests a lookup and the server runs it",
+            "vi": "Model yêu cầu tra cứu, server thực hiện"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The server pastes every appointment into the chat text",
+            "vi": "Server dán toàn bộ lịch hẹn của mọi người vào chat"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The model writes a request for the tool. The server checks who is asking, runs the query and returns that one appointment.",
+          "vi": "Model viết yêu cầu dùng tool. Server kiểm tra người hỏi là ai, truy vấn rồi trả về đúng lịch hẹn đó."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A likely date is not this patient's date.",
+            "vi": "Ngày nghe hợp lý không phải là lịch của bệnh nhân này."
+          },
+          "b": {
+            "en": "It can only write text. A program has to do the lookup.",
+            "vi": "Nó chỉ viết được chữ. Phải có chương trình đi tra cứu."
+          },
+          "d": {
+            "en": "It wastes tokens and exposes the data of other patients.",
+            "vi": "Vừa tốn token vừa lộ thông tin của bệnh nhân khác."
+          }
+        },
+        "reread": {
+          "anchor": "3-tools-the-model-asks-a-program-acts",
+          "label": {
+            "en": "Tools: the model asks, a program acts",
+            "vi": "Tool: model yêu cầu, chương trình thực hiện"
+          }
+        },
+        "say": {
+          "en": "Live data comes through a tool that my code runs.",
+          "vi": "Dữ liệu hiện tại đến qua tool do code của mình chạy."
+        }
+      },
+      "ref": "Tools: the model asks, a program acts"
+    },
+    {
+      "id": "s03q4",
+      "level": "analyze",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "The context window: everything the model can see",
+      "stem": {
+        "en": "After an hour, answers become slow, costly and less accurate. The whole conversation, including long pasted lab reports, is sent each time. Which two causes fit?",
+        "vi": "Sau một giờ, câu trả lời vừa chậm, vừa tốn, vừa kém chính xác. Mỗi lần đều gửi toàn bộ cuộc trò chuyện, kể cả các kết quả xét nghiệm dài. Hai nguyên nhân nào phù hợp?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The long reports are paid for again in every request",
+            "vi": "Các kết quả dài bị tính tiền lại trong mỗi request"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The model has grown tired after so many calls",
+            "vi": "Model đã mệt sau quá nhiều lần được gọi"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Much of the window has nothing to do with the question",
+            "vi": "Phần lớn cửa sổ không liên quan tới câu đang hỏi"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The parameters have filled up with the data of patients",
+            "vi": "Các tham số đã bị đầy bởi dữ liệu bệnh nhân"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "The clinic database has too many appointments",
+            "vi": "Database phòng khám đang có quá nhiều lịch hẹn"
+          }
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Cost and time follow the number of tokens sent, and accuracy drops as the window fills with unrelated text.",
+          "vi": "Chi phí và thời gian đi theo số token được gửi, và độ chính xác giảm khi cửa sổ đầy chữ không liên quan."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "Each call is independent. There is nothing to wear out.",
+            "vi": "Mỗi lần gọi là độc lập, không có gì để mệt."
+          },
+          "d": {
+            "en": "Parameters do not change during use.",
+            "vi": "Tham số không thay đổi trong lúc sử dụng."
+          },
+          "e": {
+            "en": "That might slow a lookup, not every answer in one chat.",
+            "vi": "Việc đó có thể làm chậm tra cứu, không phải mọi câu trong một đoạn chat."
+          }
+        },
+        "reread": {
+          "anchor": "1-the-context-window-everything-the-model-can-see",
+          "label": {
+            "en": "The context window: everything the model can see",
+            "vi": "Context window: tất cả những gì model nhìn thấy"
+          }
+        },
+        "say": {
+          "en": "A growing window explains rising cost and falling quality together.",
+          "vi": "Cửa sổ phình ra giải thích được cả chi phí tăng lẫn chất lượng giảm."
+        }
+      },
+      "ref": "The context window: everything the model can see"
+    },
+    {
+      "id": "s03q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "whatif",
+      "topic": "No memory between calls",
+      "stem": {
+        "en": "To save tokens, old messages will be replaced with a summary. What if the allergy appears only in those messages?",
+        "vi": "Để tiết kiệm token, tin nhắn cũ sẽ được thay bằng bản tóm tắt. Nếu thông tin dị ứng chỉ nằm trong các tin đó thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It is safe, as summaries keep every medical fact",
+            "vi": "Vẫn an toàn, vì tóm tắt giữ mọi thông tin y tế"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It is safe, as the model read it once already",
+            "vi": "Vẫn an toàn, vì model đã đọc qua một lần rồi"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It is lost anyway, so no change is worthwhile",
+            "vi": "Đằng nào cũng mất, nên không cần làm gì thêm"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It may get lost, so store it outside the summary",
+            "vi": "Có thể bị mất, nên phải lưu riêng bên ngoài"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A summary can drop details. Facts that must not be lost are stored separately and added to each request.",
+          "vi": "Tóm tắt có thể làm rơi chi tiết. Thông tin không được phép mất thì lưu riêng và đưa vào mỗi request."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A summary is written by a model and can leave something out.",
+            "vi": "Bản tóm tắt do model viết nên vẫn có thể bỏ sót."
+          },
+          "b": {
+            "en": "Having read it once leaves no trace in the model.",
+            "vi": "Đọc qua một lần không để lại gì trong model."
+          },
+          "c": {
+            "en": "The application can store it and send it each time.",
+            "vi": "Ứng dụng có thể lưu lại và gửi kèm mỗi lần."
+          }
+        },
+        "reread": {
+          "anchor": "2-no-memory-between-calls",
+          "label": {
+            "en": "No memory between calls",
+            "vi": "Không nhớ gì giữa các lần gọi"
+          }
+        },
+        "say": {
+          "en": "Summaries save space; critical facts get their own place.",
+          "vi": "Tóm tắt để tiết kiệm chỗ, thông tin sống còn phải có chỗ riêng."
+        }
+      },
+      "ref": "No memory between calls"
+    }
+  ]
+}
