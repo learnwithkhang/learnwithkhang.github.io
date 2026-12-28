@@ -1,0 +1,18 @@
+---
+// Set map for the quiz of dsa-array-patterns.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={170}
+  labelEn="Game servers send one ping per second to a monitor read by an alert page."
+  labelVi="Game server gửi ping mỗi giây về công cụ theo dõi, trang cảnh báo đọc từ đó."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Ping monitor</tspan><tspan data-lang-vi>Theo dõi ping</tspan></text>
+  <Node x={10} y={62} w={170} icon="server" en="Game servers" vi="Game server" />
+  <Node x={240} y={62} w={170} icon="db" en="Pings" vi="Ping" />
+  <Node x={470} y={62} w={170} icon="laptop" en="Alert page" vi="Cảnh báo" />
+  <Edge pts={[[184,92],[236,92]]} />
+  <Edge pts={[[414,92],[466,92]]} />
+  <text x={16} y={156} class="t-note"><tspan data-lang-en>A server may forward players to another one</tspan><tspan data-lang-vi>Server có thể chuyển người chơi sang server khác</tspan></text>
+</Frame>

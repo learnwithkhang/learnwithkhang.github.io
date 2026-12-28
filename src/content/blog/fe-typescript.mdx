@@ -1,0 +1,1141 @@
+---
+title: "TypeScript"
+title_vi: "TypeScript"
+description: "TypeScript: types, objects, narrowing, unions, functions, generics, utility types, checking API data, React typing and strict."
+description_vi: "TypeScript: kiểu, object, narrowing, union, hàm, generic, utility type, kiểm tra dữ liệu API, ghi kiểu cho React và strict."
+date: 2026-12-28
+category: "frontend"
+tags: ["frontend", "typescript", "types", "generics", "interview"]
+draft: true
+cover: "../../assets/series/cover-frontend-mission-control.jpg"
+cover_alt: "Rows of consoles with small screens in NASA's Mission Operations Control Room during Apollo 13, facing a large world map and a video screen."
+sources:
+  - { title: "Everyday Types", author: "TypeScript documentation", url: "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html" }
+  - { title: "Narrowing", author: "TypeScript documentation", url: "https://www.typescriptlang.org/docs/handbook/2/narrowing.html" }
+  - { title: "Object Types", author: "TypeScript documentation", url: "https://www.typescriptlang.org/docs/handbook/2/objects.html" }
+  - { title: "More on Functions", author: "TypeScript documentation", url: "https://www.typescriptlang.org/docs/handbook/2/functions.html" }
+  - { title: "Type Compatibility", author: "TypeScript documentation", url: "https://www.typescriptlang.org/docs/handbook/type-compatibility.html" }
+  - { title: "Enums", author: "TypeScript documentation", url: "https://www.typescriptlang.org/docs/handbook/enums.html" }
+  - { title: "Utility Types", author: "TypeScript documentation", url: "https://www.typescriptlang.org/docs/handbook/utility-types.html" }
+  - { title: "Mapped Types", author: "TypeScript documentation", url: "https://www.typescriptlang.org/docs/handbook/2/mapped-types.html" }
+  - { title: "Conditional Types", author: "TypeScript documentation", url: "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html" }
+  - { title: "TSConfig: strict", author: "TypeScript documentation", url: "https://www.typescriptlang.org/tsconfig/#strict" }
+  - { title: "Announcing TypeScript 6.0", author: "Microsoft", url: "https://devblogs.microsoft.com/typescript/announcing-typescript-6-0/" }
+  - { title: "Announcing TypeScript 7.0", author: "Microsoft", url: "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/" }
+  - { title: "Using TypeScript", author: "React documentation", url: "https://react.dev/learn/typescript" }
+  - { title: "React 19 Upgrade Guide", author: "React documentation", url: "https://react.dev/blog/2024/04/25/react-19-upgrade-guide" }
+  - { title: "Features: TypeScript", author: "Vite documentation", url: "https://vite.dev/guide/features" }
+  - { title: "Basic usage", author: "Zod documentation", url: "https://zod.dev/basics" }
+---
+
+import En from '../../components/mdx/En.astro';
+import FeTsBoundary from '../../components/mdx/FeTsBoundary.astro';
+import FeTsErase from '../../components/mdx/FeTsErase.astro';
+import FeTsGuardDemo from '../../components/mdx/FeTsGuardDemo.astro';
+import FeTsNarrowDemo from '../../components/mdx/FeTsNarrowDemo.astro';
+import FeTsShapeDemo from '../../components/mdx/FeTsShapeDemo.astro';
+import FeTsStateDemo from '../../components/mdx/FeTsStateDemo.astro';
+import FeTsTypes from '../../components/mdx/FeTsTypes.astro';
+import FeTsUtilityDemo from '../../components/mdx/FeTsUtilityDemo.astro';
+import InterviewQ from '../../components/mdx/InterviewQ.astro';
+import Vi from '../../components/mdx/Vi.astro';
+
+<En>
+
+The [previous post](/fe-javascript-browser/) left you with code that reads data from a server and keeps a shopping cart. All of it has one weakness. In JavaScript a value of the wrong type is found only when that line runs, and the person running it may be a customer.
+
+TypeScript moves that discovery earlier. It reads the code before it runs and keeps track of what each value can be. So one question holds this post together: at every line, ask **what does the compiler know at this point?** It can only catch a mistake it knows enough about.
+
+## 1. What TypeScript does and does not do
+
+> TypeScript is JavaScript with types, checked before the program runs. The types are removed from the output, so nothing checks them while the program runs.
+
+A **type** describes which values are allowed and what you can do with them. You write types next to the code, and the **compiler**, `tsc`, checks that the code agrees with them.
+
+```ts
+function total(price: number, count: number) {
+  return price * count;
+}
+total('120000', 2);
+// error TS2345: Argument of type 'string' is not assignable
+// to parameter of type 'number'.
+```
+
+In plain JavaScript this call returns `240000` and nobody complains, until another input turns into `NaN`. Here the editor underlines it while you type.
+
+The second job is to produce JavaScript. The compiler deletes the annotations, the `interface` and `type` declarations, and what remains is ordinary code. This is called **type erasure**. Checking and deleting are separate, which surprises people.
+
+<FeTsErase />
+
+- An error does not stop the output. By default `tsc` still writes the JavaScript file.
+- Many build tools only delete the types and never check them. Vite is one, so a project runs `tsc --noEmit` as its own step.
+- Running code cannot ask about a type. `value instanceof Product`, where `Product` is an interface, is error TS2693, because no `Product` exists at run time.
+
+TypeScript therefore does not protect you from data it never saw, such as an answer from a server. Section 10 returns to that.
+
+> **Say it in an interview:** TypeScript checks types at compile time and then erases them, so there is no run-time checking. It catches mistakes in my code, not bad data that arrives while it runs.
+
+## 2. Basic types, inference, any, unknown, never
+
+> Inference means the compiler works out a type from the code. `any` switches checking off, `unknown` accepts any value but must be checked before use, and `never` has no values.
+
+The basic types mirror JavaScript: `string`, `number`, `boolean`, `bigint`, `symbol`, `null`, `undefined`, plus arrays such as `string[]` and tuples such as `[string, number]`, a list with a fixed type at each position.
+
+You rarely need to write them. The compiler reads the value you assign, which is called **inference**.
+
+```ts
+let count = 1;       // number
+const size = 'L';    // 'L', because a const cannot change
+count = 'two';       // error TS2322
+```
+
+Write the type where inference has nothing to read, above all on function parameters, and where you want to promise something, such as the return type of a shared function. A parameter with no type and no hint is error TS7006: it would silently be `any`.
+
+Three special types answer the question of what the compiler knows in an extreme way.
+
+| Type | What the compiler knows | What it lets you do |
+|---|---|---|
+| `any` | Nothing, and it stops asking | Everything, with no checks |
+| `unknown` | Nothing yet | Nothing, until you check |
+| `never` | No value can be here | There is nothing to do |
+
+<FeTsTypes />
+
+`any` is contagious. Read a property from an `any` value and you get another `any`, so one `any` can silence checks far from where it started. `JSON.parse` returns it, which is how it often gets in.
+
+`unknown` is the safe way to say "this could be anything". You can receive it and pass it on, but `raw.price` is error TS18046 until a check has told the compiler more.
+
+`never` is the type of a function that always throws, and of a variable after every possibility has been ruled out. Section 5 puts that to work.
+
+> **Say it in an interview:** any turns type checking off and spreads through the code. unknown also accepts anything, but I have to narrow it before I use it, so I prefer it for data I do not know.
+
+## 3. Objects: interface and type, structural typing
+
+> An interface or a type alias names the shape of an object. TypeScript is structurally typed: a value fits a type when it has the required members, whatever it is called.
+
+Most values worth describing are objects. There are two ways to name a shape.
+
+```ts
+interface Product {
+  readonly id: number;
+  name: string;
+  note?: string;
+}
+type Priced = { price: number };
+```
+
+`?` marks an **optional** property, so reading `note` gives `string | undefined`, read as "a string or undefined". `readonly` stops reassignment in code the compiler checks, but it freezes nothing at run time.
+
+| | `interface` | `type` |
+|---|---|---|
+| Names | The shape of an object or function | Any type: unions, tuples, primitives too |
+| Builds on another | `interface Sale extends Product` | `type Sale = Product & Priced` |
+| Same name twice | The two are merged | Error TS2300 |
+| Conflicting property | Reported at the declaration | The property quietly becomes `never` |
+
+`&` is an **intersection**: a value must satisfy both sides. For an ordinary object either keyword works. A common rule is `interface` for object shapes that others extend and `type` for everything else; follow the codebase you are in.
+
+What counts is the shape, not the name. This is **structural typing**.
+
+```ts
+function label(p: { name: string }) {
+  return p.name;
+}
+const mug = { id: 1, name: 'Blue mug', stock: 3 };
+label(mug);                                // fine
+label({ name: 'Blue mug', stock: 3 });     // error TS2353
+```
+
+Both calls pass the same shape, yet only one fails. An object literal written directly where a type is expected gets an **excess property check**: the compiler assumes an unknown name is a typo, such as `colour` for `color`. An object that arrives through a variable is only asked whether it has enough.
+
+<FeTsShapeDemo />
+
+One consequence is that two classes or types with the same members are interchangeable. A `UserId` class and an `OrderId` class that each hold only `value: string` are the same type to the compiler.
+
+> **Say it in an interview:** TypeScript compares shapes, not names. Extra properties are allowed, except on a fresh object literal, where they are reported as likely typos. Interfaces can merge and be extended; type aliases can also name unions.
+
+## 4. Unions, literal types and narrowing
+
+> A union type allows one of several types. Narrowing is how the compiler reduces a union to fewer members by following the checks in your code.
+
+A value is often one of a few things: an id that is a string or a number, a result that may be `null`. That is a **union**, written with `|`. Until you know which member you have, you may only use what all of them share.
+
+The knowledge grows as you check. After `if (typeof v === 'string')` the compiler treats `v` as a string inside the block, and removes `string` from what remains after a `return`. This is **narrowing**.
+
+| Check | Good for | Watch out |
+|---|---|---|
+| `typeof v === 'string'` | Primitives and functions | `typeof null` is `'object'` |
+| `v === null`, `v != null` | One exact value; the second covers `undefined` too | |
+| `if (v)` | Removing `null` and `undefined` | Also rejects `0` and `''` |
+| `'price' in v` | Telling object shapes apart | A member where it is optional stays in both branches |
+| `v instanceof Date` | Class instances | Does not work with an interface |
+
+<FeTsNarrowDemo />
+
+When the check is too long to repeat, move it into a function that returns `v is Product`. This is a **type guard**: a `true` result narrows the value. The compiler trusts your claim without proving it, so a guard with a weak body lies to everyone who calls it. For short callbacks such as `list.filter((v) => v !== undefined)`, TypeScript 5.5 and later work the guard out themselves.
+
+A union can also list exact values, called **literal types**: `type Size = 'S' | 'M' | 'L'`. Inference can then lose them.
+
+```ts
+const req = { size: 'M' };            // { size: string }
+const fixed = { size: 'M' } as const; // { readonly size: 'M' }
+const sizes = ['S', 'M', 'L'] as const;
+type Size = (typeof sizes)[number];   // 'S' | 'M' | 'L'
+```
+
+A property can be reassigned later, so it is inferred as `string`. `as const` asks for the narrowest, read-only types, and the last line turns the list into a union.
+
+TypeScript also has `enum` for a set of named constants. It is one of the few features that leaves code in the output.
+
+| | Union of literals | `enum` |
+|---|---|---|
+| At run time | Nothing | A real object |
+| A caller passes | The plain value, `'paid'` | A member, `Status.Paid` |
+| Surprise | | A numeric enum also accepts a plain `0` |
+
+Many teams prefer the union, or an object with `as const` when the values are needed at run time.
+
+> **Say it in an interview:** I narrow unions with typeof, in, instanceof, equality or a user-defined type guard. For a fixed set of values I usually pick a union of literals over an enum, because it adds no code.
+
+## 5. Discriminated unions: states that cannot happen
+
+> A discriminated union is a union of objects that share one field with a different literal in each. Checking that field tells the compiler which object it has.
+
+A request has a life: not started, loading, done or failed. The tempting way to store it is separate fields, `loading: boolean`, `data?: Product[]`, `error?: string`. Nothing then stops `loading: true` together with old data and an error, and every screen must guess which one wins.
+
+Give each situation its own object instead.
+
+```ts
+type Request =
+  | { status: 'idle' }
+  | { status: 'loading' }
+  | { status: 'success'; data: Product[] }
+  | { status: 'error'; message: string };
+```
+
+The shared `status` field is the **discriminant**. Inside `case 'success':` the compiler knows that `data` exists. Outside such a check, `r.data` is error TS2339, because three of the four members have no `data`.
+
+<FeTsStateDemo />
+
+The same design protects future changes, with the help of `never`.
+
+```ts
+function view(r: Request): string {
+  switch (r.status) {
+    case 'idle': return 'Press Load';
+    case 'loading': return 'Loading';
+    case 'success': return `${r.data.length} products`;
+    case 'error': return r.message;
+    default: { const left: never = r; return left; }
+  }
+}
+```
+
+In `default` all four members are gone, so `r` is `never` and the line is accepted. Add `{ status: 'cancelled' }` to the union and that line becomes error TS2322 in every function written this way. This is called an **exhaustiveness check**.
+
+> **Say it in an interview:** I model states as a discriminated union, so impossible combinations cannot be written. In the default branch I assign the value to never, so a new case fails to compile until I handle it.
+
+## 6. Function types
+
+> A function type lists the parameters and the return type. It lets a callback be checked both where it is written and where it is called.
+
+Functions are values, so they have types too, written much like an arrow function.
+
+```ts
+type Format = (price: number, currency?: string) => string;
+const vnd: Format = (price) => `${price} đ`;
+```
+
+The parameter `price` needs no annotation here: the compiler takes it from `Format`. The same happens in `list.map((p) => ...)`. This is **contextual typing**, inference that flows from the place into the function.
+
+Note that `vnd` declares one parameter while the type has two. A function may ignore arguments, which is why `map` callbacks can leave out the index. The opposite does not work: a function that requires more than it will be given is an error.
+
+A parameter with `?` or a default value is optional for the caller, and `...nums: number[]` takes the rest. Do not mark a callback's parameter optional just because some callbacks ignore it.
+
+A return type of `void` means "the result will not be used". A callback typed `() => void` may still return something, so `list.forEach((x) => out.push(x))` is fine.
+
+What a function accepts matters as well. A handler written only for `string` cannot stand in where `string | number` will be passed, or a number would reach string code. The compiler reports it for function types, though it is more lenient with the method form `handle(v): void`.
+
+When one function accepts different arguments, a union parameter is usually enough. **Overloads**, several signatures over one body, are for cases where the return type depends on the argument type. A caller sees only the signatures, so a value typed `string | number` can match none of them.
+
+> **Say it in an interview:** Callbacks get their parameter types from the context. A function with fewer parameters is compatible, void means the result is ignored, and I prefer a union parameter to overloads.
+
+## 7. Generics
+
+> A generic type or function has a type parameter, a placeholder filled in at each use. It keeps the link between what goes in and what comes out.
+
+What type does "give me the first element" return? With `any[]` the answer is `any`, and the knowledge is lost. With a union you would have to list every type in advance. A **generic** names the type and carries it through.
+
+```ts
+function first<T>(list: T[]): T | undefined {
+  return list[0];
+}
+const n = first([10, 20]); // number | undefined
+const s = first(['a']);    // string | undefined
+```
+
+`T` is filled in from the argument, so you seldom write `first<number>(...)`.
+
+Inside the function, `T` could be anything, so `x.length` on a `T` is an error. A **constraint** with `extends` states the minimum you need, while the caller keeps the full type.
+
+```ts
+function byId<T extends { id: number }>(list: T[], id: number) {
+  return list.find((x) => x.id === id);
+}
+const p = byId([{ id: 1, name: 'Mug' }], 1);
+p?.name; // still known
+```
+
+Types can be generic too: `type Page<T> = { items: T[]; total: number }` describes one envelope for products, users or orders. A default, `<T = unknown>`, applies when nothing fills it.
+
+Use a generic when it connects two places. If `T` appears only once, it connects nothing. The sharpest example is `get<Product>(url)`, which returns `Promise<Product>` with nothing to base it on. It looks typed, yet it is only an unchecked claim.
+
+> **Say it in an interview:** A generic keeps the relationship between input and output types. I add a constraint with extends when the body needs certain properties, and I avoid a type parameter that is used only once.
+
+## 8. keyof, typeof, Partial, Pick, Omit, Record
+
+> `keyof` gives the property names of a type and `typeof` gives the type of a value. Utility types build a new type from an existing one.
+
+A shop needs the product, the form that creates one, and the change to one. Writing three types by hand means three places to edit. It is better to derive them.
+
+`keyof Product` is the union of its property names. `Product['price']`, an **indexed access type**, is the type of that property. Together with generics they type a safe getter.
+
+```ts
+function prop<T, K extends keyof T>(obj: T, key: K): T[K] {
+  return obj[key];
+}
+prop(mug, 'name');   // string
+prop(mug, 'colour'); // error TS2345
+```
+
+In a type position, `typeof value` reads a type off a value, and `keyof typeof shipping` gives the key names of an object you already have. The built-in **utility types** do the rest.
+
+| Utility | Result | Typical use |
+|---|---|---|
+| `Partial<T>` | Every property optional | The body of an update |
+| `Required<T>`, `Readonly<T>` | Every property required, or read-only | Settings after defaults |
+| `Pick<T, K>` | Only the keys `K` | A card that shows two fields |
+| `Omit<T, K>` | All but the keys `K` | A new item without its `id` |
+| `Record<K, V>` | Keys `K`, each holding a `V` | A lookup table |
+
+<FeTsUtilityDemo />
+
+`Record` and annotations have a cost: the annotation replaces what the compiler inferred. The `satisfies` operator checks a value against a type and keeps the inferred one.
+
+```ts
+type Routes = Record<string, { path: string }>;
+const a: Routes = { home: { path: '/' } };
+a.hmoe.path; // compiles, crashes when it runs
+const b = { home: { path: '/' } } satisfies Routes;
+b.hmoe;      // error TS2339
+```
+
+`a` is "some record of routes", so any name is accepted. `b` was checked to be one and still remembers that its only key is `home`.
+
+> **Say it in an interview:** I derive types with keyof, indexed access and utility types, so there is one source. An annotation widens a value to the declared type, while satisfies checks it and keeps the precise type.
+
+## 9. Mapped and conditional types
+
+> A mapped type builds an object type by going over a set of keys. A conditional type picks one of two types depending on whether a type fits another.
+
+Utility types are not magic. They are written in TypeScript itself, with two tools. You will mostly read them, in library error messages and `.d.ts` files, which hold only type declarations.
+
+A **mapped type** is a loop over keys.
+
+```ts
+type Flags<T> = { [K in keyof T]: boolean };
+type MyPartial<T> = { [K in keyof T]?: T[K] };
+```
+
+Read the first line as "for each key `K` of `T`, a property `K` of type boolean". `Flags<Product>` suits a form that remembers which fields were touched. The second line is how `Partial` works.
+
+A **conditional type** is an if for types, written like the ternary operator. `infer` gives a name to a part of the type being tested.
+
+```ts
+type Item<T> = T extends (infer U)[] ? U : T;
+type A = Item<string[]>;          // string
+type B = Item<number>;            // number
+type C = Item<string[] | number>; // string | number
+```
+
+The last line shows a rule worth knowing. Given a union, a conditional type on a bare `T` is applied to each member separately, and the results are joined. That is how `Exclude` removes members: the ones that match turn into `never`, which vanishes from a union.
+
+| You will see | It gives |
+|---|---|
+| `ReturnType<typeof load>` | What the function `load` returns |
+| `Exclude<'a' \| 'b', 'a'>` | `'b'` |
+| `Awaited<Promise<string>>` | `string`, what `await` would give |
+
+In application code, reach for these only when a plain type or a utility cannot say it. A clever type that nobody can read costs more than a repeated line.
+
+> **Say it in an interview:** A mapped type transforms each key, and a conditional type chooses with extends, using infer to extract a part. Utility types like Partial and ReturnType are built from these two.
+
+## 10. Data from an API
+
+> A type assertion with `as` changes what the compiler believes and checks nothing. Data from outside has to be checked by code that runs.
+
+Here the compiler knows least. It cannot see the server. `res.json()` returns `Promise<any>`, so this compiles without a word.
+
+```ts
+const res = await fetch('/api/product');
+const body = await res.json();    // any
+const a: Product = body;          // accepted
+const b = body as Product;        // accepted
+```
+
+Both lines are promises made by you. `as` is a **type assertion**: "treat this as a `Product`". It converts nothing and inspects nothing. If the server renames `price` or sends it as text, the error appears far away, or as a wrong number on the screen.
+
+The honest type for outside data is `unknown`, followed by a check.
+
+```ts
+function isProduct(v: unknown): v is Product {
+  return typeof v === 'object' && v !== null
+    && 'name' in v && typeof v.name === 'string'
+    && 'price' in v && typeof v.price === 'number';
+}
+const body: unknown = await res.json();
+if (!isProduct(body)) throw new Error('Unexpected data');
+body.price; // number
+```
+
+<FeTsBoundary />
+
+<FeTsGuardDemo />
+
+Hand-written guards drift from their types as fields are added. A schema library such as Zod lets you describe the shape once and get both the run-time check and the type from it.
+
+The same applies to everything that enters from outside: `localStorage`, the URL, messages and form values. In a `catch` block the value is `unknown` too, because anything can be thrown.
+
+`as` still has a place, when you know something the compiler cannot, such as which element an id points to. It refuses a cast between unrelated types, error TS2352, but not a wrong guess between related ones.
+
+> **Say it in an interview:** as is not a conversion or a check. For API data I start from unknown and validate at run time, with a type guard or a schema library, and then the type is true.
+
+## 11. TypeScript with React
+
+> React code is typed with ordinary TypeScript: object types for props, generics for state and refs, and event types from React.
+
+React is the subject of the next posts, so here is the minimum. A **component** is a function that returns a piece of the page. **Props** are the object of inputs it receives. **State** is a value it remembers and can change. A **ref** is a box it keeps between updates, often holding a DOM element. Come back to this section after those posts if it feels early.
+
+Props are one object, so type it like any object. These files end in `.tsx`.
+
+```tsx
+type CardProps = {
+  title: string;
+  count?: number;
+  children: React.ReactNode;
+};
+function Card({ title, count = 0, children }: CardProps) {
+  return <section><h2>{title} ({count})</h2>{children}</section>;
+}
+```
+
+`React.ReactNode` covers anything that can be displayed: elements, strings, numbers, `null`, and lists of them. You will also see `React.FC<CardProps>`. It is optional, and typing the parameter is enough.
+
+State and refs are generic, because the first value does not always tell the whole story.
+
+```tsx
+const [count, setCount] = useState(0);        // number
+const [user, setUser] = useState<User | null>(null);
+const input = useRef<HTMLInputElement>(null);
+input.current?.focus();
+
+function onChange(e: React.ChangeEvent<HTMLInputElement>) {
+  setUser({ name: e.target.value });
+}
+```
+
+With `useState(null)` alone the type would be just `null`, and no user could ever be stored. A ref that starts as `null` gives `current` the type `HTMLInputElement | null`, since the element does not exist yet, hence the `?.`. In the React 19 types, `useRef` must be given an argument.
+
+An event handler written inline gets its event type from the context. A handler declared on its own needs it written out: `React.ChangeEvent<HTMLInputElement>`, `React.SubmitEvent<HTMLFormElement>`, `React.MouseEvent<HTMLButtonElement>`.
+
+Section 5 pays off in props. A button that is either a link or an action can be two shapes.
+
+```ts
+type ActionProps =
+  | { as: 'link'; href: string }
+  | { as: 'button'; onClick: () => void };
+```
+
+A link without `href`, or with `onClick`, no longer compiles.
+
+> **Say it in an interview:** I type props as an object type, pass a type argument for state and refs when the initial value is null, and use a discriminated union when some props only make sense together.
+
+## 12. strict and common mistakes
+
+> `strict` is a setting that turns on the main group of type checks. Without it, `null` slips into any type and untyped parameters become `any`.
+
+How much the compiler knows also depends on its settings, in a file named `tsconfig.json`. The most important is `strict`, which is on by default since TypeScript 6.0. Older versions had it off, and many projects still set it by hand.
+
+| Part of `strict` | What it stops |
+|---|---|
+| `strictNullChecks` | Using a value that may be `null` or `undefined` |
+| `noImplicitAny` | A parameter silently typed `any` |
+| `strictPropertyInitialization` | A class field that is never given a value |
+| `useUnknownInCatchVariables` | Treating a caught value as an `Error` without looking |
+
+One useful check is outside `strict`. With `noUncheckedIndexedAccess`, `list[0]` has type `string | undefined`, which is the truth for an empty list.
+
+The remaining mistakes are ways of telling the compiler to stop looking.
+
+| Shortcut | The risk | Instead |
+|---|---|---|
+| `any` | Checks disappear and it spreads | `unknown`, a generic |
+| `value as Product` | A claim nobody tests | A guard |
+| `user!.name` | Crashes when `user` is `null` | `if (user)` or `?.` |
+| `// @ts-ignore` | Hides the line forever | `// @ts-expect-error`, which complains once the error is gone |
+| `{}` as a type | Accepts `1` and `'a'`, anything but `null` and `undefined` | The shape you mean |
+
+`!` is the **non-null assertion**. Like `as`, it is erased and checks nothing.
+
+To move a JavaScript project over, turn files into `.ts` a few at a time, start from the data that many files share, and tighten the settings as the errors run out.
+
+> **Say it in an interview:** I keep strict on and often add noUncheckedIndexedAccess. any, as and the exclamation mark all silence the compiler, so I treat each one as a place to justify.
+
+Now the compiler knows the shape of your data all the way from the server to the screen. It does not keep the screen up to date. When the cart changes, you still have to update the list, the count and the total by hand, in several places. React takes that job over, starting with the [next post](/fe-react-rendering/).
+
+## Remember this
+
+| Topic | In one line |
+|---|---|
+| Erasure | Types are checked before running and removed from the output |
+| `any`, `unknown`, `never` | No checks; check first; no values |
+| `interface`, `type` | Merges and extends; names any type |
+| Structural typing | Shape decides; fresh literals also reject extra names |
+| Narrowing | `typeof`, `===`, `in`, `instanceof`, type guards |
+| Discriminated union | One literal field picks the member |
+| `never` check | A new member breaks the build |
+| Generics | Link input type to output type; `extends` constrains |
+| `keyof T`, `T[K]` | Names of the properties; type of one |
+| Utility types | `Partial`, `Pick`, `Omit`, `Record` derive types |
+| `satisfies` | Checks and keeps the inferred type |
+| `as` | Checks nothing; validate outside data |
+| `strict` | Default since 6.0; keep it on |
+
+## Asked in interviews
+
+<InterviewQ q="What is the difference between any and unknown?">
+- Both accept every value.
+- `any` allows any operation and spreads; `unknown` allows none until you narrow it.
+</InterviewQ>
+
+<InterviewQ q="What is the difference between interface and type?">
+- Both describe object shapes. `interface` extends and merges declarations.
+- `type` also names unions, tuples and primitives, and combines with `&`.
+</InterviewQ>
+
+<InterviewQ q="Does TypeScript check types while the program runs?">
+- No. Types are erased from the output.
+- So outside data needs a run-time check, and `instanceof` cannot use an interface.
+</InterviewQ>
+
+<InterviewQ q="What is structural typing? When is an extra property an error?">
+- A value fits if it has the required members, whatever its type is called.
+- An extra name is an error on an object literal written directly where the type is expected.
+</InterviewQ>
+
+<InterviewQ q="What is type narrowing, and which checks do it?">
+- The compiler follows your checks and removes union members.
+- `typeof`, equality, truthiness, `in`, `instanceof`, type guards, the discriminant.
+</InterviewQ>
+
+<InterviewQ q="What are generics, and why use a constraint?">
+- A type parameter keeps the link between input and output.
+- `T extends { id: number }` lets the body use `id` while the caller keeps the full type.
+</InterviewQ>
+
+<InterviewQ q="What is a discriminated union?">
+- Object types that share a field with different literal values.
+- Checking the field narrows the object, and impossible states cannot be written.
+</InterviewQ>
+
+<InterviewQ q="How do you make sure a switch handles every case?">
+- Assign the value to a `never` variable in `default`.
+- A new member is then not assignable, and the build fails.
+</InterviewQ>
+
+<InterviewQ q="What do keyof T and T[K] mean?">
+- `keyof T` is the union of property names; `T[K]` is the type of property `K`.
+- With `K extends keyof T`, a getter returns the exact type of each property.
+</InterviewQ>
+
+<InterviewQ q="What do Partial, Pick, Omit and Record do?">
+- All optional; keep some keys; drop some keys; build from keys and a value type.
+- `Pick` rejects unknown keys, `Omit` does not.
+</InterviewQ>
+
+<InterviewQ q="Why is as not enough for data from an API?">
+- It only tells the compiler what to believe.
+- Start from `unknown` and validate with a guard or a schema, for example with Zod.
+</InterviewQ>
+
+<InterviewQ q="Would you use an enum or a union of string literals?">
+- The union adds no code and accepts plain values.
+- An enum is a real object; a numeric one has surprises. `as const` objects are a middle way.
+</InterviewQ>
+
+<InterviewQ q="What do as const and satisfies do?">
+- `as const` infers the narrowest, read-only types.
+- `satisfies` checks against a type without replacing the inferred one.
+</InterviewQ>
+
+<InterviewQ q="What does strict turn on, and why does it matter?">
+- Null checks, no implicit `any`, class field checks, `unknown` in `catch`, and more.
+- Without it, many crashes are invisible to the compiler. It is the default since 6.0.
+</InterviewQ>
+
+<InterviewQ q="How do you type props and state in React?">
+- An object type for props, `React.ReactNode` for children.
+- `useState<User | null>(null)` when the first value does not show the type.
+</InterviewQ>
+
+</En>
+
+<Vi>
+
+Ở [bài trước](/fe-javascript-browser/), bạn đã có code đọc dữ liệu từ server và giữ một giỏ hàng. Cả đống đó có chung một điểm yếu. Với JavaScript, giá trị sai kiểu chỉ lộ ra khi đúng dòng đó chạy, mà người đang chạy nó có khi là khách hàng.
+
+TypeScript kéo việc phát hiện lên sớm hơn. Nó đọc code trước khi chạy và theo dõi xem mỗi giá trị có thể là gì. Nên cả bài xoay quanh một câu hỏi: tới dòng nào cũng hỏi **tại đây compiler biết được gì?** Nó chỉ bắt được lỗi khi biết đủ.
+
+## 1. TypeScript làm gì và không làm gì
+
+> TypeScript là JavaScript có thêm kiểu, được kiểm tra trước khi chương trình chạy. Kiểu bị gỡ khỏi code đầu ra, nên lúc chạy không có gì kiểm tra chúng nữa.
+
+**Kiểu** (type) cho biết được phép có những giá trị nào và làm được gì với chúng. Bạn ghi kiểu ngay cạnh code, còn **compiler** là `tsc` sẽ dò xem code có khớp với các kiểu đó không.
+
+```ts
+function total(price: number, count: number) {
+  return price * count;
+}
+total('120000', 2);
+// error TS2345: Argument of type 'string' is not assignable
+// to parameter of type 'number'.
+```
+
+Viết bằng JavaScript thuần thì lời gọi này ra `240000` và chẳng ai kêu gì, cho tới hôm một đầu vào khác ra `NaN`. Ở đây thì editor gạch chân ngay lúc bạn đang gõ.
+
+Việc thứ hai của compiler là xuất ra JavaScript. Nó xóa các chú thích kiểu, các khai báo `interface` và `type`, phần còn lại là code bình thường. Chuyện này gọi là **type erasure**. Kiểm tra và xóa là hai việc tách rời, và nhiều người bất ngờ chỗ này.
+
+<FeTsErase />
+
+- Có lỗi thì file đầu ra vẫn được tạo. Mặc định `tsc` vẫn ghi ra file JavaScript.
+- Nhiều build tool chỉ xóa kiểu chứ không kiểm tra. Vite là một ví dụ, nên dự án phải chạy `tsc --noEmit` thành một bước riêng.
+- Code đang chạy không hỏi được gì về kiểu. `value instanceof Product` với `Product` là interface sẽ báo lỗi TS2693, vì lúc chạy làm gì có `Product` nào.
+
+Vậy nên TypeScript không đỡ được cho bạn trước dữ liệu nó chưa từng thấy, như câu trả lời từ server. Mục 10 sẽ quay lại chuyện này.
+
+> **Nói khi phỏng vấn:** TypeScript kiểm tra kiểu lúc biên dịch rồi xóa kiểu đi, nên lúc chạy không kiểm tra gì cả. Nó bắt lỗi trong code của tôi, không chặn được dữ liệu hỏng đổ về khi chạy.
+
+## 2. Kiểu cơ bản, inference, any, unknown, never
+
+> Inference là compiler tự suy ra kiểu từ code. `any` tắt kiểm tra, `unknown` nhận mọi giá trị nhưng muốn dùng phải kiểm tra trước, còn `never` là kiểu không có giá trị nào.
+
+Các kiểu cơ bản giống JavaScript: `string`, `number`, `boolean`, `bigint`, `symbol`, `null`, `undefined`, thêm mảng như `string[]` và tuple như `[string, number]`, tức danh sách mà mỗi vị trí có một kiểu định sẵn.
+
+Ít khi bạn phải ghi ra. Compiler nhìn giá trị được gán là đoán được, gọi là **inference**.
+
+```ts
+let count = 1;       // number
+const size = 'L';    // 'L', vì const không đổi được
+count = 'two';       // error TS2322
+```
+
+Chỗ nào không có gì để suy ra thì ghi kiểu, nhất là tham số của hàm. Chỗ nào muốn cam kết điều gì đó cũng nên ghi, như kiểu trả về của một hàm dùng chung. Tham số không ghi kiểu mà cũng không suy ra được sẽ bị lỗi TS7006, vì nếu cho qua thì nó lặng lẽ thành `any`.
+
+Có ba kiểu đặc biệt, trả lời câu "compiler biết được gì" theo cách cực đoan.
+
+| Kiểu | Compiler biết gì | Bạn làm được gì |
+|---|---|---|
+| `any` | Không biết, và cũng thôi không hỏi | Gì cũng được, không kiểm tra |
+| `unknown` | Chưa biết gì | Chưa được làm gì, cho tới khi kiểm tra |
+| `never` | Ở đây không thể có giá trị nào | Chẳng có gì để làm |
+
+<FeTsTypes />
+
+`any` biết lây. Đọc một property từ giá trị `any` thì được thêm một `any` nữa, nên một chỗ `any` có thể làm câm kiểm tra ở những nơi cách rất xa. `JSON.parse` trả về `any`, và nó thường lọt vào bằng đường đó.
+
+`unknown` là cách an toàn để nói "cái này là gì cũng có thể". Nhận vào và chuyền tiếp thì được, còn `raw.price` sẽ báo lỗi TS18046 cho tới khi có bước kiểm tra cho compiler biết thêm.
+
+`never` là kiểu trả về của hàm luôn ném lỗi, và là kiểu của một biến khi mọi khả năng đã bị loại hết. Mục 5 sẽ dùng tới nó.
+
+> **Nói khi phỏng vấn:** any tắt kiểm tra kiểu và lan sang chỗ khác. unknown cũng nhận mọi thứ, nhưng phải thu hẹp rồi mới dùng được, nên dữ liệu chưa biết là gì thì tôi để unknown.
+
+## 3. Object: interface và type, structural typing
+
+> Interface hay type alias đặt tên cho hình dạng của một object. TypeScript dùng structural typing: giá trị khớp kiểu khi có đủ các thành phần bắt buộc, không cần biết nó tên gì.
+
+Phần lớn giá trị đáng mô tả là object. Có hai cách đặt tên cho một hình dạng.
+
+```ts
+interface Product {
+  readonly id: number;
+  name: string;
+  note?: string;
+}
+type Priced = { price: number };
+```
+
+`?` đánh dấu property **optional** (có hay không cũng được), nên đọc `note` sẽ ra `string | undefined`, đọc là "string hoặc undefined". `readonly` chặn việc gán lại trong code được compiler kiểm tra, còn lúc chạy thì nó không đóng băng gì hết.
+
+| | `interface` | `type` |
+|---|---|---|
+| Đặt tên cho | Hình dạng object hoặc hàm | Kiểu nào cũng được: union, tuple, primitive |
+| Mở rộng từ kiểu khác | `interface Sale extends Product` | `type Sale = Product & Priced` |
+| Khai báo trùng tên | Hai cái được gộp lại | Lỗi TS2300 |
+| Property xung đột | Báo ngay ở chỗ khai báo | Property đó âm thầm thành `never` |
+
+`&` là **intersection**: giá trị phải thỏa cả hai bên. Với object bình thường thì dùng từ khóa nào cũng được. Quy ước hay gặp là `interface` cho hình dạng object mà chỗ khác còn mở rộng, `type` cho mọi thứ còn lại; cứ theo codebase đang làm.
+
+Cái được đem ra so là hình dạng, không phải tên. Đó là **structural typing**.
+
+```ts
+function label(p: { name: string }) {
+  return p.name;
+}
+const mug = { id: 1, name: 'Blue mug', stock: 3 };
+label(mug);                                // ổn
+label({ name: 'Blue mug', stock: 3 });     // error TS2353
+```
+
+Hai lời gọi đưa vào cùng một hình dạng mà chỉ một cái lỗi. Object literal viết thẳng vào chỗ đang đòi một kiểu thì bị **excess property check** (kiểm tra property thừa): compiler cho rằng tên lạ là gõ nhầm, kiểu như `colour` thay vì `color`. Còn object đi qua một biến thì chỉ bị hỏi là có đủ hay không.
+
+<FeTsShapeDemo />
+
+Hệ quả là hai class hay hai kiểu có thành phần giống nhau thì thay cho nhau được. Class `UserId` và class `OrderId` mà mỗi cái chỉ có `value: string` thì với compiler là cùng một kiểu.
+
+> **Nói khi phỏng vấn:** TypeScript so hình dạng chứ không so tên. Thừa property thì vẫn được, trừ object literal viết tại chỗ, vì khi đó dễ là gõ nhầm. Interface thì gộp và extends được, type alias thì đặt tên được cho cả union.
+
+## 4. Union, literal type và narrowing
+
+> Union type cho phép giá trị là một trong vài kiểu. Narrowing là việc compiler dựa vào các phép kiểm tra trong code để thu union lại còn ít thành viên hơn.
+
+Một giá trị thường là một trong vài thứ: id là chuỗi hoặc số, kết quả có thể là `null`. Đó là **union**, viết bằng dấu `|`. Chưa biết đang cầm thành viên nào thì chỉ được dùng những gì mọi thành viên đều có.
+
+Bạn kiểm tra tới đâu, compiler biết thêm tới đó. Sau `if (typeof v === 'string')`, nó coi `v` là string bên trong block, và nếu trong đó có `return` thì phần code còn lại không còn `string` nữa. Đó là **narrowing**, tức thu hẹp kiểu.
+
+| Phép kiểm tra | Hợp với | Coi chừng |
+|---|---|---|
+| `typeof v === 'string'` | Primitive và function | `typeof null` là `'object'` |
+| `v === null`, `v != null` | Một giá trị cụ thể; cách sau loại luôn `undefined` | |
+| `if (v)` | Loại `null` và `undefined` | Loại oan cả `0` và `''` |
+| `'price' in v` | Phân biệt hình dạng object | Thành viên có property đó dạng optional sẽ nằm ở cả hai nhánh |
+| `v instanceof Date` | Instance của class | Không dùng với interface được |
+
+<FeTsNarrowDemo />
+
+Phép kiểm tra dài quá, lặp lại mệt thì đưa vào một hàm trả về `v is Product`. Đó là **type guard**: hàm trả `true` là giá trị được thu hẹp. Compiler tin lời bạn khai chứ không chứng minh lại, nên guard viết hời hợt thì ai gọi nó cũng bị lừa. Với callback ngắn như `list.filter((v) => v !== undefined)`, từ TypeScript 5.5 compiler tự suy ra guard.
+
+Union còn liệt kê được các giá trị cụ thể, gọi là **literal type**: `type Size = 'S' | 'M' | 'L'`. Lúc inference thì dễ bị mất chúng.
+
+```ts
+const req = { size: 'M' };            // { size: string }
+const fixed = { size: 'M' } as const; // { readonly size: 'M' }
+const sizes = ['S', 'M', 'L'] as const;
+type Size = (typeof sizes)[number];   // 'S' | 'M' | 'L'
+```
+
+Property thì về sau gán lại được, nên nó bị suy ra là `string`. `as const` yêu cầu kiểu hẹp nhất và chỉ đọc, còn dòng cuối biến cái danh sách thành union.
+
+TypeScript còn có `enum` cho một nhóm hằng số có tên. Đây là một trong số ít tính năng để lại code trong đầu ra.
+
+| | Union của literal | `enum` |
+|---|---|---|
+| Lúc chạy | Không có gì | Một object thật |
+| Bên gọi truyền | Giá trị thường, `'paid'` | Một thành viên, `Status.Paid` |
+| Chỗ dễ bất ngờ | | Enum số còn nhận cả số `0` trần |
+
+Nhiều team thích union hơn, hoặc dùng object kèm `as const` khi lúc chạy còn cần tới các giá trị.
+
+> **Nói khi phỏng vấn:** Tôi thu hẹp union bằng typeof, in, instanceof, so sánh bằng hoặc tự viết type guard. Tập giá trị cố định thì tôi thường dùng union của literal thay vì enum, vì nó không sinh thêm code.
+
+## 5. Discriminated union: state vô lý thì không viết ra được
+
+> Discriminated union là union của các object có chung một field, mỗi object một literal khác nhau. Kiểm tra field đó là compiler biết đang cầm object nào.
+
+Một request có vòng đời: chưa chạy, đang tải, xong hoặc lỗi. Cách dễ nghĩ tới là lưu bằng các field rời: `loading: boolean`, `data?: Product[]`, `error?: string`. Khi đó không gì cấm `loading: true` đi kèm dữ liệu cũ và một lỗi, và màn hình nào cũng phải tự đoán cái nào thắng.
+
+Thay vào đó, cho mỗi tình huống một object riêng.
+
+```ts
+type Request =
+  | { status: 'idle' }
+  | { status: 'loading' }
+  | { status: 'success'; data: Product[] }
+  | { status: 'error'; message: string };
+```
+
+Field chung `status` gọi là **discriminant** (field để phân biệt). Trong `case 'success':` compiler biết chắc có `data`. Ra ngoài chỗ kiểm tra thì `r.data` là lỗi TS2339, vì ba trong bốn thành viên không có `data`.
+
+<FeTsStateDemo />
+
+Thiết kế này còn giữ an toàn cho những lần sửa sau, nhờ `never`.
+
+```ts
+function view(r: Request): string {
+  switch (r.status) {
+    case 'idle': return 'Press Load';
+    case 'loading': return 'Loading';
+    case 'success': return `${r.data.length} products`;
+    case 'error': return r.message;
+    default: { const left: never = r; return left; }
+  }
+}
+```
+
+Tới `default` thì cả bốn thành viên đã bị loại, `r` là `never` nên dòng đó hợp lệ. Thêm `{ status: 'cancelled' }` vào union là dòng đó báo lỗi TS2322 ở mọi hàm viết theo kiểu này. Cái này gọi là **exhaustiveness check**, tức kiểm tra đã xử lý hết mọi trường hợp chưa.
+
+> **Nói khi phỏng vấn:** Tôi mô tả state bằng discriminated union, nên tổ hợp vô lý không viết ra được. Ở nhánh default tôi gán giá trị vào never, thêm case mới mà quên xử lý là không biên dịch được.
+
+## 6. Kiểu của hàm
+
+> Kiểu hàm liệt kê tham số và kiểu trả về. Nhờ nó, callback được kiểm tra cả ở chỗ viết lẫn chỗ gọi.
+
+Hàm là giá trị nên cũng có kiểu, viết gần giống arrow function.
+
+```ts
+type Format = (price: number, currency?: string) => string;
+const vnd: Format = (price) => `${price} đ`;
+```
+
+Ở đây `price` không cần ghi kiểu, compiler lấy từ `Format`. `list.map((p) => ...)` cũng vậy. Đó là **contextual typing**: kiểu chảy từ chỗ đặt hàm vào trong hàm.
+
+Để ý là `vnd` chỉ khai một tham số trong khi kiểu có hai. Hàm được quyền bỏ qua tham số, nên callback của `map` mới lược được index. Chiều ngược lại thì không: hàm đòi nhiều hơn số nó sẽ nhận được là lỗi.
+
+Tham số có `?` hoặc có giá trị mặc định thì bên gọi truyền hay không cũng được, còn `...nums: number[]` gom phần còn lại. Đừng đánh dấu tham số của callback là optional chỉ vì có callback không dùng tới nó.
+
+Kiểu trả về `void` nghĩa là "kết quả sẽ không được dùng". Callback kiểu `() => void` vẫn được phép trả về gì đó, nên `list.forEach((x) => out.push(x))` không sao.
+
+Hàm nhận được những gì cũng là chuyện phải khớp. Handler chỉ viết cho `string` thì không đặt được vào chỗ sẽ truyền `string | number`, kẻo số chui vào code xử lý chuỗi. Với kiểu hàm thì compiler báo lỗi, còn viết dạng method `handle(v): void` thì nó dễ dãi hơn.
+
+Khi một hàm nhận vài loại tham số khác nhau, thường chỉ cần một tham số kiểu union. **Overload**, tức nhiều chữ ký cho một thân hàm, dành cho trường hợp kiểu trả về phụ thuộc kiểu tham số. Bên gọi chỉ nhìn thấy các chữ ký, nên một giá trị kiểu `string | number` có thể không khớp chữ ký nào.
+
+> **Nói khi phỏng vấn:** Callback lấy kiểu tham số từ ngữ cảnh. Hàm ít tham số hơn vẫn khớp, void nghĩa là bỏ qua kết quả, và tôi ưu tiên tham số union hơn overload.
+
+## 7. Generic
+
+> Kiểu hay hàm generic có một type parameter, một chỗ trống được điền ở mỗi lần dùng. Nó giữ mối liên hệ giữa đầu vào và đầu ra.
+
+"Lấy phần tử đầu tiên" thì trả về kiểu gì? Nhận `any[]` thì kết quả là `any`, mất sạch thông tin. Dùng union thì phải kể hết mọi kiểu từ trước. **Generic** đặt tên cho kiểu rồi mang nó đi theo suốt.
+
+```ts
+function first<T>(list: T[]): T | undefined {
+  return list[0];
+}
+const n = first([10, 20]); // number | undefined
+const s = first(['a']);    // string | undefined
+```
+
+`T` được điền dựa vào tham số truyền vào, nên ít khi phải viết `first<number>(...)`.
+
+Bên trong hàm, `T` là gì cũng được, nên gọi `x.length` trên một `T` là lỗi. **Constraint** viết bằng `extends` nêu yêu cầu tối thiểu, còn bên gọi vẫn giữ được kiểu đầy đủ.
+
+```ts
+function byId<T extends { id: number }>(list: T[], id: number) {
+  return list.find((x) => x.id === id);
+}
+const p = byId([{ id: 1, name: 'Mug' }], 1);
+p?.name; // vẫn biết
+```
+
+Kiểu cũng generic được: `type Page<T> = { items: T[]; total: number }` là một cái khung dùng chung cho sản phẩm, user hay đơn hàng. Giá trị mặc định `<T = unknown>` dùng khi không có gì điền vào.
+
+Chỉ dùng generic khi nó nối hai chỗ với nhau. `T` xuất hiện đúng một lần thì chẳng nối được gì. Ví dụ rõ nhất là `get<Product>(url)` trả về `Promise<Product>` mà không dựa trên cái gì cả. Nhìn thì có kiểu đàng hoàng, thực ra chỉ là lời khai chưa ai kiểm.
+
+> **Nói khi phỏng vấn:** Generic giữ quan hệ giữa kiểu đầu vào và kiểu đầu ra. Thân hàm cần property nào thì tôi ràng buộc bằng extends, còn type parameter chỉ dùng một lần thì tôi bỏ.
+
+## 8. keyof, typeof, Partial, Pick, Omit, Record
+
+> `keyof` cho ra tên các property của một kiểu, `typeof` cho ra kiểu của một giá trị. Utility type dựng kiểu mới từ một kiểu có sẵn.
+
+Một cái shop cần kiểu sản phẩm, kiểu cho form tạo mới, kiểu cho phần sửa. Viết tay ba kiểu là ba chỗ phải sửa theo. Suy chúng ra từ một kiểu thì hơn.
+
+`keyof Product` là union các tên property. `Product['price']`, gọi là **indexed access type**, là kiểu của property đó. Ghép với generic là viết được hàm getter an toàn.
+
+```ts
+function prop<T, K extends keyof T>(obj: T, key: K): T[K] {
+  return obj[key];
+}
+prop(mug, 'name');   // string
+prop(mug, 'colour'); // error TS2345
+```
+
+Đặt ở vị trí kiểu, `typeof value` lấy kiểu từ một giá trị, và `keyof typeof shipping` cho tên các key của object bạn đang có sẵn. Phần còn lại là việc của các **utility type** dựng sẵn.
+
+| Utility | Kết quả | Hay dùng cho |
+|---|---|---|
+| `Partial<T>` | Property nào cũng optional | Body của request cập nhật |
+| `Required<T>`, `Readonly<T>` | Bắt buộc hết, hoặc chỉ đọc hết | Config sau khi đã điền mặc định |
+| `Pick<T, K>` | Chỉ giữ các key `K` | Card chỉ hiện hai field |
+| `Omit<T, K>` | Bỏ các key `K` | Món mới chưa có `id` |
+| `Record<K, V>` | Các key `K`, mỗi key một `V` | Bảng tra cứu |
+
+<FeTsUtilityDemo />
+
+`Record` và cách ghi kiểu có cái giá của nó: kiểu bạn ghi sẽ đè lên kiểu compiler suy ra. Toán tử `satisfies` thì kiểm tra giá trị theo một kiểu mà vẫn giữ kiểu suy ra.
+
+```ts
+type Routes = Record<string, { path: string }>;
+const a: Routes = { home: { path: '/' } };
+a.hmoe.path; // biên dịch được, chạy thì crash
+const b = { home: { path: '/' } } satisfies Routes;
+b.hmoe;      // error TS2339
+```
+
+`a` là "một record gồm các route nào đó", nên tên nào cũng được nhận. `b` đã được kiểm tra là đúng dạng đó mà vẫn nhớ mình chỉ có một key là `home`.
+
+> **Nói khi phỏng vấn:** Tôi suy kiểu bằng keyof, indexed access và utility type để chỉ có một nguồn. Ghi kiểu thì giá trị bị nới ra thành kiểu đã khai, còn satisfies kiểm tra mà vẫn giữ kiểu chính xác.
+
+## 9. Mapped type và conditional type
+
+> Mapped type dựng một kiểu object bằng cách duyệt qua một tập key. Conditional type chọn một trong hai kiểu, tùy một kiểu có khớp với kiểu kia không.
+
+Utility type không có phép màu gì. Chúng được viết bằng chính TypeScript, với hai công cụ. Chủ yếu bạn sẽ phải đọc chúng, trong thông báo lỗi của thư viện và trong file `.d.ts`, loại file chỉ chứa khai báo kiểu.
+
+**Mapped type** là vòng lặp qua các key.
+
+```ts
+type Flags<T> = { [K in keyof T]: boolean };
+type MyPartial<T> = { [K in keyof T]?: T[K] };
+```
+
+Dòng đầu đọc là "với mỗi key `K` của `T`, có một property `K` kiểu boolean". `Flags<Product>` hợp cho form cần nhớ field nào đã được đụng vào. Dòng sau chính là cách `Partial` hoạt động.
+
+**Conditional type** là câu if dành cho kiểu, viết như toán tử ba ngôi. `infer` đặt tên cho một phần của kiểu đang xét.
+
+```ts
+type Item<T> = T extends (infer U)[] ? U : T;
+type A = Item<string[]>;          // string
+type B = Item<number>;            // number
+type C = Item<string[] | number>; // string | number
+```
+
+Dòng cuối là một luật nên biết. Đưa union vào conditional type viết trên `T` trần thì điều kiện được áp cho từng thành viên, rồi gộp kết quả lại. `Exclude` loại thành viên bằng cách đó: thành viên nào khớp thì thành `never`, mà `never` thì biến mất khỏi union.
+
+| Bạn sẽ gặp | Nó cho ra |
+|---|---|
+| `ReturnType<typeof load>` | Thứ mà hàm `load` trả về |
+| `Exclude<'a' \| 'b', 'a'>` | `'b'` |
+| `Awaited<Promise<string>>` | `string`, đúng thứ `await` trả ra |
+
+Trong code ứng dụng, chỉ dùng tới hai thứ này khi kiểu thường hoặc utility không diễn đạt nổi. Một kiểu cao siêu không ai đọc được còn tốn hơn một dòng viết lặp.
+
+> **Nói khi phỏng vấn:** Mapped type biến đổi từng key, conditional type chọn nhánh bằng extends và dùng infer để tách ra một phần. Partial hay ReturnType đều dựng từ hai thứ này.
+
+## 10. Dữ liệu từ API
+
+> Type assertion bằng `as` chỉ đổi điều compiler tin, không kiểm tra gì. Dữ liệu từ bên ngoài phải được kiểm tra bằng code chạy thật.
+
+Đây là chỗ compiler biết ít nhất. Nó không nhìn thấy server. `res.json()` trả về `Promise<any>`, nên đoạn này biên dịch qua mà không kêu một tiếng.
+
+```ts
+const res = await fetch('/api/product');
+const body = await res.json();    // any
+const a: Product = body;          // cho qua
+const b = body as Product;        // cho qua
+```
+
+Cả hai dòng đều là lời hứa của bạn. `as` là **type assertion**: "cứ coi đây là `Product`". Nó không chuyển đổi, cũng không soi gì cả. Server mà đổi tên `price` hoặc gửi giá dưới dạng chuỗi thì lỗi nổ ở tận đâu đó, hoặc thành con số sai trên màn hình.
+
+Kiểu trung thực cho dữ liệu bên ngoài là `unknown`, rồi kiểm tra.
+
+```ts
+function isProduct(v: unknown): v is Product {
+  return typeof v === 'object' && v !== null
+    && 'name' in v && typeof v.name === 'string'
+    && 'price' in v && typeof v.price === 'number';
+}
+const body: unknown = await res.json();
+if (!isProduct(body)) throw new Error('Unexpected data');
+body.price; // number
+```
+
+<FeTsBoundary />
+
+<FeTsGuardDemo />
+
+Guard viết tay dễ lệch với kiểu khi thêm field. Thư viện schema như Zod cho bạn mô tả hình dạng một lần, rồi có cả bước kiểm tra lúc chạy lẫn kiểu từ đó.
+
+Mọi thứ đi vào từ bên ngoài đều như vậy: `localStorage`, URL, message, giá trị trong form. Trong block `catch`, giá trị cũng là `unknown`, vì cái gì cũng ném ra được.
+
+`as` vẫn có chỗ dùng, khi bạn biết điều compiler không thể biết, như một id trỏ tới loại phần tử nào. Nó từ chối ép giữa hai kiểu chẳng liên quan (lỗi TS2352), nhưng đoán sai giữa hai kiểu có liên quan thì nó không cản.
+
+> **Nói khi phỏng vấn:** as không chuyển đổi cũng không kiểm tra. Dữ liệu từ API thì tôi nhận là unknown rồi validate lúc chạy, bằng type guard hoặc thư viện schema, khi đó kiểu mới đúng thật.
+
+## 11. TypeScript với React
+
+> Code React được ghi kiểu bằng TypeScript bình thường: kiểu object cho props, generic cho state và ref, còn kiểu event lấy từ React.
+
+React là chuyện của các bài sau, nên ở đây chỉ nói tối thiểu. **Component** là một hàm trả về một mảnh của trang. **Props** là object chứa đầu vào của nó. **State** là giá trị nó nhớ và thay đổi được. **Ref** là cái hộp nó giữ qua các lần cập nhật, thường để cất một phần tử DOM. Thấy sớm quá thì đọc xong mấy bài đó rồi quay lại mục này.
+
+Props là một object, nên ghi kiểu như mọi object khác. File loại này có đuôi `.tsx`.
+
+```tsx
+type CardProps = {
+  title: string;
+  count?: number;
+  children: React.ReactNode;
+};
+function Card({ title, count = 0, children }: CardProps) {
+  return <section><h2>{title} ({count})</h2>{children}</section>;
+}
+```
+
+`React.ReactNode` gồm mọi thứ hiển thị được: phần tử, chuỗi, số, `null` và danh sách các thứ đó. Bạn cũng sẽ gặp `React.FC<CardProps>`. Không bắt buộc, ghi kiểu cho tham số là đủ.
+
+State và ref là generic, vì giá trị ban đầu không phải lúc nào cũng nói đủ.
+
+```tsx
+const [count, setCount] = useState(0);        // number
+const [user, setUser] = useState<User | null>(null);
+const input = useRef<HTMLInputElement>(null);
+input.current?.focus();
+
+function onChange(e: React.ChangeEvent<HTMLInputElement>) {
+  setUser({ name: e.target.value });
+}
+```
+
+Viết `useState(null)` không thôi thì kiểu chỉ là `null`, sau này không cất được user nào. Ref khởi tạo bằng `null` thì `current` có kiểu `HTMLInputElement | null`, vì lúc đó phần tử chưa tồn tại, nên mới có `?.`. Với bộ type của React 19, gọi `useRef` bắt buộc phải truyền tham số.
+
+Event handler viết thẳng tại chỗ thì kiểu event được suy từ ngữ cảnh. Handler khai báo riêng thì phải ghi ra: `React.ChangeEvent<HTMLInputElement>`, `React.SubmitEvent<HTMLFormElement>`, `React.MouseEvent<HTMLButtonElement>`.
+
+Mục 5 phát huy tác dụng ở props. Một cái nút vừa có thể là link vừa có thể là hành động thì cho nó hai hình dạng.
+
+```ts
+type ActionProps =
+  | { as: 'link'; href: string }
+  | { as: 'button'; onClick: () => void };
+```
+
+Link mà thiếu `href`, hoặc lại gắn `onClick`, là không biên dịch được.
+
+> **Nói khi phỏng vấn:** Props thì tôi khai bằng kiểu object, state hay ref khởi tạo bằng null thì truyền type argument cho state và ref, còn props nào chỉ có nghĩa khi đi cùng nhau thì dùng discriminated union.
+
+## 12. strict và các lỗi hay mắc
+
+> `strict` là thiết lập bật nhóm kiểm tra kiểu chính. Tắt nó đi thì `null` lọt vào mọi kiểu, còn tham số không ghi kiểu thành `any`.
+
+Compiler biết được bao nhiêu còn tùy thiết lập, nằm trong file `tsconfig.json`. Quan trọng nhất là `strict`, từ TypeScript 6.0 được bật sẵn. Các bản cũ hơn để tắt, nên nhiều dự án vẫn ghi tay dòng này.
+
+| Thành phần của `strict` | Nó chặn gì |
+|---|---|
+| `strictNullChecks` | Dùng một giá trị có thể là `null` hoặc `undefined` |
+| `noImplicitAny` | Tham số âm thầm thành `any` |
+| `strictPropertyInitialization` | Field của class không bao giờ được gán |
+| `useUnknownInCatchVariables` | Coi thứ bắt được là `Error` mà không kiểm tra |
+
+Có một kiểm tra đáng bật mà không nằm trong `strict`. Bật `noUncheckedIndexedAccess` thì `list[0]` có kiểu `string | undefined`, đúng với sự thật khi mảng rỗng.
+
+Các lỗi còn lại đều là những cách bảo compiler đừng nhìn nữa.
+
+| Đường tắt | Rủi ro | Nên làm |
+|---|---|---|
+| `any` | Mất kiểm tra, lại còn lây | `unknown`, generic |
+| `value as Product` | Lời khai không ai kiểm | Guard |
+| `user!.name` | Crash khi `user` là `null` | `if (user)` hoặc `?.` |
+| `// @ts-ignore` | Giấu lỗi dòng đó mãi mãi | `// @ts-expect-error`, hết lỗi là nó nhắc |
+| Kiểu `{}` | Nhận cả `1` lẫn `'a'`, trừ `null` và `undefined` | Ghi đúng hình dạng cần |
+
+`!` là **non-null assertion**, tức tự khẳng định giá trị không phải `null`. Giống `as`, nó bị xóa đi và không kiểm tra gì.
+
+Muốn chuyển một dự án JavaScript sang thì đổi file sang `.ts` từng ít một, bắt đầu từ kiểu dữ liệu mà nhiều file dùng chung, rồi siết thiết lập dần khi lỗi vơi đi.
+
+> **Nói khi phỏng vấn:** Tôi để strict bật và thường thêm noUncheckedIndexedAccess. any, as và dấu chấm than đều bịt miệng compiler, nên mỗi chỗ dùng tôi đều phải giải thích được lý do.
+
+Giờ thì từ server ra tới màn hình, compiler đều biết dữ liệu có hình dạng gì. Nhưng nó không giữ cho màn hình khớp với dữ liệu. Giỏ hàng đổi thì bạn vẫn phải tự cập nhật danh sách, số lượng và tổng tiền, mỗi thứ một chỗ. React nhận việc đó, bắt đầu từ [bài sau](/fe-react-rendering/).
+
+## Cần nhớ
+
+| Chủ đề | Gói trong một dòng |
+|---|---|
+| Erasure | Kiểm tra trước khi chạy, đầu ra không còn kiểu |
+| `any`, `unknown`, `never` | Không kiểm tra; kiểm tra rồi mới dùng; không có giá trị |
+| `interface`, `type` | Gộp và extends được; đặt tên cho kiểu nào cũng được |
+| Structural typing | Hình dạng quyết định; literal viết tại chỗ còn bị soi tên thừa |
+| Narrowing | `typeof`, `===`, `in`, `instanceof`, type guard |
+| Discriminated union | Một field literal chọn ra thành viên |
+| Kiểm tra bằng `never` | Thêm thành viên mới là build gãy |
+| Generic | Nối kiểu đầu vào với đầu ra; `extends` để ràng buộc |
+| `keyof T`, `T[K]` | Tên các property; kiểu của một property |
+| Utility type | `Partial`, `Pick`, `Omit`, `Record` suy ra kiểu mới |
+| `satisfies` | Kiểm tra mà vẫn giữ kiểu suy ra |
+| `as` | Không kiểm tra gì; dữ liệu ngoài phải validate |
+| `strict` | Bật sẵn từ 6.0; đừng tắt |
+
+## Câu hỏi phỏng vấn
+
+<InterviewQ q="any và unknown khác nhau thế nào?" label="Gợi ý trả lời">
+- Cả hai đều nhận mọi giá trị.
+- `any` làm gì cũng được và lây sang chỗ khác; `unknown` chưa thu hẹp thì chưa làm được gì.
+</InterviewQ>
+
+<InterviewQ q="interface và type khác nhau thế nào?" label="Gợi ý trả lời">
+- Cả hai mô tả được hình dạng object. `interface` thì extends và gộp khai báo được.
+- `type` đặt tên được cho union, tuple, primitive, và ghép bằng `&`.
+</InterviewQ>
+
+<InterviewQ q="TypeScript có kiểm tra kiểu lúc chương trình chạy không?" label="Gợi ý trả lời">
+- Không. Kiểu đã bị xóa khỏi đầu ra.
+- Nên dữ liệu bên ngoài phải kiểm tra lúc chạy, và `instanceof` không dùng với interface được.
+</InterviewQ>
+
+<InterviewQ q="Structural typing là gì? Khi nào thừa property thì bị lỗi?" label="Gợi ý trả lời">
+- Giá trị khớp khi có đủ thành phần bắt buộc, không cần biết kiểu của nó tên gì.
+- Thừa tên chỉ lỗi với object literal viết thẳng vào chỗ đang đòi kiểu đó.
+</InterviewQ>
+
+<InterviewQ q="Type narrowing là gì, thu hẹp bằng những cách nào?" label="Gợi ý trả lời">
+- Compiler đi theo các phép kiểm tra và loại bớt thành viên của union.
+- `typeof`, so sánh bằng, truthy, `in`, `instanceof`, type guard, discriminant.
+</InterviewQ>
+
+<InterviewQ q="Generic là gì, vì sao phải ràng buộc?" label="Gợi ý trả lời">
+- Type parameter giữ mối liên hệ giữa đầu vào và đầu ra.
+- `T extends { id: number }` cho thân hàm dùng `id` mà bên gọi vẫn giữ kiểu đầy đủ.
+</InterviewQ>
+
+<InterviewQ q="Discriminated union là gì?" label="Gợi ý trả lời">
+- Các kiểu object có chung một field, mỗi kiểu một literal.
+- Kiểm tra field đó là thu hẹp được object, và state vô lý không viết ra được.
+</InterviewQ>
+
+<InterviewQ q="Làm sao chắc rằng switch đã xử lý hết mọi trường hợp?" label="Gợi ý trả lời">
+- Ở `default`, gán giá trị vào một biến kiểu `never`.
+- Thêm thành viên mới thì không gán được nữa, build sẽ lỗi.
+</InterviewQ>
+
+<InterviewQ q="keyof T và T[K] nghĩa là gì?" label="Gợi ý trả lời">
+- `keyof T` là union các tên property; `T[K]` là kiểu của property `K`.
+- Kèm `K extends keyof T`, getter trả đúng kiểu của từng property.
+</InterviewQ>
+
+<InterviewQ q="Partial, Pick, Omit, Record dùng làm gì?" label="Gợi ý trả lời">
+- Optional hết; giữ vài key; bỏ vài key; dựng từ tập key và kiểu giá trị.
+- `Pick` không cho gõ key lạ, `Omit` thì cho.
+</InterviewQ>
+
+<InterviewQ q="Dữ liệu từ API, dùng as sao chưa đủ?" label="Gợi ý trả lời">
+- `as` chỉ bảo compiler nên tin gì.
+- Nhận là `unknown` rồi validate bằng guard hoặc schema, ví dụ dùng Zod.
+</InterviewQ>
+
+<InterviewQ q="Bạn chọn enum hay union của string literal?" label="Gợi ý trả lời">
+- Union không sinh thêm code và nhận giá trị thường.
+- Enum là object thật; enum số có vài chỗ bất ngờ. Object kèm `as const` là phương án ở giữa.
+</InterviewQ>
+
+<InterviewQ q="as const và satisfies làm gì?" label="Gợi ý trả lời">
+- `as const` suy ra kiểu hẹp nhất và chỉ đọc.
+- `satisfies` kiểm tra theo một kiểu mà không thay kiểu đã suy ra.
+</InterviewQ>
+
+<InterviewQ q="strict bật những gì, sao quan trọng?" label="Gợi ý trả lời">
+- Kiểm tra null, cấm `any` ngầm, kiểm tra field của class, `unknown` trong `catch`, và vài thứ nữa.
+- Tắt đi thì nhiều lỗi crash compiler không thấy. Từ 6.0 được bật sẵn.
+</InterviewQ>
+
+<InterviewQ q="Ghi kiểu cho props và state trong React thế nào?" label="Gợi ý trả lời">
+- Props là một kiểu object, `children` là `React.ReactNode`.
+- `useState<User | null>(null)` khi giá trị đầu không cho biết hết kiểu.
+</InterviewQ>
+
+</Vi>

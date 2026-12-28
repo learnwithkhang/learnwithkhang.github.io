@@ -1,0 +1,12 @@
+---
+import '../../styles/fe-figures.css';
+import '../../styles/dsp16.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Dsp16PruneDemo.tsx';
+---
+<DemoFrame title="Turn pruning on and off" titleVi="Bật, tắt pruning">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>With sorted positive prices, the first price larger than what is left ends the loop. The answers stay the same and the calls drop.</span><span data-lang-vi>Giá dương và đã sắp xếp thì gặp giá đầu tiên lớn hơn phần còn thiếu là dừng vòng lặp. Đáp án không đổi, số lần gọi giảm.</span></p>
+  </noscript>
+</DemoFrame>

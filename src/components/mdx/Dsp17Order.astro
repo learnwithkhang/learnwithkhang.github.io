@@ -1,0 +1,41 @@
+---
+import '../../styles/fe-figures.css';
+import FeArrow from './FeArrow.astro';
+---
+<figure class="fef">
+  <div class="fef-scroll">
+  <svg viewBox="0 0 760 280" role="img" aria-label="Six end of day jobs and the arrows between them, plus a dashed arrow from report back to positions that makes a cycle. Sáu job cuối ngày và các mũi tên giữa chúng, thêm mũi tên đứt từ report về positions tạo thành cycle.">
+    <text x="20" y="24" text-anchor="start" class="h"><tspan data-lang-en>An arrow means: must finish first</tspan><tspan data-lang-vi>Mũi tên nghĩa là: phải xong trước</tspan></text>
+    <rect x="20" y="60" width="108" height="36" rx="6" class="box gold" />
+    <text x="74" y="83" text-anchor="middle" class="mono">trades</text>
+    <rect x="20" y="160" width="108" height="36" rx="6" class="box gold" />
+    <text x="74" y="183" text-anchor="middle" class="mono">prices</text>
+    <rect x="200" y="60" width="108" height="36" rx="6" class="box" />
+    <text x="254" y="83" text-anchor="middle" class="mono">positions</text>
+    <rect x="400" y="50" width="108" height="36" rx="6" class="box" />
+    <text x="454" y="73" text-anchor="middle" class="mono">pnl</text>
+    <rect x="400" y="150" width="108" height="36" rx="6" class="box" />
+    <text x="454" y="173" text-anchor="middle" class="mono">risk</text>
+    <rect x="600" y="100" width="108" height="36" rx="6" class="box" />
+    <text x="654" y="123" text-anchor="middle" class="mono">report</text>
+    <FeArrow x1={128} y1={78} x2={200} y2={78} />
+    <FeArrow x1={308} y1={70} x2={400} y2={68} />
+    <FeArrow x1={308} y1={88} x2={400} y2={160} />
+    <FeArrow x1={128} y1={170} x2={400} y2={76} />
+    <FeArrow x1={128} y1={184} x2={400} y2={172} />
+    <FeArrow x1={508} y1={68} x2={600} y2={112} />
+    <FeArrow x1={508} y1={168} x2={600} y2={126} />
+    <text x="74" y="230" text-anchor="middle" class="muted"><tspan data-lang-en>waits for 0</tspan><tspan data-lang-vi>đợi 0</tspan></text>
+    <text x="254" y="230" text-anchor="middle" class="muted"><tspan data-lang-en>waits for 1</tspan><tspan data-lang-vi>đợi 1</tspan></text>
+    <text x="454" y="230" text-anchor="middle" class="muted"><tspan data-lang-en>waits for 2</tspan><tspan data-lang-vi>đợi 2</tspan></text>
+    <text x="654" y="230" text-anchor="middle" class="muted"><tspan data-lang-en>waits for 2</tspan><tspan data-lang-vi>đợi 2</tspan></text>
+    <path d="M 654 100 C 654 30, 254 14, 254 56" class="arrow red" stroke-dasharray="6 5" />
+    <polygon points="254,60 249,49 259,49" class="tip red" />
+    <text x="20" y="264" text-anchor="start" class="t-red"><tspan data-lang-en>Red dashed: if positions also needed report, then positions, pnl, risk and report would form a cycle.</tspan><tspan data-lang-vi>Đứt đỏ: nếu positions còn cần report thì positions, pnl, risk và report thành một cycle.</tspan></text>
+  </svg>
+  </div>
+  <figcaption>
+    <span data-lang-en>trades and prices wait for nothing, so they go first. Each finished job lowers the count of the jobs behind it.</span>
+    <span data-lang-vi>trades và prices không đợi gì nên đi trước. Mỗi job xong làm giảm số đợi của các job phía sau.</span>
+  </figcaption>
+</figure>

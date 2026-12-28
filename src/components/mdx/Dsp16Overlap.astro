@@ -1,0 +1,27 @@
+---
+import '../../styles/fe-figures.css';
+import FeArrow from './FeArrow.astro';
+---
+<figure class="fef">
+  <div class="fef-scroll">
+    <svg viewBox="0 0 760 240" role="img" aria-label="Two different paths both arrive at item 3 with 30 left to pay, so count(3, 30) is computed once and reused.">
+      <text x="20" y="22" text-anchor="start" class="mono">prices = [10, 20, 30, 40], target = 60</text>
+      <rect x="20" y="40" width="300" height="60" rx="8" class="box" />
+      <text x="170" y="66" text-anchor="middle" class=""><tspan data-lang-en>take 10, take 20, skip 30</tspan><tspan data-lang-vi>lấy 10, lấy 20, bỏ 30</tspan></text>
+      <text x="170" y="88" text-anchor="middle" class="mono">i = 3, left = 30</text>
+      <rect x="20" y="128" width="300" height="60" rx="8" class="box" />
+      <text x="170" y="154" text-anchor="middle" class=""><tspan data-lang-en>skip 10, skip 20, take 30</tspan><tspan data-lang-vi>bỏ 10, bỏ 20, lấy 30</tspan></text>
+      <text x="170" y="176" text-anchor="middle" class="mono">i = 3, left = 30</text>
+      <FeArrow x1={326} y1={70} x2={436} y2={104} />
+      <FeArrow x1={326} y1={158} x2={436} y2={124} />
+      <rect x="442" y="84" width="298" height="60" rx="8" class="box gold" />
+      <text x="591" y="110" text-anchor="middle" class="mono">count(3, 30)</text>
+      <text x="591" y="132" text-anchor="middle" class=""><tspan data-lang-en>worked out once, then reused</tspan><tspan data-lang-vi>tính một lần, rồi dùng lại</tspan></text>
+      <text x="20" y="222" text-anchor="start" class="strong"><tspan data-lang-en>What is left to do depends only on i and left, not on how we got there.</tspan><tspan data-lang-vi>Phần việc còn lại chỉ phụ thuộc i và left, không phụ thuộc đường đã đi.</tspan></text>
+    </svg>
+  </div>
+  <figcaption>
+    <span data-lang-en>Two histories, one remaining question: this is an overlapping subproblem.</span>
+    <span data-lang-vi>Hai lịch sử khác nhau, một câu hỏi còn lại giống nhau: đó là overlapping subproblem.</span>
+  </figcaption>
+</figure>

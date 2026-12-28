@@ -1,0 +1,423 @@
+{
+  "id": "set-04",
+  "title": {
+    "en": "Starting the services",
+    "vi": "Khởi động các service"
+  },
+  "context": {
+    "text": {
+      "en": "A deploy script starts the services of a shop.\n• Each service lists the services it needs\n• db and cache need nothing\n• auth needs db; api needs auth and cache\n• web needs api\n• A service may start only when what it needs is running",
+      "vi": "Script deploy khởi động các service của một shop.\n• Mỗi service khai những service nó cần\n• db và cache không cần gì\n• auth cần db; api cần auth và cache\n• web cần api\n• Service chỉ được chạy khi thứ nó cần đã chạy"
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "FeQ17Set4",
+        "alt": {
+          "en": "Map of the deploy: the script reads the config of needs and starts the services on the cluster.",
+          "vi": "Sơ đồ deploy: script đọc file khai phụ thuộc rồi khởi động service trên cluster."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s04q1",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "predict",
+      "topic": "Topological sort and finding a cycle",
+      "stem": {
+        "en": "The script sorts by counting unmet needs. Which services are in the ready queue at the start?",
+        "vi": "Script xếp thứ tự bằng cách đếm phụ thuộc chưa xong. Lúc đầu queue ready có những service nào?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "db and cache",
+            "vi": "db và cache"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "db only",
+            "vi": "chỉ db"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "web only",
+            "vi": "chỉ web"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "all five",
+            "vi": "cả năm"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Only services with no needs start with a count of 0.",
+          "vi": "Chỉ service không cần gì mới có số đợi bằng 0 ngay từ đầu."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "cache needs nothing either.",
+            "vi": "cache cũng không cần gì."
+          },
+          "c": {
+            "en": "web is the last one, since it needs api.",
+            "vi": "web đứng cuối vì nó cần api."
+          },
+          "d": {
+            "en": "Three of them still wait for something.",
+            "vi": "Ba service còn đang đợi thứ khác."
+          }
+        },
+        "reread": {
+          "anchor": "3-topological-sort-and-finding-a-cycle",
+          "label": {
+            "en": "Topological sort and finding a cycle",
+            "vi": "Topological sort và tìm cycle"
+          }
+        },
+        "say": {
+          "en": "The starting queue holds every vertex with nothing before it.",
+          "vi": "Queue ban đầu chứa mọi đỉnh không có gì đứng trước."
+        }
+      },
+      "ref": "Topological sort and finding a cycle"
+    },
+    {
+      "id": "s04q2",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "diagnose",
+      "topic": "Topological sort and finding a cycle",
+      "stem": {
+        "en": "A rewrite of the script starts web first and db last on every run. What is wrong?",
+        "vi": "Bản script viết lại lần nào cũng chạy web trước và db sau cùng. Sai ở đâu?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The services form a cycle",
+            "vi": "Các service tạo thành cycle"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The queue is used as a stack",
+            "vi": "Queue bị dùng như stack"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The edges point the wrong way",
+            "vi": "Các cạnh bị vẽ ngược hướng"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "db is listed last in the file",
+            "vi": "db bị khai cuối file"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "An exact reversal means each edge was built from a service to what it needs, not the other way.",
+          "vi": "Ra đúng thứ tự đảo ngược nghĩa là cạnh được dựng từ service tới thứ nó cần, thay vì ngược lại."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A cycle would leave services out, not reverse them.",
+            "vi": "Có cycle thì thiếu service, chứ không đảo ngược."
+          },
+          "b": {
+            "en": "That reorders ready services, but needs are still respected.",
+            "vi": "Thứ tự các service sẵn sàng đổi, nhưng phụ thuộc vẫn đúng."
+          },
+          "d": {
+            "en": "The order of the list does not break the needs.",
+            "vi": "Thứ tự khai báo không làm sai phụ thuộc."
+          }
+        },
+        "reread": {
+          "anchor": "3-topological-sort-and-finding-a-cycle",
+          "label": {
+            "en": "Topological sort and finding a cycle",
+            "vi": "Topological sort và tìm cycle"
+          }
+        },
+        "say": {
+          "en": "Draw the edge from what comes first to what waits for it.",
+          "vi": "Vẽ cạnh từ cái chạy trước tới cái đang đợi nó."
+        }
+      },
+      "ref": "Topological sort and finding a cycle"
+    },
+    {
+      "id": "s04q3",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Topological sort and finding a cycle",
+      "stem": {
+        "en": "api now also needs mail. Building the list of who unlocks whom raises KeyError: \"mail\". Why?",
+        "vi": "api giờ cần thêm mail. Lúc dựng danh sách ai mở khóa cho ai thì gặp KeyError: \"mail\". Vì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "mail is inside a dependency cycle",
+            "vi": "mail nằm trong một cycle phụ thuộc"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "mail needs no other service",
+            "vi": "mail không cần service nào"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "mail is needed by only one service",
+            "vi": "mail chỉ có một service cần"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "mail has no entry of its own",
+            "vi": "mail không được khai thành một mục"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The code creates one slot per listed service. A need that is not listed has no slot.",
+          "vi": "Code chỉ tạo chỗ cho các service được khai. Thứ được cần mà không khai thì không có chỗ."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A cycle gives a short order, with no KeyError.",
+            "vi": "Cycle làm thứ tự bị thiếu, không gây KeyError."
+          },
+          "b": {
+            "en": "That is fine when it is listed with an empty list.",
+            "vi": "Không sao nếu nó được khai với danh sách rỗng."
+          },
+          "c": {
+            "en": "Any number of services may need it.",
+            "vi": "Bao nhiêu service cần nó cũng được."
+          }
+        },
+        "reread": {
+          "anchor": "3-topological-sort-and-finding-a-cycle",
+          "label": {
+            "en": "Topological sort and finding a cycle",
+            "vi": "Topological sort và tìm cycle"
+          }
+        },
+        "say": {
+          "en": "Every vertex named in an edge must exist in the graph.",
+          "vi": "Đỉnh nào xuất hiện trong cạnh cũng phải có trong graph."
+        }
+      },
+      "ref": "Topological sort and finding a cycle"
+    },
+    {
+      "id": "s04q4",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "whatif",
+      "topic": "Topological sort and finding a cycle",
+      "stem": {
+        "en": "The team wants the deploy to finish sooner by starting services in parallel. What is the soundest change?",
+        "vi": "Nhóm muốn deploy nhanh hơn bằng cách chạy song song. Sửa thế nào là chắc nhất?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Sort again before each service",
+            "vi": "Xếp lại thứ tự trước mỗi service"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Start all that are ready at once",
+            "vi": "Chạy cùng lúc mọi service đã ready"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Start the order two at a time",
+            "vi": "Chạy thứ tự đó từng cặp một"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Group them with union-find",
+            "vi": "Gom nhóm bằng union-find"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Services in the ready queue do not wait for one another. Lower the counts as each one finishes.",
+          "vi": "Các service trong queue ready không đợi lẫn nhau. Cái nào xong thì giảm số đợi tương ứng."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It adds work and still starts one at a time.",
+            "vi": "Tốn thêm việc mà vẫn chạy từng cái một."
+          },
+          "c": {
+            "en": "Two neighbours in the order may depend on each other.",
+            "vi": "Hai service liền nhau trong thứ tự có thể phụ thuộc nhau."
+          },
+          "d": {
+            "en": "All five are connected, and connection says nothing about order.",
+            "vi": "Cả năm đều dính nhau, và chuyện dính nhau không nói gì về thứ tự."
+          }
+        },
+        "reread": {
+          "anchor": "3-topological-sort-and-finding-a-cycle",
+          "label": {
+            "en": "Topological sort and finding a cycle",
+            "vi": "Topological sort và tìm cycle"
+          }
+        },
+        "say": {
+          "en": "Everything ready at the same moment can run in parallel.",
+          "vi": "Những gì ready cùng lúc thì chạy song song được."
+        }
+      },
+      "ref": "Topological sort and finding a cycle"
+    },
+    {
+      "id": "s04q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 5,
+      "kind": "whatif",
+      "topic": "Topological sort and finding a cycle",
+      "stem": {
+        "en": "A new health check makes auth need api. Which two responses are sound?",
+        "vi": "Một health check mới khiến auth cần api. Hai cách xử lý nào hợp lý?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Fail the deploy and report the cycle",
+            "vi": "Dừng deploy và báo có cycle"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Drop the new need and keep the old order",
+            "vi": "Lặng lẽ bỏ phụ thuộc mới, giữ thứ tự cũ"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Move the check out of auth’s startup",
+            "vi": "Đưa health check ra khỏi lúc auth khởi động"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Start them by name, one after the other",
+            "vi": "Chạy theo tên, lần lượt từng cái"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "Retry the sort until an order appears",
+            "vi": "Chạy lại việc xếp cho tới khi ra thứ tự"
+          }
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "auth and api now need each other. Either say so clearly, or change the design so that one of the needs disappears.",
+          "vi": "auth và api giờ cần lẫn nhau. Hoặc báo rõ ra, hoặc đổi thiết kế để một trong hai phụ thuộc biến mất."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "The check would then run against a service that is not up.",
+            "vi": "Khi đó check chạy vào lúc service chưa lên."
+          },
+          "d": {
+            "en": "Whichever goes first is missing the other.",
+            "vi": "Cái nào chạy trước cũng thiếu cái kia."
+          },
+          "e": {
+            "en": "No order exists, however often it is tried.",
+            "vi": "Không hề có thứ tự nào, thử bao nhiêu lần cũng vậy."
+          }
+        },
+        "reread": {
+          "anchor": "3-topological-sort-and-finding-a-cycle",
+          "label": {
+            "en": "Topological sort and finding a cycle",
+            "vi": "Topological sort và tìm cycle"
+          }
+        },
+        "say": {
+          "en": "A cycle cannot be ordered; it has to be broken in the design.",
+          "vi": "Cycle thì không xếp được, phải gỡ từ thiết kế."
+        }
+      },
+      "ref": "Topological sort and finding a cycle"
+    }
+  ]
+}

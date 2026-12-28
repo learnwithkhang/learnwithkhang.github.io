@@ -1,0 +1,405 @@
+{
+  "id": "set-02",
+  "title": {
+    "en": "Must-know: shapes, pruning and repeats",
+    "vi": "Bắt buộc nắm: các dạng, pruning và giá trị lặp"
+  },
+  "context": {
+    "text": {
+      "en": "Direct questions on the three shapes, pruning and repeated values.",
+      "vi": "Câu hỏi thẳng về ba dạng kết quả, pruning và giá trị lặp."
+    }
+  },
+  "questions": [
+    {
+      "id": "s02q1",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "Subsets, permutations and combinations",
+      "stem": {
+        "en": "For which kind of result are AB and BA two different answers?",
+        "vi": "Với loại kết quả nào thì AB và BA là hai đáp án khác nhau?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Subsets",
+            "vi": "Subset"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Combinations",
+            "vi": "Combination"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Sets with a given sum",
+            "vi": "Các tập có tổng cho trước"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Permutations",
+            "vi": "Permutation"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A permutation is an ordering, so a different order is a different result.",
+          "vi": "Permutation là một thứ tự, nên khác thứ tự là khác kết quả."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A subset is only the choice of items, so AB is BA.",
+            "vi": "Subset chỉ quan tâm lấy phần tử nào, nên AB cũng là BA."
+          },
+          "b": {
+            "en": "A combination ignores order by definition.",
+            "vi": "Combination theo định nghĩa không kể thứ tự."
+          },
+          "c": {
+            "en": "The sum does not change with the order.",
+            "vi": "Đổi thứ tự thì tổng không đổi."
+          }
+        },
+        "reread": {
+          "anchor": "3-subsets-permutations-and-combinations",
+          "label": {
+            "en": "Subsets, permutations and combinations",
+            "vi": "Subset, permutation và combination"
+          }
+        },
+        "say": {
+          "en": "Order matters only for permutations.",
+          "vi": "Chỉ permutation mới tính thứ tự."
+        }
+      },
+      "ref": "Subsets, permutations and combinations"
+    },
+    {
+      "id": "s02q2",
+      "level": "understand",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "basic",
+      "topic": "Pruning: cut a branch early",
+      "stem": {
+        "en": "What does pruning a search mean?",
+        "vi": "Pruning trong một lượt tìm nghĩa là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Leaving a branch that cannot reach an answer",
+            "vi": "Bỏ nhánh không thể ra đáp án"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Removing the repeated answers after the search",
+            "vi": "Xóa đáp án trùng sau khi tìm xong"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Storing results so calls can reuse them",
+            "vi": "Lưu kết quả để lời gọi sau dùng lại"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Sorting the input before the search starts",
+            "vi": "Sắp xếp input trước khi bắt đầu tìm"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Pruning stops early, so none of the nodes under that point is visited.",
+          "vi": "Pruning dừng sớm, nên không node nào bên dưới điểm đó bị ghé."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "That is filtering afterwards; the work has already been done.",
+            "vi": "Đó là lọc về sau, công sức đã tốn rồi."
+          },
+          "c": {
+            "en": "That is memoization.",
+            "vi": "Đó là memoization."
+          },
+          "d": {
+            "en": "Sorting can help pruning, but it cuts nothing by itself.",
+            "vi": "Sắp xếp giúp pruning được, nhưng tự nó không cắt gì."
+          }
+        },
+        "reread": {
+          "anchor": "4-pruning-cut-a-branch-early",
+          "label": {
+            "en": "Pruning: cut a branch early",
+            "vi": "Pruning: cắt nhánh sớm"
+          }
+        },
+        "say": {
+          "en": "I cut a branch as soon as it cannot become valid.",
+          "vi": "Nhánh nào không thể hợp lệ nữa thì tôi cắt ngay."
+        }
+      },
+      "ref": "Pruning: cut a branch early"
+    },
+    {
+      "id": "s02q3",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "predict",
+      "topic": "The tree of choices",
+      "stem": {
+        "en": "A pizza can have any of 10 toppings, each one either on or off. How many different pizzas can be listed?",
+        "vi": "Một chiếc pizza chọn tùy ý trong 10 loại topping, mỗi loại thêm hoặc không. Liệt kê được bao nhiêu chiếc khác nhau?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "100",
+            "vi": "100"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "1,024",
+            "vi": "1.024"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "3,628,800",
+            "vi": "3.628.800"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "20",
+            "vi": "20"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Each topping doubles the count: 2 to the power 10 is 1,024.",
+          "vi": "Mỗi topping làm số lượng gấp đôi: 2 mũ 10 là 1.024."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "That is 10 × 10, which counts pairs with a repeat.",
+            "vi": "Đó là 10 × 10, kiểu đếm cặp có lặp."
+          },
+          "c": {
+            "en": "That is 10!, the number of orders of 10 items.",
+            "vi": "Đó là 10!, số cách xếp thứ tự 10 phần tử."
+          },
+          "d": {
+            "en": "That adds two choices per topping instead of multiplying.",
+            "vi": "Đó là cộng 2 lựa chọn cho mỗi topping thay vì nhân."
+          }
+        },
+        "reread": {
+          "anchor": "1-the-tree-of-choices",
+          "label": {
+            "en": "The tree of choices",
+            "vi": "Cây lựa chọn"
+          }
+        },
+        "say": {
+          "en": "N items in or out give 2 to the N subsets.",
+          "vi": "N phần tử lấy hoặc bỏ thì có 2 mũ N subset."
+        }
+      },
+      "ref": "The tree of choices"
+    },
+    {
+      "id": "s02q4",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "diagnose",
+      "topic": "Subsets, permutations and combinations",
+      "stem": {
+        "en": "A function that lists all orders of A, B, C returns only ABC. It marks used[i] before the call. What is the likely bug?",
+        "vi": "Hàm liệt kê mọi thứ tự của A, B, C chỉ trả về ABC. Nó đánh dấu used[i] trước khi gọi đệ quy. Lỗi nhiều khả năng là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The path is saved without a copy",
+            "vi": "Path được lưu mà không chép ra"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The loop starts at index 0 each time",
+            "vi": "Vòng lặp lần nào cũng bắt đầu từ 0"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "used[i] is never set back to False",
+            "vi": "used[i] không được đặt lại thành False"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A path is kept only at full length",
+            "vi": "Chỉ lưu path khi nó đã đủ độ dài cần có"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "After the first result every item stays marked, so later turns of the loops find nothing free.",
+          "vi": "Sau kết quả đầu tiên mọi phần tử vẫn bị đánh dấu, các lượt lặp sau không còn gì trống."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "That gives several empty results, not a single ABC.",
+            "vi": "Lỗi đó cho ra nhiều kết quả rỗng, không phải một ABC."
+          },
+          "b": {
+            "en": "That is correct for orders: earlier items may still be free.",
+            "vi": "Với thứ tự thì đúng như vậy: phần tử đứng trước vẫn có thể còn trống."
+          },
+          "d": {
+            "en": "That is what an ordering needs.",
+            "vi": "Thứ tự thì phải đủ phần tử mới lưu."
+          }
+        },
+        "reread": {
+          "anchor": "3-subsets-permutations-and-combinations",
+          "label": {
+            "en": "Subsets, permutations and combinations",
+            "vi": "Subset, permutation và combination"
+          }
+        },
+        "say": {
+          "en": "Undo means undoing every change, the used flag included.",
+          "vi": "Bỏ chọn là hoàn lại mọi thay đổi, kể cả cờ used."
+        }
+      },
+      "ref": "Subsets, permutations and combinations"
+    },
+    {
+      "id": "s02q5",
+      "level": "analyze",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 4,
+      "kind": "why",
+      "topic": "Skipping duplicates",
+      "stem": {
+        "en": "Why is the rule for equal values written as i > start and not as i > 0?",
+        "vi": "Vì sao luật bỏ giá trị bằng nhau viết là i > start mà không phải i > 0?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "At index 0 there is no earlier value in the list",
+            "vi": "Ở index 0 thì trong list không có giá trị nào đứng trước đó"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It makes the loop skip the sorting step",
+            "vi": "Nhờ vậy vòng lặp khỏi cần bước sắp xếp"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "With i > 0 the repeated answers would still remain",
+            "vi": "Dùng i > 0 thì đáp án trùng vẫn còn"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The first try at a depth may equal the value above",
+            "vi": "Lần thử đầu ở mỗi tầng có thể bằng giá trị ở tầng trên"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "When i equals start, this value fills a new position, even if it matches the one chosen above.",
+          "vi": "Khi i bằng start, giá trị này điền một vị trí mới, dù bằng giá đã chọn ở trên."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "True, but i > 0 also handles that. The difference is at deeper levels.",
+            "vi": "Đúng, nhưng i > 0 cũng lo được chỗ đó. Khác nhau là ở các tầng sâu."
+          },
+          "b": {
+            "en": "The rule still needs sorted input so that equal values touch.",
+            "vi": "Luật này vẫn cần input đã sắp xếp để giá bằng nhau nằm cạnh nhau."
+          },
+          "c": {
+            "en": "It removes even more: answers using a value twice are lost.",
+            "vi": "Nó còn bỏ nhiều hơn: mất cả đáp án dùng một giá trị hai lần."
+          }
+        },
+        "reread": {
+          "anchor": "5-skipping-duplicates",
+          "label": {
+            "en": "Skipping duplicates",
+            "vi": "Bỏ qua trùng lặp"
+          }
+        },
+        "say": {
+          "en": "Skip equal values among siblings, never between parent and child.",
+          "vi": "Chỉ bỏ giá bằng nhau giữa các nhánh anh em, không bỏ giữa cha và con."
+        }
+      },
+      "ref": "Skipping duplicates"
+    }
+  ]
+}

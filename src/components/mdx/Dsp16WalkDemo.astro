@@ -1,0 +1,12 @@
+---
+import '../../styles/fe-figures.css';
+import '../../styles/dsp16.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Dsp16WalkDemo.tsx';
+---
+<DemoFrame title="Walk the tree one step at a time" titleVi="Đi trên cây từng bước">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Choosing, going down and undoing visits every node once: 8 subsets, 6 orders or 3 pairs of A, B, C.</span><span data-lang-vi>Chọn, đi xuống rồi bỏ chọn sẽ ghé mỗi node đúng một lần: A, B, C có 8 subset, 6 thứ tự hoặc 3 cặp.</span></p>
+  </noscript>
+</DemoFrame>

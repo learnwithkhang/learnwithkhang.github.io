@@ -1,0 +1,12 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Dsp15WindowDemo.tsx';
+---
+<DemoFrame title="Grow and shrink the window" titleVi="Nới ra rồi co lại">
+  <p><span data-lang-en>Press Next: R only moves right, then L catches up while the total is enough. Try another target.</span><span data-lang-vi>Bấm Bước tiếp: R chỉ đi sang phải, rồi L đuổi theo khi tổng đã đủ. Thử đổi target.</span></p>
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>The right edge grows the window; the left edge shrinks it while the total is still enough. Neither goes back.</span><span data-lang-vi>Mép phải nới cửa sổ; mép trái co lại chừng nào tổng còn đủ. Không mép nào đi lùi.</span></p>
+  </noscript>
+</DemoFrame>

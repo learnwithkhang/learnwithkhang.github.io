@@ -1,0 +1,423 @@
+{
+  "id": "set-04",
+  "title": {
+    "en": "Situation: packing for a hike",
+    "vi": "Tình huống: xếp đồ đi bộ đường dài"
+  },
+  "context": {
+    "text": {
+      "en": "• A hiker picks gear; every piece has a weight in kg.\n• A tool lists sets of gear that reach a weight.\n• It sorts the weights, and breaks when one exceeds the kg left.",
+      "vi": "• Người đi bộ đường dài chọn đồ, món nào cũng có cân nặng (kg).\n• Công cụ liệt kê các bộ đồ đạt một mức cân.\n• Nó sắp xếp cân nặng, gặp món nặng hơn số kg còn lại thì break."
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "Dsp16QSet4",
+        "alt": {
+          "en": "Gear with weights goes into a backpack with a weight target.",
+          "vi": "Đồ có cân nặng được xếp vào ba lô theo mức cân mục tiêu."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s04q1",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Pruning: cut a branch early",
+      "stem": {
+        "en": "The weights are [2, 3, 4, 6] and the target is exactly 5 kg. Which weights does the first, outermost loop actually choose?",
+        "vi": "Cân nặng là [2, 3, 4, 6], mục tiêu đúng 5 kg. Vòng lặp ngoài cùng thật sự chọn những món nào?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "2 and 3 only",
+            "vi": "Chỉ 2 và 3"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "2, 3 and 4",
+            "vi": "2, 3 và 4"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "All four",
+            "vi": "Cả bốn món"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "2 only",
+            "vi": "Chỉ 2"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "At the top, 5 kg are left: 2, 3 and 4 fit, and 6 triggers the break.",
+          "vi": "Ở tầng ngoài còn 5 kg: 2, 3 và 4 vừa, tới 6 thì break."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "4 is not larger than 5, so it is still chosen, even if it leads nowhere.",
+            "vi": "4 không lớn hơn 5 nên vẫn được chọn, dù chẳng dẫn tới đâu."
+          },
+          "c": {
+            "en": "6 exceeds 5, so the loop breaks before choosing it.",
+            "vi": "6 lớn hơn 5 nên vòng lặp break trước khi chọn."
+          },
+          "d": {
+            "en": "A found answer under 2 does not end the outer loop.",
+            "vi": "Tìm được đáp án dưới 2 không làm vòng ngoài dừng."
+          }
+        },
+        "reread": {
+          "anchor": "4-pruning-cut-a-branch-early",
+          "label": {
+            "en": "Pruning: cut a branch early",
+            "vi": "Pruning: cắt nhánh sớm"
+          }
+        },
+        "say": {
+          "en": "The test is only against what is left at this level.",
+          "vi": "Điều kiện chỉ so với số còn lại ở tầng đang xét."
+        }
+      },
+      "ref": "Pruning: cut a branch early"
+    },
+    {
+      "id": "s04q2",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "diagnose",
+      "topic": "Skipping duplicates",
+      "stem": {
+        "en": "Two items both weigh 1 kg, and the list shows the same weights, 1 + 3, twice. What is missing?",
+        "vi": "Hai món cùng nặng 1 kg, và danh sách hiện cùng một bộ cân nặng 1 + 3 hai lần. Còn thiếu gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Skipping an equal weight at the same depth",
+            "vi": "Bỏ qua cân nặng bằng nhau ở cùng một tầng"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Saving a copy of the path for each set",
+            "vi": "Lưu bản sao của path cho mỗi bộ"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Breaking before the list of weights is sorted",
+            "vi": "Break trước khi sắp xếp cân nặng"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Reducing the kg left after each choice",
+            "vi": "Trừ số kg còn lại sau mỗi lần chọn thêm một món"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Both 1 kg items start a branch for the same position, so each produces 1 + 3.",
+          "vi": "Cả hai món 1 kg đều mở một nhánh cho cùng vị trí, nên nhánh nào cũng ra 1 + 3."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "Without copies the sets would be empty, not doubled.",
+            "vi": "Không chép thì các bộ sẽ rỗng, chứ không bị nhân đôi."
+          },
+          "c": {
+            "en": "Breaking unsorted loses answers; it never removes repeats.",
+            "vi": "Break khi chưa sắp xếp làm mất đáp án, không loại trùng."
+          },
+          "d": {
+            "en": "Without that the sums would be wrong, not repeated.",
+            "vi": "Thiếu bước đó thì tổng sai, chứ không lặp."
+          }
+        },
+        "reread": {
+          "anchor": "5-skipping-duplicates",
+          "label": {
+            "en": "Skipping duplicates",
+            "vi": "Bỏ qua trùng lặp"
+          }
+        },
+        "say": {
+          "en": "Sort, then skip when i > start and the value equals the previous one.",
+          "vi": "Sắp xếp, rồi bỏ qua khi i > start và bằng giá trị đứng trước."
+        }
+      },
+      "ref": "Skipping duplicates"
+    },
+    {
+      "id": "s04q3",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Pruning: cut a branch early",
+      "stem": {
+        "en": "The hiker adds an entry of −1 kg for removing packaging. The tool now misses some valid sets. Why?",
+        "vi": "Người dùng thêm mục −1 kg cho việc bỏ bao bì. Từ đó công cụ bỏ sót vài bộ hợp lệ. Vì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Negative numbers cannot be put in sorted order",
+            "vi": "Số âm thì không thể sắp xếp theo đúng thứ tự được"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The path cannot hold a negative value",
+            "vi": "Path không chứa được giá trị âm"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The recursion can now run for ever",
+            "vi": "Đệ quy giờ có thể chạy mãi"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A total that is too heavy can come back down",
+            "vi": "Tổng đang nặng quá vẫn có thể giảm xuống lại"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The break assumes that adding items never lowers the total. A negative entry breaks that assumption.",
+          "vi": "Lệnh break giả định thêm món không bao giờ làm tổng giảm. Mục âm phá giả định đó."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Sorting handles negative numbers as usual.",
+            "vi": "Sắp xếp số âm vẫn bình thường."
+          },
+          "b": {
+            "en": "A list holds any number.",
+            "vi": "List chứa số nào cũng được."
+          },
+          "c": {
+            "en": "The start index still moves forward, so it ends.",
+            "vi": "Index start vẫn tiến lên, nên vẫn dừng."
+          }
+        },
+        "reread": {
+          "anchor": "4-pruning-cut-a-branch-early",
+          "label": {
+            "en": "Pruning: cut a branch early",
+            "vi": "Pruning: cắt nhánh sớm"
+          }
+        },
+        "say": {
+          "en": "This pruning needs values that are never negative.",
+          "vi": "Kiểu pruning này cần giá trị không âm."
+        }
+      },
+      "ref": "Pruning: cut a branch early"
+    },
+    {
+      "id": "s04q4",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "whatif",
+      "topic": "Pruning: cut a branch early",
+      "stem": {
+        "en": "The goal becomes every set of at most 10 kg. All weights are positive. How should the search change?",
+        "vi": "Mục tiêu đổi thành mọi bộ nặng tối đa 10 kg. Cân nặng đều dương. Lượt tìm nên đổi thế nào?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Save only nodes with 0 kg left",
+            "vi": "Chỉ lưu node còn đúng 0 kg"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Remove the break and filter later",
+            "vi": "Bỏ break rồi lọc lại ở cuối"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Save every node and keep the break",
+            "vi": "Lưu mọi node, vẫn giữ break"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Loop over all items with used flags",
+            "vi": "Lặp mọi món kèm cờ used"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Every node reached is within the limit, so each is an answer, and an item too heavy still ends the loop.",
+          "vi": "Node nào tới được cũng trong giới hạn nên đều là đáp án, còn món quá nặng vẫn kết thúc vòng lặp."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "That keeps only the sets of exactly 10 kg.",
+            "vi": "Vậy chỉ giữ các bộ đúng 10 kg."
+          },
+          "b": {
+            "en": "Correct but wasteful: sets over 10 kg can never become valid.",
+            "vi": "Đúng nhưng phí: bộ đã quá 10 kg không thể hợp lệ lại."
+          },
+          "d": {
+            "en": "That lists each set once per order of its items.",
+            "vi": "Vậy mỗi bộ bị liệt kê theo từng thứ tự của nó."
+          }
+        },
+        "reread": {
+          "anchor": "4-pruning-cut-a-branch-early",
+          "label": {
+            "en": "Pruning: cut a branch early",
+            "vi": "Pruning: cắt nhánh sớm"
+          }
+        },
+        "say": {
+          "en": "Which nodes I keep and where I prune are two separate decisions.",
+          "vi": "Lưu node nào và cắt ở đâu là hai quyết định riêng."
+        }
+      },
+      "ref": "Pruning: cut a branch early"
+    },
+    {
+      "id": "s04q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 5,
+      "kind": "whatif",
+      "topic": "When dynamic programming fits better",
+      "stem": {
+        "en": "The hiker only asks whether any set weighs exactly 30 kg, with 200 items of whole kg. Which two changes help most?",
+        "vi": "Giờ chỉ hỏi có bộ nào nặng đúng 30 kg không, với 200 món cân nặng nguyên. Hai thay đổi nào giúp nhiều nhất?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Copy the path at every node visited",
+            "vi": "Chép path ở mọi node đi qua"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Return as soon as one set is found",
+            "vi": "Tìm được một bộ là return ngay"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Try the items in every possible order",
+            "vi": "Thử các món theo mọi thứ tự"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Memoize on the whole path chosen",
+            "vi": "Memo theo toàn bộ path đã chọn"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "Memoize on item index and kg left",
+            "vi": "Memo theo index món và số kg còn lại"
+          }
+        }
+      ],
+      "answer": [
+        "b",
+        "e"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Yes or no needs one witness, and there are only about 200 × 31 different states.",
+          "vi": "Câu có/không chỉ cần một bằng chứng, và chỉ có khoảng 200 × 31 state khác nhau."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "No list is wanted, so copying only adds work.",
+            "vi": "Không cần danh sách, chép chỉ tốn thêm."
+          },
+          "c": {
+            "en": "Order does not change a weight and multiplies the work.",
+            "vi": "Thứ tự không đổi cân nặng mà khối việc nhân lên."
+          },
+          "d": {
+            "en": "Each path is visited once, so no entry is ever reused.",
+            "vi": "Mỗi path chỉ đi một lần, không entry nào được dùng lại."
+          }
+        },
+        "reread": {
+          "anchor": "6-when-dynamic-programming-fits-better",
+          "label": {
+            "en": "When dynamic programming fits better",
+            "vi": "Khi nào quy hoạch động hợp hơn"
+          }
+        },
+        "say": {
+          "en": "For yes or no, stop early and memoize the small state.",
+          "vi": "Câu có/không thì dừng sớm và memo state nhỏ."
+        }
+      },
+      "ref": "When dynamic programming fits better"
+    }
+  ]
+}

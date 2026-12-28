@@ -1,0 +1,11 @@
+/* fe-typescript: extra rules for its demos and figures. */
+.prose .fekts-lines { margin: 0; padding: 0; list-style: none; font-size: 13px; }
+.prose .fekts-lines li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 14em); gap: 2px 10px; margin: 0; padding: 3px 6px; border-left: 3px solid transparent; line-height: 1.6; }
+.prose .fekts-lines li.on { border-color: var(--gold); background: var(--gold-tint-bg); }
+.prose .fekts-lines code { background: none; border: 0; padding: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
+.fekts-lines .fekts-type { color: var(--text-muted); font-family: var(--font-mono, monospace); overflow-wrap: anywhere; }
+.fekts-lines .fekts-type.never { color: var(--red); font-weight: 700; }
+.fekts-mono { font-family: var(--font-mono, monospace); font-size: 13px; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .prose .fekts-lines li { grid-template-columns: minmax(0, 1fr); }
+}

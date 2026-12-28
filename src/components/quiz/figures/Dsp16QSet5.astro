@@ -1,0 +1,18 @@
+---
+// Set map for the quiz of dsa-backtracking.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={170}
+  labelEn="Teachers and rules go into a program that fills exam rooms one by one."
+  labelVi="Giám thị và quy định đưa vào chương trình xếp lần lượt từng phòng thi."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Exam rooms</tspan><tspan data-lang-vi>Phòng thi</tspan></text>
+  <Node x={10} y={56} w={180} icon="users" en="Teachers" vi="Giám thị" />
+  <Node x={230} y={56} w={180} icon="worker" en="Scheduler" vi="Chương trình" />
+  <Node x={450} y={56} w={180} icon="file" en="Timetable" vi="Lịch coi thi" />
+  <Edge pts={[[194,82],[226,82]]} />
+  <Edge pts={[[414,82],[446,82]]} />
+  <text x={16} y={156} class="t-note"><tspan data-lang-en>One teacher per room · some teacher–room pairs are forbidden</tspan><tspan data-lang-vi>Mỗi phòng một người · có những cặp người–phòng bị cấm</tspan></text>
+</Frame>

@@ -1,0 +1,18 @@
+---
+// Set map for the quiz of fe-typescript.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={160}
+  labelEn="A partner API sends seats; the browser reads them with a type assertion and adds up the cart."
+  labelVi="API đối tác gửi danh sách ghế; trình duyệt đọc bằng type assertion rồi cộng tiền giỏ hàng."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Cinema seats</tspan><tspan data-lang-vi>Vé xem phim</tspan></text>
+  <Node x={10} y={56} w={180} icon="server" en="Partner API" vi="API đối tác" />
+  <Node x={230} y={56} w={180} icon="laptop" en="Browser" vi="Trình duyệt" />
+  <Node x={450} y={56} w={180} icon="receipt" en="Cart total" vi="Tổng tiền" />
+  <Edge pts={[[194,82],[226,82]]} />
+  <Edge pts={[[414,82],[446,82]]} />
+  <text x={16} y={146} class="t-note"><tspan data-lang-en>JSON is read with: as Seat[]</tspan><tspan data-lang-vi>JSON được đọc bằng: as Seat[]</tspan></text>
+</Frame>

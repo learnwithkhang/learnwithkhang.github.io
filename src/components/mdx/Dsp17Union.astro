@@ -1,0 +1,53 @@
+---
+import '../../styles/fe-figures.css';
+import FeArrow from './FeArrow.astro';
+---
+<figure class="fef">
+  <div class="fef-scroll">
+  <svg viewBox="0 0 760 320" role="img" aria-label="A chain of six nodes from A up to the root F, and the same group after compression with A to E pointing straight at F. Chuỗi sáu node từ A lên root F, và chính nhóm đó sau khi nén, A tới E trỏ thẳng vào F.">
+    <text x="20" y="24" text-anchor="start" class="h"><tspan data-lang-en>A long chain</tspan><tspan data-lang-vi>Một chuỗi dài</tspan></text>
+    <text x="330" y="24" text-anchor="start" class="h"><tspan data-lang-en>After find(A) with path compression</tspan><tspan data-lang-vi>Sau find(A) có path compression</tspan></text>
+    <FeArrow x1={90} y1={273} x2={90} y2={261} />
+    <FeArrow x1={90} y1={227} x2={90} y2={215} />
+    <FeArrow x1={90} y1={181} x2={90} y2={169} />
+    <FeArrow x1={90} y1={135} x2={90} y2={123} />
+    <FeArrow x1={90} y1={89} x2={90} y2={77} />
+    <circle cx="90" cy="290" r="17" class="box" />
+    <text x="90" y="295" text-anchor="middle" class="mono">A</text>
+    <circle cx="90" cy="244" r="17" class="box" />
+    <text x="90" y="249" text-anchor="middle" class="mono">B</text>
+    <circle cx="90" cy="198" r="17" class="box" />
+    <text x="90" y="203" text-anchor="middle" class="mono">C</text>
+    <circle cx="90" cy="152" r="17" class="box" />
+    <text x="90" y="157" text-anchor="middle" class="mono">D</text>
+    <circle cx="90" cy="106" r="17" class="box" />
+    <text x="90" y="111" text-anchor="middle" class="mono">E</text>
+    <circle cx="90" cy="60" r="17" class="box gold" />
+    <text x="90" y="65" text-anchor="middle" class="mono">F</text>
+    <text x="130" y="294" text-anchor="start" class="t-red"><tspan data-lang-en>find(A): 5 links</tspan><tspan data-lang-vi>find(A): 5 liên kết</tspan></text>
+    <FeArrow x1={370} y1={153} x2={510.8} y2={83} />
+    <FeArrow x1={450} y1={153} x2={520.4} y2={83} />
+    <FeArrow x1={530} y1={153} x2={530.0} y2={83} />
+    <FeArrow x1={610} y1={153} x2={539.6} y2={83} />
+    <FeArrow x1={690} y1={153} x2={549.2} y2={83} />
+    <circle cx="530" cy="70" r="17" class="box gold" />
+    <text x="530" y="75" text-anchor="middle" class="mono">F</text>
+    <circle cx="370" cy="170" r="17" class="box" />
+    <text x="370" y="175" text-anchor="middle" class="mono">A</text>
+    <circle cx="450" cy="170" r="17" class="box" />
+    <text x="450" y="175" text-anchor="middle" class="mono">B</text>
+    <circle cx="530" cy="170" r="17" class="box" />
+    <text x="530" y="175" text-anchor="middle" class="mono">C</text>
+    <circle cx="610" cy="170" r="17" class="box" />
+    <text x="610" y="175" text-anchor="middle" class="mono">D</text>
+    <circle cx="690" cy="170" r="17" class="box" />
+    <text x="690" y="175" text-anchor="middle" class="mono">E</text>
+    <text x="530" y="222" text-anchor="middle" class="strong"><tspan data-lang-en>every node now needs 1 link</tspan><tspan data-lang-vi>giờ node nào cũng chỉ 1 liên kết</tspan></text>
+    <text x="530" y="252" text-anchor="middle" class="muted"><tspan data-lang-en>Same group, same root: only the shape changed.</tspan><tspan data-lang-vi>Vẫn nhóm đó, vẫn root đó: chỉ hình dạng đổi.</tspan></text>
+  </svg>
+  </div>
+  <figcaption>
+    <span data-lang-en>Each arrow is a parent link. The root, in gold, stands for the whole group.</span>
+    <span data-lang-vi>Mỗi mũi tên là một liên kết parent. Root, tô vàng, đại diện cho cả nhóm.</span>
+  </figcaption>
+</figure>

@@ -1,0 +1,48 @@
+---
+import '../../styles/fe-figures.css';
+import FeArrow from './FeArrow.astro';
+---
+<figure class="fef">
+  <div class="fef-scroll">
+    <svg viewBox="0 0 760 280" role="img" aria-label="A shared list goes from A to A B, back to A, then A C, then empty. Saving a copy keeps the answer; saving the list itself leaves every answer empty.">
+      <text x="20" y="22" text-anchor="start" class="h"><tspan data-lang-en>One shared list, changed in place</tspan><tspan data-lang-vi>Một list dùng chung, sửa tại chỗ</tspan></text>
+      <rect x="20" y="40" width="130" height="34" rx="8" class="box" />
+      <text x="85" y="62" text-anchor="middle" class="mono">append A</text>
+      <FeArrow x1={156} y1={57} x2={196} y2={57} />
+      <rect x="202" y="40" width="110" height="34" rx="8" class="box" />
+      <text x="257" y="62" text-anchor="middle" class="mono">[A]</text>
+      <rect x="20" y="86" width="130" height="34" rx="8" class="box" />
+      <text x="85" y="108" text-anchor="middle" class="mono">append B</text>
+      <FeArrow x1={156} y1={103} x2={196} y2={103} />
+      <rect x="202" y="86" width="110" height="34" rx="8" class="box" />
+      <text x="257" y="108" text-anchor="middle" class="mono">[A, B]</text>
+      <rect x="20" y="132" width="130" height="34" rx="8" class="box red" />
+      <text x="85" y="154" text-anchor="middle" class="mono">pop</text>
+      <FeArrow x1={156} y1={149} x2={196} y2={149} />
+      <rect x="202" y="132" width="110" height="34" rx="8" class="box" />
+      <text x="257" y="154" text-anchor="middle" class="mono">[A]</text>
+      <rect x="20" y="178" width="130" height="34" rx="8" class="box" />
+      <text x="85" y="200" text-anchor="middle" class="mono">append C</text>
+      <FeArrow x1={156} y1={195} x2={196} y2={195} />
+      <rect x="202" y="178" width="110" height="34" rx="8" class="box" />
+      <text x="257" y="200" text-anchor="middle" class="mono">[A, C]</text>
+      <rect x="20" y="224" width="130" height="34" rx="8" class="box red" />
+      <text x="85" y="246" text-anchor="middle" class="mono">pop, pop</text>
+      <FeArrow x1={156} y1={241} x2={196} y2={241} />
+      <rect x="202" y="224" width="110" height="34" rx="8" class="box" />
+      <text x="257" y="246" text-anchor="middle" class="mono">[ ]</text>
+      <rect x="360" y="40" width="380" height="104" rx="8" class="box gold" />
+      <text x="378" y="66" text-anchor="start" class="mono">found.append(path.copy())</text>
+      <text x="378" y="94" text-anchor="start" class=""><tspan data-lang-en>Saves what the list holds now: [A, B]</tspan><tspan data-lang-vi>Lưu nội dung list lúc này: [A, B]</tspan></text>
+      <text x="378" y="120" text-anchor="start" class="muted"><tspan data-lang-en>Later pops do not change the copy.</tspan><tspan data-lang-vi>Pop về sau không đụng tới bản sao.</tspan></text>
+      <rect x="360" y="158" width="380" height="104" rx="8" class="box red" />
+      <text x="378" y="184" text-anchor="start" class="mono">found.append(path)</text>
+      <text x="378" y="212" text-anchor="start" class=""><tspan data-lang-en>Saves the list itself, not its contents.</tspan><tspan data-lang-vi>Lưu chính cái list, không phải nội dung.</tspan></text>
+      <text x="378" y="238" text-anchor="start" class="t-red"><tspan data-lang-en>At the end every saved answer is [ ].</tspan><tspan data-lang-vi>Chạy xong, đáp án nào cũng là [ ].</tspan></text>
+    </svg>
+  </div>
+  <figcaption>
+    <span data-lang-en>Every append has a matching pop, so the list returns to what it was before the call.</span>
+    <span data-lang-vi>Append nào cũng có một pop đi kèm, nên list trở về đúng như trước lời gọi.</span>
+  </figcaption>
+</figure>

@@ -1,0 +1,405 @@
+{
+  "id": "set-02",
+  "title": {
+    "en": "Must-know: the code behind them",
+    "vi": "Bắt buộc nắm: phần code"
+  },
+  "context": {
+    "text": {
+      "en": "Direct questions on how the code behaves and what it costs.",
+      "vi": "Câu hỏi thẳng: code chạy ra sao và tốn bao nhiêu."
+    }
+  },
+  "questions": [
+    {
+      "id": "s02q1",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "Monotonic stack",
+      "stem": {
+        "en": "In the \"days until a higher price\" solution, what does the stack hold?",
+        "vi": "Trong lời giải \"bao nhiêu ngày nữa thì giá cao hơn\", stack giữ cái gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Every price read so far, in the order read",
+            "vi": "Mọi giá đã đọc, theo đúng thứ tự đọc"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The highest price seen up to today",
+            "vi": "Giá cao nhất tính tới hôm nay"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The finished answers, one number per day",
+            "vi": "Các đáp án đã xong, mỗi ngày một số"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Days that have no answer yet",
+            "vi": "Các ngày chưa có đáp án"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A day is pushed when read and popped when a higher price arrives.",
+          "vi": "Đọc tới ngày nào thì push ngày đó, gặp giá cao hơn thì pop."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Answered days are popped, so not every price stays.",
+            "vi": "Ngày có đáp án bị pop ra, nên không phải giá nào cũng ở lại."
+          },
+          "b": {
+            "en": "One maximum cannot say how long each day has waited.",
+            "vi": "Một giá trị lớn nhất không cho biết mỗi ngày đã chờ bao lâu."
+          },
+          "c": {
+            "en": "Answers go into the waits list, not onto the stack.",
+            "vi": "Đáp án được ghi vào list waits, không nằm trên stack."
+          }
+        },
+        "reread": {
+          "anchor": "5-monotonic-stack",
+          "label": {
+            "en": "Monotonic stack",
+            "vi": "Monotonic stack: stack đơn điệu"
+          }
+        },
+        "say": {
+          "en": "The stack holds the positions still waiting for a larger value.",
+          "vi": "Stack giữ các vị trí còn đang chờ một giá trị lớn hơn."
+        }
+      },
+      "ref": "Monotonic stack"
+    },
+    {
+      "id": "s02q2",
+      "level": "understand",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "basic",
+      "topic": "Two pointers",
+      "stem": {
+        "en": "Two poles limit a banner and the left one is shorter. Why is it safe to drop the left pole?",
+        "vi": "Banner treo giữa hai cột, cột trái thấp hơn. Vì sao bỏ cột trái là an toàn?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Its other banners are narrower and no taller",
+            "vi": "Banner khác của nó đều hẹp hơn và không cao hơn"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A shorter pole can never belong to the best pair",
+            "vi": "Cột thấp hơn không bao giờ nằm trong cặp tốt nhất"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The right pole is certain to be in the best pair",
+            "vi": "Cột phải chắc chắn sẽ nằm trong cặp tốt nhất"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The next pole inward is always taller than it",
+            "vi": "Cột kế phía trong lúc nào cũng cao hơn nó"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "With an inner partner the width shrinks, and the height is still capped by the left pole.",
+          "vi": "Bắt cặp với cột phía trong thì bề rộng giảm, mà chiều cao vẫn bị cột trái chặn."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "It can: it may be part of the best pair, which is the one just measured.",
+            "vi": "Có thể chứ: cặp vừa đo có khi chính là cặp tốt nhất."
+          },
+          "c": {
+            "en": "Nothing proves that; the right pole may be dropped next.",
+            "vi": "Không gì chứng minh điều đó; bước sau có thể bỏ chính cột phải."
+          },
+          "d": {
+            "en": "The next pole can have any height.",
+            "vi": "Cột kế tiếp cao bao nhiêu cũng được."
+          }
+        },
+        "reread": {
+          "anchor": "1-two-pointers",
+          "label": {
+            "en": "Two pointers",
+            "vi": "Two pointers: hai con trỏ"
+          }
+        },
+        "say": {
+          "en": "I drop the shorter side because none of its remaining pairs can win.",
+          "vi": "Tôi bỏ bên thấp hơn vì các cặp còn lại của nó không cặp nào thắng được."
+        }
+      },
+      "ref": "Two pointers"
+    },
+    {
+      "id": "s02q3",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Monotonic stack",
+      "stem": {
+        "en": "With \"strictly higher\" as the rule, what are the waits for prices [7, 7, 9]? (0 means never.)",
+        "vi": "Với luật \"cao hơn hẳn\", số ngày chờ của giá [7, 7, 9] là gì? (0 là không bao giờ.)"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "[1, 1, 0]",
+            "vi": "[1, 1, 0]"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "[0, 1, 0]",
+            "vi": "[0, 1, 0]"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "[2, 1, 0]",
+            "vi": "[2, 1, 0]"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "[2, 1, 1]",
+            "vi": "[2, 1, 1]"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "7 does not pop 7. The price 9 pops day 1 and then day 0.",
+          "vi": "7 không pop được 7. Giá 9 pop ngày 1 rồi tới ngày 0."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "That treats the equal price on day 1 as higher.",
+            "vi": "Như vậy là coi giá bằng nhau ở ngày 1 là cao hơn."
+          },
+          "b": {
+            "en": "Day 0 is still waiting when 9 arrives, so it is popped too.",
+            "vi": "Ngày 0 vẫn đang chờ khi 9 tới, nên cũng được pop."
+          },
+          "d": {
+            "en": "The last day has no later price, so it keeps 0.",
+            "vi": "Ngày cuối không còn giá nào phía sau, nên giữ 0."
+          }
+        },
+        "reread": {
+          "anchor": "5-monotonic-stack",
+          "label": {
+            "en": "Monotonic stack",
+            "vi": "Monotonic stack: stack đơn điệu"
+          }
+        },
+        "say": {
+          "en": "With strict greater, equal values stay on the stack together.",
+          "vi": "Luật lớn hơn hẳn thì các giá trị bằng nhau cùng nằm lại trên stack."
+        }
+      },
+      "ref": "Monotonic stack"
+    },
+    {
+      "id": "s02q4",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "diagnose",
+      "topic": "Prefix sums",
+      "stem": {
+        "en": "A function counts runs summing to k. For flows [2, 3] and k = 5 it returns 0 instead of 1. What is missing?",
+        "vi": "Một hàm đếm số đoạn có tổng k. Với dòng tiền [2, 3] và k = 5 nó trả về 0 thay vì 1. Thiếu gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A sort of the flows before the loop begins",
+            "vi": "Sắp xếp dòng tiền trước khi vào vòng lặp"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The total 0 counted once before the loop",
+            "vi": "Ghi nhận tổng 0 một lần trước vòng lặp"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A check that skips any negative flow",
+            "vi": "Một câu kiểm tra để bỏ qua dòng tiền âm"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A second pass going from right to left",
+            "vi": "Một lượt quét thứ hai từ phải sang trái"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The run starts on day 1, so it needs the earlier total 0: 5 minus 5. Without {0: 1} the lookup finds nothing.",
+          "vi": "Đoạn này bắt đầu từ ngày 1 nên cần tổng 0 đứng trước: 5 trừ 5. Thiếu {0: 1} thì tra không ra."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Sorting would change which days are neighbours.",
+            "vi": "Sắp xếp làm đổi luôn ngày nào đứng cạnh ngày nào."
+          },
+          "c": {
+            "en": "Prefix sums handle negatives, and there are none here.",
+            "vi": "Prefix sum xử lý được số âm, mà ở đây cũng không có số âm."
+          },
+          "d": {
+            "en": "One pass already sees every run at its last day.",
+            "vi": "Một lượt đã thấy mọi đoạn tại ngày cuối của nó."
+          }
+        },
+        "reread": {
+          "anchor": "3-prefix-sums",
+          "label": {
+            "en": "Prefix sums",
+            "vi": "Prefix sum: tổng cộng dồn"
+          }
+        },
+        "say": {
+          "en": "I seed the map with zero seen once, for runs that start at the beginning.",
+          "vi": "Tôi khởi tạo map với tổng 0 gặp một lần, cho các đoạn bắt đầu từ đầu."
+        }
+      },
+      "ref": "Prefix sums"
+    },
+    {
+      "id": "s02q5",
+      "level": "analyze",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 4,
+      "kind": "why",
+      "topic": "Sliding window",
+      "stem": {
+        "en": "The window code has a while loop inside a for loop. Why is it still O(N)?",
+        "vi": "Code cửa sổ trượt có vòng while nằm trong vòng for. Sao vẫn là O(N)?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The while loop runs at most once for each new item",
+            "vi": "Mỗi phần tử mới thì while chạy nhiều nhất một lần"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The total is kept in one variable, not a list",
+            "vi": "Tổng được giữ trong một biến chứ không phải list"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Python runs a small inner loop in constant time",
+            "vi": "Vòng lặp trong nhỏ thì Python chạy trong thời gian hằng"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The left edge moves at most N times in all",
+            "vi": "Mép trái dời tổng cộng tối đa N lần"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The left pointer only goes forward and cannot pass the end, so all the inner iterations together are at most N.",
+          "vi": "Con trỏ trái chỉ đi tới và không vượt khỏi mảng, nên cộng hết các lượt lặp trong cũng không quá N."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It can run many times after one large item.",
+            "vi": "Sau một phần tử lớn nó có thể chạy nhiều lần."
+          },
+          "b": {
+            "en": "That saves adding again, but does not bound the loop by itself.",
+            "vi": "Cái đó giúp khỏi cộng lại, chứ tự nó không chặn số lần lặp."
+          },
+          "c": {
+            "en": "Python gives no such rule.",
+            "vi": "Python không có luật nào như vậy."
+          }
+        },
+        "reread": {
+          "anchor": "2-sliding-window",
+          "label": {
+            "en": "Sliding window",
+            "vi": "Sliding window: cửa sổ trượt"
+          }
+        },
+        "say": {
+          "en": "Each item enters once and leaves at most once, so the work is linear.",
+          "vi": "Mỗi phần tử vào một lần và ra nhiều nhất một lần, nên khối lượng là tuyến tính."
+        }
+      },
+      "ref": "Sliding window"
+    }
+  ]
+}

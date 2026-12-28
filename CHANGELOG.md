@@ -3,6 +3,15 @@
 Running context cho AI agent, mới nhất trên đầu. Mỗi entry: **đã làm** / **ai quyết** / **chưa chốt**.
 Không cần đọc lại toàn bộ chat history — file này là nguồn sự thật cho trạng thái repo.
 
+## 2026-12-28 — Bài TypeScript và ba bài dạng bài thuật toán (nhánh `feat/typescript-dsa-patterns`)
+
+- **Đã làm:** thêm bốn bài còn thiếu cho phỏng vấn, mỗi bài song ngữ, có hình, demo và 25 câu quiz:
+  - `fe-typescript`: bài 6 của series Frontend (giờ 9 bài), đứng giữa JavaScript và React.
+  - `dsa-array-patterns`, `dsa-backtracking`, `dsa-graph-patterns`: bài 15 tới 17 của series DSA (giờ 23 bài). Các buổi phỏng vấn thử lùi thành bài 18 tới 23.
+- Bài kề bên (`fe-javascript-browser`, `fe-react-rendering`, `fe-react-state-performance`, `dsa-space-and-optimization`) đã sửa số thứ tự và link nối.
+- **Ai quyết:** Khang (làm hai mảng này trước, duyệt dàn ý). AI: ví dụ trong bài; các bài dạng bài không dùng lại đề của buổi phỏng vấn thử.
+- **Chưa làm:** phỏng vấn hành vi và OOP/SOLID/design pattern, Khang hẹn làm sau.
+
 ## 2026-12-28 — Giao diện mới kiểu tạp chí (nhánh `feat/magazine-ui`)
 
 - **Đã làm:** làm lại trang chủ, series, chủ đề, bài viết và quiz: chữ tiêu đề lớn (Be Vietnam Pro), ảnh lớn, nhiều khoảng trắng, ít khung viền. Bảng màu giữ nguyên. CSS mới nằm ở `src/styles/magazine.css`, nạp sau `style.css`. Độ khó của câu hỏi là vạch cao dần thay cho chấm tròn, không kèm chữ (Khang yêu cầu).

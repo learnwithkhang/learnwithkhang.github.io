@@ -1,0 +1,18 @@
+---
+// Set map for the quiz of dsa-backtracking.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={170}
+  labelEn="Gear with weights is picked into a backpack that should reach a target weight."
+  labelVi="Đồ có cân nặng được chọn vào ba lô theo mức cân mục tiêu."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Packing a backpack</tspan><tspan data-lang-vi>Xếp ba lô</tspan></text>
+  <Node x={10} y={56} w={180} icon="folder" en="Gear and kg" vi="Đồ và cân nặng" />
+  <Node x={230} y={56} w={180} icon="search" en="Search tool" vi="Công cụ tìm" />
+  <Node x={450} y={56} w={180} icon="file" en="Sets found" vi="Các bộ đồ" />
+  <Edge pts={[[194,82],[226,82]]} />
+  <Edge pts={[[414,82],[446,82]]} />
+  <text x={16} y={156} class="t-note"><tspan data-lang-en>Weights sorted · stop when an item exceeds the kg left</tspan><tspan data-lang-vi>Cân nặng đã sắp xếp · dừng khi món nặng hơn số kg còn lại</tspan></text>
+</Frame>

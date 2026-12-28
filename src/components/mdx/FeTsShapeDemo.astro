@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/FeTsShapeDemo.tsx';
+---
+<DemoFrame title="Which object fits the type?" titleVi="Object nào khớp với kiểu?">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>An object fits when it has every required property with the right type. An extra property is an error only when the object is written directly where the type is expected.</span><span data-lang-vi>Object khớp khi có đủ property bắt buộc với đúng kiểu. Property thừa chỉ bị báo lỗi khi object được viết thẳng vào chỗ đang đòi kiểu đó.</span></p>
+  </noscript>
+</DemoFrame>

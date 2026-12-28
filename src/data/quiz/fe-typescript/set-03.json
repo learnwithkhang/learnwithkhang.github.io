@@ -1,0 +1,423 @@
+{
+  "id": "set-03",
+  "title": {
+    "en": "Booking cinema seats",
+    "vi": "Đặt vé xem phim"
+  },
+  "context": {
+    "text": {
+      "en": "A cinema site sells seats.\n\n- Seats come from a partner API as JSON.\n- The code reads them with (await res.json()) as Seat[], where price is a number.\n- The cart adds up the prices.\n- A booking can be edited later.",
+      "vi": "Trang bán vé của một rạp phim.\n\n- Danh sách ghế lấy từ API của đối tác dưới dạng JSON.\n- Code đọc bằng (await res.json()) as Seat[], trong đó price là number.\n- Giỏ hàng cộng dồn giá vé.\n- Vé đã đặt có thể sửa lại sau."
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "FeQTsSet3",
+        "alt": {
+          "en": "A partner API sends seats; the browser reads them with a type assertion and adds up the cart.",
+          "vi": "API đối tác gửi danh sách ghế; trình duyệt đọc bằng type assertion rồi cộng tiền giỏ hàng."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s03q1",
+      "level": "understand",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "Data from an API",
+      "stem": {
+        "en": "The partner starts sending price as text. The cart total reads 09000090000 and the build still passes. Why?",
+        "vi": "Đối tác chuyển sang gửi price dạng chuỗi. Tổng giỏ hàng thành 09000090000 mà build vẫn qua. Vì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "as never looks at the data that arrives",
+            "vi": "as không hề nhìn dữ liệu thật gửi về"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "number also accepts text that has digits",
+            "vi": "number nhận cả chuỗi toàn chữ số"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "as converts the text only when it is added",
+            "vi": "as chỉ đổi chuỗi sang số lúc đem cộng"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The build does not check files that fetch",
+            "vi": "Build bỏ qua các file có gọi fetch"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "res.json() is any and the assertion is taken on trust. The data is only known when the code runs.",
+          "vi": "res.json() trả any và assertion được tin vô điều kiện. Dữ liệu thật chỉ lộ ra khi code chạy."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "A string is never a number to the compiler.",
+            "vi": "Với compiler, chuỗi không bao giờ là number."
+          },
+          "c": {
+            "en": "as converts nothing, then or later.",
+            "vi": "as không chuyển đổi gì, lúc nào cũng vậy."
+          },
+          "d": {
+            "en": "Such files are checked like any other.",
+            "vi": "File đó được kiểm tra như mọi file khác."
+          }
+        },
+        "reread": {
+          "anchor": "10-data-from-an-api",
+          "label": {
+            "en": "Data from an API",
+            "vi": "Dữ liệu từ API"
+          }
+        },
+        "say": {
+          "en": "A type assertion is a claim, so outside data needs a run-time check.",
+          "vi": "Type assertion chỉ là lời khai, nên dữ liệu bên ngoài phải kiểm tra lúc chạy."
+        }
+      },
+      "ref": "Data from an API"
+    },
+    {
+      "id": "s03q2",
+      "level": "understand",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "whatif",
+      "topic": "What TypeScript does and does not do",
+      "stem": {
+        "en": "Seat is declared with type Seat = {...}. What happens if someone adds if (item instanceof Seat)?",
+        "vi": "Seat được khai bằng type Seat = {...}. Nếu ai đó thêm if (item instanceof Seat) thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It is true for any object with the same shape",
+            "vi": "Đúng với mọi object có cùng hình dạng"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It is true only for the seats that were created by new",
+            "vi": "Chỉ đúng với những ghế được tạo ra bằng new"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It does not compile: Seat has no run-time value",
+            "vi": "Không biên dịch được: lúc chạy không có Seat"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It compiles and is false for every seat",
+            "vi": "Biên dịch được và luôn sai với mọi ghế"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A type alias is erased, and instanceof needs a real constructor. This is error TS2693.",
+          "vi": "Type alias bị xóa đi, còn instanceof cần một constructor có thật. Đây là lỗi TS2693."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Shape matching happens in the compiler, not in instanceof.",
+            "vi": "So hình dạng là việc của compiler, không phải của instanceof."
+          },
+          "b": {
+            "en": "That would need a class named Seat.",
+            "vi": "Muốn vậy thì Seat phải là một class."
+          },
+          "d": {
+            "en": "The compiler rejects it before anything runs.",
+            "vi": "Compiler chặn ngay, chưa chạy tới đâu cả."
+          }
+        },
+        "reread": {
+          "anchor": "1-what-typescript-does-and-does-not-do",
+          "label": {
+            "en": "What TypeScript does and does not do",
+            "vi": "TypeScript làm gì và không làm gì"
+          }
+        },
+        "say": {
+          "en": "Types do not exist at run time, so instanceof cannot test them.",
+          "vi": "Lúc chạy không có kiểu, nên instanceof không kiểm tra được."
+        }
+      },
+      "ref": "What TypeScript does and does not do"
+    },
+    {
+      "id": "s03q3",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "why",
+      "topic": "keyof, typeof, Partial, Pick, Omit, Record",
+      "stem": {
+        "en": "Booking has id, seat, email and phone. An edit may change email, phone or both, and nothing else. Which type fits?",
+        "vi": "Booking gồm id, seat, email, phone. Một lần sửa được đổi email, phone hoặc cả hai, ngoài ra không đổi gì. Kiểu nào hợp?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Pick<Booking, 'email' | 'phone'>",
+            "vi": "Pick<Booking, 'email' | 'phone'>"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Partial<Booking>",
+            "vi": "Partial<Booking>"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Partial<Omit<Booking, 'id'>>",
+            "vi": "Partial<Omit<Booking, 'id'>>"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Partial<Pick<Booking, 'email' | 'phone'>>",
+            "vi": "Partial<Pick<Booking, 'email' | 'phone'>>"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Pick keeps the two editable keys and Partial makes each optional.",
+          "vi": "Pick giữ đúng hai key được sửa, Partial biến từng cái thành optional."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Both would be required, so one alone could not be sent.",
+            "vi": "Cả hai thành bắt buộc, không gửi được riêng một cái."
+          },
+          "b": {
+            "en": "This also lets an edit change id and seat.",
+            "vi": "Kiểu này cho sửa luôn cả id và seat."
+          },
+          "c": {
+            "en": "seat stays in the type.",
+            "vi": "seat vẫn còn trong kiểu."
+          }
+        },
+        "reread": {
+          "anchor": "8-keyof-typeof-partial-pick-omit-record",
+          "label": {
+            "en": "keyof, typeof, Partial, Pick, Omit, Record",
+            "vi": "keyof, typeof, Partial, Pick, Omit, Record"
+          }
+        },
+        "say": {
+          "en": "I derive request types from the model with Pick and Partial.",
+          "vi": "Tôi suy kiểu của request từ model bằng Pick và Partial."
+        }
+      },
+      "ref": "keyof, typeof, Partial, Pick, Omit, Record"
+    },
+    {
+      "id": "s03q4",
+      "level": "analyze",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Unions, literal types and narrowing",
+      "stem": {
+        "en": "A voucher gives discount?: number percent. The code says if (!discount) return \"No voucher\". A 0% test voucher shows that message. Pick the cause and the fix.",
+        "vi": "Voucher cho discount?: number phần trăm. Code viết if (!discount) return \"No voucher\". Voucher thử 0% lại hiện câu đó. Chọn nguyên nhân và cách sửa."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "An optional number cannot hold 0",
+            "vi": "Number optional không chứa được số 0"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "!discount is also true when it is 0",
+            "vi": "!discount cũng đúng khi giá trị là 0"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Write discount! inside the condition",
+            "vi": "Viết discount! trong điều kiện"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Declare discount as any instead",
+            "vi": "Khai discount là any"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "Compare with discount === undefined",
+            "vi": "So bằng discount === undefined"
+          }
+        }
+      ],
+      "answer": [
+        "b",
+        "e"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A truthiness test treats 0 like a missing value. Testing for undefined separates the two.",
+          "vi": "Kiểm tra truthy coi 0 y như không có. So với undefined thì tách được hai trường hợp."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "0 is an ordinary number.",
+            "vi": "0 là một số bình thường."
+          },
+          "c": {
+            "en": "The mark is erased and the test stays the same.",
+            "vi": "Dấu đó bị xóa đi, phép kiểm tra không đổi."
+          },
+          "d": {
+            "en": "That removes checking and the value is still falsy.",
+            "vi": "Làm vậy mất kiểm tra, mà giá trị vẫn falsy."
+          }
+        },
+        "reread": {
+          "anchor": "4-unions-literal-types-and-narrowing",
+          "label": {
+            "en": "Unions, literal types and narrowing",
+            "vi": "Union, literal type và narrowing"
+          }
+        },
+        "say": {
+          "en": "For numbers I test for undefined or null, not truthiness.",
+          "vi": "Với số thì tôi so với undefined hoặc null, không kiểm tra truthy."
+        }
+      },
+      "ref": "Unions, literal types and narrowing"
+    },
+    {
+      "id": "s03q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "whatif",
+      "topic": "Basic types, inference, any, unknown, never",
+      "stem": {
+        "en": "A teammate wants to type the partner response as any to ship sooner. What is the real cost?",
+        "vi": "Một đồng nghiệp muốn cho response của đối tác là any để kịp giao. Cái giá thật sự là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The build becomes much slower to finish",
+            "vi": "Build chạy chậm đi nhiều"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Code that reads from it goes unchecked too",
+            "vi": "Code đọc từ nó cũng mất kiểm tra theo"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The data is converted to text when read",
+            "vi": "Dữ liệu bị đổi thành chuỗi khi đọc"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Only the one line that says any loses its checks",
+            "vi": "Chỉ riêng dòng có ghi any là mất kiểm tra"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "any spreads: prices, rows and totals taken from the response would all be unchecked.",
+          "vi": "any lây lan: giá, hàng ghế, tổng tiền lấy từ response đều không còn được kiểm tra."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Speed is not what any changes.",
+            "vi": "any không ảnh hưởng đáng kể tới tốc độ."
+          },
+          "c": {
+            "en": "Types never change values.",
+            "vi": "Kiểu không bao giờ đổi giá trị."
+          },
+          "d": {
+            "en": "Values read from any are any again, so it travels.",
+            "vi": "Giá trị đọc ra từ any lại là any, nên nó lan đi."
+          }
+        },
+        "reread": {
+          "anchor": "2-basic-types-inference-any-unknown-never",
+          "label": {
+            "en": "Basic types, inference, any, unknown, never",
+            "vi": "Kiểu cơ bản, inference, any, unknown, never"
+          }
+        },
+        "say": {
+          "en": "any is contagious, so I use unknown at the edge instead.",
+          "vi": "any biết lây, nên ở cửa vào tôi dùng unknown."
+        }
+      },
+      "ref": "Basic types, inference, any, unknown, never"
+    }
+  ]
+}

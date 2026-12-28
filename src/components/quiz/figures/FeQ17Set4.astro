@@ -1,0 +1,18 @@
+---
+// Set map for the quiz of dsa-graph-patterns.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={170}
+  labelEn="A config file lists what each service needs; the script reads it and starts the services on the cluster."
+  labelVi="File cấu hình khai phụ thuộc; script đọc rồi khởi động service trên cluster."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Starting the services</tspan><tspan data-lang-vi>Khởi động các service</tspan></text>
+  <Node x={10} y={56} w={190} icon="config" en="Config: needs" vi="File phụ thuộc" />
+  <Node x={230} y={56} w={180} icon="terminal" en="Deploy script" vi="Script deploy" />
+  <Node x={440} y={56} w={190} icon="server" en="5 services" vi="5 service" />
+  <Edge pts={[[204,82],[226,82]]} />
+  <Edge pts={[[414,82],[436,82]]} />
+  <text x={16} y={156} class="t-note"><tspan data-lang-en>db, cache · auth needs db · api needs auth, cache · web needs api</tspan><tspan data-lang-vi>db, cache · auth cần db · api cần auth, cache · web cần api</tspan></text>
+</Frame>

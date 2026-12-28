@@ -1,0 +1,18 @@
+---
+// Set map for the quiz of fe-typescript.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={160}
+  labelEn="Staff edit a member in a form; the price function switches on the plan and the result is saved by the server."
+  labelVi="Nhân viên sửa hội viên trong form; hàm tính giá rẽ nhánh theo plan rồi server lưu lại."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Gym memberships</tspan><tspan data-lang-vi>Hội viên phòng gym</tspan></text>
+  <Node x={10} y={56} w={180} icon="user" en="Staff form" vi="Form nhân viên" />
+  <Node x={230} y={56} w={180} icon="worker" en="Price by plan" vi="Giá theo plan" />
+  <Node x={450} y={56} w={180} icon="db" en="Members" vi="Hội viên" />
+  <Edge pts={[[194,82],[226,82]]} />
+  <Edge pts={[[414,82],[446,82]]} />
+  <text x={16} y={146} class="t-note"><tspan data-lang-en>Plan: monthly, yearly or trial · strict is on</tspan><tspan data-lang-vi>Plan: monthly, yearly, trial · đang bật strict</tspan></text>
+</Frame>

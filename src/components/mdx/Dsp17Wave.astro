@@ -1,0 +1,32 @@
+---
+import '../../styles/fe-figures.css';
+import FeArrow from './FeArrow.astro';
+import { FLOOR, exits, rings } from '../../utils/dsa-graph-patterns-demos.ts';
+const all = rings(FLOOR, exits(FLOOR));
+const distance = new Map(all.flatMap((ring, d) => ring.map((square) => [square, d] as const)));
+const cells = FLOOR.flatMap((line, r) => [...line].map((mark, c) => ({ mark, x: 40 + c * 52, y: 44 + r * 46, d: distance.get(`${r},${c}`) })));
+---
+<figure class="fef">
+  <div class="fef-scroll">
+  <svg viewBox="0 0 760 290" role="img" aria-label="A 5 by 8 floor with two exits. Every free square shows its distance to the nearest exit. Sàn 5x8 có hai cửa thoát. Ô trống nào cũng ghi khoảng cách tới cửa gần nhất.">
+    <text x="20" y="24" text-anchor="start" class="h"><tspan data-lang-en>Both exits enter the queue at distance 0</tspan><tspan data-lang-vi>Cả hai cửa vào queue với khoảng cách 0</tspan></text>
+    {cells.map((s) => (
+      <g>
+        <rect x={s.x} y={s.y} width="48" height="42" rx="6" class:list={['box', { red: s.mark === '#', gold: s.mark === 'E' }]} />
+        <text x={s.x + 24} y={s.y + 26} text-anchor="middle" class="mono">{s.mark === '#' ? '#' : s.mark === 'E' ? 'E 0' : s.d}</text>
+      </g>
+    ))}
+    <text x="480" y="70" text-anchor="start" class="strong"><tspan data-lang-en>Number: moves to the</tspan><tspan data-lang-vi>Con số: số bước tới</tspan></text>
+    <text x="480" y="90" text-anchor="start" class="strong"><tspan data-lang-en>nearest exit</tspan><tspan data-lang-vi>cửa thoát gần nhất</tspan></text>
+    <text x="480" y="128" text-anchor="start"><tspan data-lang-en>E: an exit, the start of a wave</tspan><tspan data-lang-vi>E: cửa thoát, nơi sóng bắt đầu</tspan></text>
+    <text x="480" y="152" text-anchor="start"><tspan data-lang-en>#: a wall</tspan><tspan data-lang-vi>#: tường</tspan></text>
+    <text x="480" y="190" text-anchor="start"><tspan data-lang-en>The two waves meet in the</tspan><tspan data-lang-vi>Hai đợt sóng gặp nhau ở</tspan></text>
+    <text x="480" y="210" text-anchor="start"><tspan data-lang-en>middle and do not cross: a</tspan><tspan data-lang-vi>giữa và không lấn nhau: ô</tspan></text>
+    <text x="480" y="230" text-anchor="start"><tspan data-lang-en>square is filled only once.</tspan><tspan data-lang-vi>nào cũng chỉ ghi một lần.</tspan></text>
+  </svg>
+  </div>
+  <figcaption>
+    <span data-lang-en>One search, two starting points: each square gets the distance of whichever exit reaches it first.</span>
+    <span data-lang-vi>Một lượt tìm, hai điểm xuất phát: ô nào cũng nhận khoảng cách của cửa tới nó trước.</span>
+  </figcaption>
+</figure>

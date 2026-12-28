@@ -1,0 +1,18 @@
+---
+// Set map for the quiz of dsa-array-patterns.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={170}
+  labelEn="The gate records visits and a report turns them into occupied periods."
+  labelVi="Cổng ghi các lượt gửi, báo cáo chuyển thành giờ có xe."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Car park</tspan><tspan data-lang-vi>Bãi đỗ xe</tspan></text>
+  <Node x={10} y={62} w={170} icon="server" en="Gate" vi="Cổng" />
+  <Node x={240} y={62} w={170} icon="db" en="Visits" vi="Lượt gửi" />
+  <Node x={470} y={62} w={170} icon="folder" en="Report" vi="Báo cáo" />
+  <Edge pts={[[184,92],[236,92]]} />
+  <Edge pts={[[414,92],[466,92]]} />
+  <text x={16} y={156} class="t-note"><tspan data-lang-en>A record is written when the car leaves</tspan><tspan data-lang-vi>Bản ghi được tạo khi xe rời bãi</tspan></text>
+</Frame>
