@@ -3,6 +3,12 @@
 Running context cho AI agent, mới nhất trên đầu. Mỗi entry: **đã làm** / **ai quyết** / **chưa chốt**.
 Không cần đọc lại toàn bộ chat history — file này là nguồn sự thật cho trạng thái repo.
 
+## 2026-12-28 — Tách blog ra khỏi portfolio, thành repo riêng `blog`
+
+- **Đã làm:** repo này là bản sao đủ lịch sử của `FluteInTheRain.github.io`, chỉ giữ blog: 169 bài, 12 series, quiz, demo, Worker đồng bộ, spec và script. `base: '/blog'` nên mọi link `/blog/...` cũ giữ nguyên. File tĩnh và RSS chuyển vào `/blog/icons`, `/blog/assets`, `/blog/rss.xml`. Menu mới: Series, Tất cả bài viết, Portfolio.
+- **Đã xóa:** phần portfolio (trang chủ, CV, dự án) và bốn bài lẻ không thuộc series nào: `ag-grid-realtime-streaming`, `event-sourced-order-view`, `fix-gateway-trading-system-architecture`, `nautilus-trader-trading-system-architecture`, cùng demo và hình chỉ bốn bài này dùng. Gỡ phụ thuộc `ag-grid`.
+- **Ai quyết:** Khang (tách cả bài viết và quiz, dùng GitHub Pages, xóa bài lẻ). AI: đặt tên repo `blog` để giữ link cũ, nội dung menu.
+
 ## 2026-12-28 — Frontend: mỗi mục mở bằng một định nghĩa ngắn (nhánh `feat/concept-lines-frontend`)
 
 - **Đã làm:** thêm định nghĩa 1–2 câu dưới tiêu đề của 71 mục trong 8 bài `fe-*`, đủ EN và VI. Tới đây mọi bài thuộc series có mục đánh số đều đã có định nghĩa. Nội dung cũ, tiêu đề, anchor và quiz không đổi.

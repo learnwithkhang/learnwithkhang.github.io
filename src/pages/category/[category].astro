@@ -1,15 +1,15 @@
 ---
-import Layout from '../../../layouts/Layout.astro';
-import Nav from '../../../components/Nav.astro';
-import Footer from '../../../components/Footer.astro';
-import PostCard from '../../../components/PostCard.astro';
-import CategoryNav from '../../../components/CategoryNav.astro';
-import IndexIntro from '../../../components/blog/IndexIntro.astro';
-import { CATEGORY_LABELS_VI, type CategoryId } from '../../../data/categories';
-import { getPublishedPosts, usedCategories } from '../../../utils/blog';
-import SeriesCard from '../../../components/series/SeriesCard.astro';
-import { SERIES_IDS } from '../../../data/series';
-import { getSeriesView } from '../../../utils/series';
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import PostCard from '../../components/PostCard.astro';
+import CategoryNav from '../../components/CategoryNav.astro';
+import IndexIntro from '../../components/blog/IndexIntro.astro';
+import { CATEGORY_LABELS_VI, type CategoryId } from '../../data/categories';
+import { getPublishedPosts, usedCategories } from '../../utils/blog';
+import SeriesCard from '../../components/series/SeriesCard.astro';
+import { SERIES_IDS } from '../../data/series';
+import { getSeriesView } from '../../utils/series';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();

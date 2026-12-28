@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://fluteintherain.github.io/sitemap-index.xml

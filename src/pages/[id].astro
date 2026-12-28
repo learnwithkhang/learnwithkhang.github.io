@@ -1,17 +1,17 @@
 ---
 import { render } from 'astro:content';
-import Layout from '../../layouts/Layout.astro';
-import Nav from '../../components/Nav.astro';
-import Footer from '../../components/Footer.astro';
-import T from '../../components/T.astro';
-import content, { ui } from '../../data/content';
-import { CATEGORY_LABELS, CATEGORY_LABELS_VI } from '../../data/categories';
-import { getPublishedPosts, formatDate, formatDateVi, readingTime, minutesLabel, categoryUrl } from '../../utils/blog';
-import { getSeriesNav } from '../../utils/series';
-import SeriesBar from '../../components/series/SeriesBar.astro';
-import SeriesPager from '../../components/series/SeriesPager.astro';
-import QuizCta from '../../components/quiz/QuizCta.astro';
-import { loadQuizSets, questionCount } from '../../data/quiz';
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import T from '../components/T.astro';
+import content, { ui } from '../data/content';
+import { CATEGORY_LABELS, CATEGORY_LABELS_VI } from '../data/categories';
+import { getPublishedPosts, formatDate, formatDateVi, readingTime, minutesLabel, categoryUrl } from '../utils/blog';
+import { getSeriesNav } from '../utils/series';
+import SeriesBar from '../components/series/SeriesBar.astro';
+import SeriesPager from '../components/series/SeriesPager.astro';
+import QuizCta from '../components/quiz/QuizCta.astro';
+import { loadQuizSets, questionCount } from '../data/quiz';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -54,7 +54,7 @@ const jsonLd = {
   datePublished: date.toISOString(),
   dateModified: (updated ?? date).toISOString(),
   mainEntityOfPage: url,
-  image: new URL('/assets/og-image.png', site).href,
+  image: new URL('/blog/assets/og-image.png', site).href,
   articleSection: categoryLabel,
   keywords: tags.join(', '),
   author: { '@type': 'Person', name: content.person.name, url: site.href },
@@ -138,7 +138,7 @@ const jsonLd = {
   </main>
   <Footer />
   <script>
-    import '../../scripts/copy-code.ts';
-    import '../../scripts/post-enhancements.ts';
+    import '../scripts/copy-code.ts';
+    import '../scripts/post-enhancements.ts';
   </script>
 </Layout>

@@ -6,18 +6,10 @@ export { contentVi };
 export type Content = typeof content;
 
 export const ui = {
-  resume: { en: 'Resume', vi: 'Hồ sơ (CV)' },
-  educationSub: { en: 'Education', vi: 'Học vấn' },
-  certificatesSub: { en: 'Certificates', vi: 'Chứng chỉ' },
-  viewCredential: { en: 'View →', vi: 'Xem →' },
-  scholarBtn: { en: 'View All On Google Scholar →', vi: 'Xem tất cả trên Google Scholar →' },
-  writingEyebrow: { en: 'Writing', vi: 'Bài viết' },
-  latestHeading: { en: 'Latest from the blog', vi: 'Bài viết mới nhất' },
   latestSub: {
     en: 'Notes on the engineering problems I run into and how I solve them.',
     vi: 'Ghi chép về những bài toán kỹ thuật (engineering problems) thực tế và cách mình xử lý.',
   },
-  allPosts: { en: 'All posts →', vi: 'Tất cả bài viết →' },
   allPostsBack: { en: '← All posts', vi: '← Tất cả bài viết' },
   blogTitle: { en: 'Writing', vi: 'Bài viết kỹ thuật' },
   blogEmpty: {

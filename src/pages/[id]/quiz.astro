@@ -1,16 +1,16 @@
 ---
 // /blog/<post>/quiz/: the review quiz of a post. Content: src/data/quiz/<post>/set-NN.json.
-import Layout from '../../../layouts/Layout.astro';
-import Nav from '../../../components/Nav.astro';
-import Footer from '../../../components/Footer.astro';
-import T from '../../../components/T.astro';
-import QuizSync from '../../../components/quiz/QuizSync.astro';
-import QuizSet from '../../../components/quiz/QuizSet.astro';
-import QuizSummary from '../../../components/quiz/QuizSummary.astro';
-import { getPublishedPosts } from '../../../utils/blog';
-import { headingSlugPairs, quizProgressId } from '../../../utils/quiz';
-import { hasQuiz, loadQuizSets, questionCount } from '../../../data/quiz';
-import { QUIZ_APPLIED } from '../../../data/quiz/domains';
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import T from '../../components/T.astro';
+import QuizSync from '../../components/quiz/QuizSync.astro';
+import QuizSet from '../../components/quiz/QuizSet.astro';
+import QuizSummary from '../../components/quiz/QuizSummary.astro';
+import { getPublishedPosts } from '../../utils/blog';
+import { headingSlugPairs, quizProgressId } from '../../utils/quiz';
+import { hasQuiz, loadQuizSets, questionCount } from '../../data/quiz';
+import { QUIZ_APPLIED } from '../../data/quiz/domains';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -66,6 +66,6 @@ const offsets = sets.map((s) => { const o = offset; offset += s.questions.length
   </main>
   <Footer />
   <script>
-    import '../../../scripts/quiz.ts';
+    import '../../scripts/quiz.ts';
   </script>
 </Layout>

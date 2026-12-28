@@ -6,7 +6,7 @@ const NODE_ICONS = [
   'video', 'scissors', 'storage', 'workflow', 'scan', 'split', 'memory', 'film', 'audio', 'mobile', 'gateway',
   'database', 'engine', 'celebrity', 'queue', 'server', 'mailbox', 'friends', 'log', 'merge', 'ec2', 'mysql',
 ] as const;
-const iconHref = (name: FlowIconName) => `/icons/flow/${name}.svg`;
+const iconHref = (name: FlowIconName) => `/blog/icons/flow/${name}.svg`;
 
 export type FlowIconName = (typeof NODE_ICONS)[number];
 

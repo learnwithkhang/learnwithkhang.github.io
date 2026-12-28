@@ -31,8 +31,8 @@ const pageTitle = title ? `${title} | ${person.name}` : meta.title;
 const pageDescription = description ?? meta.description;
 const site = Astro.site ?? new URL('https://fluteintherain.github.io');
 const canonical = new URL(Astro.url.pathname, site).href;
-const ogImage = new URL('/assets/og-image.png', site).href;
-const avatar = new URL('/assets/avatar.webp', site).href;
+const ogImage = new URL('/blog/assets/og-image.png', site).href;
+const avatar = new URL('/blog/assets/avatar.webp', site).href;
 
 const personJsonLd = {
   '@context': 'https://schema.org',
@@ -69,7 +69,7 @@ const jsonLd = customJsonLd ?? personJsonLd;
 
     <meta property="og:type" content={type} />
     {publishedTime && <meta property="article:published_time" content={publishedTime} />}
-    <link rel="alternate" type="application/rss+xml" title="Blog" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Blog" href="/blog/rss.xml" />
     <meta property="og:site_name" content={person.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
@@ -82,10 +82,10 @@ const jsonLd = customJsonLd ?? personJsonLd;
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={ogImage} />
 
-    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
-    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/blog/assets/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/blog/assets/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/blog/assets/favicon-16.png" />
+    <link rel="apple-touch-icon" href="/blog/assets/apple-touch-icon.png" />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
@@ -125,7 +125,6 @@ const jsonLd = customJsonLd ?? personJsonLd;
     <script>
       import '../scripts/reveal.ts';
       import '../scripts/ui.ts';
-      import '../scripts/projects.ts';
     </script>
   </body>
 </html>

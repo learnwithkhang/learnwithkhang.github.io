@@ -1,5 +1,4 @@
 ---
-import { rootHref } from '../utils/href';
 import content, { contentVi } from '../data/content';
 import T from './T.astro';
 const f = content.footer as any;
@@ -26,7 +25,7 @@ const fVi = contentVi.footer as any;
         <p class="footer-col-title"><T en={f.quickLinksLabel || 'Quick Links'} vi={fVi.quickLinksLabel} /></p>
         <div class="footer-link-list">
           {f.quickLinks.map((l: any, i: number) => (
-            <a class="footer-link" href={rootHref(l.href)}>
+            <a class="footer-link" href={l.href}>
               <T en={l.label} vi={fVi.quickLinks?.[i]?.label} />
             </a>
           ))}

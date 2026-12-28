@@ -1,24 +1,24 @@
 <div align="center">
 
-# Khang Nguyen: portfolio and engineering blog
+# Khang Nguyen: engineering blog
 
-A bilingual (English / Vietnamese) developer portfolio with a technical blog of 91 posts in six book-based series, and a review quiz for almost every post.
+A bilingual (English / Vietnamese) blog: 169 posts in 12 series, with a review quiz for most posts.
 
-**[fluteintherain.github.io](https://fluteintherain.github.io)** · [CV (PDF)](public/assets/Khang-Nguyen-CV.pdf) · [LinkedIn](https://linkedin.com/in/khang-nguyen-455678208)
+**[fluteintherain.github.io/blog](https://fluteintherain.github.io/blog/)** · [Portfolio](https://fluteintherain.github.io) · [LinkedIn](https://linkedin.com/in/khang-nguyen-455678208)
 
-[![Deploy to GitHub Pages](https://github.com/FluteInTheRain/FluteInTheRain.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/FluteInTheRain/FluteInTheRain.github.io/actions/workflows/deploy.yml)
+[![Deploy to GitHub Pages](https://github.com/FluteInTheRain/blog/actions/workflows/deploy.yml/badge.svg)](https://github.com/FluteInTheRain/blog/actions/workflows/deploy.yml)
 ![Astro 7](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
 ![React 19](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/arch-overview-dark.png">
-  <img src="docs/images/arch-overview-light.png" alt="Architecture overview. Files in Git (blog posts, quizzes, series, portfolio text) are built by Astro into static pages, served by GitHub Pages and opened in the reader's browser, which keeps theme and quiz answers in localStorage. An optional Cloudflare Worker with KV syncs quiz progress when a reader creates a sync key." width="860">
+  <img src="docs/images/arch-overview-light.png" alt="Architecture overview. Files in Git (blog posts, quizzes, series, site text) are built by Astro into static pages, served by GitHub Pages and opened in the reader's browser, which keeps theme and quiz answers in localStorage. An optional Cloudflare Worker with KV syncs quiz progress when a reader creates a sync key." width="860">
 </picture>
 
 </div>
 
-> **Tóm tắt (VI):** Đây là mã nguồn trang portfolio và blog kỹ thuật song ngữ Anh–Việt của Khang Nguyen, xây bằng Astro và React, chạy trên GitHub Pages. Blog có 91 bài trong 6 series theo sách, kèm 3.220 câu quiz ôn tập, và tiến độ quiz đồng bộ được giữa các thiết bị qua một Cloudflare Worker nhỏ. Phần dưới viết bằng tiếng Anh.
+> **Tóm tắt (VI):** Đây là mã nguồn blog học tập song ngữ Anh–Việt của Khang Nguyen, xây bằng Astro và React, chạy trên GitHub Pages tại `/blog/`. Blog có 169 bài trong 12 series, kèm quiz ôn tập; tiến độ quiz đồng bộ được giữa các thiết bị qua một Cloudflare Worker nhỏ. Phần dưới viết bằng tiếng Anh.
 
 ## Contents
 
@@ -38,16 +38,14 @@ A bilingual (English / Vietnamese) developer portfolio with a technical blog of 
 
 | Part | What it is | Where |
 |---|---|---|
-| Portfolio | One-page site: experience, education, skills, projects, research, contact | `src/pages/index.astro`, `src/components/`, `src/data/content*.json` |
-| Blog | 91 posts, 6 book-based series, archive, categories, RSS, sitemap | `src/content/blog/`, `src/pages/blog/`, `src/data/series.ts` |
-| Review quizzes | 87 quizzes, 644 case sets, 3,220 questions (counted 2026-11-30) | `src/data/quiz/<post>/set-NN.json`, `src/pages/blog/[id]/quiz.astro` |
+| Blog | 169 posts, 12 series, archive, categories, RSS, sitemap | `src/content/blog/`, `src/pages/`, `src/data/series.ts` |
+| Review quizzes | 152 quizzes, 822 case sets, 4,105 questions (counted 2026-12-28) | `src/data/quiz/<post>/set-NN.json`, `src/pages/[id]/quiz.astro` |
 | Progress sync | Cloudflare Worker + KV that keeps quiz progress across devices | `worker/`, `src/utils/progress-*.ts`, `src/scripts/sync-panel.ts` |
 | Demo service | The small Go (Gin) service the backend series is written around | `demo-go/` |
-| CV | LaTeX source and the built PDF | `cv/`, `public/assets/Khang-Nguyen-CV.pdf` |
 
 ## Highlights
 
-**Six series, written to be read in order.** Each series has its own cover, reading map and table of contents.
+**Series written to be read in order.** Each series has its own cover, reading map and table of contents.
 
 | Series | Posts | About |
 |---|---|---|
@@ -152,7 +150,7 @@ The figures are Astro components drawn with the site's own figure kit (`src/comp
 |---|---|
 | Framework | [Astro 7](https://astro.build) (static output), React 19 islands for interactive demos |
 | Content | MDX posts with a typed content collection; Shiki code highlighting (light and dark themes) |
-| Interactive pieces | [React Flow](https://reactflow.dev) (`@xyflow/react`) for animated flows, AG Grid for the real-time grid demos |
+| Interactive pieces | [React Flow](https://reactflow.dev) (`@xyflow/react`) for animated flows |
 | Language | TypeScript (strict), plain CSS with design tokens |
 | Tests | Node's built-in test runner (`node --test`), no extra test framework |
 | Hosting | GitHub Pages, deployed by GitHub Actions on every push to `main` |
@@ -164,10 +162,10 @@ The figures are Astro components drawn with the site's own figure kit (`src/comp
 You need Node.js 24 (the version CI uses) and npm.
 
 ```bash
-git clone https://github.com/FluteInTheRain/FluteInTheRain.github.io.git
-cd FluteInTheRain.github.io
+git clone https://github.com/FluteInTheRain/blog.git
+cd blog
 npm ci
-npm run dev          # http://localhost:4321
+npm run dev          # http://localhost:4321/blog/
 ```
 
 | Command | What it does |
@@ -185,9 +183,9 @@ Before opening a pull request, run `npm run build` and `node --test`; both must 
 ```text
 .
 ├── src/
-│   ├── pages/           routes: home, blog index, post, series, category, quiz, RSS
+│   ├── pages/           routes (served under /blog): index, post, series, category, quiz, RSS
 │   ├── components/      Astro/React components (blog/, mdx/, quiz/, series/, demos/)
-│   ├── content/blog/    the 91 posts (MDX) and the post template
+│   ├── content/blog/    the 169 posts (MDX) and the post template
 │   ├── data/            site copy (EN + VI), series definitions, quiz data and registry
 │   ├── layouts/         page layout
 │   ├── scripts/         browser scripts (quiz player, sync panel, reveal motion, ...)
@@ -197,9 +195,8 @@ Before opening a pull request, run `npm run build` and `node --test`; both must 
 ├── demo-go/             running Go (Gin) demo used by the backend series
 ├── demo/                worked-case code for the AI trading series
 ├── scripts/             quiz mix and validation checks, figure helpers
-├── cv/                  LaTeX CV
 ├── docs/                design specs, plans, setup guides and the exported architecture figures
-├── public/              static assets (favicons, OG image, CV PDF, project media)
+├── public/              static assets (favicons, OG image, diagram icons)
 ├── .github/workflows/   GitHub Pages deploy
 ├── AGENTS.md            working rules for contributors and AI agents
 └── CHANGELOG.md         running log of decisions and state (in Vietnamese)

@@ -7,8 +7,8 @@ export async function GET(context) {
   const posts = await getPublishedPosts();
   return rss({
     title: `${content.person.name} — Blog`,
-    description: 'Technical write-ups on backend engineering, payments, messaging, and AI-powered search.',
-    site: context.site,
+    description: content.meta.description,
+    site: new URL('/blog/', context.site).href,
     items: posts.map((p) => ({
       title: p.data.title,
       description: p.data.description,
