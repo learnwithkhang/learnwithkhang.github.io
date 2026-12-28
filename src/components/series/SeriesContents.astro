@@ -43,20 +43,26 @@ const quizTotal = (slug: string) => (hasQuiz(slug) ? questionCount(loadQuizSets(
 </script>
 
 <style>
-  .sct { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
-  .sct-row { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--border); }
-  .sct-n { font-size: 24px; font-weight: 800; color: var(--red); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .sct { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--text); }
+  .sct-row { position: relative; display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--border); }
+  .sct-n { font-family: var(--font-display); font-size: 40px; line-height: 1; font-weight: 800; color: var(--red); font-variant-numeric: tabular-nums; letter-spacing: -0.05em; }
   .sct-row.is-soon .sct-n { color: var(--text-faint); }
-  .sct-title { margin: 0 0 4px; font-size: 18px; line-height: 1.35; font-weight: 600; color: var(--text); }
-  .sct-row.is-soon .sct-title { color: var(--text-muted); font-weight: 400; }
-  .sct-hook { margin: 0; font-size: 15px; line-height: 1.55; color: var(--text-body); }
-  .sct-meta { font-size: 13px; color: var(--text-muted); white-space: nowrap; }
-  .sct-quiz { display: block; margin-top: 4px; font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .sct-title { margin: 0 0 6px; font-family: var(--font-display); font-size: 24px; line-height: 1.25; font-weight: 800; letter-spacing: -0.025em; word-spacing: 0.06em; color: var(--text); }
+  .sct-title a { color: inherit; }
+  .sct-title a::after { content: ''; position: absolute; inset: 0; }
+  .sct-row:hover .sct-title a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .sct-title a:focus-visible { outline: none; }
+  .sct-row:has(a:focus-visible) { outline: 2px solid var(--red); outline-offset: 2px; }
+  .sct-row.is-soon .sct-title { color: var(--text-muted); font-weight: 600; }
+  .sct-hook { margin: 0; font-size: 16.5px; line-height: 1.55; color: var(--text-body); }
+  .sct-meta { font-size: 14px; color: var(--text-muted); white-space: nowrap; }
+  .sct-quiz { display: block; margin-top: 4px; font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
   .sct-quiz[hidden] { display: none; }
-  .sct-soon { font-size: 11px; font-weight: 600; letter-spacing: 0; padding: 2px 8px; border: 1px dashed var(--border); border-radius: 999px; }
+  .sct-soon { font-weight: 600; }
   @media (max-width: 600px) {
-    .sct-row { grid-template-columns: 36px minmax(0, 1fr); }
-    .sct-n { font-size: 20px; }
+    .sct-row { grid-template-columns: 44px minmax(0, 1fr); gap: 6px 10px; padding: 18px 0; }
+    .sct-n { font-size: 26px; }
+    .sct-title { font-size: 20px; }
     .sct-meta { grid-column: 2; }
   }
 </style>

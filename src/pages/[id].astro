@@ -66,13 +66,13 @@ const jsonLd = {
   <main class="section post-section">
     <div class="post-layout-container">
       <div class="post-main-column">
-        <a class="post-back" href="/"><T en={ui.allPostsBack.en} vi={ui.allPostsBack.vi} /></a>
         <article>
           <header class="post-header">
             <div class="post-header-top">
               <span class="post-category-badge">
                 <a href={categoryUrl(category)}><T en={categoryLabel} vi={categoryLabelVi} /></a>
               </span>
+              {seriesNav && <SeriesBar nav={seriesNav} />}
               <span class="post-header-meta">
                 <time datetime={date.toISOString()}><T en={formatDate(date)} vi={formatDateVi(date)} /></time>
                 <span class="meta-dot">·</span>
@@ -83,7 +83,6 @@ const jsonLd = {
               </span>
             </div>
 
-            {seriesNav && <SeriesBar nav={seriesNav} />}
             <h1 class="post-title"><T en={title} vi={title_vi} /></h1>
             {description && <p class="post-deck"><T en={description} vi={description_vi} /></p>}
 

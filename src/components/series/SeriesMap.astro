@@ -5,6 +5,7 @@
 import T from '../T.astro';
 import type { SeriesView } from '../../utils/series';
 import { actIndex } from '../../data/series';
+import { wrapWords } from '../../utils/svg-text';
 
 interface Props { view: SeriesView }
 const { view } = Astro.props;
@@ -17,9 +18,15 @@ const W = ACTS.length >= 5 ? 1120 : 900;
 // 4 columns (the UI/UX series) keep 180px boxes; 3 or fewer get 230px so longer topics and blurbs fit
 const colW = ACTS.length <= 3 ? 230 : 180;
 const gapX = ACTS.length > 1 ? (W - 24 - ACTS.length * colW) / (ACTS.length - 1) : 0;
-const nodeH = 64;
+// average glyph widths at the sizes set in the styles below, on the wide side so lines never touch the edge
+const TOPIC_CHAR = 9.2;
+const BLURB_CHAR = 7.2;
+const topicLines = (s: string) => wrapWords(s, Math.floor((colW - 28) / TOPIC_CHAR));
+const blurbLines = (s: string) => wrapWords(s, Math.floor((colW + Math.min(gapX, 60) - 16) / BLURB_CHAR));
+const most = (lists: string[][]) => Math.max(...lists.map((l) => l.length));
+const nodeH = 44 + 20 * most(parts.flatMap((p) => [topicLines(p.part.topic.en), topicLines(p.part.topic.vi)]));
 const gapY = 22;
-const top = 74;
+const top = 56 + 18 * most(series.acts.flatMap((a) => [blurbLines(a.blurb.en), blurbLines(a.blurb.vi)]));
 const colX = (c: number) => 12 + c * (colW + gapX);
 
 const rowInAct = new Map<string, number>();
@@ -114,7 +121,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       {ACTS.map((a, c) => (
         <g class="smap-act">
           <text x={colX(c)} y="24" class="smap-act-t"><tspan data-lang-en>{act(a).label.en}</tspan><tspan data-lang-vi>{act(a).label.vi}</tspan></text>
-          <text x={colX(c)} y="44" class="smap-act-b"><tspan data-lang-en>{act(a).blurb.en}</tspan><tspan data-lang-vi>{act(a).blurb.vi}</tspan></text>
+          <text x={colX(c)} y="44" class="smap-act-b"><tspan data-lang-en>{blurbLines(act(a).blurb.en).map((l, i) => <tspan x={colX(c)} y={44 + i * 18}>{l}</tspan>)}</tspan><tspan data-lang-vi>{blurbLines(act(a).blurb.vi).map((l, i) => <tspan x={colX(c)} y={44 + i * 18}>{l}</tspan>)}</tspan></text>
         </g>
       ))}
 
@@ -127,7 +134,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <>
             <rect x={n.x} y={n.y} width={colW} height={nodeH} rx="10" class="smap-box" />
             <text x={n.x + 14} y={n.y + 24} class="smap-n">{pad(n.n)}{!n.published && <tspan dx="8" class="smap-soon"><tspan data-lang-en>Soon</tspan><tspan data-lang-vi>Sắp có</tspan></tspan>}</text>
-            <text x={n.x + 14} y={n.y + 47} class="smap-topic"><tspan data-lang-en>{n.part.topic.en}</tspan><tspan data-lang-vi>{n.part.topic.vi}</tspan></text>
+            <text x={n.x + 14} y={n.y + 47} class="smap-topic"><tspan data-lang-en>{topicLines(n.part.topic.en).map((l, i) => <tspan x={n.x + 14} y={n.y + 47 + i * 20}>{l}</tspan>)}</tspan><tspan data-lang-vi>{topicLines(n.part.topic.vi).map((l, i) => <tspan x={n.x + 14} y={n.y + 47 + i * 20}>{l}</tspan>)}</tspan></text>
             <g class="smap-step">
               <circle cx={n.x + colW - 4} cy={n.y + 4} r="13" />
               <text x={n.x + colW - 4} y={n.y + 9} text-anchor="middle" class="smap-step-t"></text>

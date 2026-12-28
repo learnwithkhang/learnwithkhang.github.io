@@ -1,82 +1,58 @@
 ---
+// Home, set like a magazine: nameplate, one cover story, the other series as tiles, then every post.
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import CategoryNav from '../components/CategoryNav.astro';
-import SeriesCard from '../components/series/SeriesCard.astro';
-import IndexIntro from '../components/blog/IndexIntro.astro';
-import FeaturedPost from '../components/blog/FeaturedPost.astro';
-import AlsoNew from '../components/blog/AlsoNew.astro';
-import TopicSection from '../components/blog/TopicSection.astro';
+import Masthead from '../components/blog/Masthead.astro';
+import CoverStory from '../components/blog/CoverStory.astro';
+import SeriesTile from '../components/series/SeriesTile.astro';
 import ArchiveList from '../components/blog/ArchiveList.astro';
 import T from '../components/T.astro';
 import content, { ui } from '../data/content';
-import { CATEGORY_IDS, type CategoryId } from '../data/categories';
-import { getPublishedPosts, usedCategories, readingTime } from '../utils/blog';
-import { buildIndexLayout, formatHours } from '../utils/blog-index';
+import { getPublishedPosts, usedCategories } from '../utils/blog';
+import { loadQuizSets, questionCount } from '../data/quiz';
 import { SERIES_IDS } from '../data/series';
-import { getSeriesView, getSeriesNav } from '../utils/series';
+import { getSeriesView } from '../utils/series';
 
-const posts = await getPublishedPosts();
-const seriesViews = (await Promise.all(SERIES_IDS.map(getSeriesView))).filter((v) => v.publishedCount > 0);
-const layout = buildIndexLayout(
-  posts.map((post) => ({ id: post.id, date: post.data.date, category: post.data.category as string, featured: post.data.featured, post })),
-  CATEGORY_IDS,
-);
-const featured = layout.featured?.post ?? null;
-const nav = featured ? await getSeriesNav(featured.id) : null;
-const part = nav ? { n: nav.current.n, m: nav.view.parts.length } : null;
+const COVER = 'frontend';
+// Order of the tiles: two wide ones, then rows of three with one text tile in the middle.
+const TILE_ORDER = ['ddia', 'golang', 'db', 'net', 'software-architecture', 'backend', 'dsa', 'ai-trading', 'refactoring-ui', 'system-design', 'stocks-basics'];
+
+const posts = [...(await getPublishedPosts())].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const views = (await Promise.all(SERIES_IDS.map(getSeriesView))).filter((v) => v.publishedCount > 0);
+const cover = views.find((v) => v.series.id === COVER) ?? views[0];
+const rank = (id: string) => { const i = TILE_ORDER.indexOf(id); return i === -1 ? TILE_ORDER.length : i; };
+const tiles = views.filter((v) => v !== cover).sort((a, b) => rank(a.series.id) - rank(b.series.id));
 const counts: Record<string, number> = {};
 for (const p of posts) counts[p.data.category] = (counts[p.data.category] ?? 0) + 1;
-const totalMinutes = posts.reduce((sum, p) => sum + readingTime(p.body), 0);
+const questions = posts.reduce((sum, p) => sum + questionCount(loadQuizSets(p.id)), 0);
 const stats = [
+  { value: String(views.length), label: ui.statSeries },
   { value: String(posts.length), label: ui.statPosts },
-  { value: String(seriesViews.length), label: ui.statSeries },
-  { value: formatHours(totalMinutes), label: ui.statReading },
+  { value: questions.toLocaleString('en-US'), label: ui.statQuestions },
 ];
 ---
 <Layout description={content.meta.description}>
   <Nav />
-  <main class="section blog-index">
+  <main class="home">
+    <div class="container"><Masthead stats={stats} /></div>
+    <CoverStory view={cover} />
     <div class="container">
-      {posts.length === 0 ? (
-        <>
-          <IndexIntro title={ui.blogTitle} />
-          <p class="section-sub"><T en={ui.blogEmpty.en} vi={ui.blogEmpty.vi} /></p>
-        </>
-      ) : (
-        <>
-          <IndexIntro title={ui.blogTitle} stats={stats} />
-          <div class="index-filter">
-            <CategoryNav categories={usedCategories(posts)} counts={counts} />
-            <form class="blog-search" role="search" data-blog-search hidden>
-              <label class="sr-only" for="blog-search"><T en={ui.searchPosts.en} vi={ui.searchPosts.vi} /></label>
-              <input id="blog-search" type="search" autocomplete="off" data-ph-en={ui.searchPosts.en} data-ph-vi={ui.searchPosts.vi} />
-            </form>
-          </div>
-          <div data-index-sections>
-            {featured && (
-              <div class="feature-row">
-                <FeaturedPost post={featured} part={part} />
-                <AlsoNew posts={layout.alsoNew.map((x) => x.post)} />
-              </div>
-            )}
-            {seriesViews.length > 0 && (
-              <section class="index-section" aria-labelledby="series-title">
-                <div class="index-head">
-                  <h2 id="series-title" class="index-head-title"><T en={ui.bookSeries.en} vi={ui.bookSeries.vi} /></h2>
-                  <span class="index-head-hint"><T en={ui.bookSeriesHint.en} vi={ui.bookSeriesHint.vi} /></span>
-                </div>
-                <div class="series-shelf">{seriesViews.map((v) => <SeriesCard view={v} />)}</div>
-              </section>
-            )}
-            {layout.topics.map((t) => (
-              <TopicSection category={t.category as CategoryId} total={t.total} posts={t.posts.map((x) => x.post)} />
-            ))}
-          </div>
-          <ArchiveList posts={layout.archive.map((x) => x.post)} />
-        </>
-      )}
+      <section class="tiles-section" aria-labelledby="series-title">
+        <h2 id="series-title" class="home-head"><T en={ui.allSeries.en} vi={ui.allSeries.vi} /></h2>
+        <div class="tiles">
+          {tiles.map((v, i) => <SeriesTile view={v} wide={i < 2} />)}
+        </div>
+      </section>
+      <div class="home-filter">
+        <CategoryNav categories={usedCategories(posts)} counts={counts} />
+        <form class="blog-search" role="search" data-blog-search hidden>
+          <label class="sr-only" for="blog-search"><T en={ui.searchPosts.en} vi={ui.searchPosts.vi} /></label>
+          <input id="blog-search" type="search" autocomplete="off" data-ph-en={ui.searchPosts.en} data-ph-vi={ui.searchPosts.vi} />
+        </form>
+      </div>
+      <ArchiveList posts={posts} initial={10} />
       <p class="post-rss"><a href="/rss.xml"><T en={ui.rssFeed.en} vi={ui.rssFeed.vi} /></a></p>
     </div>
   </main>

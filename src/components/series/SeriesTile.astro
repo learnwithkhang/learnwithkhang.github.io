@@ -1,0 +1,26 @@
+---
+// One series on the home and category pages: photo above the text, or the name set large on a solid colour (series-tones).
+import { Image } from 'astro:assets';
+import type { SeriesView } from '../../utils/series';
+import { toneOf } from '../../data/series-tones';
+import { ui } from '../../data/content';
+import T from '../T.astro';
+interface Props { view: SeriesView; wide?: boolean; headingLevel?: 2 | 3 }
+const { view, wide = false, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+const { series, publishedCount } = view;
+const tone = toneOf(series.id);
+const { lead = '', accent, rest = '' } = series.cover.title;
+---
+<article class:list={['tile', { 'is-wide': wide }, tone && `tile-${tone}`]}>
+  {!tone && (
+    <div class="tile-media">
+      <Image src={series.cover.image} alt="" style={`object-position: ${series.cover.position}`} widths={[400, 720, 1080]} sizes={wide ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 900px) 33vw, 100vw'} loading="lazy" />
+    </div>
+  )}
+  <div class="tile-text">
+    <Heading class="tile-title"><a href={view.url}><T en={`${lead}${accent}${rest}`} vi={series.shortVi} /></a></Heading>
+    <p class="tile-tagline"><T en={series.tagline.en} vi={series.tagline.vi} /></p>
+    <p class="tile-meta">{publishedCount} <T en={ui.postsCount.en} vi={ui.postsCount.vi} /></p>
+  </div>
+</article>

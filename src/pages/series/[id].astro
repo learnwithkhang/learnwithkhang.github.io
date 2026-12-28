@@ -3,10 +3,10 @@ import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import T from '../../components/T.astro';
-import SeriesCover from '../../components/series/SeriesCover.astro';
+import CoverStory from '../../components/blog/CoverStory.astro';
 import SeriesMap from '../../components/series/SeriesMap.astro';
 import SeriesContents from '../../components/series/SeriesContents.astro';
-import { ui } from '../../data/content';
+import { toneOf } from '../../data/series-tones';
 import { SERIES_IDS } from '../../data/series';
 import { getSeriesView } from '../../utils/series';
 
@@ -19,30 +19,27 @@ const { series, parts } = view;
 ---
 <Layout title={series.title.en} description={series.tagline.en}>
   <Nav />
-  <main>
-    <div class="container ssp-back"><a class="post-back" href="/"><T en={ui.allPostsBack.en} vi={ui.allPostsBack.vi} /></a></div>
-    <SeriesCover view={view} />
-    <section class="ssp-sec">
-      <div class="container">
-        <h2 class="ssp-h2"><T en="Reading map" vi="Sơ đồ đọc" /></h2>
+  <main class="series-page">
+    <CoverStory view={view} page="series" />
+    <div class="container">
+      <section class="ssp-top" aria-labelledby="contents">
+        <h2 id="contents" class="ssp-h2"><T en="Contents" vi="Mục lục" /></h2>
+        <div class="ssp-pitch">{series.pitch.map((p) => <p><T en={p.en} vi={p.vi} /></p>)}</div>
+      </section>
+      <SeriesContents view={view} />
+      <section class="ssp-out" aria-labelledby="outcomes">
+        <h2 id="outcomes" class="ssp-h2"><T en="After the series you can" vi="Đọc xong series, bạn có thể" /></h2>
+        <ul>{series.outcomes.map((o) => <li><T en={o.en} vi={o.vi} /></li>)}</ul>
+      </section>
+      <section class="ssp-map" aria-labelledby="reading-map">
+        <h2 id="reading-map" class="ssp-h2"><T en="Reading map" vi="Sơ đồ đọc" /></h2>
         <p class="ssp-sub"><T en={`Pick a path below if you have a specific goal, or read straight from part 1 to part ${parts.length}.`} vi={`Chọn nhanh một lộ trình theo mục tiêu của bạn, hoặc cứ đọc tuần tự từ bài 1 đến bài ${parts.length}.`} /></p>
         <SeriesMap view={view} />
-      </div>
-    </section>
-    <section class="ssp-sec">
-      <div class="container">
-        <h2 class="ssp-h2"><T en="Contents" vi="Mục lục" /></h2>
-        <SeriesContents view={view} />
-      </div>
-    </section>
+        {!toneOf(series.id) && (
+          <p class="ssp-credit"><T en="Cover photo" vi="Ảnh bìa" />: <a href={series.cover.credit.url} rel="noopener">{series.cover.credit.title}</a>, {series.cover.credit.author}, {series.cover.credit.license}, {series.cover.credit.origin ?? 'Wikimedia Commons'}</p>
+        )}
+      </section>
+    </div>
   </main>
   <Footer />
 </Layout>
-
-<style>
-  .ssp-back { padding-top: 20px; padding-bottom: 16px; }
-  .ssp-sec { padding: 48px 0 16px; }
-  .ssp-sec:last-of-type { padding-bottom: 80px; }
-  .ssp-h2 { margin: 0 0 8px; font-size: 28px; font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
-  .ssp-sub { margin: 0 0 20px; font-size: 16px; color: var(--text-muted); }
-</style>
