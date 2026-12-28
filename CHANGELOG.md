@@ -3,6 +3,12 @@
 Running context cho AI agent, mới nhất trên đầu. Mỗi entry: **đã làm** / **ai quyết** / **chưa chốt**.
 Không cần đọc lại toàn bộ chat history — file này là nguồn sự thật cho trạng thái repo.
 
+## 2026-12-28 — Trang riêng `learnwithkhang.github.io`, không còn nằm dưới portfolio
+
+- **Đã làm:** trang chạy ở địa chỉ gốc, tên "Learn with Khang". Link nội bộ bỏ tiền tố `/blog/` (ví dụ `/fe-css/`). Bỏ link Portfolio trên menu và chân trang. Worker đồng bộ cho phép thêm địa chỉ mới.
+- **Ai quyết:** Khang (hai trang web tách hẳn, tổ chức GitHub riêng, tên `learnwithkhang`). AI: đưa bài về địa chỉ gốc, trang chuyển hướng cho link cũ.
+- **Lưu ý:** tiến độ quiz lưu trong trình duyệt ở địa chỉ cũ không tự đi theo; ai có mã đồng bộ thì nhập lại mã.
+
 ## 2026-12-28 — Tách blog ra khỏi portfolio, thành repo riêng `blog`
 
 - **Đã làm:** repo này là bản sao đủ lịch sử của `FluteInTheRain.github.io`, chỉ giữ blog: 169 bài, 12 series, quiz, demo, Worker đồng bộ, spec và script. `base: '/blog'` nên mọi link `/blog/...` cũ giữ nguyên. File tĩnh và RSS chuyển vào `/blog/icons`, `/blog/assets`, `/blog/rss.xml`. Menu mới: Series, Tất cả bài viết, Portfolio.

@@ -62,13 +62,13 @@ import heroChronometer from '../../assets/blog/consistency-consensus-linearizabi
 
 <Figure src={heroChronometer} alt="Brass marine chronometer no. 1842 by Charles Frodsham mounted on gimbals inside a mahogany box" caption="At sea, one clock leaves you guessing if it broke and two leave you arguing which one drifted; only three let a majority outvote a liar. Distributed consensus turns the same arithmetic into software. Photo: Wikimedia Commons, CC BY-SA 4.0." sourceTitle="Wikimedia Commons: Charles Frodsham marine chronometer, no. 1842" sourceUrl="https://commons.wikimedia.org/wiki/File:Charles_Frodsham_marine_chronometer,_no._1842.jpg" />
 
-A database feels solid until a partition splits the cluster. [Post 6](/blog/replication-when-copies-disagree/) showed how copies drift apart and [post 9](/blog/trouble-with-distributed-systems-networks-clocks-fencing/) showed that no node can trust its network or its clock. Three ideas decide what "strong consistency" really means: **linearizability** (what a reader may see), **logical clocks** (ordering events without trusting wall time) and **consensus** (agreeing on one answer despite crashes).
+A database feels solid until a partition splits the cluster. [Post 6](/replication-when-copies-disagree/) showed how copies drift apart and [post 9](/trouble-with-distributed-systems-networks-clocks-fencing/) showed that no node can trust its network or its clock. Three ideas decide what "strong consistency" really means: **linearizability** (what a reader may see), **logical clocks** (ordering events without trusting wall time) and **consensus** (agreeing on one answer despite crashes).
 
 ## 1. Linearizability: the single-copy illusion
 
 > Linearizability means a system behaves as if there is only one copy of the data and every operation takes effect at a single instant.
 
-Copies of the data ([post 6](/blog/replication-when-copies-disagree/)) never update at the same instant, so one user can see news that another cannot see yet. Programmers want the opposite: code that works as if there were one copy. **Linearizability** (also atomic or external consistency) is that promise as one rule: a replicated object behaves as if there were a single copy, and every operation takes effect atomically at one instant. Once the scorekeeper chalks `2-1`, nobody who walks up afterwards reads `0-0`.
+Copies of the data ([post 6](/replication-when-copies-disagree/)) never update at the same instant, so one user can see news that another cannot see yet. Programmers want the opposite: code that works as if there were one copy. **Linearizability** (also atomic or external consistency) is that promise as one rule: a replicated object behaves as if there were a single copy, and every operation takes effect atomically at one instant. Once the scorekeeper chalks `2-1`, nobody who walks up afterwards reads `0-0`.
 
 Two readers show the violation. The first refreshes after the final whistle and sees the final score. The second refreshes afterwards, hits a lagging replica and sees the game still running. His read started after hers finished, so it had to return the new value.
 
@@ -88,13 +88,13 @@ Model one key as a **register** with `Read(x)`, `Write(x, v)` and conditional **
 
 <Figure src={heroChronometer} alt="Chiếc đồng hồ hàng hải bằng đồng số 1842 của Charles Frodsham đặt trong hộp gỗ gụ trên khớp xoay" caption="Ra khơi mà mang một chiếc đồng hồ thì hỏng không biết; mang hai chiếc thì cãi nhau xem chiếc nào sai; chỉ có ba chiếc mới bỏ phiếu đa số loại được chiếc chạy lệch. Thuật toán đồng thuận biến đúng phép tính đó thành phần mềm. Ảnh: Wikimedia Commons, CC BY-SA 4.0." sourceTitle="Wikimedia Commons: Charles Frodsham marine chronometer, no. 1842" sourceUrl="https://commons.wikimedia.org/wiki/File:Charles_Frodsham_marine_chronometer,_no._1842.jpg" />
 
-Database trông rất ngoan cho tới khi mạng đứt làm đôi. [Bài 6](/blog/replication-when-copies-disagree/) cho thấy các bản sao lệch nhau thế nào, [bài 9](/blog/trouble-with-distributed-systems-networks-clocks-fencing/) cho thấy không node nào tin được mạng hay đồng hồ của mình. Ba ý tưởng quyết định "nhất quán mạnh" thực sự nghĩa là gì: **linearizability** (người đọc được phép thấy gì), **đồng hồ logic** (xếp thứ tự sự kiện mà không tin giờ đồng hồ) và **đồng thuận** (chốt chung một đáp án dù có máy sập).
+Database trông rất ngoan cho tới khi mạng đứt làm đôi. [Bài 6](/replication-when-copies-disagree/) cho thấy các bản sao lệch nhau thế nào, [bài 9](/trouble-with-distributed-systems-networks-clocks-fencing/) cho thấy không node nào tin được mạng hay đồng hồ của mình. Ba ý tưởng quyết định "nhất quán mạnh" thực sự nghĩa là gì: **linearizability** (người đọc được phép thấy gì), **đồng hồ logic** (xếp thứ tự sự kiện mà không tin giờ đồng hồ) và **đồng thuận** (chốt chung một đáp án dù có máy sập).
 
 ## 1. Tính khả tuyến tính: ảo giác chỉ có một bản sao
 
 > Tính khả tuyến tính (linearizability) nghĩa là hệ thống hành xử như thể chỉ có một bản dữ liệu và mỗi thao tác có hiệu lực tại đúng một thời điểm.
 
-Các bản sao dữ liệu ([bài 6](/blog/replication-when-copies-disagree/)) không bao giờ cập nhật cùng một lúc, nên người này có thể thấy tin mà người kia chưa thấy. Lập trình viên muốn điều ngược lại: code chạy như thể chỉ có một bản sao. **Tính khả tuyến tính (linearizability)**, còn gọi là nhất quán nguyên tử hay nhất quán bên ngoài, là lời hứa đó viết thành một quy tắc: đối tượng được sao chép phải hành xử như chỉ có một bản sao, và mỗi thao tác có hiệu lực nguyên tử tại một khoảnh khắc. Khi người ghi bảng đã viết `2-1`, ai bước tới sau đó cũng không đọc thấy `0-0`.
+Các bản sao dữ liệu ([bài 6](/replication-when-copies-disagree/)) không bao giờ cập nhật cùng một lúc, nên người này có thể thấy tin mà người kia chưa thấy. Lập trình viên muốn điều ngược lại: code chạy như thể chỉ có một bản sao. **Tính khả tuyến tính (linearizability)**, còn gọi là nhất quán nguyên tử hay nhất quán bên ngoài, là lời hứa đó viết thành một quy tắc: đối tượng được sao chép phải hành xử như chỉ có một bản sao, và mỗi thao tác có hiệu lực nguyên tử tại một khoảnh khắc. Khi người ghi bảng đã viết `2-1`, ai bước tới sau đó cũng không đọc thấy `0-0`.
 
 Hai người đọc cho thấy cách vi phạm. Người thứ nhất tải lại sau tiếng còi mãn cuộc và thấy tỉ số cuối. Người thứ hai tải lại sau đó, trúng replica đang trễ và thấy trận vẫn đang đá. Lệnh đọc của anh bắt đầu sau khi lệnh của cô đã kết thúc, nên bắt buộc phải trả về giá trị mới.
 
@@ -118,7 +118,7 @@ Place one tick inside every bar, the instant the operation took effect. If the t
 
 ### Linearizability vs. serializability
 
-[Post 8](/blog/transactions-acid-isolation-anomalies-serializability/) taught serializability for transactions. Both sound like "ordered in a line", but they govern different things:
+[Post 8](/transactions-acid-isolation-anomalies-serializability/) taught serializability for transactions. Both sound like "ordered in a line", but they govern different things:
 
 <ConsensusScopeCards lang="en" />
 
@@ -142,7 +142,7 @@ Section 1 showed what linearizability promises. It is not free (the end of this 
 
 <ConsensusThreeNeeds lang="en" />
 
-- **Locks and leader election.** Two nodes must never both hold the same lease (**split brain**, [post 6](/blog/replication-when-copies-disagree/)). ZooKeeper's writes are linearizable but its default reads can be stale; `etcd` v3 makes reads linearizable by default.
+- **Locks and leader election.** Two nodes must never both hold the same lease (**split brain**, [post 6](/replication-when-copies-disagree/)). ZooKeeper's writes are linearizable but its default reads can be stale; `etcd` v3 makes reads linearizable by default.
 - **Uniqueness and hard invariants.** Duplicate usernames, two files at one path, a negative balance and a last seat sold twice are each an atomic lock taken with `CAS`. Soft rules like airline overbooking can be compensated later; hard constraints cannot.
 - **Cross-channel timing.** A server uploads a video to storage, then queues a transcode job. The queue is faster than storage replication, so the worker fetches an old or missing file.
 
@@ -150,7 +150,7 @@ Section 1 showed what linearizability promises. It is not free (the end of this 
 
 ### Which replication setups actually stay linearizable?
 
-[Post 6](/blog/replication-when-copies-disagree/) introduced these designs and the quorum rule `w + r > n`. Here is how each one fares against the single-copy rule:
+[Post 6](/replication-when-copies-disagree/) introduced these designs and the quorum rule `w + r > n`. Here is how each one fares against the single-copy rule:
 
 | Design | Linearizable? | Where it holds or breaks |
 |---|---|---|
@@ -169,7 +169,7 @@ Try the trap in **Tab 1** below. With `n = 3`, `w = 2`, `r = 2`, a write reaches
 
 ### Khả tuyến tính khác gì tuần tự hoá?
 
-[Bài 8](/blog/transactions-acid-isolation-anomalies-serializability/) đã dạy serializability cho giao dịch. Cả hai nghe như "xếp thành một hàng", nhưng quản hai thứ khác nhau:
+[Bài 8](/transactions-acid-isolation-anomalies-serializability/) đã dạy serializability cho giao dịch. Cả hai nghe như "xếp thành một hàng", nhưng quản hai thứ khác nhau:
 
 <ConsensusScopeCards lang="vi" />
 
@@ -193,7 +193,7 @@ Phần 1 cho thấy linearizability hứa điều gì. Nó không miễn phí (c
 
 <ConsensusThreeNeeds lang="vi" />
 
-- **Khoá và bầu leader.** Hai máy tuyệt đối không được cùng giữ một lease (**split brain**, [bài 6](/blog/replication-when-copies-disagree/)). Lệnh ghi của ZooKeeper khả tuyến tính nhưng lệnh đọc mặc định vẫn có thể cũ; `etcd` v3 bật khả tuyến tính cho cả lệnh đọc mặc định.
+- **Khoá và bầu leader.** Hai máy tuyệt đối không được cùng giữ một lease (**split brain**, [bài 6](/replication-when-copies-disagree/)). Lệnh ghi của ZooKeeper khả tuyến tính nhưng lệnh đọc mặc định vẫn có thể cũ; `etcd` v3 bật khả tuyến tính cho cả lệnh đọc mặc định.
 - **Ràng buộc duy nhất và bất biến cứng.** Trùng username, hai file cùng đường dẫn, số dư âm, ghế cuối bán hai lần đều là một chiếc khoá nguyên tử lấy bằng `CAS`. Nghiệp vụ mềm như bán quá chỗ máy bay có thể đền bù sau; ràng buộc cứng thì không.
 - **Đua dữ liệu chéo kênh.** Server tải video lên kho lưu trữ rồi đẩy job nén vào hàng đợi. Hàng đợi nhanh hơn sao chép của kho, nên worker lấy phải file cũ hoặc chưa có.
 
@@ -201,7 +201,7 @@ Phần 1 cho thấy linearizability hứa điều gì. Nó không miễn phí (c
 
 ### Mô hình sao chép nào thực sự giữ được?
 
-[Bài 6](/blog/replication-when-copies-disagree/) đã giới thiệu các mô hình này và luật quorum `w + r > n`. Đây là cách từng mô hình đứng trước quy tắc một-bản-sao:
+[Bài 6](/replication-when-copies-disagree/) đã giới thiệu các mô hình này và luật quorum `w + r > n`. Đây là cách từng mô hình đứng trước quy tắc một-bản-sao:
 
 | Kiến trúc | Khả tuyến tính? | Giữ được hoặc gãy ở đâu |
 |---|---|---|
@@ -238,7 +238,7 @@ Even on a healthy network linearizability pays a **latency** tax. Multi-core CPU
 
 > An ID generator hands out unique identifiers for records. A logical clock is a counter passed between nodes so that a cause always gets a smaller number than its effect.
 
-The latency tax of section 2 shows up in a humble place: the ID of every record. Every record needs a key, and apps lean on ID order to rebuild what happened first. A single-node `AUTO_INCREMENT` is linearizable (an atomic fetch-and-add) until the machine crashes, bottlenecks, or makes Tokyo wait on Virginia for every ID. The ways around it that use wall clocks, which drift and jump ([post 9](/blog/trouble-with-distributed-systems-networks-clocks-fencing/)), give up **causal order**: if `A` could have influenced `B` (`A → B`), then `ts(A) < ts(B)` should hold.
+The latency tax of section 2 shows up in a humble place: the ID of every record. Every record needs a key, and apps lean on ID order to rebuild what happened first. A single-node `AUTO_INCREMENT` is linearizable (an atomic fetch-and-add) until the machine crashes, bottlenecks, or makes Tokyo wait on Virginia for every ID. The ways around it that use wall clocks, which drift and jump ([post 9](/trouble-with-distributed-systems-networks-clocks-fencing/)), give up **causal order**: if `A` could have influenced `B` (`A → B`), then `ts(A) < ts(B)` should hold.
 
 | Scheme | Causal order? | Trade-off |
 |---|---|---|
@@ -296,7 +296,7 @@ Ngay cả khi mạng khoẻ, linearizability vẫn đòi thuế **độ trễ**.
 
 > Bộ sinh ID cấp định danh duy nhất cho các record. Đồng hồ logic là bộ đếm được truyền giữa các node, để nguyên nhân luôn có số nhỏ hơn kết quả của nó.
 
-Cái thuế độ trễ ở phần 2 lộ ra ở một chỗ rất khiêm tốn: ID của mỗi bản ghi. Bảng nào cũng cần khoá, và ứng dụng hay dựa vào thứ tự ID để dựng lại chuyện gì xảy ra trước. `AUTO_INCREMENT` trên một máy khả tuyến tính (lệnh fetch-and-add nguyên tử) cho tới khi máy đó sập, nghẽn, hoặc bắt người dùng ở Tokyo chờ một vòng mạng sang Virginia cho mỗi ID. Các lối thoát dùng giờ đồng hồ, thứ trôi và nhảy lùi như [bài 9](/blog/trouble-with-distributed-systems-networks-clocks-fencing/) đã cho thấy, đều đánh mất **thứ tự nhân quả**: nếu `A` có thể đã ảnh hưởng tới `B` (`A → B`) thì phải có `ts(A) < ts(B)`.
+Cái thuế độ trễ ở phần 2 lộ ra ở một chỗ rất khiêm tốn: ID của mỗi bản ghi. Bảng nào cũng cần khoá, và ứng dụng hay dựa vào thứ tự ID để dựng lại chuyện gì xảy ra trước. `AUTO_INCREMENT` trên một máy khả tuyến tính (lệnh fetch-and-add nguyên tử) cho tới khi máy đó sập, nghẽn, hoặc bắt người dùng ở Tokyo chờ một vòng mạng sang Virginia cho mỗi ID. Các lối thoát dùng giờ đồng hồ, thứ trôi và nhảy lùi như [bài 9](/trouble-with-distributed-systems-networks-clocks-fencing/) đã cho thấy, đều đánh mất **thứ tự nhân quả**: nếu `A` có thể đã ảnh hưởng tới `B` (`A → B`) thì phải có `ts(A) < ts(B)`.
 
 | Cách | Giữ nhân quả? | Đánh đổi |
 |---|---|---|
@@ -392,7 +392,7 @@ Single-value consensus guarantees **uniform agreement** (no two nodes decide dif
 | **Single-value consensus** | One winner among proposals | Leader election, claiming a seat |
 | **Linearizable `CAS`** | Conditional overwrite | Locks, leases |
 | **Shared log (total order broadcast)** | Same append order on every replica | State machine replication, Raft, Zab |
-| **Non-blocking atomic commit** | Commit or abort across shards | Fault-tolerant replacement for single-coordinator 2PC ([post 8](/blog/transactions-acid-isolation-anomalies-serializability/)) |
+| **Non-blocking atomic commit** | Commit or abort across shards | Fault-tolerant replacement for single-coordinator 2PC ([post 8](/transactions-acid-isolation-anomalies-serializability/)) |
 
 Linearizable `fetch-and-add` is not in the family: its consensus number is `2`. With three nodes the two losers know they did not draw `0`, but if the winner crashes before announcing it, nobody knows whose value won.
 
@@ -408,7 +408,7 @@ Linearizable `fetch-and-add` is not in the family: its consensus number is `2`. 
 
 Section 4 agreed on one value, but a database must agree on a never-ending stream of writes. Production databases mostly build **shared logs** (`Raft`, `Zab`, `Viewstamped Replication`, `Multi-Paxos`). Feed every replica the same deterministic entries in the same order and every replica reaches the same state: **state machine replication**.
 
-It sounds circular, because a single leader ([post 6](/blog/replication-when-copies-disagree/)) orders the log and consensus is needed to pick that leader. Two rules break the circle:
+It sounds circular, because a single leader ([post 6](/replication-when-copies-disagree/)) orders the log and consensus is needed to pick that leader. Two rules break the circle:
 
 1. **Epoch numbers.** At most one leader per increasing epoch (**term** in Raft, **ballot** in Paxos, **view** in VR). A higher epoch dethrones every older leader.
 2. **Two overlapping majority rounds.** Round 1 elects the leader for term `T`; round 2 makes it replicate each entry to a majority before acknowledging the client. Any two majorities share a node, so an old leader's write quorum hits a replica that already voted in the newer term and is refused.
@@ -473,7 +473,7 @@ Giao thức thực tế nới hai giả định: **timeout** (nghi máy kia đã
 | **Đồng thuận một giá trị** | Một giá trị thắng trong các đề xuất | Bầu leader, giành một ghế |
 | **Linearizable `CAS`** | Ghi đè có điều kiện | Khoá, lease |
 | **Log dùng chung (total order broadcast)** | Cùng thứ tự nối log trên mọi replica | Sao chép máy trạng thái, Raft, Zab |
-| **Commit nguyên tử không chặn** | Commit hay abort giữa các shard | Thay 2PC ([bài 8](/blog/transactions-acid-isolation-anomalies-serializability/)) chỉ có một điều phối viên |
+| **Commit nguyên tử không chặn** | Commit hay abort giữa các shard | Thay 2PC ([bài 8](/transactions-acid-isolation-anomalies-serializability/)) chỉ có một điều phối viên |
 
 `fetch-and-add` khả tuyến tính không thuộc nhóm này: chỉ số đồng thuận của nó là `2`. Với ba node, hai bên thua biết mình không bốc được `0`, nhưng nếu bên thắng sập trước khi báo thì không ai biết giá trị của ai thắng.
 
@@ -489,7 +489,7 @@ Giao thức thực tế nới hai giả định: **timeout** (nghi máy kia đã
 
 Phần 4 chốt một giá trị, còn database phải chốt một dòng lệnh ghi không dứt. Database thực tế phần lớn dựng **log dùng chung** (`Raft`, `Zab`, `Viewstamped Replication`, `Multi-Paxos`). Cho mọi replica cùng dãy lệnh tất định theo cùng thứ tự thì mọi replica tới cùng một trạng thái: **sao chép máy trạng thái**.
 
-Nghe luẩn quẩn: một leader ([bài 6](/blog/replication-when-copies-disagree/)) sắp xếp log, mà bầu leader lại cần đồng thuận. Hai quy tắc phá vòng lặp:
+Nghe luẩn quẩn: một leader ([bài 6](/replication-when-copies-disagree/)) sắp xếp log, mà bầu leader lại cần đồng thuận. Hai quy tắc phá vòng lặp:
 
 1. **Số epoch.** Mỗi epoch tăng dần có tối đa một leader (**term** ở Raft, **ballot** ở Paxos, **view** ở VR). Epoch cao hơn tước quyền mọi leader cũ.
 2. **Hai vòng đa số giao nhau.** Vòng 1 bầu leader cho nhiệm kỳ `T`; vòng 2 bắt leader nhân bản từng mục tới một đa số rồi mới báo OK cho client. Hai đa số bất kỳ chung một node, nên quorum ghi của leader cũ đụng phải replica đã bỏ phiếu ở nhiệm kỳ mới và bị từ chối.
@@ -545,10 +545,10 @@ Consensus is not free: a 3-node cluster survives 1 crash and a 5-node cluster su
 
 > A coordination service such as ZooKeeper, etcd or Consul is a small replicated store built on consensus. Systems use it for locks, leader election and configuration.
 
-Section 5 showed that every write waits for a majority, so one Raft group across 1,000 database shards would grind writes to a halt. Big systems **outsource consensus** to a small 3- or 5-node **coordination service** (`ZooKeeper`, `etcd`, `Consul`, modeled on Google's Chubby) that holds small, slow-changing control data: shard maps ([post 7](/blog/sharding-keys-ranges-hashes-hot-spots/)), leader records, config flags. Never terabytes of user rows. On top of the log it layers four primitives:
+Section 5 showed that every write waits for a majority, so one Raft group across 1,000 database shards would grind writes to a halt. Big systems **outsource consensus** to a small 3- or 5-node **coordination service** (`ZooKeeper`, `etcd`, `Consul`, modeled on Google's Chubby) that holds small, slow-changing control data: shard maps ([post 7](/sharding-keys-ranges-hashes-hot-spots/)), leader records, config flags. Never terabytes of user rows. On top of the log it layers four primitives:
 
 1. **Atomic `CAS` locks and leases**, so one worker claims a shard or leadership.
-2. **Monotonic fencing tokens** from the log index (`zxid` in ZooKeeper, `revision` in `etcd`), so storage rejects delayed writes from a paused zombie lock holder. [Post 9](/blog/trouble-with-distributed-systems-networks-clocks-fencing/) showed why a lock alone cannot stop such a holder.
+2. **Monotonic fencing tokens** from the log index (`zxid` in ZooKeeper, `revision` in `etcd`), so storage rejects delayed writes from a paused zombie lock holder. [Post 9](/trouble-with-distributed-systems-networks-clocks-fencing/) showed why a lock alone cannot stop such a holder.
 3. **Ephemeral nodes and heartbeat sessions**, which release locks when a client crashes or stops renewing.
 4. **Watches**, which push key changes so nodes need not poll.
 
@@ -570,7 +570,7 @@ While the Raft paper discusses the need to thread reads through the consensus sy
 
 A team uses an etcd lock bound to a lease, kept alive by heartbeats, so only one worker updates a shared resource. In January 2020, Kyle Kingsbury's [Jepsen analysis of etcd 3.4.3](https://jepsen.io/analyses/etcd-3.4.3) showed that multiple clients can hold the same lock at once, even in a healthy cluster with synchronized clocks. With 1 to 3 second lease TTLs, mutual exclusion generally failed within minutes. In a test guarding updates to a shared set (2-second TTLs, five processes, a pause every five seconds), about 18% of acknowledged updates were lost.
 
-A lock service must be able to take a lock from a client that looks dead, so it can never promise the old holder has stopped. The fix lives at the resource, as in the fencing-token pattern from [post 9](/blog/trouble-with-distributed-systems-networks-clocks-fencing/): every write carries the lock key's revision, which only grows, and the resource rejects anything older than it has seen. Jepsen's recommended form is a transaction checking that the lock key's version is above zero. That isolates one guarded write; it does not make a multi-step update atomic.
+A lock service must be able to take a lock from a client that looks dead, so it can never promise the old holder has stopped. The fix lives at the resource, as in the fencing-token pattern from [post 9](/trouble-with-distributed-systems-networks-clocks-fencing/): every write carries the lock key's revision, which only grows, and the resource rejects anything older than it has seen. Jepsen's recommended form is a transaction checking that the lock key's version is above zero. That isolates one guarded write; it does not make a multi-step update atomic.
 
 <ConsensusLockFencing lang="en" />
 
@@ -674,10 +674,10 @@ func (r *raft) becomePreCandidate() {
 
 > Dịch vụ điều phối như ZooKeeper, etcd hay Consul là một kho dữ liệu nhỏ được replicate, xây trên đồng thuận. Các hệ thống dùng nó cho lock, bầu leader và cấu hình.
 
-Phần 5 cho thấy mỗi lệnh ghi phải chờ đa số, nên một cụm Raft phủ 1.000 shard dữ liệu sẽ làm lệnh ghi lê lết. Hệ thống lớn **thuê ngoài đồng thuận** cho **dịch vụ điều phối** nhỏ 3 hoặc 5 node (`ZooKeeper`, `etcd`, `Consul`, phỏng theo Chubby của Google), nơi chỉ giữ dữ liệu điều khiển nhỏ, ít đổi: bản đồ shard ([bài 7](/blog/sharding-keys-ranges-hashes-hot-spots/)), bản ghi leader, cờ cấu hình, không bao giờ là hàng terabyte dữ liệu người dùng. Trên nền log, nó thêm bốn công cụ:
+Phần 5 cho thấy mỗi lệnh ghi phải chờ đa số, nên một cụm Raft phủ 1.000 shard dữ liệu sẽ làm lệnh ghi lê lết. Hệ thống lớn **thuê ngoài đồng thuận** cho **dịch vụ điều phối** nhỏ 3 hoặc 5 node (`ZooKeeper`, `etcd`, `Consul`, phỏng theo Chubby của Google), nơi chỉ giữ dữ liệu điều khiển nhỏ, ít đổi: bản đồ shard ([bài 7](/sharding-keys-ranges-hashes-hot-spots/)), bản ghi leader, cờ cấu hình, không bao giờ là hàng terabyte dữ liệu người dùng. Trên nền log, nó thêm bốn công cụ:
 
 1. **Khoá và lease qua `CAS` nguyên tử**, để đúng một worker giành shard hay quyền leader.
-2. **Fencing token tăng đơn điệu** lấy từ chỉ số log (`zxid` ở ZooKeeper, `revision` ở `etcd`), để tầng lưu trữ từ chối lệnh ghi đi trễ của người giữ khoá cũ vừa tỉnh dậy sau cơn treo. [Bài 9](/blog/trouble-with-distributed-systems-networks-clocks-fencing/) đã cho thấy vì sao chỉ một cái khoá thì không chặn nổi người giữ như vậy.
+2. **Fencing token tăng đơn điệu** lấy từ chỉ số log (`zxid` ở ZooKeeper, `revision` ở `etcd`), để tầng lưu trữ từ chối lệnh ghi đi trễ của người giữ khoá cũ vừa tỉnh dậy sau cơn treo. [Bài 9](/trouble-with-distributed-systems-networks-clocks-fencing/) đã cho thấy vì sao chỉ một cái khoá thì không chặn nổi người giữ như vậy.
 3. **Nút tạm (ephemeral node) và phiên heartbeat**, tự thu hồi khoá khi client sập hoặc ngừng gia hạn.
 4. **Watch**, đẩy thay đổi của khoá tới client để khỏi phải polling.
 
@@ -699,7 +699,7 @@ Dù bài báo Raft nhấn mạnh lệnh đọc phải đi qua hệ thống đồ
 
 Một nhóm dùng khoá etcd gắn với lease, giữ sống bằng heartbeat, để mỗi lúc chỉ một worker cập nhật tài nguyên chung. Tháng 1 năm 2020, [bản phân tích Jepsen về etcd 3.4.3](https://jepsen.io/analyses/etcd-3.4.3) của Kyle Kingsbury cho thấy nhiều client có thể cùng giữ một khoá, kể cả trong cụm khoẻ với đồng hồ đồng bộ. Với lease TTL 1 đến 3 giây, tính loại trừ lẫn nhau thường hỏng sau vài phút. Trong bài thử bảo vệ việc cập nhật một tập hợp dùng chung (TTL 2 giây, năm tiến trình, cứ năm giây tạm dừng một lần), khoảng 18% cập nhật đã được xác nhận bị mất.
 
-Dịch vụ khoá buộc phải giật được khoá khỏi client trông như đã chết, nên không bao giờ hứa được rằng người giữ cũ đã thật sự dừng. Cách sửa nằm ở tài nguyên, đúng như mẫu fencing token ở [bài 9](/blog/trouble-with-distributed-systems-networks-clocks-fencing/): mỗi lệnh ghi mang revision của khoá, con số chỉ tăng, và tài nguyên từ chối mọi thứ cũ hơn mức nó đã thấy. Dạng Jepsen khuyến nghị là một transaction kiểm tra version của khoá lớn hơn không. Cách này cô lập một lệnh ghi có bảo vệ, chứ không làm cập nhật nhiều bước thành nguyên tử.
+Dịch vụ khoá buộc phải giật được khoá khỏi client trông như đã chết, nên không bao giờ hứa được rằng người giữ cũ đã thật sự dừng. Cách sửa nằm ở tài nguyên, đúng như mẫu fencing token ở [bài 9](/trouble-with-distributed-systems-networks-clocks-fencing/): mỗi lệnh ghi mang revision của khoá, con số chỉ tăng, và tài nguyên từ chối mọi thứ cũ hơn mức nó đã thấy. Dạng Jepsen khuyến nghị là một transaction kiểm tra version của khoá lớn hơn không. Cách này cô lập một lệnh ghi có bảo vệ, chứ không làm cập nhật nhiều bước thành nguyên tử.
 
 <ConsensusLockFencing lang="vi" />
 

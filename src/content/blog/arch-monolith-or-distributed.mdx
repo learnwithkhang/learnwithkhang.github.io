@@ -38,11 +38,11 @@ import segmentCentrifuge from '../../assets/blog/arch-monolith-or-distributed/se
 
 <Figure src={heroFerry} alt="A flat wooden ferry on a wide river, with three men standing on a landing in the foreground; Wikimedia Commons titles the photo the cable ferry at Peace River Crossing, 1910" caption="A river crossing takes time, can fail on a bad day, and needs people to run it. Splitting one program into several puts a crossing like this inside every call between the parts." sourceTitle="Wikimedia Commons: The cable ferry at Peace River Crossing, 1910 (public domain)" sourceUrl="https://commons.wikimedia.org/wiki/File:The_cable_ferry_at_Peace_River_Crossing,_1910.jpg" />
 
-Silicon Sandwiches, the chain from [post 1](/blog/arch-big-picture/), is adding online ordering. The tech lead writes on the whiteboard: "Purchase, Promotion and Delivery become three services by Friday."
+Silicon Sandwiches, the chain from [post 1](/arch-big-picture/), is adding online ordering. The tech lead writes on the whiteboard: "Purchase, Promotion and Delivery become three services by Friday."
 
 Nobody has asked how the code is organised, or what happens the first time a slow call sits in the middle of an order.
 
-This post is about the first big split: one program or many, and the bill the network sends. The root idea: decide how the top level is cut, see what a style name already decides, then count what a call costs once it crosses a network. It rests on [post 6](/blog/arch-component-based-thinking/), which found the parts, and [post 5](/blog/arch-quantum-scope/), which asked where one set of needs stops fitting. Each section builds on the one before and ends with a sentence you can say in an interview.
+This post is about the first big split: one program or many, and the bill the network sends. The root idea: decide how the top level is cut, see what a style name already decides, then count what a call costs once it crosses a network. It rests on [post 6](/arch-component-based-thinking/), which found the parts, and [post 5](/arch-quantum-scope/), which asked where one set of needs stops fitting. Each section builds on the one before and ends with a sentence you can say in an interview.
 
 ## 1. Two ways to cut it
 
@@ -110,7 +110,7 @@ An order page makes several calls and waits for the slowest. With 8 calls, about
 
 **What it shows:** a page also does 30 ms of its own work, so one call averages 61 ms here against 33 ms in the histogram. Going from 1 call to 8 at a 500 ms timeout moves the average page from 61 to 90 ms, but the p95 from 65 to 348 ms. More calls per page hurt the tail much faster than the average.
 
-A **timeout**, the longest a caller waits before giving up, is the first answer. At 8 calls, a 100 ms timeout makes 9.2% of pages give up, and 250 ms makes 6.7%. Too low cuts off calls that were only slow; too high hangs the page. [Post 5](/blog/arch-quantum-scope/) covers chains of waiting calls and how one slow service can stall an app.
+A **timeout**, the longest a caller waits before giving up, is the first answer. At 8 calls, a 100 ms timeout makes 9.2% of pages give up, and 250 ms makes 6.7%. Too low cuts off calls that were only slow; too high hangs the page. [Post 5](/arch-quantum-scope/) covers chains of waiting calls and how one slow service can stall an app.
 
 > **Say it in an interview:** A page that waits on many network calls turns a rare slow call into a common slow page, so watch p95 and p99 and set timeouts.
 
@@ -186,7 +186,7 @@ What do you check before the bill arrives? Walk the five latches below; each tur
 
 <SwaDistributedBeforeYouSplit />
 
-If you can answer all five, the split may still be wrong, but it will not be a surprise. The four-question walk that decides whether to split at all is in [post 5](/blog/arch-quantum-scope/). Posts 9 to 14 rate each style's cost against these same beliefs.
+If you can answer all five, the split may still be wrong, but it will not be a surprise. The four-question walk that decides whether to split at all is in [post 5](/arch-quantum-scope/). Posts 9 to 14 rate each style's cost against these same beliefs.
 
 > **Say it in an interview:** Answer the five latches for your own system before one program becomes several, so the split is no surprise.
 
@@ -238,11 +238,11 @@ If you can answer all five, the split may still be wrong, but it will not be a s
 
 <Figure src={heroFerry} alt="Một chiếc phà gỗ phẳng trên dòng sông rộng, ba người đàn ông đứng trên bến ở phía trước; Wikimedia Commons đặt tên ảnh là phà cáp ở Peace River Crossing, 1910" caption="Qua sông thì tốn thời gian, hôm xấu trời có thể hỏng, và cần người vận hành. Tách một chương trình thành nhiều là đặt một chuyến qua sông như vậy vào giữa mỗi lời gọi giữa các phần." sourceTitle="Wikimedia Commons: The cable ferry at Peace River Crossing, 1910 (public domain)" sourceUrl="https://commons.wikimedia.org/wiki/File:The_cable_ferry_at_Peace_River_Crossing,_1910.jpg" />
 
-Silicon Sandwiches, chuỗi ở [bài 1](/blog/arch-big-picture/), đang làm thêm kênh đặt món online. Tech lead viết lên bảng: "Mua hàng, Khuyến mãi và Giao hàng thành ba service trước thứ Sáu."
+Silicon Sandwiches, chuỗi ở [bài 1](/arch-big-picture/), đang làm thêm kênh đặt món online. Tech lead viết lên bảng: "Mua hàng, Khuyến mãi và Giao hàng thành ba service trước thứ Sáu."
 
 Chưa ai hỏi code hiện giờ được tổ chức ra sao, hay chuyện gì xảy ra lần đầu một lời gọi chậm nằm giữa một đơn hàng.
 
-Bài này nói về lần tách lớn đầu tiên: một chương trình hay nhiều, và hóa đơn mà network gửi tới. Ý gốc: quyết định tầng trên cùng được chia thế nào, xem tên một style đã chốt sẵn những gì, rồi đếm xem một lời gọi tốn gì khi đi qua network. Bài dựa trên [bài 6](/blog/arch-component-based-thinking/), nơi ta tìm ra các phần, và [bài 5](/blog/arch-quantum-scope/), nơi ta hỏi một bộ nhu cầu thôi vừa ở đâu. Mỗi mục dựng trên mục trước và kết thúc bằng một câu bạn có thể nói khi phỏng vấn.
+Bài này nói về lần tách lớn đầu tiên: một chương trình hay nhiều, và hóa đơn mà network gửi tới. Ý gốc: quyết định tầng trên cùng được chia thế nào, xem tên một style đã chốt sẵn những gì, rồi đếm xem một lời gọi tốn gì khi đi qua network. Bài dựa trên [bài 6](/arch-component-based-thinking/), nơi ta tìm ra các phần, và [bài 5](/arch-quantum-scope/), nơi ta hỏi một bộ nhu cầu thôi vừa ở đâu. Mỗi mục dựng trên mục trước và kết thúc bằng một câu bạn có thể nói khi phỏng vấn.
 
 ## 1. Hai cách chia
 
@@ -310,7 +310,7 @@ Một trang đặt món gọi nhiều lời gọi rồi chờ cái chậm nhất
 
 **Demo cho thấy:** mỗi trang còn tự làm 30 ms việc riêng, nên một lời gọi trung bình 61 ms ở đây, so với 33 ms trong biểu đồ. Đi từ 1 lời gọi lên 8 với timeout 500 ms, thời gian trang trung bình tăng từ 61 lên 90 ms, nhưng p95 tăng từ 65 lên 348 ms. Mỗi trang gọi càng nhiều thì phần đuôi xấu đi nhanh hơn hẳn mức trung bình.
 
-**Timeout**, khoảng chờ dài nhất của bên gọi trước khi bỏ cuộc, là câu trả lời đầu tiên. Với 8 lời gọi, timeout 100 ms khiến 9,2% số trang bỏ cuộc, còn 250 ms thì 6,7%. Quá thấp thì cắt cả lời gọi chỉ hơi chậm; quá cao thì trang đứng hình. [Bài 5](/blog/arch-quantum-scope/) nói về chuỗi các lời gọi chờ nhau và cách một service chậm kéo cả ứng dụng đứng lại.
+**Timeout**, khoảng chờ dài nhất của bên gọi trước khi bỏ cuộc, là câu trả lời đầu tiên. Với 8 lời gọi, timeout 100 ms khiến 9,2% số trang bỏ cuộc, còn 250 ms thì 6,7%. Quá thấp thì cắt cả lời gọi chỉ hơi chậm; quá cao thì trang đứng hình. [Bài 5](/arch-quantum-scope/) nói về chuỗi các lời gọi chờ nhau và cách một service chậm kéo cả ứng dụng đứng lại.
 
 > **Điểm cần nhớ khi phỏng vấn:** A page that waits on many network calls turns a rare slow call into a common slow page, so watch p95 and p99 and set timeouts.
 
@@ -386,7 +386,7 @@ Mình nên kiểm tra gì trước khi hóa đơn tới? Đi qua năm chốt dư
 
 <SwaDistributedBeforeYouSplit />
 
-Nếu trả lời được cả năm, việc tách vẫn có thể sai, nhưng sẽ không còn là bất ngờ. Còn bốn câu hỏi quyết định có nên tách hay không thì xem ở [bài 5](/blog/arch-quantum-scope/). Các bài 9 đến 14 xếp cái giá của từng style theo chính những niềm tin này.
+Nếu trả lời được cả năm, việc tách vẫn có thể sai, nhưng sẽ không còn là bất ngờ. Còn bốn câu hỏi quyết định có nên tách hay không thì xem ở [bài 5](/arch-quantum-scope/). Các bài 9 đến 14 xếp cái giá của từng style theo chính những niềm tin này.
 
 > **Điểm cần nhớ khi phỏng vấn:** Answer the five latches for your own system before one program becomes several, so the split is no surprise.
 

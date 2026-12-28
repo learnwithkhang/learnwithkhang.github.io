@@ -533,7 +533,7 @@ The protobuf best-practices page is blunt: "Never re-use a tag number. It messes
 
 Sections 2 to 5 were about the bytes themselves; now follow them on the three routes between processes: databases, services and messages. Databases come first, because they hold data the longest. Writing to a database is a message to your future self: you redeploy code in minutes, but a row written five years ago is still there in its old encoding unless something rewrote it. So the database is where backward compatibility matters most, and forward compatibility too, because during a rolling upgrade old code reads rows new code just wrote.
 
-Most databases avoid rewriting old data when the schema changes. PostgreSQL's docs say that adding a column with a non-volatile default, such as a constant, stores the default in the table's metadata and returns it "when any existing rows are accessed", which makes `ALTER TABLE` "very fast even on large tables". LSM-tree engines ([post 4](/blog/storage-engines-logs-lsm-btree-columns/) explained compaction) rewrite rows into the newest format when compaction runs anyway. The table looks like it has one schema, while the files underneath hold many.
+Most databases avoid rewriting old data when the schema changes. PostgreSQL's docs say that adding a column with a non-volatile default, such as a constant, stores the default in the table's metadata and returns it "when any existing rows are accessed", which makes `ALTER TABLE` "very fast even on large tables". LSM-tree engines ([post 4](/storage-engines-logs-lsm-btree-columns/) explained compaction) rewrite rows into the newest format when compaction runs anyway. The table looks like it has one schema, while the files underneath hold many.
 
 <EncodingDataOutlives />
 
@@ -591,7 +591,7 @@ Trang best practices của protobuf nói thẳng: "Không bao giờ dùng lại 
 
 Các mục 2 đến 5 nói về chính những byte; giờ hãy theo chúng trên ba đường đi giữa các process: database, service và message. Database đứng đầu, vì nó giữ dữ liệu lâu nhất. Ghi vào database là gửi lời nhắn cho chính mình trong tương lai: code thì deploy lại trong vài phút, nhưng một dòng ghi từ năm năm trước vẫn nằm đó với cách mã hoá cũ, trừ khi có thứ gì ghi lại nó. Vì vậy database là nơi tương thích ngược quan trọng nhất, và tương thích xuôi cũng quan trọng, vì trong lúc rolling upgrade, code cũ đọc những dòng mà code mới vừa ghi.
 
-Phần lớn database tránh ghi lại dữ liệu cũ khi schema đổi. Tài liệu PostgreSQL nói thêm một cột với giá trị mặc định không biến đổi (non-volatile), ví dụ một hằng số, thì giá trị đó được lưu trong metadata của bảng và trả về "khi đọc các dòng có sẵn", nhờ vậy `ALTER TABLE` "rất nhanh kể cả với bảng lớn". Engine LSM-tree ([bài 4](/blog/storage-engines-logs-lsm-btree-columns/) đã giải thích compaction) thì ghi lại các dòng sang định dạng mới nhất khi compaction chạy, vốn dĩ nó cũng phải chạy. Bảng trông như chỉ có một schema, trong khi các file bên dưới chứa nhiều phiên bản.
+Phần lớn database tránh ghi lại dữ liệu cũ khi schema đổi. Tài liệu PostgreSQL nói thêm một cột với giá trị mặc định không biến đổi (non-volatile), ví dụ một hằng số, thì giá trị đó được lưu trong metadata của bảng và trả về "khi đọc các dòng có sẵn", nhờ vậy `ALTER TABLE` "rất nhanh kể cả với bảng lớn". Engine LSM-tree ([bài 4](/storage-engines-logs-lsm-btree-columns/) đã giải thích compaction) thì ghi lại các dòng sang định dạng mới nhất khi compaction chạy, vốn dĩ nó cũng phải chạy. Bảng trông như chỉ có một schema, trong khi các file bên dưới chứa nhiều phiên bản.
 
 <EncodingDataOutlives />
 
@@ -669,7 +669,7 @@ RPC frameworks that make a network call look like a local function keep disappoi
 |---|---|
 | Succeeds or fails because of its inputs | Can be lost, or the other machine can be slow or down |
 | Returns, throws, or never returns | Can also time out, and then you do not know if it ran |
-| Safe to call again | Retrying may run it twice unless it is **idempotent** (running it twice has the same effect as once; [post 8](/blog/transactions-acid-isolation-anomalies-serializability/) shows how to build that) |
+| Safe to call again | Retrying may run it twice unless it is **idempotent** (running it twice has the same effect as once; [post 8](/transactions-acid-isolation-anomalies-serializability/) shows how to build that) |
 | Same time every call | Under a millisecond or several seconds for the same work |
 | Same language on both sides | Types must be translated, such as JavaScript's 2<sup>53</sup> limit |
 
@@ -711,7 +711,7 @@ Các framework RPC cố làm cho lời gọi qua mạng trông giống gọi hà
 |---|---|
 | Thành công hay thất bại là do tham số đầu vào | Có thể bị mất, hoặc máy bên kia chậm hay sập |
 | Trả về, ném exception, hoặc không bao giờ trả về | Còn có thể timeout, và khi đó bạn không biết nó đã chạy chưa |
-| Gọi lại thoải mái | Thử lại có thể làm nó chạy hai lần, trừ khi nó **idempotent** (chạy hai lần cho cùng kết quả như một lần; [bài 8](/blog/transactions-acid-isolation-anomalies-serializability/) chỉ cách làm ra điều đó) |
+| Gọi lại thoải mái | Thử lại có thể làm nó chạy hai lần, trừ khi nó **idempotent** (chạy hai lần cho cùng kết quả như một lần; [bài 8](/transactions-acid-isolation-anomalies-serializability/) chỉ cách làm ra điều đó) |
 | Lần nào cũng tốn chừng ấy thời gian | Dưới một mili giây, hoặc vài giây, cho cùng một việc |
 | Hai bên cùng một ngôn ngữ | Kiểu dữ liệu phải được dịch, như giới hạn 2<sup>53</sup> của JavaScript |
 
@@ -795,7 +795,7 @@ The upgrade-order column is Knight's lesson written as a rule: under BACKWARD ev
 3. Schema formats keep the field list outside the bytes: Protocol Buffers writes a tag and a value, Avro only values, so an Avro reader needs the writer's schema (file header, registry or handshake).
 4. Protocol Buffers skips unknown tags, defaults missing ones and never reuses a tag (mark it `reserved`); Avro needs a default on any field you add or remove. Old code must keep fields it does not understand.
 5. Data outlives code: change a column with expand and contract (support both shapes, backfill, clean up). GitLab drops one over three releases.
-6. A public API stays compatible for years: pin each account to a version (Stripe). A remote call can time out, so retries must be idempotent ([post 8](/blog/transactions-acid-isolation-anomalies-serializability/)).
+6. A public API stays compatible for years: pin each account to a version (Stripe). A remote call can time out, so retries must be idempotent ([post 8](/transactions-acid-isolation-anomalies-serializability/)).
 7. Workflow replay needs deterministic code; change it with versioning and replay real histories in CI.
 8. A schema registry checks new schema versions: BACKWARD (default) means consumers first, FORWARD producers first, FULL either order. A consumer that republishes must keep fields it does not know.
 
@@ -876,7 +876,7 @@ Cột thứ tự nâng cấp chính là bài học của Knight được viết 
 3. Định dạng có schema đưa danh sách trường ra ngoài byte: Protocol Buffers ghi tag và giá trị, Avro chỉ ghi giá trị, nên bên đọc Avro cần schema của bên ghi (header file, registry hoặc handshake).
 4. Protocol Buffers bỏ qua tag lạ, đặt mặc định cho tag vắng và không bao giờ dùng lại tag (đánh dấu `reserved`); Avro cần giá trị mặc định cho mọi trường bạn thêm hay bớt. Code cũ phải giữ lại những trường nó không hiểu.
 5. Dữ liệu sống lâu hơn code: đổi một cột bằng expand and contract (hỗ trợ cả hai hình dạng, backfill, dọn dẹp). GitLab xoá một cột qua ba bản release.
-6. API công khai giữ tương thích nhiều năm: ghim mỗi tài khoản vào một phiên bản (Stripe). Lời gọi qua mạng có thể timeout, nên thử lại phải idempotent ([bài 8](/blog/transactions-acid-isolation-anomalies-serializability/)).
+6. API công khai giữ tương thích nhiều năm: ghim mỗi tài khoản vào một phiên bản (Stripe). Lời gọi qua mạng có thể timeout, nên thử lại phải idempotent ([bài 8](/transactions-acid-isolation-anomalies-serializability/)).
 7. Replay workflow cần code tất định; đổi nó bằng quản lý phiên bản và replay các lịch sử thật trong CI.
 8. Schema registry kiểm tra phiên bản schema mới: BACKWARD (mặc định) là consumer trước, FORWARD là producer trước, FULL thứ tự nào cũng được. Consumer đăng lại message phải giữ những trường nó không biết.
 

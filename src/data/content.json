@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Khang Nguyen — Blog",
+    "title": "Learn with Khang",
     "description": "Series on programming, systems and the stock market, with review questions for every post."
   },
   "person": {
@@ -16,15 +16,11 @@
     "links": [
       {
         "label": "Series",
-        "href": "/blog/#series-title"
+        "href": "/#series-title"
       },
       {
         "label": "All posts",
-        "href": "/blog/#archive-title"
-      },
-      {
-        "label": "Portfolio",
-        "href": "/"
+        "href": "/#archive-title"
       }
     ]
   },
@@ -74,15 +70,11 @@
     "quickLinks": [
       {
         "label": "Series",
-        "href": "/blog/#series-title"
+        "href": "/#series-title"
       },
       {
         "label": "All posts",
-        "href": "/blog/#archive-title"
-      },
-      {
-        "label": "Portfolio",
-        "href": "/"
+        "href": "/#archive-title"
       }
     ],
     "copyright": "© 2026 Khang Nguyen",

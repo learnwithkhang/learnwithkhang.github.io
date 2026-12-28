@@ -9,4 +9,4 @@ binding = "PROGRESS"
 id = "fe73c0c11b794f3ebbbe0465170ca89c"
 
 [vars]
-ALLOWED_ORIGINS = "https://fluteintherain.github.io,http://localhost:4321"
+ALLOWED_ORIGINS = "https://learnwithkhang.github.io,https://fluteintherain.github.io,http://localhost:4321"

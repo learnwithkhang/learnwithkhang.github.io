@@ -52,7 +52,7 @@ A new engineer joins the Going, Going, Gone auction team, a team of six. She fin
 
 Merging might be fine, or it might break something the old team knew. Without the reason, nobody can tell.
 
-The root idea: after you choose a style ([post 15](/blog/arch-choosing-a-style-and-patterns/)), write down why, so the next person can follow the choice or change it. The note that does this is an architecture decision record (ADR): a short text file about one decision. This post rests on post 15, the choice being recorded, and on [post 7](/blog/arch-fitness-functions-governance/), which shows how a decision stays true. Each section ends with an interview sentence.
+The root idea: after you choose a style ([post 15](/arch-choosing-a-style-and-patterns/)), write down why, so the next person can follow the choice or change it. The note that does this is an architecture decision record (ADR): a short text file about one decision. This post rests on post 15, the choice being recorded, and on [post 7](/arch-fitness-functions-governance/), which shows how a decision stays true. Each section ends with an interview sentence.
 
 ---
 
@@ -62,11 +62,11 @@ The root idea: after you choose a style ([post 15](/blog/arch-choosing-a-style-a
 
 Writing a note for every choice gives a log nobody reads, so you need a filter. The auction team chose separate screens for bidders and auctioneers, first-in, first-out queues between Bid Capture and Bid Streamer, the name of the bid button, and a video protocol.
 
-Ask five questions. Does the decision change the **structure**: which parts exist and how they are split? Does it serve a **quality** the system must have, such as speed or safety (the characteristics of [post 4](/blog/arch-characteristics-defining-and-finding/))? Does it change **dependencies**, who relies on whom? **Interfaces**, how parts talk? **Construction**: the tools, the process, the way code is built? One yes is enough. Such a decision is called architecturally significant, a phrase Michael Nygard used.
+Ask five questions. Does the decision change the **structure**: which parts exist and how they are split? Does it serve a **quality** the system must have, such as speed or safety (the characteristics of [post 4](/arch-characteristics-defining-and-finding/))? Does it change **dependencies**, who relies on whom? **Interfaces**, how parts talk? **Construction**: the tools, the process, the way code is built? One yes is enough. Such a decision is called architecturally significant, a phrase Michael Nygard used.
 
 <SwaAdrMap />
 
-[Post 2](/blog/arch-thinking-like-an-architect/) sorted decisions into strategic and tactical; the five questions check one choice at a time. A technology choice counts when it serves one of the five: a video protocol picked for low delay serves a quality, but the same one picked because someone likes it does not.
+[Post 2](/arch-thinking-like-an-architect/) sorted decisions into strategic and tactical; the five questions check one choice at a time. A technology choice counts when it serves one of the five: a video protocol picked for low delay serves a quality, but the same one picked because someone likes it does not.
 
 <QuoteCard author="Josef Blake" role="Spotify Engineering, 2020" sourceTitle="When Should I Write an Architecture Decision Record?" sourceUrl="https://engineering.atspotify.com/2020/04/when-should-i-write-an-architecture-decision-record">
 "An ADR should be written whenever a decision of significant impact is made; it is up to each team to align on what defines a significant impact."
@@ -156,7 +156,7 @@ No business reason at all? Ask whether you should make the decision.
 
 What goes in one record, and in what voice? A record is one to two pages about one decision. Here is the queues decision as one. The **title** is a number and a short phrase. The **status** says where it stands. The **context** says what situation forces the decision and which options were on the table: one topic for both parts, separate queues, or a direct call. The **decision** starts with "We will" and gives the reason. The **consequences** list what gets better and what gets worse, so "but what about X?" is already answered.
 
-Nygard's format has those five parts; Richards and Ford add two. **Compliance** says how the team will know the decision is followed: a regular review, or a rule a tool checks, as in [post 7](/blog/arch-fitness-functions-governance/). **Notes** hold who wrote it, when it was approved and by whom.
+Nygard's format has those five parts; Richards and Ford add two. **Compliance** says how the team will know the decision is followed: a regular review, or a rule a tool checks, as in [post 7](/arch-fitness-functions-governance/). **Notes** hold who wrote it, when it was approved and by whom.
 
 <SwaAdrAnatomy />
 
@@ -291,7 +291,7 @@ Một kỹ sư mới vào nhóm đấu giá Going, Going, Gone, một nhóm sáu
 
 Gộp có thể ổn, cũng có thể làm hỏng điều mà nhóm cũ biết. Không có lý do thì không ai phân biệt được.
 
-Ý gốc: sau khi chọn style ([bài 15](/blog/arch-choosing-a-style-and-patterns/)), hãy ghi lại vì sao, để người sau theo được lựa chọn đó hoặc đổi nó. Ghi chú làm việc này là architecture decision record (ADR, bản ghi quyết định kiến trúc): một file văn bản ngắn về một quyết định. Bài dựa trên bài 15 (lựa chọn cần ghi lại) và [bài 7](/blog/arch-fitness-functions-governance/), nơi cho thấy một quyết định giữ được đúng như thế nào. Mỗi mục kết bằng một câu để nói khi phỏng vấn.
+Ý gốc: sau khi chọn style ([bài 15](/arch-choosing-a-style-and-patterns/)), hãy ghi lại vì sao, để người sau theo được lựa chọn đó hoặc đổi nó. Ghi chú làm việc này là architecture decision record (ADR, bản ghi quyết định kiến trúc): một file văn bản ngắn về một quyết định. Bài dựa trên bài 15 (lựa chọn cần ghi lại) và [bài 7](/arch-fitness-functions-governance/), nơi cho thấy một quyết định giữ được đúng như thế nào. Mỗi mục kết bằng một câu để nói khi phỏng vấn.
 
 ---
 
@@ -301,11 +301,11 @@ Gộp có thể ổn, cũng có thể làm hỏng điều mà nhóm cũ biết. 
 
 Ghi mọi lựa chọn thì nhật ký không ai đọc, nên bạn cần một bộ lọc. Nhóm đấu giá đã chọn: tách màn hình cho người đấu giá và người điều khiển phiên, hàng đợi vào trước ra trước giữa Bid Capture và Bid Streamer, tên nút trả giá, và một giao thức video.
 
-Hỏi năm câu. Quyết định có đổi **cấu trúc (structure)**: phần nào tồn tại và chia ra sao không? Có phục vụ một **chất lượng (quality)** hệ thống phải có, như tốc độ hay an toàn (các characteristic ở [bài 4](/blog/arch-characteristics-defining-and-finding/)) không? Có đổi **phụ thuộc (dependencies)**, bên nào dựa vào bên nào không? **Giao tiếp (interfaces)**, các phần nói chuyện với nhau ra sao? **Cách xây (construction)**: công cụ, quy trình, cách viết code? Một câu có là đủ. Quyết định như vậy gọi là quan trọng về kiến trúc (architecturally significant), cụm từ Michael Nygard từng dùng.
+Hỏi năm câu. Quyết định có đổi **cấu trúc (structure)**: phần nào tồn tại và chia ra sao không? Có phục vụ một **chất lượng (quality)** hệ thống phải có, như tốc độ hay an toàn (các characteristic ở [bài 4](/arch-characteristics-defining-and-finding/)) không? Có đổi **phụ thuộc (dependencies)**, bên nào dựa vào bên nào không? **Giao tiếp (interfaces)**, các phần nói chuyện với nhau ra sao? **Cách xây (construction)**: công cụ, quy trình, cách viết code? Một câu có là đủ. Quyết định như vậy gọi là quan trọng về kiến trúc (architecturally significant), cụm từ Michael Nygard từng dùng.
 
 <SwaAdrMap />
 
-[Bài 2](/blog/arch-thinking-like-an-architect/) đã chia quyết định thành chiến lược và chiến thuật; năm câu này kiểm từng lựa chọn một. Chọn công nghệ cũng được tính khi nó phục vụ một trong năm điều trên: giao thức video trực tiếp chọn vì độ trễ thấp là phục vụ một chất lượng, còn cùng giao thức đó chọn chỉ vì ai đó thích thì không.
+[Bài 2](/arch-thinking-like-an-architect/) đã chia quyết định thành chiến lược và chiến thuật; năm câu này kiểm từng lựa chọn một. Chọn công nghệ cũng được tính khi nó phục vụ một trong năm điều trên: giao thức video trực tiếp chọn vì độ trễ thấp là phục vụ một chất lượng, còn cùng giao thức đó chọn chỉ vì ai đó thích thì không.
 
 <QuoteCard author="Josef Blake" role="Spotify Engineering, 2020" sourceTitle="When Should I Write an Architecture Decision Record?" sourceUrl="https://engineering.atspotify.com/2020/04/when-should-i-write-an-architecture-decision-record">
 "An ADR should be written whenever a decision of significant impact is made; it is up to each team to align on what defines a significant impact." (Nên viết ADR bất cứ khi nào có một quyết định tác động đáng kể; mỗi nhóm tự thống nhất thế nào là tác động đáng kể.)
@@ -395,7 +395,7 @@ Không tìm ra lý do kinh doanh nào? Hãy tự hỏi có nên đưa ra quyết
 
 Một bản ghi gồm những gì, và viết bằng giọng nào? Bản ghi dài một đến hai trang, về một quyết định. Đây là quyết định về hai hàng đợi viết thành một bản ghi. **Tiêu đề (title)** là một con số và một cụm ngắn. **Trạng thái (status)** cho biết nó đang ở đâu. **Bối cảnh (context)** nói tình huống nào buộc phải quyết và các lựa chọn đã cân nhắc: một topic cho cả hai bên, hàng đợi riêng, hoặc gọi trực tiếp. **Quyết định (decision)** mở đầu bằng "We will" và nêu lý do. **Hệ quả (consequences)** liệt kê cái gì tốt lên và cái gì xấu đi, để câu "thế còn X thì sao?" đã có sẵn lời đáp.
 
-Định dạng của Nygard có năm phần đó; Richards và Ford thêm hai. **Compliance (tuân thủ)** nói nhóm biết quyết định có được theo hay không bằng cách nào: một buổi review định kỳ, hoặc một quy tắc để công cụ kiểm, như ở [bài 7](/blog/arch-fitness-functions-governance/). **Notes (ghi chú)** ghi ai viết, được duyệt khi nào và bởi ai.
+Định dạng của Nygard có năm phần đó; Richards và Ford thêm hai. **Compliance (tuân thủ)** nói nhóm biết quyết định có được theo hay không bằng cách nào: một buổi review định kỳ, hoặc một quy tắc để công cụ kiểm, như ở [bài 7](/arch-fitness-functions-governance/). **Notes (ghi chú)** ghi ai viết, được duyệt khi nào và bởi ai.
 
 <SwaAdrAnatomy />
 

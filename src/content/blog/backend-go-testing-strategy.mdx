@@ -71,7 +71,7 @@ func newFakeRepo(seed ...Case) *fakeRepo {
 
 <BeG05Swap />
 
-Now the rules become a table test (mechanics in [the Go testing post](/blog/go-testing-table-tests/)): each row seeds a case, calls `Close` and names the expected error.
+Now the rules become a table test (mechanics in [the Go testing post](/go-testing-table-tests/)): each row seeds a case, calls `Close` and names the expected error.
 
 ```go
 func TestServiceClose(t *testing.T) {
@@ -542,7 +542,7 @@ func newFakeRepo(seed ...Case) *fakeRepo {
 
 <BeG05Swap />
 
-Giờ các quy tắc thành một table test (cơ chế xem [bài Go về testing](/blog/go-testing-table-tests/)): mỗi hàng gieo một case, gọi `Close` và ghi tên lỗi mong đợi.
+Giờ các quy tắc thành một table test (cơ chế xem [bài Go về testing](/go-testing-table-tests/)): mỗi hàng gieo một case, gọi `Close` và ghi tên lỗi mong đợi.
 
 ```go
 func TestServiceClose(t *testing.T) {

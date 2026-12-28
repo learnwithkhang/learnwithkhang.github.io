@@ -255,7 +255,7 @@ One test reads `f.sent`; another sets `err` and checks that `errors.Is(err, boom
 
 - A mock that replays the exact call sequence breaks on every refactor. Assert on outcomes (what was sent).
 - A fake can drift from the real service; run the same contract tests against both.
-- A ten-method interface makes every fake painful. See [structs, methods and interfaces](/blog/go-structs-methods-interfaces/).
+- A ten-method interface makes every fake painful. See [structs, methods and interfaces](/go-structs-methods-interfaces/).
 
 > **Say it in an interview:** Depend on a small interface, give the test a fake, and assert on outcomes, not call order.
 
@@ -745,7 +745,7 @@ Một test đọc `f.sent`; test kia đặt `err` rồi kiểm tra `errors.Is(er
 
 - Mock chép đúng thứ tự gọi thì vỡ mỗi lần refactor. Hãy kiểm kết quả (đã gửi gì).
 - Fake có thể lệch khỏi dịch vụ thật; hãy chạy cùng bộ contract test cho cả hai.
-- Interface mười method làm mọi fake đều khổ. Xem [struct, method và interface](/blog/go-structs-methods-interfaces/).
+- Interface mười method làm mọi fake đều khổ. Xem [struct, method và interface](/go-structs-methods-interfaces/).
 
 > **Điểm cần nhớ khi phỏng vấn:** Depend on a small interface, give the test a fake, and assert on outcomes, not call order.
 

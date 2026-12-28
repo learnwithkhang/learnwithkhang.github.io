@@ -54,10 +54,10 @@ const jsonLd = {
   datePublished: date.toISOString(),
   dateModified: (updated ?? date).toISOString(),
   mainEntityOfPage: url,
-  image: new URL('/blog/assets/og-image.png', site).href,
+  image: new URL('/assets/og-image.png', site).href,
   articleSection: categoryLabel,
   keywords: tags.join(', '),
-  author: { '@type': 'Person', name: content.person.name, url: site.href },
+  author: { '@type': 'Person', name: content.person.name, url: 'https://fluteintherain.github.io/' },
 };
 ---
 <Layout title={title} description={description} type="article" publishedTime={date.toISOString()} jsonLd={jsonLd}>
@@ -66,7 +66,7 @@ const jsonLd = {
   <main class="section post-section">
     <div class="post-layout-container">
       <div class="post-main-column">
-        <a class="post-back" href="/blog/"><T en={ui.allPostsBack.en} vi={ui.allPostsBack.vi} /></a>
+        <a class="post-back" href="/"><T en={ui.allPostsBack.en} vi={ui.allPostsBack.vi} /></a>
         <article>
           <header class="post-header">
             <div class="post-header-top">

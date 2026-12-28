@@ -48,7 +48,7 @@ import heroPanopticon from '../../assets/blog/doing-the-right-thing-ethics-priva
 
 <Figure src={heroPanopticon} alt="Jeremy Bentham's 1791 architectural plan and elevation of the Penitentiary Panopticon showing a ring of cells facing a central inspector lodge" caption="Bentham's 1791 Panopticon: every inmate in a lit outer ring, watched from a dark central tower. Tracking pipelines recreate that geometry in software. Public domain." sourceTitle="Wikimedia Commons: Penitentiary Panopticon Plan" sourceUrl="https://commons.wikimedia.org/wiki/File:Penetentiary_Panopticon_Plan.jpg" />
 
-Most design docs stop once queries are fast and the replicas agree ([post 6](/blog/replication-when-copies-disagree/)). They skip the people whose lives sit inside those rows. The first thirteen posts asked whether a system is correct; this one asks what it does to people. Each choice below, what to score, which columns to keep, what to feed back, what to log and how long to keep it, has a known way of hurting someone.
+Most design docs stop once queries are fast and the replicas agree ([post 6](/replication-when-copies-disagree/)). They skip the people whose lives sit inside those rows. The first thirteen posts asked whether a system is correct; this one asks what it does to people. Each choice below, what to score, which columns to keep, what to feed back, what to log and how long to keep it, has a known way of hurting someone.
 
 </En>
 
@@ -56,7 +56,7 @@ Most design docs stop once queries are fast and the replicas agree ([post 6](/bl
 
 <Figure src={heroPanopticon} alt="Bản thiết kế kiến trúc nhà tù Panopticon năm 1791 của Jeremy Bentham gồm vòng xà lim bao quanh tháp canh trung tâm" caption="Panopticon của Bentham (1791): mọi tù nhân nằm ở vòng ngoài sáng đèn, bị canh từ tháp tối ở giữa. Các pipeline theo dõi người dùng dựng lại đúng hình học đó trong phần mềm. Phạm vi công cộng." sourceTitle="Wikimedia Commons: Penitentiary Panopticon Plan" sourceUrl="https://commons.wikimedia.org/wiki/File:Penetentiary_Panopticon_Plan.jpg" />
 
-Hầu hết design doc dừng lại khi truy vấn đã nhanh và các replica đã khớp nhau ([bài 6](/blog/replication-when-copies-disagree/)), và bỏ qua những con người có cuộc đời nằm trong các dòng dữ liệu đó. Mười ba bài đầu hỏi hệ thống có đúng không; bài này hỏi nó làm gì với con người. Mỗi lựa chọn dưới đây, chấm điểm cái gì, giữ cột nào, đưa gì quay lại huấn luyện, ghi log gì và giữ bao lâu, đều có một cách đã được biết rõ để làm hại ai đó.
+Hầu hết design doc dừng lại khi truy vấn đã nhanh và các replica đã khớp nhau ([bài 6](/replication-when-copies-disagree/)), và bỏ qua những con người có cuộc đời nằm trong các dòng dữ liệu đó. Mười ba bài đầu hỏi hệ thống có đúng không; bài này hỏi nó làm gì với con người. Mỗi lựa chọn dưới đây, chấm điểm cái gì, giữ cột nào, đưa gì quay lại huấn luyện, ghi log gì và giữ bao lâu, đều có một cách đã được biết rõ để làm hại ai đó.
 
 </Vi>
 
@@ -140,7 +140,7 @@ Maciej Cegłowski put it in one line: *"machine learning is like money launderin
 
 An audit can show that a score is unfair; someone still has to answer for it, and the score also shapes the data the model learns from next. When a loan officer refuses you, someone owns the call and an appeal path exists. "The model is unexplainable" is not an answer: engineers cannot hide behind an algorithm. A bucket of "people like you" will also misjudge individuals who break the pattern, the way an average life expectancy says nothing about when you will die.
 
-In practice, "owning a decision" means each automated decision leaves a record a reviewer can retrace (model version, score and the inputs behind it) and a record of what a person did about it (who reviewed it, when, and whether it was upheld or reversed). The law is turning this into design constraints. **GDPR**, the EU privacy law in force since 2018 ([post 1](/blog/trade-offs-in-data-systems-architecture/)), sets the rules:
+In practice, "owning a decision" means each automated decision leaves a record a reviewer can retrace (model version, score and the inputs behind it) and a record of what a person did about it (who reviewed it, when, and whether it was upheld or reversed). The law is turning this into design constraints. **GDPR**, the EU privacy law in force since 2018 ([post 1](/trade-offs-in-data-systems-architecture/)), sets the rules:
 
 - **GDPR Article 22:** people may not be subjected to a decision based solely on automated processing, including profiling (building a profile of a person to judge them), with legal or similarly significant effects. Exceptions exist (contract, law, explicit consent), and even then the controller must offer human intervention, a way to state a view and a way to contest. Whether this also gives a right to an explanation is debated (Goodman and Flaxman, 2016).
 - **EU AI Act (2024/1689):** credit scoring, hiring, law enforcement and essential public benefits are **high-risk**, which brings audit logs, data governance and human oversight.
@@ -149,7 +149,7 @@ In practice, "owning a decision" means each automated decision leaves a record a
 
 ### Self-reinforcing feedback loops
 
-Worse than one wrong score is a prediction that changes reality to confirm itself. A model's output that is stored and fed into its next training run is derived data ([post 1](/blog/trade-offs-in-data-systems-architecture/), [post 13](/blog/philosophy-of-streaming-systems-unbundling-end-to-end-correctness/)) wired back into its own input. So draw the system boundary around the pipeline *and* the people who react to its decisions. Picture a thermostat next to an open freezer door: it reads cold, heats harder, melts more ice, and the loop feeds itself.
+Worse than one wrong score is a prediction that changes reality to confirm itself. A model's output that is stored and fed into its next training run is derived data ([post 1](/trade-offs-in-data-systems-architecture/), [post 13](/philosophy-of-streaming-systems-unbundling-end-to-end-correctness/)) wired back into its own input. So draw the system boundary around the pipeline *and* the people who react to its decisions. Picture a thermostat next to an open freezer door: it reads cold, heats harder, melts more ice, and the loop feeds itself.
 
 <EthicsFeedbackLoop />
 
@@ -169,7 +169,7 @@ Worse than one wrong score is a prediction that changes reality to confirm itsel
 
 > Surveillance is the systematic collection of data about people's lives. Real consent must be freely given, specific, informed and withdrawable, which a forced accept button does not provide.
 
-Sections 1 to 3 asked what a system does with its data; this one asks how it got that data and whether people agreed. Ethics problems start when an ingestion service (the code that writes events into a log, as in [post 12](/blog/stream-processing-event-logs-cdc-windows-joins/)) records someone's life, not in the training script. A notes app that stores your text so it syncs between devices serves you. A "free" service that records every scroll, route and purchase to sell behavioural profiles has made you the raw material.
+Sections 1 to 3 asked what a system does with its data; this one asks how it got that data and whether people agreed. Ethics problems start when an ingestion service (the code that writes events into a log, as in [post 12](/stream-processing-event-logs-cdc-windows-joins/)) records someone's life, not in the training script. A notes app that stores your text so it syncs between devices serves you. A "free" service that records every scroll, route and purchase to sell behavioural profiles has made you the raw material.
 
 ### Why "Accept or leave" fails real consent
 
@@ -215,9 +215,9 @@ Three ideas follow from that:
 
 - **Data minimisation and purpose limitation (GDPR):** collect only what a stated purpose needs, and do not reuse it for something unrelated.
 - **Privacy by design (GDPR Article 25):** build minimisation and short retention into the schema and pipeline from day one, not as a later cleanup.
-- **Erasure (GDPR Article 17):** the right to ask for deletion reaches derived tables, caches, search indexes and features, the copies that posts [11](/blog/batch-processing-unix-pipes-shuffle-dataflow-lakehouse/), [12](/blog/stream-processing-event-logs-cdc-windows-joins/) and [13](/blog/philosophy-of-streaming-systems-unbundling-end-to-end-correctness/) showed being built from one source. Backups are usually put beyond use and left to expire rather than edited. Soft-deleting a row with `deleted_at` hides it from dashboards and removes nothing, like the tombstone of [post 4](/blog/storage-engines-logs-lsm-btree-columns/), which only marks a key as gone.
+- **Erasure (GDPR Article 17):** the right to ask for deletion reaches derived tables, caches, search indexes and features, the copies that posts [11](/batch-processing-unix-pipes-shuffle-dataflow-lakehouse/), [12](/stream-processing-event-logs-cdc-windows-joins/) and [13](/philosophy-of-streaming-systems-unbundling-end-to-end-correctness/) showed being built from one source. Backups are usually put beyond use and left to expire rather than edited. Soft-deleting a row with `deleted_at` hides it from dashboards and removes nothing, like the tombstone of [post 4](/storage-engines-logs-lsm-btree-columns/), which only marks a key as gone.
 
-Immutable logs and backups cannot be edited, so you cannot delete one person from the middle of them. Hashing a user ID is pseudonymisation: the data is still personal, since events stay linkable. Anonymisation means no one can be identified at all. **Crypto-shredding**, which [post 1](/blog/trade-offs-in-data-systems-architecture/) previewed with Spotify's per-user keys, gets around that: encrypt each user's records with their own key, and deleting the key makes every copy unreadable at once. It only works if every copy of the key goes too, including replicas, caches and key backups.
+Immutable logs and backups cannot be edited, so you cannot delete one person from the middle of them. Hashing a user ID is pseudonymisation: the data is still personal, since events stay linkable. Anonymisation means no one can be identified at all. **Crypto-shredding**, which [post 1](/trade-offs-in-data-systems-architecture/) previewed with Spotify's per-user keys, gets around that: encrypt each user's records with their own key, and deleting the key makes every copy unreadable at once. It only works if every copy of the key goes too, including replicas, caches and key backups.
 
 <EthicsRetentionBeforeAfter />
 
@@ -315,7 +315,7 @@ Maciej Cegłowski nói gọn trong một câu: *"machine learning giống như r
 
 Kiểm toán có thể chỉ ra một điểm số bất công; vẫn phải có người chịu trách nhiệm về nó, và điểm số cũng định hình dữ liệu mà mô hình học tiếp theo. Khi một nhân viên tín dụng từ chối bạn, có người chịu trách nhiệm và có đường khiếu nại. "Mô hình không giải thích được" không phải câu trả lời: kỹ sư không thể trốn sau thuật toán. Một "nhóm người giống bạn" cũng sẽ đánh giá sai những cá nhân khác khuôn mẫu, giống như tuổi thọ trung bình không cho biết khi nào bạn sẽ qua đời.
 
-Trên thực tế, "chịu trách nhiệm về một quyết định" nghĩa là mỗi quyết định tự động để lại một bản ghi cho người rà soát lần lại được (phiên bản mô hình, điểm số và đầu vào đứng sau) và một bản ghi về việc con người đã làm gì với nó (ai rà soát, khi nào, và quyết định được giữ hay đảo ngược). Luật pháp đang biến điều này thành ràng buộc thiết kế. **GDPR**, luật riêng tư của EU có hiệu lực từ 2018 ([bài 1](/blog/trade-offs-in-data-systems-architecture/)), đặt ra các quy tắc:
+Trên thực tế, "chịu trách nhiệm về một quyết định" nghĩa là mỗi quyết định tự động để lại một bản ghi cho người rà soát lần lại được (phiên bản mô hình, điểm số và đầu vào đứng sau) và một bản ghi về việc con người đã làm gì với nó (ai rà soát, khi nào, và quyết định được giữ hay đảo ngược). Luật pháp đang biến điều này thành ràng buộc thiết kế. **GDPR**, luật riêng tư của EU có hiệu lực từ 2018 ([bài 1](/trade-offs-in-data-systems-architecture/)), đặt ra các quy tắc:
 
 - **GDPR Điều 22:** không ai phải chịu một quyết định chỉ dựa trên xử lý tự động, kể cả lập hồ sơ (profiling, dựng hồ sơ về một người để phán xét họ), nếu nó gây hệ quả pháp lý hoặc ảnh hưởng đáng kể tương tự. Có ngoại lệ (hợp đồng, luật, đồng ý rõ ràng), và dù vậy bên kiểm soát vẫn phải cho can thiệp của con người, cho phép nêu ý kiến và cho phép khiếu nại. Điều này có kèm quyền được giải thích hay không vẫn còn tranh luận (Goodman và Flaxman, 2016).
 - **EU AI Act (2024/1689):** chấm điểm tín dụng, tuyển dụng, thực thi pháp luật và phúc lợi công thiết yếu là hệ thống **rủi ro cao**, kéo theo audit log, quản trị dữ liệu và giám sát của con người.
@@ -324,7 +324,7 @@ Trên thực tế, "chịu trách nhiệm về một quyết định" nghĩa là
 
 ### Vòng lặp phản hồi tự củng cố
 
-Tệ hơn một điểm số sai là một dự đoán làm thực tế đổi theo để tự chứng minh mình đúng. Đầu ra của mô hình được lưu rồi đưa vào lần huấn luyện kế tiếp chính là dữ liệu dẫn xuất ([bài 1](/blog/trade-offs-in-data-systems-architecture/), [bài 13](/blog/philosophy-of-streaming-systems-unbundling-end-to-end-correctness/)) bị nối ngược vào đầu vào của chính nó. Vì vậy hãy vẽ ranh giới hệ thống quanh cả pipeline *lẫn* những người phản ứng với quyết định của nó. Hình dung một cái bộ điều nhiệt đặt cạnh cánh tủ đá đang mở: nó đọc thấy lạnh, sưởi mạnh hơn, đá tan nhiều hơn, và vòng lặp tự nuôi chính nó.
+Tệ hơn một điểm số sai là một dự đoán làm thực tế đổi theo để tự chứng minh mình đúng. Đầu ra của mô hình được lưu rồi đưa vào lần huấn luyện kế tiếp chính là dữ liệu dẫn xuất ([bài 1](/trade-offs-in-data-systems-architecture/), [bài 13](/philosophy-of-streaming-systems-unbundling-end-to-end-correctness/)) bị nối ngược vào đầu vào của chính nó. Vì vậy hãy vẽ ranh giới hệ thống quanh cả pipeline *lẫn* những người phản ứng với quyết định của nó. Hình dung một cái bộ điều nhiệt đặt cạnh cánh tủ đá đang mở: nó đọc thấy lạnh, sưởi mạnh hơn, đá tan nhiều hơn, và vòng lặp tự nuôi chính nó.
 
 <EthicsFeedbackLoop />
 
@@ -344,7 +344,7 @@ Tệ hơn một điểm số sai là một dự đoán làm thực tế đổi t
 
 > Giám sát là việc thu thập có hệ thống dữ liệu về đời sống con người. Đồng thuận thật phải tự nguyện, cụ thể, được thông tin đầy đủ và rút lại được, điều mà một nút bắt buộc bấm đồng ý không đáp ứng.
 
-Các mục 1 đến 3 hỏi hệ thống làm gì với dữ liệu của nó; mục này hỏi nó lấy dữ liệu đó bằng cách nào và người ta có đồng ý không. Vấn đề đạo đức bắt đầu khi một dịch vụ ingest (đoạn code ghi các sự kiện vào log, như ở [bài 12](/blog/stream-processing-event-logs-cdc-windows-joins/)) ghi lại đời sống của ai đó, chứ không phải ở script huấn luyện. Một ứng dụng ghi chú lưu văn bản của bạn để đồng bộ giữa các thiết bị là đang phục vụ bạn. Một dịch vụ "miễn phí" ghi lại từng cú cuộn, lộ trình và giao dịch để bán hồ sơ hành vi thì đã biến bạn thành nguyên liệu.
+Các mục 1 đến 3 hỏi hệ thống làm gì với dữ liệu của nó; mục này hỏi nó lấy dữ liệu đó bằng cách nào và người ta có đồng ý không. Vấn đề đạo đức bắt đầu khi một dịch vụ ingest (đoạn code ghi các sự kiện vào log, như ở [bài 12](/stream-processing-event-logs-cdc-windows-joins/)) ghi lại đời sống của ai đó, chứ không phải ở script huấn luyện. Một ứng dụng ghi chú lưu văn bản của bạn để đồng bộ giữa các thiết bị là đang phục vụ bạn. Một dịch vụ "miễn phí" ghi lại từng cú cuộn, lộ trình và giao dịch để bán hồ sơ hành vi thì đã biến bạn thành nguyên liệu.
 
 ### Vì sao "Đồng ý hoặc rời đi" không phải đồng thuận thật
 
@@ -390,9 +390,9 @@ Từ đó có ba ý:
 
 - **Tối thiểu hóa dữ liệu và giới hạn mục đích (GDPR):** chỉ thu thứ một mục đích đã nêu cần, và không dùng lại cho việc không liên quan.
 - **Privacy by design (GDPR Điều 25):** đưa tối thiểu hóa và thời hạn lưu ngắn vào schema và pipeline ngay từ đầu, không để dọn dẹp sau.
-- **Quyền xóa (GDPR Điều 17):** quyền yêu cầu xóa chạm tới bảng dẫn xuất, cache, search index và feature, những bản sao mà các bài [11](/blog/batch-processing-unix-pipes-shuffle-dataflow-lakehouse/), [12](/blog/stream-processing-event-logs-cdc-windows-joins/) và [13](/blog/philosophy-of-streaming-systems-unbundling-end-to-end-correctness/) đã cho thấy được dựng từ một nguồn. Backup thường được đặt ngoài tầm sử dụng và để tự hết hạn chứ không sửa. Đánh dấu `deleted_at` chỉ giấu dòng khỏi dashboard, không xóa gì cả, giống tombstone ở [bài 4](/blog/storage-engines-logs-lsm-btree-columns/), vốn chỉ đánh dấu một khóa là đã mất.
+- **Quyền xóa (GDPR Điều 17):** quyền yêu cầu xóa chạm tới bảng dẫn xuất, cache, search index và feature, những bản sao mà các bài [11](/batch-processing-unix-pipes-shuffle-dataflow-lakehouse/), [12](/stream-processing-event-logs-cdc-windows-joins/) và [13](/philosophy-of-streaming-systems-unbundling-end-to-end-correctness/) đã cho thấy được dựng từ một nguồn. Backup thường được đặt ngoài tầm sử dụng và để tự hết hạn chứ không sửa. Đánh dấu `deleted_at` chỉ giấu dòng khỏi dashboard, không xóa gì cả, giống tombstone ở [bài 4](/storage-engines-logs-lsm-btree-columns/), vốn chỉ đánh dấu một khóa là đã mất.
 
-Log bất biến và backup thì không sửa được, nên bạn không thể xóa một người khỏi giữa chúng. Băm ID người dùng chỉ là giả danh hóa (pseudonymisation): dữ liệu vẫn là dữ liệu cá nhân vì các sự kiện vẫn ghép được. Ẩn danh hóa (anonymisation) nghĩa là không ai còn nhận diện được. **Crypto-shredding** (băm khóa mã hóa), mà [bài 1](/blog/trade-offs-in-data-systems-architecture/) đã giới thiệu qua các khóa riêng từng người dùng của Spotify, giải quyết chuyện này: mã hóa dữ liệu mỗi người dùng bằng khóa riêng, rồi hủy khóa là mọi bản sao hết đọc được ngay. Cách này chỉ hiệu quả nếu mọi bản sao của khóa cũng mất, gồm replica, cache và backup của khóa.
+Log bất biến và backup thì không sửa được, nên bạn không thể xóa một người khỏi giữa chúng. Băm ID người dùng chỉ là giả danh hóa (pseudonymisation): dữ liệu vẫn là dữ liệu cá nhân vì các sự kiện vẫn ghép được. Ẩn danh hóa (anonymisation) nghĩa là không ai còn nhận diện được. **Crypto-shredding** (băm khóa mã hóa), mà [bài 1](/trade-offs-in-data-systems-architecture/) đã giới thiệu qua các khóa riêng từng người dùng của Spotify, giải quyết chuyện này: mã hóa dữ liệu mỗi người dùng bằng khóa riêng, rồi hủy khóa là mọi bản sao hết đọc được ngay. Cách này chỉ hiệu quả nếu mọi bản sao của khóa cũng mất, gồm replica, cache và backup của khóa.
 
 <EthicsRetentionBeforeAfter />
 

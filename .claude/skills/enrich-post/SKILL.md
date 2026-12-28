@@ -189,4 +189,4 @@ Instead of quoting theoretical numbers, run a quick local reproduction script (N
 
 5. **Verify build:**
    - Run `npm run build` and confirm it passes with zero errors.
-   - Report the added media, their sources, and the preview URL (`http://localhost:4321/blog/<post-slug>/`) to Khang.
+   - Report the added media, their sources, and the preview URL (`http://localhost:4321/<post-slug>/`) to Khang.

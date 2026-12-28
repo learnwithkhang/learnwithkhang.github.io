@@ -1,6 +1,6 @@
 ---
 // One post as a card: cover on top, then category, title, description, and date pinned to the bottom.
-// Used on /blog/, category pages and the home page. The whole card is clickable through the title link.
+// Used on /, category pages and the home page. The whole card is clickable through the title link.
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { formatDate, formatDateVi, readingTime, minutesLabel } from '../utils/blog';
@@ -23,7 +23,7 @@ const minsLabel = minutesLabel(post.body);
   <div class="post-card-body">
     <p class="post-card-kicker"><T en={CATEGORY_LABELS[cat]} vi={CATEGORY_LABELS_VI[cat]} /></p>
     <Heading class="post-card-title">
-      <a href={`/blog/${post.id}/`}><T en={title} vi={title_vi} /></a>
+      <a href={`/${post.id}/`}><T en={title} vi={title_vi} /></a>
     </Heading>
     <p class="post-card-desc"><T en={description} vi={description_vi} /></p>
     <p class="post-card-meta">

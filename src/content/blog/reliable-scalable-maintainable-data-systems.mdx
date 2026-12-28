@@ -59,7 +59,7 @@ import InterviewQ from '../../components/mdx/InterviewQ.astro';
   sourceUrl="https://news.cision.com/ericsson/i/screens-and-employees-in-a-network-operations-center,c2721054" 
 />
 
-The same code that is fine on a laptop breaks in three typical ways in production: a query that takes 2ms in development locks the database when 300,000 users refresh at once, one celebrity post turns into 30 million writes, and every service reports 99% success while most users see lag. [Post 1](/blog/trade-offs-in-data-systems-architecture/) said every data-system choice is a trade-off; these three breakages are what you measure the choices against: **Reliability** (keeps working correctly when hardware dies or people make mistakes), **Scalability** (keeps its performance as load grows) and **Maintainability** (new engineers can change it without breaking it).
+The same code that is fine on a laptop breaks in three typical ways in production: a query that takes 2ms in development locks the database when 300,000 users refresh at once, one celebrity post turns into 30 million writes, and every service reports 99% success while most users see lag. [Post 1](/trade-offs-in-data-systems-architecture/) said every data-system choice is a trade-off; these three breakages are what you measure the choices against: **Reliability** (keeps working correctly when hardware dies or people make mistakes), **Scalability** (keeps its performance as load grows) and **Maintainability** (new engineers can change it without breaking it).
 
 <NfrThreePillars />
 
@@ -71,7 +71,7 @@ The same code that is fine on a laptop breaks in three typical ways in productio
 
 You cannot call a system scalable until you say what load it must carry. The numbers that describe the load (requests per second, the read/write ratio, followers per user) are the **load parameters**. A design is only good or bad for one particular set of them, so write them down before you choose a design. Twitter's home timeline is the classic example, with two operations: post a tweet (about 5,000 per second on average, 12,000+ at peak) and read the home timeline (about 300,000 per second). Reads outnumber writes by more than 50 to 1.
 
-When load grows, you add capacity by moving to a bigger machine (**scale up**) or by spreading the work over more machines (**scale out**). Stateless services scale out easily; stateful data systems must also split the data across machines and keep copies of it (partitioning and replication, the subjects of [post 7](/blog/sharding-keys-ranges-hashes-hot-spots/) and [post 6](/blog/replication-when-copies-disagree/)).
+When load grows, you add capacity by moving to a bigger machine (**scale up**) or by spreading the work over more machines (**scale out**). Stateless services scale out easily; stateful data systems must also split the data across machines and keep copies of it (partitioning and replication, the subjects of [post 7](/sharding-keys-ranges-hashes-hot-spots/) and [post 6](/replication-when-copies-disagree/)).
 
 <NfrReadWriteRatio />
 
@@ -247,12 +247,12 @@ A system nobody can see into is a system nobody dares touch. Operators need to s
 <NfrOperability />
 
 ### 2. Simplicity: cut accidental complexity
-Every extra moving part is something the next engineer must learn. **Essential** complexity is in the problem (tax rules, order matching). **Accidental** complexity comes from our choices (clumsy abstractions, technology sprawl). The main weapon against it is a clean **abstraction**: a simple interface over messy detail, the way a key-value API hides how the database lays its bytes out on disk ([post 4](/blog/storage-engines-logs-lsm-btree-columns/) shows how).
+Every extra moving part is something the next engineer must learn. **Essential** complexity is in the problem (tax rules, order matching). **Accidental** complexity comes from our choices (clumsy abstractions, technology sprawl). The main weapon against it is a clean **abstraction**: a simple interface over messy detail, the way a key-value API hides how the database lays its bytes out on disk ([post 4](/storage-engines-logs-lsm-btree-columns/) shows how).
 
 <NfrAbstraction />
 
 ### 3. Evolvability: easy to change
-Requirements keep moving, so use loose coupling, clean API contracts and encodings that can change over time (Protocol Buffers and Avro are two; [post 5](/blog/encoding-and-schema-evolution/) covers them). **Backward compatible** means new code reads old data; **forward compatible** means old code reads data written by new code. You need both during a rolling upgrade, when old and new versions run side by side.
+Requirements keep moving, so use loose coupling, clean API contracts and encodings that can change over time (Protocol Buffers and Avro are two; [post 5](/encoding-and-schema-evolution/) covers them). **Backward compatible** means new code reads old data; **forward compatible** means old code reads data written by new code. You need both during a rolling upgrade, when old and new versions run side by side.
 
 <NfrCompat />
 
@@ -314,7 +314,7 @@ Requirements keep moving, so use loose coupling, clean API contracts and encodin
   sourceUrl="https://news.cision.com/ericsson/i/screens-and-employees-in-a-network-operations-center,c2721054" 
 />
 
-Cùng một đoạn code chạy ổn trên laptop có thể hỏng theo ba kiểu quen thuộc trên production: câu truy vấn 2ms khi phát triển làm đứng database khi 300,000 người cùng làm mới, một bài đăng của người nổi tiếng thành 30 triệu lần ghi, và mọi service đều báo thành công 99% mà phần lớn người dùng vẫn thấy chậm. [Bài 1](/blog/trade-offs-in-data-systems-architecture/) nói rằng mỗi lựa chọn trong hệ thống dữ liệu là một sự đánh đổi; ba kiểu hỏng này là thứ để đo các lựa chọn đó: **Độ tin cậy (Reliability)** (vẫn chạy đúng khi phần cứng hỏng hay con người thao tác sai), **Khả năng mở rộng (Scalability)** (giữ hiệu năng khi tải tăng) và **Khả năng bảo trì (Maintainability)** (kỹ sư mới sửa được mà không làm vỡ hệ thống).
+Cùng một đoạn code chạy ổn trên laptop có thể hỏng theo ba kiểu quen thuộc trên production: câu truy vấn 2ms khi phát triển làm đứng database khi 300,000 người cùng làm mới, một bài đăng của người nổi tiếng thành 30 triệu lần ghi, và mọi service đều báo thành công 99% mà phần lớn người dùng vẫn thấy chậm. [Bài 1](/trade-offs-in-data-systems-architecture/) nói rằng mỗi lựa chọn trong hệ thống dữ liệu là một sự đánh đổi; ba kiểu hỏng này là thứ để đo các lựa chọn đó: **Độ tin cậy (Reliability)** (vẫn chạy đúng khi phần cứng hỏng hay con người thao tác sai), **Khả năng mở rộng (Scalability)** (giữ hiệu năng khi tải tăng) và **Khả năng bảo trì (Maintainability)** (kỹ sư mới sửa được mà không làm vỡ hệ thống).
 
 <NfrThreePillars />
 
@@ -326,7 +326,7 @@ Cùng một đoạn code chạy ổn trên laptop có thể hỏng theo ba kiể
 
 Chưa thể gọi một hệ thống là mở rộng được cho tới khi bạn nói rõ nó phải chịu tải gì. Các con số mô tả tải (số request mỗi giây, tỉ lệ đọc/ghi, số follower mỗi người) là các **tham số tải (load parameters)**. Một thiết kế chỉ tốt hay xấu với một bộ tham số cụ thể, nên hãy viết chúng ra trước khi chọn thiết kế. Home timeline của Twitter là ví dụ kinh điển, với hai thao tác: đăng tweet (khoảng 5,000 mỗi giây trung bình, đỉnh hơn 12,000) và đọc home timeline (khoảng 300,000 mỗi giây). Lượt đọc nhiều hơn lượt ghi hơn 50 lần.
 
-Khi tải tăng, bạn thêm công suất bằng cách chuyển sang máy lớn hơn (**scale up**) hoặc rải việc ra nhiều máy hơn (**scale out**). Service không giữ trạng thái dễ scale out; hệ thống dữ liệu có trạng thái còn phải chia dữ liệu ra nhiều máy và giữ các bản sao của nó (partitioning và replication, chủ đề của [bài 7](/blog/sharding-keys-ranges-hashes-hot-spots/) và [bài 6](/blog/replication-when-copies-disagree/)).
+Khi tải tăng, bạn thêm công suất bằng cách chuyển sang máy lớn hơn (**scale up**) hoặc rải việc ra nhiều máy hơn (**scale out**). Service không giữ trạng thái dễ scale out; hệ thống dữ liệu có trạng thái còn phải chia dữ liệu ra nhiều máy và giữ các bản sao của nó (partitioning và replication, chủ đề của [bài 7](/sharding-keys-ranges-hashes-hot-spots/) và [bài 6](/replication-when-copies-disagree/)).
 
 <NfrReadWriteRatio />
 
@@ -502,12 +502,12 @@ Hệ thống mà không ai nhìn vào được là hệ thống không ai dám �
 <NfrOperability />
 
 ### 2. Đơn giản: bớt phức tạp thừa (accidental complexity)
-Mỗi bộ phận thừa là một thứ người kỹ sư sau phải học. Độ phức tạp **thiết yếu (essential)** nằm ngay trong bài toán (luật thuế, khớp lệnh). Độ phức tạp **ngẫu nhiên (accidental)** do lựa chọn của chúng ta (abstraction vụng về, công nghệ tràn lan). Vũ khí chính chống lại nó là **abstraction** sạch: một giao diện đơn giản che chi tiết rối, như API key-value che cách database xếp byte trên đĩa ([bài 4](/blog/storage-engines-logs-lsm-btree-columns/) chỉ rõ cách đó).
+Mỗi bộ phận thừa là một thứ người kỹ sư sau phải học. Độ phức tạp **thiết yếu (essential)** nằm ngay trong bài toán (luật thuế, khớp lệnh). Độ phức tạp **ngẫu nhiên (accidental)** do lựa chọn của chúng ta (abstraction vụng về, công nghệ tràn lan). Vũ khí chính chống lại nó là **abstraction** sạch: một giao diện đơn giản che chi tiết rối, như API key-value che cách database xếp byte trên đĩa ([bài 4](/storage-engines-logs-lsm-btree-columns/) chỉ rõ cách đó).
 
 <NfrAbstraction />
 
 ### 3. Dễ thay đổi (evolvability)
-Yêu cầu luôn thay đổi, nên dùng loose coupling, hợp đồng API rõ ràng và các định dạng mã hoá có thể đổi theo thời gian (Protocol Buffers và Avro là hai ví dụ; [bài 5](/blog/encoding-and-schema-evolution/) nói về chúng). **Tương thích ngược (backward)** nghĩa là code mới đọc được dữ liệu cũ; **tương thích xuôi (forward)** nghĩa là code cũ đọc được dữ liệu do code mới ghi. Bạn cần cả hai khi nâng cấp cuốn chiếu, lúc bản cũ và bản mới chạy song song.
+Yêu cầu luôn thay đổi, nên dùng loose coupling, hợp đồng API rõ ràng và các định dạng mã hoá có thể đổi theo thời gian (Protocol Buffers và Avro là hai ví dụ; [bài 5](/encoding-and-schema-evolution/) nói về chúng). **Tương thích ngược (backward)** nghĩa là code mới đọc được dữ liệu cũ; **tương thích xuôi (forward)** nghĩa là code cũ đọc được dữ liệu do code mới ghi. Bạn cần cả hai khi nâng cấp cuốn chiếu, lúc bản cũ và bản mới chạy song song.
 
 <NfrCompat />
 

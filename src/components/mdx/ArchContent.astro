@@ -7,15 +7,15 @@ const lanes = [
     y: 64, src: { icon: 'doc', t: ['Blog posts', 'Bài blog'], s: 'content/blog/*.mdx' },
     help: { icon: 'code', t: 'getPublishedPosts', s: 'utils/blog.ts' },
     rows: [
-      [{ t: '/', w: 30 }, { t: '/blog/', w: 56 }, { t: '/blog/[id]/', w: 88 }, { t: '/rss.xml', w: 70 }],
-      [{ t: '/blog/category/[c]/', w: 132 }],
+      [{ t: '/', w: 30 }, { t: '/', w: 56 }, { t: '/[id]/', w: 88 }, { t: '/rss.xml', w: 70 }],
+      [{ t: '/category/[c]/', w: 132 }],
     ],
   },
   {
     y: 154, src: { icon: 'folder', t: ['Series', 'Series'], s: 'data/series.ts' },
     help: { icon: 'code', t: 'getSeriesView / Nav', s: 'utils/series.ts' },
     rows: [
-      [{ t: '/blog/series/[id]/', w: 128 }],
+      [{ t: '/series/[id]/', w: 128 }],
       [{ t: ['series bar on posts', 'thanh series trên bài'], w: 150 }],
     ],
   },
@@ -23,7 +23,7 @@ const lanes = [
     y: 244, src: { icon: 'question', t: ['Quizzes', 'Quiz'], s: 'quiz/[post]/set-NN.json' },
     help: { icon: 'code', t: 'loadQuizSets', s: 'data/quiz/index.ts' },
     rows: [
-      [{ t: '/blog/[id]/quiz/', w: 118 }],
+      [{ t: '/[id]/quiz/', w: 118 }],
       [{ t: ['quiz button on posts', 'nút quiz trên bài'], w: 140 }, { t: ['counts on series', 'số câu ở trang series'], w: 150 }],
     ],
   },

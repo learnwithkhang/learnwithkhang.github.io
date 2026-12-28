@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { renderQrSvg } from './qr.ts';
 
-const LINK = `https://fluteintherain.github.io/blog/go-errors-defer-panic/quiz/#sync=${'ab'.repeat(32)}`;
+const LINK = `https://learnwithkhang.github.io/go-errors-defer-panic/quiz/#sync=${'ab'.repeat(32)}`;
 
 test('renderQrSvg returns an svg with a viewBox, currentColor modules and an accessible label', async () => {
   const svg = await renderQrSvg(LINK, 'QR code of the link');

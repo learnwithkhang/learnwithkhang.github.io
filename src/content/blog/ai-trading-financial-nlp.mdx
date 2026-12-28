@@ -59,7 +59,7 @@ On 23 April 2013 at 1:08 pm New York time, the Twitter account of the Associated
 
 The index moved on a sentence that was false. The sources I opened do not say who sold first, people or programs, and I will not guess. The case still shows the whole problem of this post in miniature: a sentence is data now, someone converts it to a decision in seconds, and the conversion has no idea whether the sentence is true.
 
-Financial NLP (natural language processing) is the craft of doing that conversion on purpose. This post goes from word lists to embeddings to language models, assuming you know what a neural network is from [Deep Learning](/blog/ai-trading-deep-learning/). Four questions run through it:
+Financial NLP (natural language processing) is the craft of doing that conversion on purpose. This post goes from word lists to embeddings to language models, assuming you know what a neural network is from [Deep Learning](/ai-trading-deep-learning/). Four questions run through it:
 
 1. How does a headline become a number?
 2. What do words in financial text actually mean?
@@ -142,7 +142,7 @@ So a text signal can be real and still small, and the next question is how small
 
 <AtP17Ic />
 
-That arithmetic is why a handful of striking headlines proves nothing. It also ties this post to [Signals](/blog/ai-trading-signals/) and to the backtesting post that follows in the series, [Backtest](/blog/ai-trading-backtest/): the question is never whether a score correlates with returns on some days, but whether it keeps doing so across many days and names after costs.
+That arithmetic is why a handful of striking headlines proves nothing. It also ties this post to [Signals](/ai-trading-signals/) and to the backtesting post that follows in the series, [Backtest](/ai-trading-backtest/): the question is never whether a score correlates with returns on some days, but whether it keeps doing so across many days and names after costs.
 
 The next question is the one the series returns to later: did the text lead the price, or did the price lead the text?
 
@@ -222,7 +222,7 @@ That convenience hides a backtest problem. Glasserman and Lin studied GPT sentim
 
 <AtP17LookAhead />
 
-A practical protocol follows. Prefer a test window that starts after the model's training cutoff. If you must test before it, score both the original and an anonymised copy and look at the gap. Record the model version and prompt with every score, since a vendor can change either. And check the model on a labelled set such as the Financial PhraseBank before trusting it on unlabelled headlines. The data rules from [Data](/blog/ai-trading-data/) apply to text as much as to prices: what was knowable on that date?
+A practical protocol follows. Prefer a test window that starts after the model's training cutoff. If you must test before it, score both the original and an anonymised copy and look at the gap. Record the model version and prompt with every score, since a vendor can change either. And check the model on a labelled set such as the Financial PhraseBank before trusting it on unlabelled headlines. The data rules from [Data](/ai-trading-data/) apply to text as much as to prices: what was knowable on that date?
 
 <Concepts>
 
@@ -381,7 +381,7 @@ Ngày 23/4/2013, lúc 1 giờ 08 chiều giờ New York, tài khoản Twitter c�
 
 Chỉ số đã rung vì một câu sai. Các nguồn mình đọc không nói ai bán trước, người hay chương trình, và mình không đoán. Dù vậy, vụ này đủ cho thấy cả vấn đề của bài ở dạng thu nhỏ: câu chữ giờ là dữ liệu, có thứ đổi nó thành quyết định trong vài giây, và bước đổi đó không biết câu chữ có thật hay không.
 
-NLP tài chính (xử lý ngôn ngữ tự nhiên) là nghề làm bước đổi đó có chủ đích. Bài này đi từ bộ từ sang embedding rồi tới mô hình ngôn ngữ, giả định bạn đã biết mạng neural là gì từ bài [Deep Learning](/blog/ai-trading-deep-learning/). Bốn câu hỏi chạy xuyên suốt:
+NLP tài chính (xử lý ngôn ngữ tự nhiên) là nghề làm bước đổi đó có chủ đích. Bài này đi từ bộ từ sang embedding rồi tới mô hình ngôn ngữ, giả định bạn đã biết mạng neural là gì từ bài [Deep Learning](/ai-trading-deep-learning/). Bốn câu hỏi chạy xuyên suốt:
 
 1. Một tiêu đề thành con số bằng cách nào?
 2. Từ ngữ trong văn bản tài chính thật sự có nghĩa gì?
@@ -464,7 +464,7 @@ Vậy một tín hiệu văn bản có thể có thật mà vẫn nhỏ, và câ
 
 <AtP17Ic />
 
-Phép tính đó là lý do vài tiêu đề gây ấn tượng chẳng chứng minh được gì. Nó cũng nối bài này với [Signals](/blog/ai-trading-signals/) và bài backtest ngay sau trong series, [Backtest](/blog/ai-trading-backtest/): câu hỏi không bao giờ là điểm số có tương quan với lợi nhuận vào vài ngày nào đó không, mà là nó có giữ được qua nhiều ngày, nhiều mã, sau khi trừ chi phí không.
+Phép tính đó là lý do vài tiêu đề gây ấn tượng chẳng chứng minh được gì. Nó cũng nối bài này với [Signals](/ai-trading-signals/) và bài backtest ngay sau trong series, [Backtest](/ai-trading-backtest/): câu hỏi không bao giờ là điểm số có tương quan với lợi nhuận vào vài ngày nào đó không, mà là nó có giữ được qua nhiều ngày, nhiều mã, sau khi trừ chi phí không.
 
 Câu hỏi tiếp theo là câu series sẽ quay lại sau: chữ dẫn đầu giá, hay giá dẫn đầu chữ?
 
@@ -544,7 +544,7 @@ Sự tiện đó giấu một vấn đề cho backtest. Glasserman và Lin nghi�
 
 <AtP17LookAhead />
 
-Từ đó rút ra một quy trình thực tế. Ưu tiên cửa sổ kiểm tra bắt đầu sau mốc huấn luyện của mô hình. Nếu buộc phải kiểm tra trước mốc đó, hãy chấm cả bản gốc lẫn bản ẩn danh và nhìn khoảng cách. Ghi lại phiên bản mô hình và prompt cho mỗi điểm số, vì nhà cung cấp có thể đổi một trong hai. Và kiểm tra mô hình trên một tập có nhãn như Financial PhraseBank trước khi tin nó trên các tiêu đề chưa có nhãn. Quy tắc dữ liệu từ bài [Dữ liệu](/blog/ai-trading-data/) áp dụng cho văn bản cũng như cho giá: vào ngày đó, cái gì đã biết được?
+Từ đó rút ra một quy trình thực tế. Ưu tiên cửa sổ kiểm tra bắt đầu sau mốc huấn luyện của mô hình. Nếu buộc phải kiểm tra trước mốc đó, hãy chấm cả bản gốc lẫn bản ẩn danh và nhìn khoảng cách. Ghi lại phiên bản mô hình và prompt cho mỗi điểm số, vì nhà cung cấp có thể đổi một trong hai. Và kiểm tra mô hình trên một tập có nhãn như Financial PhraseBank trước khi tin nó trên các tiêu đề chưa có nhãn. Quy tắc dữ liệu từ bài [Dữ liệu](/ai-trading-data/) áp dụng cho văn bản cũng như cho giá: vào ngày đó, cái gì đã biết được?
 
 <Concepts title="Giải thích nhanh mấy thuật ngữ ở trên">
 

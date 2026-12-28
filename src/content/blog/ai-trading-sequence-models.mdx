@@ -86,7 +86,7 @@ A model that sees a single day's return cannot use order. To make it read a sequ
 
 Say you have 500 daily prices and use a 20-day window. You get 500 − 20 = 480 examples, and the data has three axes: samples, steps and features. Every model in this post expects that shape, whether the features are one return or the 40 numbers of an order book snapshot.
 
-Two things follow from the sliding. Neighbouring examples share 19 of their 20 days, so a random shuffle before splitting puts almost identical examples on both sides of the train and test line and the test score looks better than it is. A split by time avoids that, and the [Backtest](/blog/ai-trading-backtest/) post goes into walk-forward testing. The other consequence is that the window length is a decision. Twenty days sees a month; 100 order book updates sees a few seconds of one stock.
+Two things follow from the sliding. Neighbouring examples share 19 of their 20 days, so a random shuffle before splitting puts almost identical examples on both sides of the train and test line and the test score looks better than it is. A split by time avoids that, and the [Backtest](/ai-trading-backtest/) post goes into walk-forward testing. The other consequence is that the window length is a decision. Twenty days sees a month; 100 order book updates sees a few seconds of one stock.
 
 <Concepts>
 
@@ -381,7 +381,7 @@ Mô hình chỉ thấy lợi suất của một ngày thì không dùng được
 
 Giả sử bạn có 500 giá đóng cửa và dùng cửa sổ 20 ngày. Bạn được 500 − 20 = 480 ví dụ, và dữ liệu có ba trục: mẫu, bước và đặc trưng. Mọi mô hình trong bài đều mong đợi dạng này, dù đặc trưng là một lợi suất hay 40 con số của một ảnh chụp sổ lệnh.
 
-Từ việc trượt cửa sổ có hai hệ quả. Các ví dụ liền kề dùng chung 19 trong 20 ngày, nên xáo ngẫu nhiên rồi mới chia sẽ đẩy những ví dụ gần như y hệt vào cả hai phía train và test, và điểm test trông đẹp hơn thực tế. Chia theo thời gian tránh được chuyện này; bài [Backtest](/blog/ai-trading-backtest/) đi sâu vào walk-forward. Hệ quả kia là độ dài cửa sổ là một quyết định. Hai mươi ngày nhìn được một tháng; 100 lần cập nhật sổ lệnh nhìn được vài giây của một mã.
+Từ việc trượt cửa sổ có hai hệ quả. Các ví dụ liền kề dùng chung 19 trong 20 ngày, nên xáo ngẫu nhiên rồi mới chia sẽ đẩy những ví dụ gần như y hệt vào cả hai phía train và test, và điểm test trông đẹp hơn thực tế. Chia theo thời gian tránh được chuyện này; bài [Backtest](/ai-trading-backtest/) đi sâu vào walk-forward. Hệ quả kia là độ dài cửa sổ là một quyết định. Hai mươi ngày nhìn được một tháng; 100 lần cập nhật sổ lệnh nhìn được vài giây của một mã.
 
 <Concepts title="Giải thích nhanh mấy thuật ngữ ở trên">
 

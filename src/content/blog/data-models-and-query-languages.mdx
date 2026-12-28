@@ -165,7 +165,7 @@ Trang phim về sau cũng học đúng bài đó. Một nhà đầu tư muốn c
 
 > Normalization stores a fact once and points to it by ID. Denormalization copies the fact wherever it is used, which makes reads faster but requires updating every copy.
 
-Once the data is a web, the same fact can be reached from several places, so each place either holds a copy of it or points to it by id. Storing an id and looking the value up is **normalization**. Storing the value in every place that uses it is **denormalization**. Normalized data is usually faster to write, because there is one copy, and slower to read, because of joins. Denormalized data is the opposite, and the copies are **derived data** you must keep updating from the original, like [the first post in this series](/blog/trade-offs-in-data-systems-architecture/) described. A pointer is always current but costs a lookup; a copy reads fast but can go stale.
+Once the data is a web, the same fact can be reached from several places, so each place either holds a copy of it or points to it by id. Storing an id and looking the value up is **normalization**. Storing the value in every place that uses it is **denormalization**. Normalized data is usually faster to write, because there is one copy, and slower to read, because of joins. Denormalized data is the opposite, and the copies are **derived data** you must keep updating from the original, like [the first post in this series](/trade-offs-in-data-systems-architecture/) described. A pointer is always current but costs a lookup; a copy reads fast but can go stale.
 
 </En>
 
@@ -185,7 +185,7 @@ Once the data is a web, the same fact can be reached from several places, so eac
 
 > Chuẩn hoá (normalization) lưu mỗi thông tin một lần và trỏ tới bằng ID. Phi chuẩn hoá (denormalization) chép thông tin đến mọi nơi dùng nó, đọc nhanh hơn nhưng phải cập nhật mọi bản chép.
 
-Khi dữ liệu là một mạng lưới, cùng một dữ kiện có thể được tới từ nhiều chỗ, nên mỗi chỗ hoặc giữ một bản sao, hoặc trỏ tới nó bằng id. Lưu id rồi tra giá trị là **chuẩn hoá (normalization)**. Lưu thẳng giá trị vào mọi chỗ dùng nó là **phi chuẩn hoá (denormalization)**. Dữ liệu chuẩn hoá thường ghi nhanh hơn vì chỉ có một bản, nhưng đọc chậm hơn vì phải join. Dữ liệu phi chuẩn hoá thì ngược lại, và các bản sao là **dữ liệu phái sinh (derived data)** mà bạn phải liên tục cập nhật từ bản gốc, như [bài đầu tiên của loạt này](/blog/trade-offs-in-data-systems-architecture/) đã nói. Con trỏ luôn mới nhưng tốn một lần tra; bản sao đọc nhanh nhưng có thể cũ.
+Khi dữ liệu là một mạng lưới, cùng một dữ kiện có thể được tới từ nhiều chỗ, nên mỗi chỗ hoặc giữ một bản sao, hoặc trỏ tới nó bằng id. Lưu id rồi tra giá trị là **chuẩn hoá (normalization)**. Lưu thẳng giá trị vào mọi chỗ dùng nó là **phi chuẩn hoá (denormalization)**. Dữ liệu chuẩn hoá thường ghi nhanh hơn vì chỉ có một bản, nhưng đọc chậm hơn vì phải join. Dữ liệu phi chuẩn hoá thì ngược lại, và các bản sao là **dữ liệu phái sinh (derived data)** mà bạn phải liên tục cập nhật từ bản gốc, như [bài đầu tiên của loạt này](/trade-offs-in-data-systems-architecture/) đã nói. Con trỏ luôn mới nhưng tốn một lần tra; bản sao đọc nhanh nhưng có thể cũ.
 
 </Vi>
 
@@ -195,7 +195,7 @@ Khi dữ liệu là một mạng lưới, cùng một dữ kiện có thể đư
 
 ### Twitter: precompute the list, but not the content
 
-Twitter's home timeline chooses per field. As described in [the post on reliability and scalability](/blog/reliable-scalable-maintainable-data-systems/), when you tweet, Twitter pushes the tweet into a cached timeline for each follower. That is denormalization: the join between "people I follow" and "their tweets" is stored ahead of time.
+Twitter's home timeline chooses per field. As described in [the post on reliability and scalability](/reliable-scalable-maintainable-data-systems/), when you tweet, Twitter pushes the tweet into a cached timeline for each follower. That is denormalization: the join between "people I follow" and "their tweets" is stored ahead of time.
 
 But each cached entry is small. According to Raffi Krikorian's 2012 talk, as summarized by High Scalability, a timeline in Redis holds at most 800 entries, each one a tweet id, an author id and 4 bytes of flags. The text, like counts and the author's name and photo are not copied in.
 
@@ -219,7 +219,7 @@ How often does the original change? And how many places would you have to rewrit
 
 ### Twitter: tính sẵn danh sách, nhưng không chép nội dung
 
-Home timeline của Twitter chọn riêng cho từng trường. Như [bài về độ tin cậy và khả năng mở rộng](/blog/reliable-scalable-maintainable-data-systems/) đã kể, khi bạn tweet, Twitter đẩy tweet đó vào timeline đã cache sẵn của từng follower. Đó là phi chuẩn hoá: kết quả của phép join giữa "những người mình theo dõi" và "tweet của họ" được lưu trước.
+Home timeline của Twitter chọn riêng cho từng trường. Như [bài về độ tin cậy và khả năng mở rộng](/reliable-scalable-maintainable-data-systems/) đã kể, khi bạn tweet, Twitter đẩy tweet đó vào timeline đã cache sẵn của từng follower. Đó là phi chuẩn hoá: kết quả của phép join giữa "những người mình theo dõi" và "tweet của họ" được lưu trước.
 
 Nhưng mỗi mục trong cache rất nhỏ. Theo talk năm 2012 của Raffi Krikorian, qua bản tóm tắt của High Scalability, mỗi timeline trong Redis giữ tối đa 800 mục, mỗi mục gồm id tweet, id tác giả và 4 byte cờ. Nội dung, số like, tên và ảnh đại diện của tác giả đều không được chép vào.
 
@@ -536,7 +536,7 @@ Netflix ra mắt tính năng tải phim xem offline vào tháng 11/2016, khi cá
 
 Their service follows the pattern closely. A client request becomes a **command** ("renew this license"). A command handler checks the business rules against the current state. If the command is allowed, it becomes an **event** named in the past tense, `License Renewed`, appended to the event store. Once an event is in the log it is a fact: whatever builds a view from the log may not reject it, so every check happens before the append.
 
-Reads got their own models. Some titles may be downloaded only twice a year, and checking that by replaying every license of the year was "a lot of processing". So Netflix added a separate view of downloads, indexed by member and title, kept up to date from its own events. Writing in one shape and reading from other shapes built for each question is **CQRS** (command query responsibility segregation). The read views are derived data, as [the first post](/blog/trade-offs-in-data-systems-architecture/) defined it.
+Reads got their own models. Some titles may be downloaded only twice a year, and checking that by replaying every license of the year was "a lot of processing". So Netflix added a separate view of downloads, indexed by member and title, kept up to date from its own events. Writing in one shape and reading from other shapes built for each question is **CQRS** (command query responsibility segregation). The read views are derived data, as [the first post](/trade-offs-in-data-systems-architecture/) defined it.
 
 </En>
 
@@ -544,7 +544,7 @@ Reads got their own models. Some titles may be downloaded only twice a year, and
 
 Service của họ đi khá sát mẫu chuẩn. Request từ client thành một **command** ("gia hạn license này"). Command handler kiểm tra luật nghiệp vụ dựa trên trạng thái hiện tại. Nếu hợp lệ, command thành một **event** đặt tên ở thì quá khứ, `License Renewed`, và được ghi nối vào event store. Event đã vào log là thành sự thật: thứ dựng view từ log không được phép từ chối nó, nên mọi bước kiểm tra phải xong trước khi ghi.
 
-Phía đọc thì có mô hình riêng. Một số phim chỉ được tải hai lần mỗi năm, và kiểm luật đó bằng cách replay mọi license trong năm là "xử lý quá nhiều". Nên Netflix thêm một view riêng cho số lần tải, đánh index theo member và theo phim, tự cập nhật từ các event của nó. Ghi theo một hình dạng, còn đọc từ những hình dạng khác dựng riêng cho từng câu hỏi, gọi là **CQRS** (command query responsibility segregation, tách trách nhiệm ghi và đọc). Các view đọc là dữ liệu phái sinh, như [bài đầu tiên](/blog/trade-offs-in-data-systems-architecture/) đã định nghĩa.
+Phía đọc thì có mô hình riêng. Một số phim chỉ được tải hai lần mỗi năm, và kiểm luật đó bằng cách replay mọi license trong năm là "xử lý quá nhiều". Nên Netflix thêm một view riêng cho số lần tải, đánh index theo member và theo phim, tự cập nhật từ các event của nó. Ghi theo một hình dạng, còn đọc từ những hình dạng khác dựng riêng cho từng câu hỏi, gọi là **CQRS** (command query responsibility segregation, tách trách nhiệm ghi và đọc). Các view đọc là dữ liệu phái sinh, như [bài đầu tiên](/trade-offs-in-data-systems-architecture/) đã định nghĩa.
 
 </Vi>
 
@@ -563,7 +563,7 @@ Here is what you gain and what you pay.
 | You gain | You pay |
 |---|---|
 | Events say why something changed: "booking cancelled" instead of three rows edited in three tables | Replays must be deterministic: if an event needs an exchange rate, store the rate in the event, do not fetch today's |
-| Views can be deleted and rebuilt from the log, so a bug in a view is fixable | Personal data in an immutable log is hard to delete; see crypto-shredding in [the first post](/blog/trade-offs-in-data-systems-architecture/) |
+| Views can be deleted and rebuilt from the log, so a bug in a view is fixable | Personal data in an immutable log is hard to delete; see crypto-shredding in [the first post](/trade-offs-in-data-systems-architecture/) |
 | A new question gets a new view, built from old events | Side effects such as emails must not fire again on every rebuild |
 | A mistake is corrected by a new event, not by an irreversible update | Every view must process events in exactly the log's order, which is hard across machines |
 
@@ -586,7 +586,7 @@ The five sections gave five shapes, each answering a different question, so the 
 | Được gì | Trả giá gì |
 |---|---|
 | Event nói rõ vì sao có thay đổi: "booking đã huỷ" thay vì ba dòng bị sửa ở ba bảng | Replay phải tất định (deterministic): event cần tỷ giá thì lưu tỷ giá ngay trong event, đừng lấy tỷ giá hôm nay |
-| View xoá đi dựng lại được từ log, nên view có bug thì sửa được | Dữ liệu cá nhân nằm trong log bất biến thì khó xoá; xem crypto-shredding ở [bài đầu tiên](/blog/trade-offs-in-data-systems-architecture/) |
+| View xoá đi dựng lại được từ log, nên view có bug thì sửa được | Dữ liệu cá nhân nằm trong log bất biến thì khó xoá; xem crypto-shredding ở [bài đầu tiên](/trade-offs-in-data-systems-architecture/) |
 | Câu hỏi mới thì dựng view mới, từ chính các event cũ | Hiệu ứng phụ như gửi email không được chạy lại mỗi lần dựng lại view |
 | Sai thì sửa bằng một event mới, không phải một lần update không đảo ngược được | Mọi view phải xử lý event đúng thứ tự trong log, chuyện này khó khi chạy trên nhiều máy |
 

@@ -37,7 +37,7 @@ export const POSTS: Record<number, string> = {
   19: 'arch-teams-negotiation-leadership',
   20: 'arch-intersections-and-laws',
 };
-export const postUrl = (n: number): string => `/blog/${POSTS[n]}/`;
+export const postUrl = (n: number): string => `/${POSTS[n]}/`;
 
 export interface LoopStep { id: StepId; n: number; name: L; post: number; slug: string; also: number[] }
 const step = (id: StepId, n: number, en: string, vi: string, post: number, also: number[] = []): LoopStep =>

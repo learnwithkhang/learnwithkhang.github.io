@@ -136,7 +136,7 @@ The method says what to do (`GET` reads, `POST` creates). The status code says h
 
 `ServeHTTP(w http.ResponseWriter, r *http.Request)`
 
-Anything with that method is an **`http.Handler`**. The server calls it once per request, each time on its own goroutine. More in [the Go HTTP service post](/blog/go-http-service-net-http-json-middleware/).
+Anything with that method is an **`http.Handler`**. The server calls it once per request, each time on its own goroutine. More in [the Go HTTP service post](/go-http-service-net-http-json-middleware/).
 
 <BeG01Handler />
 
@@ -433,7 +433,7 @@ Method nói cần làm gì (`GET` để đọc, `POST` để tạo). Mã trạng
 
 `ServeHTTP(w http.ResponseWriter, r *http.Request)`
 
-Bất cứ thứ gì có phương thức này đều là một **`http.Handler`**. Server gọi nó một lần cho mỗi request, mỗi lần trên một goroutine riêng. Xem thêm [bài về HTTP service của Go](/blog/go-http-service-net-http-json-middleware/).
+Bất cứ thứ gì có phương thức này đều là một **`http.Handler`**. Server gọi nó một lần cho mỗi request, mỗi lần trên một goroutine riêng. Xem thêm [bài về HTTP service của Go](/go-http-service-net-http-json-middleware/).
 
 <BeG01Handler />
 

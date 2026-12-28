@@ -1,4 +1,4 @@
-# AGENTS.md — Quy ước làm việc cho AI agent trong repo blog
+# AGENTS.md — Quy ước làm việc cho AI agent trong repo Learn with Khang
 
 File này là mặc định cho mọi AI agent (OpenCode, Claude Code, ...) làm việc trong repo.
 Trạng thái công việc đang chạy: xem `CHANGELOG.md` (authoritative) và `docs/superpowers/{plans,specs}/`.
@@ -6,9 +6,9 @@ Trạng thái công việc đang chạy: xem `CHANGELOG.md` (authoritative) và 
 ## Project
 
 - Blog học tập song ngữ (Khang Nguyen): bài viết theo series + quiz ôn tập. Astro 7 (static) + React 19 + MDX, deploy GitHub Pages qua `.github/workflows/deploy.yml` — push vào `main` là tự động lên site.
-- **Địa chỉ:** https://fluteintherain.github.io/blog/ (project site của repo tên `blog`, `base: '/blog'`). Không đổi tên repo: tên repo chính là đường dẫn. Trang ở `src/pages/` không có thư mục `blog/`; link trong bài vẫn viết đủ `/blog/<slug>/`, file tĩnh là `/blog/icons/...`, `/blog/assets/...`. Portfolio nằm ở repo `FluteInTheRain.github.io`, tách ra ngày 2026-12-28.
+- **Địa chỉ:** https://learnwithkhang.github.io/ (repo `learnwithkhang/learnwithkhang.github.io`, `base: '/'`). Link trong bài viết là `/<slug>/`, series là `/series/<id>/`, file tĩnh là `/icons/...`, `/assets/...`; không còn tiền tố `/blog/`. Repo `FluteInTheRain/blog` chỉ còn trang chuyển hướng từ địa chỉ cũ. Portfolio là trang riêng ở repo `FluteInTheRain.github.io`.
 - **Site song ngữ EN/VI:** chữ dùng chung (menu, chân trang) ở `src/data/content.json` (EN) + `src/data/content-vi.json` (VI); chuỗi UI ở object `ui` trong `src/data/content.ts`. Mỗi chuỗi hiện ra người đọc phải có cả `{ en, vi }` — sửa content là sửa cả hai file. Blog MDX chuyển ngôn ngữ qua span `data-lang-en` / `data-lang-vi`.
-- Blog có series theo sách (DDIA, UI/UX, Go, Backend with Go and Gin...), quiz review (`/blog/<post>/quiz/`), archive, RSS.
+- Blog có series theo sách (DDIA, UI/UX, Go, Backend with Go and Gin...), quiz review (`/<post>/quiz/`), archive, RSS.
 - Test dùng `node:test` (chạy thẳng file `.ts`: `node --test src/utils/quiz.test.ts`), không thêm framework test khác. Gate mỗi bước: `npm run build` + `node --test` sạch.
 - Không tự thêm dependency khi không có lý do rõ (đã có sẵn `@xyflow/react`, fonts noto-sans / be-vietnam-pro / jetbrains-mono).
 

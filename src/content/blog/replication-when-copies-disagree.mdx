@@ -94,7 +94,7 @@ Nghe thì replication là phần dễ nhất khi vận hành database: giữ m�
 
 Replication means keeping a copy of the same data on several machines connected by a network. There are three reasons: keep data close to users, keep working when some machines fail, and serve more reads than one machine can. If the data never changed, you would copy it once. All the difficulty is in the changes.
 
-The most common design has one **leader** (also called the primary or source). Clients send every write to the leader. It stores the change, then sends it to the **followers** in a **replication log**, and each follower applies the changes in the same order. Reads can go to any replica. PostgreSQL, MySQL, SQL Server, MongoDB and Kafka all work this way. The replication log is the same idea as the write-ahead log of [post 4](/blog/storage-engines-logs-lsm-btree-columns/): an ordered list of changes. The order is what keeps a follower identical to the leader.
+The most common design has one **leader** (also called the primary or source). Clients send every write to the leader. It stores the change, then sends it to the **followers** in a **replication log**, and each follower applies the changes in the same order. Reads can go to any replica. PostgreSQL, MySQL, SQL Server, MongoDB and Kafka all work this way. The replication log is the same idea as the write-ahead log of [post 4](/storage-engines-logs-lsm-btree-columns/): an ordered list of changes. The order is what keeps a follower identical to the leader.
 
 </En>
 
@@ -108,7 +108,7 @@ The most common design has one **leader** (also called the primary or source). C
 
 Replication (sao chép) nghĩa là giữ bản sao của cùng dữ liệu trên nhiều máy nối với nhau qua mạng. Có ba lý do để làm vậy: để dữ liệu gần người dùng, để hệ thống vẫn chạy khi vài máy hỏng, và để phục vụ nhiều lượt đọc hơn sức một máy. Nếu dữ liệu không bao giờ đổi, bạn chép một lần là xong. Toàn bộ cái khó nằm ở các thay đổi.
 
-Thiết kế phổ biến nhất có một **leader** (còn gọi là primary hay source). Client gửi mọi lệnh ghi tới leader. Leader lưu thay đổi rồi gửi nó cho các **follower** qua một **replication log**, và mỗi follower áp dụng thay đổi theo đúng thứ tự đó. Lệnh đọc thì gửi tới replica nào cũng được. PostgreSQL, MySQL, SQL Server, MongoDB và Kafka đều chạy kiểu này. Replication log cùng ý với write-ahead log ở [bài 4](/blog/storage-engines-logs-lsm-btree-columns/): một danh sách thay đổi có thứ tự. Chính thứ tự này giữ cho follower giống hệt leader.
+Thiết kế phổ biến nhất có một **leader** (còn gọi là primary hay source). Client gửi mọi lệnh ghi tới leader. Leader lưu thay đổi rồi gửi nó cho các **follower** qua một **replication log**, và mỗi follower áp dụng thay đổi theo đúng thứ tự đó. Lệnh đọc thì gửi tới replica nào cũng được. PostgreSQL, MySQL, SQL Server, MongoDB và Kafka đều chạy kiểu này. Replication log cùng ý với write-ahead log ở [bài 4](/storage-engines-logs-lsm-btree-columns/): một danh sách thay đổi có thứ tự. Chính thứ tự này giữ cho follower giống hệt leader.
 
 </Vi>
 
@@ -280,7 +280,7 @@ Each step has a trap:
 
 - **Lost writes.** With asynchronous replication, the new leader may be missing writes the old one had already confirmed, and those are usually thrown away. Promoting the follower with the highest log position loses the fewest, but it is still a loss.
 - **A bad timeout.** Too short, and a busy leader that merely looks dead is replaced, which makes the load spike worse. Too long, and users wait.
-- **Split brain.** Two nodes both believe they are the leader and both accept writes, so the data forks. The cure is **fencing** (also called STONITH, "shoot the other node in the head"): make sure the old leader cannot write, for example by cutting its power, before a new one takes over. Fencing can itself fail: if two nodes each send the cut-off command to the other, both can go down. [Post 9](/blog/trouble-with-distributed-systems-networks-clocks-fencing/) shows why an old leader cannot be trusted to notice that it has been replaced.
+- **Split brain.** Two nodes both believe they are the leader and both accept writes, so the data forks. The cure is **fencing** (also called STONITH, "shoot the other node in the head"): make sure the old leader cannot write, for example by cutting its power, before a new one takes over. Fencing can itself fail: if two nodes each send the cut-off command to the other, both can go down. [Post 9](/trouble-with-distributed-systems-networks-clocks-fencing/) shows why an old leader cannot be trusted to notice that it has been replaced.
 - **Reused IDs.** A promoted follower that is behind counts auto-increment IDs from an older number, so it can hand out IDs the old leader already used. Anything keyed by those IDs, such as a cache or another system, then points at the wrong record.
 
 </En>
@@ -291,7 +291,7 @@ Bước nào cũng có bẫy:
 
 - **Mất lần ghi.** Với sao chép bất đồng bộ, leader mới có thể thiếu những lần ghi leader cũ đã xác nhận, và chúng thường bị vứt đi. Đẩy lên follower có vị trí log cao nhất thì mất ít nhất, nhưng vẫn là mất.
 - **Timeout không hợp lý.** Quá ngắn thì một leader đang bận, chỉ trông như đã chết, bị thay mất, và tải vọt lên còn tệ hơn. Quá dài thì người dùng phải chờ.
-- **Split brain (não chia đôi).** Hai node cùng tin mình là leader và cùng nhận lệnh ghi, khiến dữ liệu rẽ làm hai nhánh. Thuốc chữa là **fencing** (còn gọi là STONITH, "bắn vào đầu node kia"): đảm bảo leader cũ không ghi được nữa, ví dụ cắt điện nó, trước khi leader mới tiếp quản. Bản thân fencing cũng có thể hỏng: nếu hai node cùng gửi lệnh cắt cho nhau thì cả hai có thể cùng tắt. [Bài 9](/blog/trouble-with-distributed-systems-networks-clocks-fencing/) cho thấy vì sao không thể tin leader cũ tự nhận ra mình đã bị thay.
+- **Split brain (não chia đôi).** Hai node cùng tin mình là leader và cùng nhận lệnh ghi, khiến dữ liệu rẽ làm hai nhánh. Thuốc chữa là **fencing** (còn gọi là STONITH, "bắn vào đầu node kia"): đảm bảo leader cũ không ghi được nữa, ví dụ cắt điện nó, trước khi leader mới tiếp quản. Bản thân fencing cũng có thể hỏng: nếu hai node cùng gửi lệnh cắt cho nhau thì cả hai có thể cùng tắt. [Bài 9](/trouble-with-distributed-systems-networks-clocks-fencing/) cho thấy vì sao không thể tin leader cũ tự nhận ra mình đã bị thay.
 - **ID bị dùng lại.** Follower được đẩy lên mà còn tụt lại sẽ đếm ID tự tăng từ một số cũ hơn, nên có thể cấp lại ID leader cũ đã dùng. Mọi thứ khoá theo ID đó, như cache hay một hệ thống khác, sẽ trỏ sai bản ghi.
 
 </Vi>
@@ -302,7 +302,7 @@ Bước nào cũng có bẫy:
 
 ### GitHub, October 2018: a failover the apps could not live with
 
-GitHub ran Orchestrator, which handles MySQL failover on top of Raft, a protocol that lets a small group of nodes agree on one answer ([post 10](/blog/consistency-consensus-linearizability-logical-clocks-raft/)). Each cluster had its primary in the East Coast data center, replicas on the West Coast, and up to dozens of read replicas. Step through what 43 seconds of lost connectivity did:
+GitHub ran Orchestrator, which handles MySQL failover on top of Raft, a protocol that lets a small group of nodes agree on one answer ([post 10](/consistency-consensus-linearizability-logical-clocks-raft/)). Each cluster had its primary in the East Coast data center, replicas on the West Coast, and up to dozens of read replicas. Step through what 43 seconds of lost connectivity did:
 
 </En>
 
@@ -310,7 +310,7 @@ GitHub ran Orchestrator, which handles MySQL failover on top of Raft, a protocol
 
 ### GitHub, tháng 10/2018: một lần failover mà ứng dụng không sống nổi
 
-GitHub dùng Orchestrator, công cụ lo failover MySQL chạy trên Raft, giao thức để một nhóm nhỏ node thống nhất một câu trả lời ([bài 10](/blog/consistency-consensus-linearizability-logical-clocks-raft/)). Mỗi cluster có primary ở data center bờ Đông, replica ở bờ Tây, và tới vài chục read replica. Bấm qua từng bước xem 43 giây mất kết nối đã gây ra những gì:
+GitHub dùng Orchestrator, công cụ lo failover MySQL chạy trên Raft, giao thức để một nhóm nhỏ node thống nhất một câu trả lời ([bài 10](/consistency-consensus-linearizability-logical-clocks-raft/)). Mỗi cluster có primary ở data center bờ Đông, replica ở bờ Tây, và tới vài chục read replica. Bấm qua từng bước xem 43 giây mất kết nối đã gây ra những gì:
 
 </Vi>
 
@@ -348,7 +348,7 @@ Failover and new followers both lean on the log from section 1, so what is writt
 |---|---|---|---|
 | What is sent | the SQL statement itself | the storage engine's write-ahead log: which bytes changed in which disk blocks | one record per changed row: new values, or the key of a deleted row |
 | Breaks when | the statement is not deterministic: `UUID()`, `NOW()`, `LIMIT` without `ORDER BY`, auto-increment order, triggers | leader and follower run different storage formats, so a major upgrade usually needs downtime | something is not a row, such as a sequence counter |
-| Used by | MySQL before 5.1; VoltDB, which requires deterministic transactions | PostgreSQL streaming replication, Oracle | MySQL's binlog in row format, PostgreSQL logical replication, change data capture (streaming a database's changes to other systems, [post 12](/blog/stream-processing-event-logs-cdc-windows-joins/)) |
+| Used by | MySQL before 5.1; VoltDB, which requires deterministic transactions | PostgreSQL streaming replication, Oracle | MySQL's binlog in row format, PostgreSQL logical replication, change data capture (streaming a database's changes to other systems, [post 12](/stream-processing-event-logs-cdc-windows-joins/)) |
 
 </En>
 
@@ -370,7 +370,7 @@ Failover và follower mới đều dựa vào log ở mục 1, nên cái đượ
 |---|---|---|---|
 | Gửi đi cái gì | chính câu SQL | write-ahead log của storage engine: byte nào đổi trong block đĩa nào | mỗi dòng bị đổi một bản ghi: giá trị mới, hoặc khoá của dòng bị xoá |
 | Hỏng khi | câu lệnh không tất định: `UUID()`, `NOW()`, `LIMIT` không có `ORDER BY`, thứ tự auto-increment, trigger | leader và follower khác định dạng lưu trữ, nên nâng cấp major thường phải downtime | có thứ không phải là dòng, như bộ đếm sequence |
-| Ai dùng | MySQL trước bản 5.1; VoltDB, với điều kiện transaction phải tất định | streaming replication của PostgreSQL, Oracle | binlog dạng row của MySQL, logical replication của PostgreSQL, change data capture (truyền thay đổi của database sang các hệ thống khác, [bài 12](/blog/stream-processing-event-logs-cdc-windows-joins/)) |
+| Ai dùng | MySQL trước bản 5.1; VoltDB, với điều kiện transaction phải tất định | streaming replication của PostgreSQL, Oracle | binlog dạng row của MySQL, logical replication của PostgreSQL, change data capture (truyền thay đổi của database sang các hệ thống khác, [bài 12](/stream-processing-event-logs-cdc-windows-joins/)) |
 
 </Vi>
 
@@ -378,7 +378,7 @@ Failover và follower mới đều dựa vào log ở mục 1, nên cái đượ
 
 <En>
 
-The WAL is the same log the [earlier post on storage engines](/blog/storage-engines-logs-lsm-btree-columns/) covered for crash recovery: shipping it gives you a byte-for-byte copy. That is also its weakness. Because it describes disk blocks, followers must run the same storage format as the leader. This is the compatibility problem of [post 5](/blog/encoding-and-schema-evolution/): two programs must read the same bytes, and a rolling upgrade means two versions run side by side for a while. A logical log is decoupled from the storage engine, so leader and follower can run different versions. That gives you a way to upgrade without downtime: upgrade a follower, let it catch up, then fail over to it.
+The WAL is the same log the [earlier post on storage engines](/storage-engines-logs-lsm-btree-columns/) covered for crash recovery: shipping it gives you a byte-for-byte copy. That is also its weakness. Because it describes disk blocks, followers must run the same storage format as the leader. This is the compatibility problem of [post 5](/encoding-and-schema-evolution/): two programs must read the same bytes, and a rolling upgrade means two versions run side by side for a while. A logical log is decoupled from the storage engine, so leader and follower can run different versions. That gives you a way to upgrade without downtime: upgrade a follower, let it catch up, then fail over to it.
 
 ### Knock: Postgres 11.9 to 15.3 without downtime
 
@@ -404,7 +404,7 @@ The catch is the reused-ID trap again. Logical replication copies rows, not sequ
 
 <Vi>
 
-WAL chính là cái log mà [bài trước về storage engine](/blog/storage-engines-logs-lsm-btree-columns/) đã nói tới để khôi phục khi sập: gửi nó đi là có một bản sao giống từng byte. Đó cũng là điểm yếu của nó. Vì log mô tả các block trên đĩa, follower phải chạy cùng định dạng lưu trữ với leader. Đây là bài toán tương thích của [bài 5](/blog/encoding-and-schema-evolution/): hai chương trình phải đọc cùng các byte, và nâng cấp cuốn chiếu nghĩa là có lúc hai phiên bản chạy song song. Log logic thì tách khỏi storage engine, nên leader và follower có thể chạy khác phiên bản. Nhờ vậy có cách nâng cấp không downtime: nâng cấp một follower, để nó đuổi kịp, rồi failover sang nó.
+WAL chính là cái log mà [bài trước về storage engine](/storage-engines-logs-lsm-btree-columns/) đã nói tới để khôi phục khi sập: gửi nó đi là có một bản sao giống từng byte. Đó cũng là điểm yếu của nó. Vì log mô tả các block trên đĩa, follower phải chạy cùng định dạng lưu trữ với leader. Đây là bài toán tương thích của [bài 5](/encoding-and-schema-evolution/): hai chương trình phải đọc cùng các byte, và nâng cấp cuốn chiếu nghĩa là có lúc hai phiên bản chạy song song. Log logic thì tách khỏi storage engine, nên leader và follower có thể chạy khác phiên bản. Nhờ vậy có cách nâng cấp không downtime: nâng cấp một follower, để nó đuổi kịp, rồi failover sang nó.
 
 ### Knock: từ Postgres 11.9 lên 15.3 không downtime
 
@@ -482,7 +482,7 @@ Stop writing and wait, and the followers catch up. That is **eventual consistenc
 |---|---|---|
 | Posts a comment, refreshes, and it is gone | **Read-after-write** (read your own writes) | Read what the user may have changed from the leader, or from a replica that has reached the user's last write |
 | Sees a new comment, refreshes, and it vanishes | **Monotonic reads** | Send each user's reads to the same replica, for example by a hash of the user ID |
-| Sees an answer before the question it answers | **Consistent prefix reads** | Write causally related data to the same shard (a piece of the data kept on one server, [post 7](/blog/sharding-keys-ranges-hashes-hot-spots/)), or track dependencies |
+| Sees an answer before the question it answers | **Consistent prefix reads** | Write causally related data to the same shard (a piece of the data kept on one server, [post 7](/sharding-keys-ranges-hashes-hot-spots/)), or track dependencies |
 
 </En>
 
@@ -494,7 +494,7 @@ Ngừng ghi và chờ một lúc thì follower đuổi kịp. Đó là **eventua
 |---|---|---|
 | Đăng bình luận, tải lại trang, bình luận biến mất | **Read-after-write** (đọc được cái mình vừa ghi) | Đọc thứ người dùng có thể đã sửa từ leader, hoặc từ replica đã tới được lần ghi cuối của họ |
 | Thấy một bình luận mới, tải lại, nó biến mất | **Monotonic reads** (đọc đơn điệu) | Gửi mọi lượt đọc của một người dùng tới cùng một replica, ví dụ theo hash của user ID |
-| Thấy câu trả lời trước câu hỏi | **Consistent prefix reads** (đọc theo tiền tố nhất quán) | Ghi dữ liệu có quan hệ nhân quả vào cùng một shard (một phần dữ liệu nằm trên một server, xem [bài 7](/blog/sharding-keys-ranges-hashes-hot-spots/)), hoặc theo dõi phụ thuộc |
+| Thấy câu trả lời trước câu hỏi | **Consistent prefix reads** (đọc theo tiền tố nhất quán) | Ghi dữ liệu có quan hệ nhân quả vào cùng một shard (một phần dữ liệu nằm trên một server, xem [bài 7](/sharding-keys-ranges-hashes-hot-spots/)), hoặc theo dõi phụ thuộc |
 
 </Vi>
 
@@ -781,7 +781,7 @@ Bài báo Dynamo nêu rõ Amazon muốn gì: một kho "lúc nào cũng ghi đư
 <En>
 
 <Callout type="note" title="DynamoDB is not Dynamo">
-The original Dynamo was described in the 2007 paper but never released outside Amazon. DynamoDB, the cloud service, has a completely different architecture: single-leader replication based on Multi-Paxos, a protocol that lets a group of nodes agree on one order of writes ([post 10](/blog/consistency-consensus-linearizability-logical-clocks-raft/)). That is why it can offer strongly consistent reads.
+The original Dynamo was described in the 2007 paper but never released outside Amazon. DynamoDB, the cloud service, has a completely different architecture: single-leader replication based on Multi-Paxos, a protocol that lets a group of nodes agree on one order of writes ([post 10](/consistency-consensus-linearizability-logical-clocks-raft/)). That is why it can offer strongly consistent reads.
 </Callout>
 
 ### Why the quorum promise is weaker than it looks
@@ -793,7 +793,7 @@ Even with `w + r > n`, a read can still return an old value: a node with the new
 <Vi>
 
 <Callout type="note" title="DynamoDB không phải Dynamo">
-Dynamo gốc được mô tả trong bài báo năm 2007 nhưng chưa bao giờ phát hành ra ngoài Amazon. DynamoDB, dịch vụ cloud, có kiến trúc khác hẳn: sao chép một leader dựa trên Multi-Paxos, giao thức để một nhóm node thống nhất một thứ tự cho các lần ghi ([bài 10](/blog/consistency-consensus-linearizability-logical-clocks-raft/)). Vì vậy nó mới cung cấp được kiểu đọc strongly consistent.
+Dynamo gốc được mô tả trong bài báo năm 2007 nhưng chưa bao giờ phát hành ra ngoài Amazon. DynamoDB, dịch vụ cloud, có kiến trúc khác hẳn: sao chép một leader dựa trên Multi-Paxos, giao thức để một nhóm node thống nhất một thứ tự cho các lần ghi ([bài 10](/consistency-consensus-linearizability-logical-clocks-raft/)). Vì vậy nó mới cung cấp được kiểu đọc strongly consistent.
 </Callout>
 
 ### Vì sao lời hứa của quorum yếu hơn vẻ ngoài
@@ -850,13 +850,13 @@ Hệ nhiều leader (mục 6) và hệ không leader (mục 7) đều phải gi�
 
 <En>
 
-Last write wins cannot. It compares timestamps, and a timestamp says when something happened by some clock, not whether one write knew about the other. Worse, if one node's clock runs ahead, writes from the other nodes can lose even when they came later. Clocks on different machines never agree exactly; [post 9](/blog/trouble-with-distributed-systems-networks-clocks-fencing/) shows by how much and why.
+Last write wins cannot. It compares timestamps, and a timestamp says when something happened by some clock, not whether one write knew about the other. Worse, if one node's clock runs ahead, writes from the other nodes can lose even when they came later. Clocks on different machines never agree exactly; [post 9](/trouble-with-distributed-systems-networks-clocks-fencing/) shows by how much and why.
 
 </En>
 
 <Vi>
 
-Last write wins thì không. Nó so timestamp, mà timestamp chỉ nói một việc xảy ra lúc nào theo một chiếc đồng hồ nào đó, chứ không nói lần ghi này có biết lần ghi kia hay không. Tệ hơn, nếu đồng hồ của một node chạy nhanh, các lần ghi từ node khác có thể thua dù tới sau. Đồng hồ của các máy khác nhau không bao giờ khớp hoàn toàn; [bài 9](/blog/trouble-with-distributed-systems-networks-clocks-fencing/) cho thấy lệch bao nhiêu và vì sao.
+Last write wins thì không. Nó so timestamp, mà timestamp chỉ nói một việc xảy ra lúc nào theo một chiếc đồng hồ nào đó, chứ không nói lần ghi này có biết lần ghi kia hay không. Tệ hơn, nếu đồng hồ của một node chạy nhanh, các lần ghi từ node khác có thể thua dù tới sau. Đồng hồ của các máy khác nhau không bao giờ khớp hoàn toàn; [bài 9](/trouble-with-distributed-systems-networks-clocks-fencing/) cho thấy lệch bao nhiêu và vì sao.
 
 </Vi>
 
@@ -928,7 +928,7 @@ Khi nhiều replica cùng nhận ghi, một con số không đủ nữa. Mỗi r
 
 <En>
 
-Dynamo used vector clocks, and the paper reports how they behaved. Over 24 hours of measuring the shopping cart service, 99.94 percent of requests saw exactly one version, so conflicts were rare. Merging carts kept every "add to cart", but "deleted items can resurface", because a merge that only unions items cannot tell "removed" from "never seen". A delete has to be recorded too, as a **tombstone**, the same marker [post 4](/blog/storage-engines-logs-lsm-btree-columns/) used in LSM-trees.
+Dynamo used vector clocks, and the paper reports how they behaved. Over 24 hours of measuring the shopping cart service, 99.94 percent of requests saw exactly one version, so conflicts were rare. Merging carts kept every "add to cart", but "deleted items can resurface", because a merge that only unions items cannot tell "removed" from "never seen". A delete has to be recorded too, as a **tombstone**, the same marker [post 4](/storage-engines-logs-lsm-btree-columns/) used in LSM-trees.
 
 > **Say it in an interview:** Last write wins silently drops concurrent writes; version vectors tell an overwrite from a concurrent write, and deletes need tombstones.
 
@@ -981,7 +981,7 @@ Dynamo used vector clocks, and the paper reports how they behaved. Over 24 hours
 
 <Vi>
 
-Dynamo dùng vector clock, và bài báo kể lại chúng chạy ra sao. Qua 24 giờ đo dịch vụ giỏ hàng, 99,94% request chỉ thấy đúng một phiên bản, nên xung đột hiếm khi xảy ra. Gộp giỏ hàng giữ lại mọi lần "thêm vào giỏ", nhưng "món đã xoá có thể xuất hiện lại", vì phép gộp chỉ lấy hợp các món thì không phân biệt được "đã xoá" với "chưa từng thấy". Lần xoá cũng phải được ghi lại, dưới dạng **tombstone** (bia mộ), cùng loại dấu mà [bài 4](/blog/storage-engines-logs-lsm-btree-columns/) dùng trong LSM-tree.
+Dynamo dùng vector clock, và bài báo kể lại chúng chạy ra sao. Qua 24 giờ đo dịch vụ giỏ hàng, 99,94% request chỉ thấy đúng một phiên bản, nên xung đột hiếm khi xảy ra. Gộp giỏ hàng giữ lại mọi lần "thêm vào giỏ", nhưng "món đã xoá có thể xuất hiện lại", vì phép gộp chỉ lấy hợp các món thì không phân biệt được "đã xoá" với "chưa từng thấy". Lần xoá cũng phải được ghi lại, dưới dạng **tombstone** (bia mộ), cùng loại dấu mà [bài 4](/storage-engines-logs-lsm-btree-columns/) dùng trong LSM-tree.
 
 > **Điểm cần nhớ khi phỏng vấn:** Last write wins silently drops concurrent writes; version vectors tell an overwrite from a concurrent write, and deletes need tombstones.
 

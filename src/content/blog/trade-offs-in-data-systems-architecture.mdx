@@ -108,7 +108,7 @@ Put both on one database and the scans fight checkout for disk, memory and CPU. 
 
 ### Why the report reads so much more
 
-The second reason is how bytes sit on disk. A **row store** like Postgres keeps each order in one piece, so loading order 1042 is one read, but summing one column out of fifty still reads the other forty-nine and throws them away. A **column store** like ClickHouse or BigQuery keeps each column in its own file, so the report reads only the column it needs, and checkout pays instead. So pick a row store for checkout and a column store for analytics. How a database lays data on disk is the subject of [post 4](/blog/storage-engines-logs-lsm-btree-columns/).
+The second reason is how bytes sit on disk. A **row store** like Postgres keeps each order in one piece, so loading order 1042 is one read, but summing one column out of fifty still reads the other forty-nine and throws them away. A **column store** like ClickHouse or BigQuery keeps each column in its own file, so the report reads only the column it needs, and checkout pays instead. So pick a row store for checkout and a column store for analytics. How a database lays data on disk is the subject of [post 4](/storage-engines-logs-lsm-btree-columns/).
 
 </En>
 
@@ -116,7 +116,7 @@ The second reason is how bytes sit on disk. A **row store** like Postgres keeps 
 
 ### Vì sao báo cáo phải đọc nhiều đến vậy
 
-Lý do thứ hai nằm ở cách byte được xếp trên đĩa. **Row store** (lưu theo dòng) như Postgres để mỗi đơn hàng thành một khối liền, nên lấy đơn 1042 chỉ mất một lần đọc, nhưng cộng một cột trong năm mươi cột vẫn phải đọc bốn mươi chín cột kia rồi bỏ đi. **Column store** (lưu theo cột) như ClickHouse hay BigQuery để mỗi cột một file riêng, nên báo cáo chỉ đọc đúng cột cần, còn trang thanh toán thì chịu thiệt. Vậy chọn row store cho trang thanh toán, column store cho phân tích. Cách một database xếp dữ liệu lên đĩa là chủ đề của [bài 4](/blog/storage-engines-logs-lsm-btree-columns/).
+Lý do thứ hai nằm ở cách byte được xếp trên đĩa. **Row store** (lưu theo dòng) như Postgres để mỗi đơn hàng thành một khối liền, nên lấy đơn 1042 chỉ mất một lần đọc, nhưng cộng một cột trong năm mươi cột vẫn phải đọc bốn mươi chín cột kia rồi bỏ đi. **Column store** (lưu theo cột) như ClickHouse hay BigQuery để mỗi cột một file riêng, nên báo cáo chỉ đọc đúng cột cần, còn trang thanh toán thì chịu thiệt. Vậy chọn row store cho trang thanh toán, column store cho phân tích. Cách một database xếp dữ liệu lên đĩa là chủ đề của [bài 4](/storage-engines-logs-lsm-btree-columns/).
 
 </Vi>
 
@@ -159,7 +159,7 @@ Ranh giới không phải lúc nào cũng rõ. Các database **HTAP** hứa ch�
 
 Once you copy data, you must know which copy wins an argument. A **system of record** (source of truth) is where a fact is written first; if another store disagrees, it is right by definition. **Derived data** is anything computed from it: the warehouse, a cache, a search index, a materialized view, a trained model. Lose it and you rebuild it from the source, which is why many copies are safe. At Hex the system of record is the production Postgres.
 
-That sounds like naming until the pipe between the two breaks. To get near real-time changes and see deleted rows, Fivetran read Postgres's **write-ahead log** (WAL), the file where Postgres records every change before applying it ([post 4](/blog/storage-engines-logs-lsm-btree-columns/) explains why databases keep one), so it had to connect to the primary, not the replica. On 3 November 2022 the team rebuilt the network tunnel Fivetran used. The new host had a different fingerprint, so the connection started failing, silently. Postgres kept every change Fivetran had not read yet.
+That sounds like naming until the pipe between the two breaks. To get near real-time changes and see deleted rows, Fivetran read Postgres's **write-ahead log** (WAL), the file where Postgres records every change before applying it ([post 4](/storage-engines-logs-lsm-btree-columns/) explains why databases keep one), so it had to connect to the primary, not the replica. On 3 November 2022 the team rebuilt the network tunnel Fivetran used. The new host had a different fingerprint, so the connection started failing, silently. Postgres kept every change Fivetran had not read yet.
 
 </En>
 
@@ -171,7 +171,7 @@ That sounds like naming until the pipe between the two breaks. To get near real-
 
 Một khi đã copy dữ liệu, bạn phải biết khi các bản cãi nhau thì bản nào thắng. **System of record** (hệ thống gốc, source of truth) là nơi một sự thật được ghi lần đầu; kho nào khác nói khác nó thì nó đúng, theo định nghĩa. **Derived data** (dữ liệu phái sinh) là mọi thứ tính ra từ bản gốc: warehouse, cache, search index, materialized view, model đã train. Mất thì dựng lại từ nguồn được, nên có nhiều bản cũng không sao. Với Hex, hệ thống gốc là Postgres production.
 
-Nghe như chuyện đặt tên, cho tới khi đường ống nối hai bên hỏng. Để có thay đổi gần như theo thời gian thực và thấy cả các dòng bị xoá, Fivetran đọc **write-ahead log** (WAL) của Postgres, file mà Postgres ghi mọi thay đổi vào trước khi áp dụng ([bài 4](/blog/storage-engines-logs-lsm-btree-columns/) giải thích vì sao database giữ file này), nên phải nối thẳng vào database chính chứ không phải replica. Ngày 3/11/2022, team dựng lại đường hầm mạng mà Fivetran dùng. Máy mới có fingerprint khác, nên kết nối của Fivetran bắt đầu lỗi, mà không ai hay. Postgres giữ lại mọi thay đổi Fivetran chưa đọc.
+Nghe như chuyện đặt tên, cho tới khi đường ống nối hai bên hỏng. Để có thay đổi gần như theo thời gian thực và thấy cả các dòng bị xoá, Fivetran đọc **write-ahead log** (WAL) của Postgres, file mà Postgres ghi mọi thay đổi vào trước khi áp dụng ([bài 4](/storage-engines-logs-lsm-btree-columns/) giải thích vì sao database giữ file này), nên phải nối thẳng vào database chính chứ không phải replica. Ngày 3/11/2022, team dựng lại đường hầm mạng mà Fivetran dùng. Máy mới có fingerprint khác, nên kết nối của Fivetran bắt đầu lỗi, mà không ai hay. Postgres giữ lại mọi thay đổi Fivetran chưa đọc.
 
 </Vi>
 
@@ -199,13 +199,13 @@ Giới hạn đó có giá: nếu database chính bỏ WAL mà follower còn c�
 
 <En>
 
-There are two ways to feed a derived store. Writing to both stores from the app (**dual write**) leaves them out of sync the first time one write fails. Reading the database's own change log, **change data capture** (CDC; [post 12](/blog/stream-processing-event-logs-cdc-windows-joins/) teaches it), keeps the order right, as long as somebody watches that the reader is still reading.
+There are two ways to feed a derived store. Writing to both stores from the app (**dual write**) leaves them out of sync the first time one write fails. Reading the database's own change log, **change data capture** (CDC; [post 12](/stream-processing-event-logs-cdc-windows-joins/) teaches it), keeps the order right, as long as somebody watches that the reader is still reading.
 
 </En>
 
 <Vi>
 
-Có hai cách nuôi một kho phái sinh. Để app tự ghi vào cả hai kho (**dual write**) thì chỉ cần một lần ghi lỗi là hai bên lệch nhau. Đọc chính log thay đổi của database, gọi là **change data capture** (CDC; [bài 12](/blog/stream-processing-event-logs-cdc-windows-joins/) dạy kỹ), thì giữ đúng thứ tự, miễn là có người để mắt xem bên đọc còn đọc hay không.
+Có hai cách nuôi một kho phái sinh. Để app tự ghi vào cả hai kho (**dual write**) thì chỉ cần một lần ghi lỗi là hai bên lệch nhau. Đọc chính log thay đổi của database, gọi là **change data capture** (CDC; [bài 12](/stream-processing-event-logs-cdc-windows-joins/) dạy kỹ), thì giữ đúng thứ tự, miễn là có người để mắt xem bên đọc còn đọc hay không.
 
 </Vi>
 
@@ -308,7 +308,7 @@ Database truyền thống để dữ liệu trên đĩa của chính cái máy c
 
 > A distributed system is several machines working together over a network. It can survive failures and scale further, at the price of network errors and more complexity.
 
-Whoever runs the machines, you still choose how many the system spans. A distributed system is several machines (**nodes**) working together over a network. Sometimes you have no choice: surviving a machine dying, more load than one machine takes, users far apart. What you pay is concrete. Every network call can time out without telling you whether it worked ([post 9](/blog/trouble-with-distributed-systems-networks-clocks-fencing/) is about exactly this). A call to another service is far slower than a function call. A slow request must be traced across machines, and once each service owns its database, consistency is the app's problem ([post 8](/blog/transactions-acid-isolation-anomalies-serializability/) and [post 10](/blog/consistency-consensus-linearizability-logical-clocks-raft/) show the tools). Do not go distributed if the job fits on one machine; single-node databases like DuckDB and SQLite fit a lot of jobs.
+Whoever runs the machines, you still choose how many the system spans. A distributed system is several machines (**nodes**) working together over a network. Sometimes you have no choice: surviving a machine dying, more load than one machine takes, users far apart. What you pay is concrete. Every network call can time out without telling you whether it worked ([post 9](/trouble-with-distributed-systems-networks-clocks-fencing/) is about exactly this). A call to another service is far slower than a function call. A slow request must be traced across machines, and once each service owns its database, consistency is the app's problem ([post 8](/transactions-acid-isolation-anomalies-serializability/) and [post 10](/consistency-consensus-linearizability-logical-clocks-raft/) show the tools). Do not go distributed if the job fits on one machine; single-node databases like DuckDB and SQLite fit a lot of jobs.
 
 </En>
 
@@ -318,7 +318,7 @@ Whoever runs the machines, you still choose how many the system spans. A distrib
 
 > Hệ thống phân tán là nhiều máy phối hợp với nhau qua mạng. Nó chịu được hỏng hóc và mở rộng xa hơn, đổi lại phải gánh lỗi mạng và độ phức tạp cao hơn.
 
-Ai vận hành máy thì vận hành, bạn vẫn phải chọn hệ thống trải trên bao nhiêu máy. Hệ phân tán là nhiều máy (**node**) cùng làm việc qua mạng. Có lúc bạn không có lựa chọn: phải sống sót khi một máy chết, tải vượt sức một máy, người dùng ở xa nhau. Cái giá phải trả cũng cụ thể. Gọi qua mạng lần nào cũng có thể timeout mà không cho bạn biết lệnh đã chạy hay chưa ([bài 9](/blog/trouble-with-distributed-systems-networks-clocks-fencing/) nói đúng về chuyện này). Gọi sang service khác chậm hơn gọi hàm rất nhiều. Request chậm phải lần theo qua nhiều máy, và khi mỗi service giữ database riêng thì nhất quán dữ liệu là việc của app ([bài 8](/blog/transactions-acid-isolation-anomalies-serializability/) và [bài 10](/blog/consistency-consensus-linearizability-logical-clocks-raft/) cho thấy các công cụ). Đừng phân tán nếu việc vẫn vừa một máy; các database một máy như DuckDB hay SQLite gánh được rất nhiều việc.
+Ai vận hành máy thì vận hành, bạn vẫn phải chọn hệ thống trải trên bao nhiêu máy. Hệ phân tán là nhiều máy (**node**) cùng làm việc qua mạng. Có lúc bạn không có lựa chọn: phải sống sót khi một máy chết, tải vượt sức một máy, người dùng ở xa nhau. Cái giá phải trả cũng cụ thể. Gọi qua mạng lần nào cũng có thể timeout mà không cho bạn biết lệnh đã chạy hay chưa ([bài 9](/trouble-with-distributed-systems-networks-clocks-fencing/) nói đúng về chuyện này). Gọi sang service khác chậm hơn gọi hàm rất nhiều. Request chậm phải lần theo qua nhiều máy, và khi mỗi service giữ database riêng thì nhất quán dữ liệu là việc của app ([bài 8](/transactions-acid-isolation-anomalies-serializability/) và [bài 10](/consistency-consensus-linearizability-logical-clocks-raft/) cho thấy các công cụ). Đừng phân tán nếu việc vẫn vừa một máy; các database một máy như DuckDB hay SQLite gánh được rất nhiều việc.
 
 </Vi>
 
@@ -425,7 +425,7 @@ Mọi bản sao và mọi máy ở trên đều chứa dữ liệu về con ngư
 
 Spotify hit this with over a thousand microservices. Asking each to expose a delete endpoint was "simply not viable". So they turned deletion into a key problem: personal data may only be stored encrypted, "each user has their own set of keys", and a central key service called Padlock hands them out, built for one million lookups per second. To forget a user, delete their keys. Every copy, even in immutable datasets, becomes unreadable at once, and nobody scans petabytes to find it. This is **crypto-shredding**.
 
-Data you do not keep cannot leak or be misused. **Data minimisation** means collecting only what a stated purpose needs and deleting it when that purpose is done, against the "store everything, it might be useful" habit. [post 14](/blog/doing-the-right-thing-ethics-privacy-algorithmic-bias/) returns to what systems do to people.
+Data you do not keep cannot leak or be misused. **Data minimisation** means collecting only what a stated purpose needs and deleting it when that purpose is done, against the "store everything, it might be useful" habit. [post 14](/doing-the-right-thing-ethics-privacy-algorithmic-bias/) returns to what systems do to people.
 
 </En>
 
@@ -433,7 +433,7 @@ Data you do not keep cannot leak or be misused. **Data minimisation** means coll
 
 Spotify gặp đúng chuyện này với hơn một nghìn microservice. Bắt từng service mở một endpoint xoá là "không khả thi". Nên họ biến việc xoá thành bài toán về khoá: dữ liệu cá nhân chỉ được lưu khi đã mã hoá, "mỗi user có bộ khoá riêng", và một dịch vụ khoá trung tâm tên Padlock phát khoá ra, được thiết kế cho một triệu lượt tra mỗi giây. Muốn quên một user thì xoá khoá của họ. Mọi bản sao, cả trong tập dữ liệu không sửa được, lập tức thành không đọc được, và không ai phải quét hàng petabyte để tìm. Kỹ thuật này gọi là **crypto-shredding**.
 
-Dữ liệu bạn không giữ thì không thể bị lộ hay bị dùng sai. **Data minimisation** (tối thiểu hoá dữ liệu) nghĩa là chỉ thu thập đúng thứ một mục đích đã nêu cần, và xoá khi mục đích đó xong, ngược thói quen "cứ lưu hết, biết đâu có lúc dùng". [bài 14](/blog/doing-the-right-thing-ethics-privacy-algorithmic-bias/) quay lại chuyện hệ thống làm gì với con người.
+Dữ liệu bạn không giữ thì không thể bị lộ hay bị dùng sai. **Data minimisation** (tối thiểu hoá dữ liệu) nghĩa là chỉ thu thập đúng thứ một mục đích đã nêu cần, và xoá khi mục đích đó xong, ngược thói quen "cứ lưu hết, biết đâu có lúc dùng". [bài 14](/doing-the-right-thing-ethics-privacy-algorithmic-bias/) quay lại chuyện hệ thống làm gì với con người.
 
 </Vi>
 
@@ -463,7 +463,7 @@ Dữ liệu bạn không giữ thì không thể bị lộ hay bị dùng sai. *
 4. Rent for spiky load or missing skills; own for steady load and a team that can run servers. Renting costs lock-in.
 5. Stay on one machine while the job fits. Going distributed adds timeouts, slower calls and consistency work, and microservices solve a people problem.
 6. Design deletion in from the start: per-user keys let you erase every copy (crypto-shredding), and collecting less (data minimisation) leaves less to leak.
-7. The rest of the series takes each cost in turn, from how to measure "good" ([post 2](/blog/reliable-scalable-maintainable-data-systems/)) to the ethics of data ([post 14](/blog/doing-the-right-thing-ethics-privacy-algorithmic-bias/)).
+7. The rest of the series takes each cost in turn, from how to measure "good" ([post 2](/reliable-scalable-maintainable-data-systems/)) to the ethics of data ([post 14](/doing-the-right-thing-ethics-privacy-algorithmic-bias/)).
 
 ## Asked in interviews
 
@@ -509,7 +509,7 @@ Dữ liệu bạn không giữ thì không thể bị lộ hay bị dùng sai. *
 4. Thuê khi tải giật cục hoặc thiếu kỹ năng; tự sở hữu khi tải đều và team biết chạy server. Thuê tốn lock-in.
 5. Ở trên một máy chừng nào việc còn vừa. Phân tán thêm timeout, gọi chậm hơn và việc giữ nhất quán, còn microservices giải bài toán con người.
 6. Thiết kế việc xoá ngay từ đầu: khoá riêng cho từng user giúp xoá mọi bản sao (crypto-shredding), và thu thập ít đi (data minimisation) thì có ít thứ để lộ.
-7. Phần còn lại của series đi qua từng cái giá, từ cách đo "tốt" ([bài 2](/blog/reliable-scalable-maintainable-data-systems/)) tới đạo đức dữ liệu ([bài 14](/blog/doing-the-right-thing-ethics-privacy-algorithmic-bias/)).
+7. Phần còn lại của series đi qua từng cái giá, từ cách đo "tốt" ([bài 2](/reliable-scalable-maintainable-data-systems/)) tới đạo đức dữ liệu ([bài 14](/doing-the-right-thing-ethics-privacy-algorithmic-bias/)).
 
 ## Câu hỏi phỏng vấn
 

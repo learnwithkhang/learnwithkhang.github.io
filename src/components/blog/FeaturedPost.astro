@@ -1,5 +1,5 @@
 ---
-// The lead post on /blog/: wide card, cover left, text right.
+// The lead post on /: wide card, cover left, text right.
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { formatDate, formatDateVi, readingTime, minutesLabel } from '../../utils/blog';
@@ -12,7 +12,7 @@ const { title, title_vi, description, description_vi, date, category, cover, cov
 const cat = category as CategoryId;
 const mins = readingTime(post.body);
 const minsLabel = minutesLabel(post.body);
-const href = `/blog/${post.id}/`;
+const href = `/${post.id}/`;
 ---
 <article class="featured">
   <div class:list={['featured-media', { 'is-empty': !cover }]}>

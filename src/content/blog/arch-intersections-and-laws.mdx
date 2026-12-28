@@ -42,11 +42,11 @@ import serverRacks from '../../assets/blog/arch-intersections-and-laws/server-ra
 > "Orchestrator's actions behaved as configured, despite our application tier being unable to support this topology change."
 > &mdash; *Jason Warner, GitHub*, October 2018
 
-Going, Going, Gone, the online auction from [post 1](/blog/arch-big-picture/), picked microservices because the style rates top for scalability. Say the team planned for 150,000 bidders at once. In launch week the bid services fell over at about 120,000.
+Going, Going, Gone, the online auction from [post 1](/arch-big-picture/), picked microservices because the style rates top for scalability. Say the team planned for 150,000 bidders at once. In launch week the bid services fell over at about 120,000.
 
 Nobody made a bad call. The architects blame the developers; the developers blame the servers. Both are half right.
 
-The root idea: architecture touches everything else a team does (code, servers, data, release habits, teams, the business), and a style's rating holds only if each pulls the same way. A few laws sum up how they cross. This post rests on [post 19](/blog/arch-teams-negotiation-leadership/), on teams, and [post 15](/blog/arch-choosing-a-style-and-patterns/), on choosing a style. Each section builds on the one before and ends with a sentence you can say in an interview.
+The root idea: architecture touches everything else a team does (code, servers, data, release habits, teams, the business), and a style's rating holds only if each pulls the same way. A few laws sum up how they cross. This post rests on [post 19](/arch-teams-negotiation-leadership/), on teams, and [post 15](/arch-choosing-a-style-and-patterns/), on choosing a style. Each section builds on the one before and ends with a sentence you can say in an interview.
 
 ---
 
@@ -74,7 +74,7 @@ The job is **alignment**: making sure each intersection points the same way as t
 
 The first intersection is the code, and it can leave the diagram without anyone deciding so.
 
-Take Silicon Sandwiches, the chain that got a modular monolith in [post 15](/blog/arch-choosing-a-style-and-patterns/). The menu and database schema change often, so two rules keep changes cheap: only the data module talks to the database, and screens never call it directly, not even for a simple query.
+Take Silicon Sandwiches, the chain that got a modular monolith in [post 15](/arch-choosing-a-style-and-patterns/). The menu and database schema change often, so two rules keep changes cheap: only the data module talks to the database, and screens never call it directly, not even for a simple query.
 
 A deadline arrives. A screen developer queries the database "just for one report". A back-end developer moves SQL into the business logic "so it is easier to test". The next schema change touches every layer.
 
@@ -82,7 +82,7 @@ A deadline arrives. A screen developer queries the database "just for one report
 
 Code has to match the architecture in three ways. It keeps the qualities the style was chosen for. It keeps its **structural integrity**: folders and namespaces mirror the components on the diagram, so you can find each one. And it keeps the **architectural constraints**, rules like the two above.
 
-The sentence that lets drift in is "that's an implementation detail", the second most common answer an architect gives, after "it depends". The cure is a check on every build: ArchUnit-style tools can fail it when a screen imports database code ([post 7](/blog/arch-fitness-functions-governance/), [post 9](/blog/arch-layered-and-modular-monolith/)).
+The sentence that lets drift in is "that's an implementation detail", the second most common answer an architect gives, after "it depends". The cure is a check on every build: ArchUnit-style tools can fail it when a screen imports database code ([post 7](/arch-fitness-functions-governance/), [post 9](/arch-layered-and-modular-monolith/)).
 
 > **Say it in an interview:** I turn the rules into checks that run on every build, because a rule that only lives in a document never stops a shortcut.
 
@@ -94,7 +94,7 @@ The sentence that lets drift in is "that's an implementation detail", the second
 
 Code can obey its rules and still pull against the architecture, when the two are tuned for different goals.
 
-Back to Going, Going, Gone. Bid Capture checks each bid against its lot (open? current price?), but the lot data belongs to another service, so calling it every time is slow. The developers give each Bid Capture instance a read-only copy in memory, the replicated cache from [post 13](/blog/arch-space-based-load-spikes/). Bids get faster. A good decision.
+Back to Going, Going, Gone. Bid Capture checks each bid against its lot (open? current price?), but the lot data belongs to another service, so calling it every time is slow. The developers give each Bid Capture instance a read-only copy in memory, the replicated cache from [post 13](/arch-space-based-load-spikes/). Bids get faster. A good decision.
 
 Then the crowd grows. Autoscaling starts more instances, and every new instance brings the whole copy. The platform team gave the service a fixed set of machines, and they run out of memory well below the planned load.
 
@@ -162,9 +162,9 @@ GitHub's tools were fine; the join between them was not. Five more joins sit out
 
 **Engineering practices**: how the team builds, tests and releases. Microservices assumes automated build, test and release; with manual releases it is likely to fail.
 
-**Team split.** If teams are split by layer (screens, back end, database) while the style is split by business area, every change crosses three teams ([post 19](/blog/arch-teams-negotiation-leadership/)).
+**Team split.** If teams are split by layer (screens, back end, database) while the style is split by business area, every change crosses three teams ([post 19](/arch-teams-negotiation-leadership/)).
 
-**Other systems.** Say Going Green's recycling partner accepts only a nightly file, while Going Green wants live status. Before you connect, ask whether the other system is up when you need it, keeps up with your load, speaks a contract you can live with, and whether each side keeps its own quantum ([post 5](/blog/arch-quantum-scope/)).
+**Other systems.** Say Going Green's recycling partner accepts only a nightly file, while Going Green wants live status. Before you connect, ask whether the other system is up when you need it, keeps up with your load, speaks a contract you can live with, and whether each side keeps its own quantum ([post 5](/arch-quantum-scope/)).
 
 **Company standards.** A design that works but ignores the company's security or platform standards tends to be scrapped.
 
@@ -188,9 +188,9 @@ The book adds a ninth, a system that calls a language model: keep it behind your
 
 > Reuse pays off when the shared code is a good abstraction and has low volatility, meaning it rarely changes.
 
-Those are the intersections. Now the laws. [Post 14](/blog/arch-soa-and-microservices/) said reuse is coupling. When is that coupling worth paying?
+Those are the intersections. Now the laws. [Post 14](/arch-soa-and-microservices/) said reuse is coupling. When is that coupling worth paying?
 
-[Post 1](/blog/arch-big-picture/) stated the First Law: everything is a trade-off, and if you cannot see the cost, you have not found it yet. For reuse, the hidden cost is change.
+[Post 1](/arch-big-picture/) stated the First Law: everything is a trade-off, and if you cannot see the cost, you have not found it yet. For reuse, the hidden cost is change.
 
 Reuse pays when two things are true. The code is a good abstraction, which everybody checks. And it has low **volatility**, how often it must change, which people forget. Going Green gets new phone models all the time, so its assessment rules change constantly. Sharing a date helper is cheap; it rarely changes. Sharing the assessment rules makes every change a meeting between every team that uses them.
 
@@ -208,9 +208,9 @@ That is why framework and platform code reuses well, and business rules reuse ba
 
 Decisions age. Going Green decided once how kiosk and website share the assessment rules. Does that hold two years later?
 
-Year 1: one platform, one team, rules that change about monthly. The team records "shared library", with the reasons ([post 16](/blog/arch-decisions-and-adrs/)). Year 3: kiosks run on another platform, rules change weekly, and a partner shop wants prices too. Nothing in the old analysis was wrong. The weights moved.
+Year 1: one platform, one team, rules that change about monthly. The team records "shared library", with the reasons ([post 16](/arch-decisions-and-adrs/)). Year 3: kiosks run on another platform, rules change weekly, and a partner shop wants prices too. Nothing in the old analysis was wrong. The weights moved.
 
-Counting pluses without weighting them for today is the book's **Out of Context antipattern** ([post 2](/blog/arch-thinking-like-an-architect/) showed how to weight). The factor list and weights in the demo are our own.
+Counting pluses without weighting them for today is the book's **Out of Context antipattern** ([post 2](/arch-thinking-like-an-architect/) showed how to weight). The factor list and weights in the demo are our own.
 
 **Try this:** move the year from 1 to 2, then 3. Then press "Show the unweighted tally".
 
@@ -222,7 +222,7 @@ Counting pluses without weighting them for today is the book's **Out of Context 
 
 This is the First Law's second note: you cannot decide once, because today's best practice can become tomorrow's antipattern. So lay out the trade-offs instead of selling a tool; the book calls this being an **objective arbiter**.
 
-Last, the Third Law: most choices sit on a range, not a yes or no (sharing the rules has four stops). A choice is architectural when every option has a significant cost; if one option costs nothing, it is a design detail. [Post 1](/blog/arch-big-picture/) has a demo of that range.
+Last, the Third Law: most choices sit on a range, not a yes or no (sharing the rules has four stops). A choice is architectural when every option has a significant cost; if one option costs nothing, it is a design detail. [Post 1](/arch-big-picture/) has a demo of that range.
 
 <SwaLawsReuseRange />
 
@@ -282,11 +282,11 @@ Last, the Third Law: most choices sit on a range, not a yes or no (sharing the r
 > "Orchestrator's actions behaved as configured, despite our application tier being unable to support this topology change." (Orchestrator làm đúng như cấu hình, dù tầng ứng dụng của chúng tôi không chịu được thay đổi topology này.)
 > &mdash; *Jason Warner, GitHub*, tháng 10 năm 2018
 
-Going, Going, Gone, trang đấu giá online ở [bài 1](/blog/arch-big-picture/), chọn microservices vì style này được chấm cao nhất về khả năng scale. Giả sử team tính cho 150.000 người bid cùng lúc. Tuần ra mắt, các service nhận bid sập ở khoảng 120.000.
+Going, Going, Gone, trang đấu giá online ở [bài 1](/arch-big-picture/), chọn microservices vì style này được chấm cao nhất về khả năng scale. Giả sử team tính cho 150.000 người bid cùng lúc. Tuần ra mắt, các service nhận bid sập ở khoảng 120.000.
 
 Không ai quyết sai. Architect đổ cho dev; dev đổ cho server. Hai bên đều đúng một nửa.
 
-Ý gốc: kiến trúc chạm vào mọi thứ khác mà team làm (code, server, dữ liệu, thói quen release, cách chia team, doanh nghiệp), và điểm số của style chỉ đúng khi mọi thứ đó cùng kéo một hướng. Vài định luật tóm lại cách chúng giao nhau. Bài này dựa trên [bài 19](/blog/arch-teams-negotiation-leadership/), về team, và [bài 15](/blog/arch-choosing-a-style-and-patterns/), về chọn style. Mỗi mục dựa trên mục trước và kết bằng một câu bạn có thể nói khi phỏng vấn.
+Ý gốc: kiến trúc chạm vào mọi thứ khác mà team làm (code, server, dữ liệu, thói quen release, cách chia team, doanh nghiệp), và điểm số của style chỉ đúng khi mọi thứ đó cùng kéo một hướng. Vài định luật tóm lại cách chúng giao nhau. Bài này dựa trên [bài 19](/arch-teams-negotiation-leadership/), về team, và [bài 15](/arch-choosing-a-style-and-patterns/), về chọn style. Mỗi mục dựa trên mục trước và kết bằng một câu bạn có thể nói khi phỏng vấn.
 
 ---
 
@@ -314,7 +314,7 @@ Việc cần làm là **căn chỉnh (alignment)**: bảo đảm mỗi giao đi�
 
 Giao điểm đầu tiên là code, và nó có thể rời khỏi sơ đồ mà không ai quyết định làm vậy.
 
-Lấy Silicon Sandwiches, chuỗi được chọn modular monolith ở [bài 15](/blog/arch-choosing-a-style-and-patterns/). Menu và schema database đổi thường xuyên, nên có hai luật giữ cho thay đổi rẻ: chỉ module dữ liệu được nói chuyện với database, và màn hình không bao giờ gọi thẳng database, kể cả cho một truy vấn đơn giản.
+Lấy Silicon Sandwiches, chuỗi được chọn modular monolith ở [bài 15](/arch-choosing-a-style-and-patterns/). Menu và schema database đổi thường xuyên, nên có hai luật giữ cho thay đổi rẻ: chỉ module dữ liệu được nói chuyện với database, và màn hình không bao giờ gọi thẳng database, kể cả cho một truy vấn đơn giản.
 
 Deadline tới. Một dev màn hình truy vấn thẳng database "chỉ cho một báo cáo thôi". Một dev back end dời SQL vào logic nghiệp vụ "cho dễ test". Lần đổi schema sau chạm vào mọi tầng.
 
@@ -322,7 +322,7 @@ Deadline tới. Một dev màn hình truy vấn thẳng database "chỉ cho mộ
 
 Code phải khớp với kiến trúc ở ba chỗ. Nó giữ những chất lượng mà style được chọn vì chúng. Nó giữ **tính toàn vẹn cấu trúc (structural integrity)**: thư mục và namespace phản chiếu các component trên sơ đồ, nên bạn tìm được từng cái trong code. Và nó giữ các **ràng buộc kiến trúc (architectural constraints)**, những luật như hai luật ở trên.
 
-Câu mở cửa cho sự trôi dạt là "đó là chi tiết hiện thực thôi", câu trả lời phổ biến thứ hai của architect, sau "còn tùy". Cách chữa là một phép kiểm chạy ở mỗi lần build: các công cụ kiểu ArchUnit có thể làm fail build khi màn hình import code database ([bài 7](/blog/arch-fitness-functions-governance/), [bài 9](/blog/arch-layered-and-modular-monolith/)).
+Câu mở cửa cho sự trôi dạt là "đó là chi tiết hiện thực thôi", câu trả lời phổ biến thứ hai của architect, sau "còn tùy". Cách chữa là một phép kiểm chạy ở mỗi lần build: các công cụ kiểu ArchUnit có thể làm fail build khi màn hình import code database ([bài 7](/arch-fitness-functions-governance/), [bài 9](/arch-layered-and-modular-monolith/)).
 
 > **Điểm cần nhớ khi phỏng vấn:** I turn the rules into checks that run on every build, because a rule that only lives in a document never stops a shortcut.
 
@@ -334,7 +334,7 @@ Câu mở cửa cho sự trôi dạt là "đó là chi tiết hiện thực thô
 
 Code có thể theo đúng luật mà vẫn kéo ngược kiến trúc, khi hai bên được tối ưu cho hai mục tiêu khác nhau.
 
-Quay lại Going, Going, Gone. Bid Capture kiểm mỗi bid với phiên đấu giá của nó (còn mở không, giá hiện tại bao nhiêu?), mà dữ liệu phiên thuộc về service khác nên gọi sang mỗi lần thì chậm. Dev cho mỗi instance một bản sao chỉ đọc trong bộ nhớ, chính là replicated cache ở [bài 13](/blog/arch-space-based-load-spikes/). Bid nhanh hơn. Một quyết định tốt.
+Quay lại Going, Going, Gone. Bid Capture kiểm mỗi bid với phiên đấu giá của nó (còn mở không, giá hiện tại bao nhiêu?), mà dữ liệu phiên thuộc về service khác nên gọi sang mỗi lần thì chậm. Dev cho mỗi instance một bản sao chỉ đọc trong bộ nhớ, chính là replicated cache ở [bài 13](/arch-space-based-load-spikes/). Bid nhanh hơn. Một quyết định tốt.
 
 Rồi đám đông lớn dần. Autoscaling bật thêm instance, và mỗi instance mới mang theo trọn bản sao. Team nền tảng chỉ cấp cho service một nhóm máy cố định, và nhóm máy đó hết bộ nhớ từ khá lâu trước mức tải đã tính.
 
@@ -402,9 +402,9 @@ Công cụ của GitHub không có lỗi; chỗ nối giữa chúng mới có. C
 
 **Thực hành kỹ thuật (engineering practices)**: cách team build, test và release. Microservices mặc định có build, test và release tự động; release bằng tay thì nhiều khả năng thất bại.
 
-**Cách chia team.** Nếu team chia theo tầng (màn hình, back end, database) trong khi style chia theo mảng nghiệp vụ, mọi thay đổi phải đi qua ba team ([bài 19](/blog/arch-teams-negotiation-leadership/)).
+**Cách chia team.** Nếu team chia theo tầng (màn hình, back end, database) trong khi style chia theo mảng nghiệp vụ, mọi thay đổi phải đi qua ba team ([bài 19](/arch-teams-negotiation-leadership/)).
 
-**Hệ thống khác.** Giả sử đối tác tái chế của Going Green chỉ nhận một file mỗi đêm, trong khi Going Green muốn khách thấy trạng thái ngay. Trước khi nối, hãy hỏi: hệ thống kia có sẵn sàng lúc bạn cần không, có theo kịp tải của bạn không, nói một hợp đồng bạn chấp nhận được không, và mỗi bên có giữ quantum riêng không ([bài 5](/blog/arch-quantum-scope/)).
+**Hệ thống khác.** Giả sử đối tác tái chế của Going Green chỉ nhận một file mỗi đêm, trong khi Going Green muốn khách thấy trạng thái ngay. Trước khi nối, hãy hỏi: hệ thống kia có sẵn sàng lúc bạn cần không, có theo kịp tải của bạn không, nói một hợp đồng bạn chấp nhận được không, và mỗi bên có giữ quantum riêng không ([bài 5](/arch-quantum-scope/)).
 
 **Chuẩn của công ty.** Một thiết kế chạy tốt nhưng bỏ qua chuẩn bảo mật hay chuẩn nền tảng của công ty thường bị dẹp.
 
@@ -428,9 +428,9 @@ Sách thêm giao điểm thứ chín, hệ thống có gọi một mô hình ng�
 
 > Tái sử dụng có lợi khi code dùng chung là một abstraction tốt và có volatility thấp, tức là ít khi phải thay đổi.
 
-Đó là các giao điểm. Giờ tới các định luật. [Bài 14](/blog/arch-soa-and-microservices/) nói tái sử dụng chính là coupling. Khi nào cái coupling đó đáng trả giá?
+Đó là các giao điểm. Giờ tới các định luật. [Bài 14](/arch-soa-and-microservices/) nói tái sử dụng chính là coupling. Khi nào cái coupling đó đáng trả giá?
 
-[Bài 1](/blog/arch-big-picture/) nêu Định luật thứ nhất: mọi thứ đều là đánh đổi, và nếu bạn không thấy cái giá thì bạn chưa tìm ra nó. Với tái sử dụng, cái giá ẩn là sự thay đổi.
+[Bài 1](/arch-big-picture/) nêu Định luật thứ nhất: mọi thứ đều là đánh đổi, và nếu bạn không thấy cái giá thì bạn chưa tìm ra nó. Với tái sử dụng, cái giá ẩn là sự thay đổi.
 
 Tái sử dụng chỉ đáng khi có đủ hai điều. Code là một lớp trừu tượng tốt, điều ai cũng kiểm. Và nó có **độ thay đổi (volatility)** thấp, tức mức thường xuyên phải đổi, điều hay bị quên. Going Green liên tục có mẫu điện thoại mới, nên luật định giá đổi suốt. Dùng chung một hàm xử lý ngày thì rẻ, vì nó hiếm khi đổi. Dùng chung luật định giá thì mỗi lần đổi thành một cuộc họp giữa mọi team đang dùng nó.
 
@@ -448,9 +448,9 @@ Vì vậy code framework và nền tảng tái sử dụng tốt, luật nghiệ
 
 Quyết định cũng cũ đi. Going Green từng quyết một lần cách kiosk và website dùng chung luật định giá. Hai năm sau nó còn đứng không?
 
-Năm 1: một nền tảng, một team, luật đổi khoảng mỗi tháng. Team ghi lại "thư viện dùng chung" kèm lý do ([bài 16](/blog/arch-decisions-and-adrs/)). Năm 3: kiosk chạy trên nền tảng khác, luật đổi mỗi tuần, và một cửa hàng đối tác cũng muốn lấy giá. Không có gì trong phân tích cũ là sai. Chỉ là trọng số đã dịch chuyển.
+Năm 1: một nền tảng, một team, luật đổi khoảng mỗi tháng. Team ghi lại "thư viện dùng chung" kèm lý do ([bài 16](/arch-decisions-and-adrs/)). Năm 3: kiosk chạy trên nền tảng khác, luật đổi mỗi tuần, và một cửa hàng đối tác cũng muốn lấy giá. Không có gì trong phân tích cũ là sai. Chỉ là trọng số đã dịch chuyển.
 
-Đếm dấu cộng mà không cân theo bối cảnh hôm nay là **Out of Context antipattern (phản mẫu lạc bối cảnh)** của sách ([bài 2](/blog/arch-thinking-like-an-architect/) đã chỉ cách gán trọng số). Danh sách yếu tố và trọng số trong demo là của mình.
+Đếm dấu cộng mà không cân theo bối cảnh hôm nay là **Out of Context antipattern (phản mẫu lạc bối cảnh)** của sách ([bài 2](/arch-thinking-like-an-architect/) đã chỉ cách gán trọng số). Danh sách yếu tố và trọng số trong demo là của mình.
 
 **Thử xem:** kéo năm từ 1 sang 2, rồi 3. Sau đó bấm "Hiện bảng đếm không trọng số".
 
@@ -462,7 +462,7 @@ Năm 1: một nền tảng, một team, luật đổi khoảng mỗi tháng. Tea
 
 Đây là ghi chú thứ hai của Định luật thứ nhất: không thể quyết một lần cho xong, vì best practice hôm nay có thể thành antipattern ngày mai. Nên hãy bày ra các đánh đổi thay vì đi bán một công cụ; sách gọi đó là làm **người phân xử khách quan (objective arbiter)**.
 
-Cuối cùng là Định luật thứ ba: phần lớn lựa chọn nằm trên một dải, không phải có hoặc không (dùng chung luật định giá có bốn điểm dừng). Một lựa chọn là quyết định kiến trúc khi mọi phương án đều có cái giá đáng kể; nếu có phương án không tốn gì, đó là chi tiết thiết kế. [Bài 1](/blog/arch-big-picture/) có demo về dải này.
+Cuối cùng là Định luật thứ ba: phần lớn lựa chọn nằm trên một dải, không phải có hoặc không (dùng chung luật định giá có bốn điểm dừng). Một lựa chọn là quyết định kiến trúc khi mọi phương án đều có cái giá đáng kể; nếu có phương án không tốn gì, đó là chi tiết thiết kế. [Bài 1](/arch-big-picture/) có demo về dải này.
 
 <SwaLawsReuseRange />
 

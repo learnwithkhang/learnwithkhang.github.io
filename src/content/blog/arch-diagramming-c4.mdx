@@ -50,11 +50,11 @@ import tasty from '../../assets/blog/arch-diagramming-c4/tasty.jpg';
 > "(mostly) understood without a narrative"
 > &mdash; *c4model.com*, on how a diagram should read
 
-A new developer joins Silicon Sandwiches, the sandwich chain from [post 1](/blog/arch-big-picture/). On day one someone hands over a photo of a whiteboard: six boxes, a few arrows, one box in red and "Do not erase!" in the corner. Which box is a program, which a database, which a company outside? The people who drew it are out for lunch.
+A new developer joins Silicon Sandwiches, the sandwich chain from [post 1](/arch-big-picture/). On day one someone hands over a photo of a whiteboard: six boxes, a few arrows, one box in red and "Do not erase!" in the corner. Which box is a program, which a database, which a company outside? The people who drew it are out for lunch.
 
 That drawing took twenty minutes and will cost the newcomer a week.
 
-The root idea: a design is only as useful as the picture everyone reads the same way. A decision record ([post 16](/blog/arch-decisions-and-adrs/)) and risk storming ([post 17](/blog/arch-risk-matrix-and-risk-storming/)) both need a drawing nobody has to guess at. The C4 model gives it four zoom levels, and a few habits make it readable without its author. This post rests on [post 6](/blog/arch-component-based-thinking/), whose components level 3 draws, and on post 17. Each section builds on the one before and ends with a sentence you can say in an interview.
+The root idea: a design is only as useful as the picture everyone reads the same way. A decision record ([post 16](/arch-decisions-and-adrs/)) and risk storming ([post 17](/arch-risk-matrix-and-risk-storming/)) both need a drawing nobody has to guess at. The C4 model gives it four zoom levels, and a few habits make it readable without its author. This post rests on [post 6](/arch-component-based-thinking/), whose components level 3 draws, and on post 17. Each section builds on the one before and ends with a sentence you can say in an interview.
 
 ---
 
@@ -123,11 +123,11 @@ Now put the first two levels to work. Level 1 for Silicon Sandwiches has the ord
 
 <SwaC4Context />
 
-Level 2 opens the box; people and outside systems stay put. Inside are a web app, an Order API and a database. This follows the modular monolith of [post 9](/blog/arch-layered-and-modular-monolith/) and the design [post 15](/blog/arch-choosing-a-style-and-patterns/) reaches: one deployable program with modules, and one relational database. A microkernel ([post 10](/blog/arch-pipeline-and-microkernel/)) would only add a container per set of plug-ins.
+Level 2 opens the box; people and outside systems stay put. Inside are a web app, an Order API and a database. This follows the modular monolith of [post 9](/arch-layered-and-modular-monolith/) and the design [post 15](/arch-choosing-a-style-and-patterns/) reaches: one deployable program with modules, and one relational database. A microkernel ([post 10](/arch-pipeline-and-microkernel/)) would only add a container per set of plug-ins.
 
 <SwaC4Containers />
 
-Level 2 adds three things. Every container names its technology. Every arrow names how the two talk, such as JSON over HTTPS or SQL. The lines come in two kinds: a solid line means the caller waits for the answer, a dotted line means it fires and carries on (the text to the customer is dotted, because the site does not wait to see it arrive). That split is the book's convention, not a law of drawing, so the key says it. [Post 12](/blog/arch-event-driven-broker-mediator/) covers what happens behind a dotted line.
+Level 2 adds three things. Every container names its technology. Every arrow names how the two talk, such as JSON over HTTPS or SQL. The lines come in two kinds: a solid line means the caller waits for the answer, a dotted line means it fires and carries on (the text to the customer is dotted, because the site does not wait to see it arrive). That split is the book's convention, not a law of drawing, so the key says it. [Post 12](/arch-event-driven-broker-mediator/) covers what happens behind a dotted line.
 
 A system the team does not own, such as the payment provider, gets a dashed outline, so nobody mistakes it for the team's code.
 
@@ -145,7 +145,7 @@ The order matters: first the whole, then where the part sits, then the part. Thi
 
 <SwaC4Components />
 
-The components are named after what they do for the business (`place-order`, `payment`, `kitchen`, `delivery`, `menu`), the rule from [post 6](/blog/arch-component-based-thinking/). A component diagram that lists tables is a database diagram in disguise.
+The components are named after what they do for the business (`place-order`, `payment`, `kitchen`, `delivery`, `menu`), the rule from [post 6](/arch-component-based-thinking/). A component diagram that lists tables is a database diagram in disguise.
 
 Level 4, the code, is skipped on purpose: an editor shows classes better, and a drawing of classes drifts the first time someone renames one.
 
@@ -209,7 +209,7 @@ I did not copy any of Hackney's diagrams: the repository has no licence, so the 
 
 Hackney shows a drawing kept with no owner, so the last question is when to start keeping files. Start cheap: whiteboard, index cards, a photo. The book names a trap: the longer you spend on a drawing, the harder you defend it, even when it is wrong, so a four-hour polished diagram gets more loyalty than a two-hour one. It calls this irrational artifact attachment. A cheap sketch is easy to throw away.
 
-When the design has settled, move the diagram into the repository as text, name an owner, put a date and a version in the title, and check it again whenever a decision changes the system. A diagram shows what the parts are; a decision record ([post 16](/blog/arch-decisions-and-adrs/)) shows why. Risk storming ([post 17](/blog/arch-risk-matrix-and-risk-storming/)) works from such a drawing, so keep it current.
+When the design has settled, move the diagram into the repository as text, name an owner, put a date and a version in the title, and check it again whenever a decision changes the system. A diagram shows what the parts are; a decision record ([post 16](/arch-decisions-and-adrs/)) shows why. Risk storming ([post 17](/arch-risk-matrix-and-risk-storming/)) works from such a drawing, so keep it current.
 
 <SwaC4Sketch />
 
@@ -271,11 +271,11 @@ You also have to pick a notation, and the book's advice is plain. C4 is a modern
 > "(mostly) understood without a narrative" (phần lớn là hiểu được mà không cần ai thuyết minh)
 > &mdash; *c4model.com*, nói về cách một sơ đồ nên được đọc
 
-Một developer mới vào Silicon Sandwiches, chuỗi bán sandwich ở [bài 1](/blog/arch-big-picture/). Ngày đầu có người đưa một tấm ảnh chụp bảng trắng: sáu hộp, vài mũi tên, một hộp tô đỏ và dòng "Do not erase!" ở góc. Hộp nào là chương trình, hộp nào là database, hộp nào là công ty bên ngoài? Những người vẽ ra nó thì đang đi ăn trưa.
+Một developer mới vào Silicon Sandwiches, chuỗi bán sandwich ở [bài 1](/arch-big-picture/). Ngày đầu có người đưa một tấm ảnh chụp bảng trắng: sáu hộp, vài mũi tên, một hộp tô đỏ và dòng "Do not erase!" ở góc. Hộp nào là chương trình, hộp nào là database, hộp nào là công ty bên ngoài? Những người vẽ ra nó thì đang đi ăn trưa.
 
 Bản vẽ đó mất hai mươi phút để vẽ và sẽ tốn của người mới cả tuần.
 
-Ý gốc: một thiết kế chỉ hữu ích khi mọi người đọc cùng một bức tranh theo cùng một cách. Bản ghi quyết định ([bài 16](/blog/arch-decisions-and-adrs/)) và risk storming ([bài 17](/blog/arch-risk-matrix-and-risk-storming/)) đều cần một bản vẽ mà không ai phải đoán. Mô hình C4 cho nó bốn mức zoom, và vài thói quen giúp nó đọc được mà không cần tác giả. Bài này dựa vào [bài 6](/blog/arch-component-based-thinking/), có các component mà mức 3 vẽ ra, và bài 17. Mỗi mục xây tiếp trên mục trước và kết bằng một câu bạn có thể nói khi phỏng vấn.
+Ý gốc: một thiết kế chỉ hữu ích khi mọi người đọc cùng một bức tranh theo cùng một cách. Bản ghi quyết định ([bài 16](/arch-decisions-and-adrs/)) và risk storming ([bài 17](/arch-risk-matrix-and-risk-storming/)) đều cần một bản vẽ mà không ai phải đoán. Mô hình C4 cho nó bốn mức zoom, và vài thói quen giúp nó đọc được mà không cần tác giả. Bài này dựa vào [bài 6](/arch-component-based-thinking/), có các component mà mức 3 vẽ ra, và bài 17. Mỗi mục xây tiếp trên mục trước và kết bằng một câu bạn có thể nói khi phỏng vấn.
 
 ---
 
@@ -344,11 +344,11 @@ Giờ đem hai mức đầu vào việc. Mức 1 của Silicon Sandwiches có tr
 
 <SwaC4Context />
 
-Mức 2 mở hộp ra; người và hệ thống ngoài vẫn nằm yên. Bên trong là một web app, một Order API và một database. Hình này theo monolith dạng module ở [bài 9](/blog/arch-layered-and-modular-monolith/) và thiết kế mà [bài 15](/blog/arch-choosing-a-style-and-patterns/) chốt: một chương trình triển khai một khối, có các module, và một database quan hệ. Microkernel ([bài 10](/blog/arch-pipeline-and-microkernel/)) chỉ thêm một container cho mỗi bộ plug-in.
+Mức 2 mở hộp ra; người và hệ thống ngoài vẫn nằm yên. Bên trong là một web app, một Order API và một database. Hình này theo monolith dạng module ở [bài 9](/arch-layered-and-modular-monolith/) và thiết kế mà [bài 15](/arch-choosing-a-style-and-patterns/) chốt: một chương trình triển khai một khối, có các module, và một database quan hệ. Microkernel ([bài 10](/arch-pipeline-and-microkernel/)) chỉ thêm một container cho mỗi bộ plug-in.
 
 <SwaC4Containers />
 
-Mức 2 thêm ba thứ. Mỗi container ghi tên công nghệ. Mỗi mũi tên ghi cách hai bên nói chuyện, như JSON qua HTTPS hay SQL. Đường nét có hai loại: nét liền nghĩa là bên gọi chờ câu trả lời, nét chấm nghĩa là gọi rồi đi tiếp (tin nhắn gửi khách là nét chấm, vì trang không chờ xem nó có tới nơi không). Cách chia này là quy ước của sách, không phải luật của việc vẽ, nên chú giải ghi rõ. [Bài 12](/blog/arch-event-driven-broker-mediator/) nói chuyện gì xảy ra sau một đường nét chấm.
+Mức 2 thêm ba thứ. Mỗi container ghi tên công nghệ. Mỗi mũi tên ghi cách hai bên nói chuyện, như JSON qua HTTPS hay SQL. Đường nét có hai loại: nét liền nghĩa là bên gọi chờ câu trả lời, nét chấm nghĩa là gọi rồi đi tiếp (tin nhắn gửi khách là nét chấm, vì trang không chờ xem nó có tới nơi không). Cách chia này là quy ước của sách, không phải luật của việc vẽ, nên chú giải ghi rõ. [Bài 12](/arch-event-driven-broker-mediator/) nói chuyện gì xảy ra sau một đường nét chấm.
 
 Hệ thống nhóm không sở hữu, như cổng thanh toán, có viền nét đứt để không ai nhầm với code của mình.
 
@@ -366,7 +366,7 @@ Thứ tự quan trọng: trước hết toàn thể, rồi vị trí của phầ
 
 <SwaC4Components />
 
-Các component được đặt tên theo việc chúng làm cho nghiệp vụ (`place-order`, `payment`, `kitchen`, `delivery`, `menu`), theo quy tắc của [bài 6](/blog/arch-component-based-thinking/). Một sơ đồ component liệt kê các bảng dữ liệu chỉ là sơ đồ database đội lốt.
+Các component được đặt tên theo việc chúng làm cho nghiệp vụ (`place-order`, `payment`, `kitchen`, `delivery`, `menu`), theo quy tắc của [bài 6](/arch-component-based-thinking/). Một sơ đồ component liệt kê các bảng dữ liệu chỉ là sơ đồ database đội lốt.
 
 Mức 4, tức code, được bỏ qua có chủ ý: editor cho thấy class tốt hơn, và bản vẽ class lệch ngay lần đầu có người đổi tên.
 
@@ -430,7 +430,7 @@ Mình không sao chép sơ đồ nào của Hackney: repository không có licen
 
 Hackney là bản vẽ được giữ mà không có người chịu trách nhiệm, nên câu cuối là khi nào bắt đầu giữ file. Bắt đầu rẻ: bảng trắng, thẻ ghi chú, ảnh chụp. Sách đặt tên cho một cái bẫy: bạn bỏ càng nhiều thời gian vào một bản vẽ thì càng bảo vệ nó dữ, kể cả khi nó sai, nên một sơ đồ trau chuốt bốn giờ nhận được nhiều trung thành hơn một sơ đồ hai giờ. Sách gọi đó là irrational artifact attachment (gắn bó vô lý với sản phẩm của mình). Một bản phác rẻ thì dễ vứt.
 
-Khi thiết kế đã ổn, chuyển sơ đồ vào repository dưới dạng văn bản, đặt một người chịu trách nhiệm, ghi ngày và phiên bản vào tiêu đề, và kiểm tra lại mỗi khi một quyết định làm hệ thống đổi. Sơ đồ cho thấy các phần là gì, bản ghi quyết định ([bài 16](/blog/arch-decisions-and-adrs/)) cho thấy vì sao. Risk storming ([bài 17](/blog/arch-risk-matrix-and-risk-storming/)) làm việc trên một bản vẽ như vậy, nên hãy giữ nó cập nhật.
+Khi thiết kế đã ổn, chuyển sơ đồ vào repository dưới dạng văn bản, đặt một người chịu trách nhiệm, ghi ngày và phiên bản vào tiêu đề, và kiểm tra lại mỗi khi một quyết định làm hệ thống đổi. Sơ đồ cho thấy các phần là gì, bản ghi quyết định ([bài 16](/arch-decisions-and-adrs/)) cho thấy vì sao. Risk storming ([bài 17](/arch-risk-matrix-and-risk-storming/)) làm việc trên một bản vẽ như vậy, nên hãy giữ nó cập nhật.
 
 <SwaC4Sketch />
 

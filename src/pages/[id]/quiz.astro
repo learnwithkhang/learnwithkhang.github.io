@@ -1,5 +1,5 @@
 ---
-// /blog/<post>/quiz/: the review quiz of a post. Content: src/data/quiz/<post>/set-NN.json.
+// /<post>/quiz/: the review quiz of a post. Content: src/data/quiz/<post>/set-NN.json.
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
@@ -32,7 +32,7 @@ const offsets = sets.map((s) => { const o = offset; offset += s.questions.length
   <Nav />
   <main class="section post-section">
     <div class="quiz" data-quiz data-post={post.id} data-progress={quizProgressId(post.id, QUIZ_APPLIED[post.id])} data-total={total}>
-      <a class="post-back" href={`/blog/${post.id}/`}><T en="← Back to the post" vi="← Về bài viết" /></a>
+      <a class="post-back" href={`/${post.id}/`}><T en="← Back to the post" vi="← Về bài viết" /></a>
 
       <header class="quiz-head">
         <p class="quiz-kicker"><T en="Review quiz" vi="Bài ôn tập" /></p>

@@ -47,7 +47,7 @@ import signalBox from '../../assets/blog/arch-event-driven-broker-mediator/signa
 
 Slack had a queue that most users never heard of. One day it filled up, and every action that depended on it failed.
 
-Take Silicon Sandwiches, the sandwich chain from [post 1](/blog/arch-big-picture/). Order #4102 has just been placed, and four parts must act: kitchen, payment, stock and the text to the customer. [Post 2](/blog/arch-thinking-like-an-architect/) settled on broadcasting the order. [Post 8](/blog/arch-monolith-or-distributed/) showed that every call over a network sends a bill, and [post 9](/blog/arch-layered-and-modular-monolith/) showed a mediator, a piece in the middle that passes requests along.
+Take Silicon Sandwiches, the sandwich chain from [post 1](/arch-big-picture/). Order #4102 has just been placed, and four parts must act: kitchen, payment, stock and the text to the customer. [Post 2](/arch-thinking-like-an-architect/) settled on broadcasting the order. [Post 8](/arch-monolith-or-distributed/) showed that every call over a network sends a bill, and [post 9](/arch-layered-and-modular-monolith/) showed a mediator, a piece in the middle that passes requests along.
 
 The root idea: instead of calling each other, parts announce what happened and the others react. We add a broker to deliver the announcements, see what breaks, then bring the mediator back as a boss in the middle. Each section builds on the one before and ends with a sentence you can say in an interview.
 
@@ -125,7 +125,7 @@ Each station does 30 orders a minute, so 3 stations do 90. The rush brings 120 a
 
 **What it shows:** with 3 stations the queue peaks at 300 and the last rush order waits about 3.3 minutes. With 4 stations the capacity is 120 and no queue builds. With 2 stations the capacity is 60, equal to the calm arrivals, so the queue never drains.
 
-A synchronous call ("Payment, answer me before I go on") makes two parts wait for each other. In [post 5](/blog/arch-quantum-scope/) such calls bind parts into one unit that scales and fails together.
+A synchronous call ("Payment, answer me before I go on") makes two parts wait for each other. In [post 5](/arch-quantum-scope/) such calls bind parts into one unit that scales and fails together.
 
 > **Say it in an interview:** An asynchronous broker improves responsiveness, not performance, and a queue absorbs a rush only while it has room.
 
@@ -157,7 +157,7 @@ One more failure is nasty. A **poison event** is one that two parts keep announc
 
 A broker cannot say "first this, then that". What if the kitchen must not start until payment has gone through?
 
-When the flow needs a strict order, or a step must be stopped and restarted, put one piece in the middle: a **mediator**, like a conductor, or a signal box where one person sets every route. It is the piece from [post 9](/blog/arch-layered-and-modular-monolith/) with a new job: it runs the steps. Running the steps in order from one place is called **orchestration**. It is what the UI or gateway did in [post 11](/blog/arch-service-based/), but here the boss sits inside the system. Choreography is the opposite: no boss, as in section 2.
+When the flow needs a strict order, or a step must be stopped and restarted, put one piece in the middle: a **mediator**, like a conductor, or a signal box where one person sets every route. It is the piece from [post 9](/arch-layered-and-modular-monolith/) with a new job: it runs the steps. Running the steps in order from one place is called **orchestration**. It is what the UI or gateway did in [post 11](/arch-service-based/), but here the boss sits inside the system. Choreography is the opposite: no boss, as in section 2.
 
 <Figure src={signalBox} alt="Lever frame in the Sourbrodt train station signal box, Belgium" caption="In a signal box one person moves the levers and sets every route. The trains do not decide among themselves." sourceTitle="Wikimedia Commons: Lever frame in the Sourbrodt train station signal box (Trougnouf, CC BY 4.0)" sourceUrl="https://commons.wikimedia.org/wiki/File:Lever_frame_in_the_Sourbrodt_train_station_signal_box_(DSCF5829).jpg" />
 
@@ -229,7 +229,7 @@ Failure handling had the shape of the repair part: a failed job was retried a se
 
 Does Silicon Sandwiches need this style?
 
-The book rates event-driven 5 of 5 for responsiveness, fault tolerance and evolvability, 2 of 5 for simplicity and testability, and three dollar signs for cost. It can be one deployable unit or many (one quantum or many, [post 5](/blog/arch-quantum-scope/)), depending on whether parts have their own data. The costs: the flow cannot be read in one place, tests must cover many orders of events, and a broken step may leave an order half done.
+The book rates event-driven 5 of 5 for responsiveness, fault tolerance and evolvability, 2 of 5 for simplicity and testability, and three dollar signs for cost. It can be one deployable unit or many (one quantum or many, [post 5](/arch-quantum-scope/)), depending on whether parts have their own data. The costs: the flow cannot be read in one place, tests must cover many orders of events, and a broken step may leave an order half done.
 
 <SwaEventPickStyle />
 
@@ -296,7 +296,7 @@ For Silicon Sandwiches, only a slice fits. Telling the kitchen, payment and text
 
 Slack có một hàng đợi mà hầu hết người dùng chưa từng nghe tới. Một ngày nọ nó đầy, và mọi hành động phụ thuộc vào nó đều hỏng.
 
-Lấy Silicon Sandwiches, chuỗi bán sandwich ở [bài 1](/blog/arch-big-picture/). Đơn #4102 vừa được đặt, và bốn bên phải hành động: bếp, thanh toán, tồn kho và tin nhắn cho khách. [Bài 2](/blog/arch-thinking-like-an-architect/) chốt ở chỗ phát đơn hàng cho mọi bên. [Bài 8](/blog/arch-monolith-or-distributed/) cho thấy mỗi lời gọi qua mạng đều gửi kèm một hóa đơn, và [bài 9](/blog/arch-layered-and-modular-monolith/) giới thiệu mediator, một thành phần ở giữa chuyển các yêu cầu đi.
+Lấy Silicon Sandwiches, chuỗi bán sandwich ở [bài 1](/arch-big-picture/). Đơn #4102 vừa được đặt, và bốn bên phải hành động: bếp, thanh toán, tồn kho và tin nhắn cho khách. [Bài 2](/arch-thinking-like-an-architect/) chốt ở chỗ phát đơn hàng cho mọi bên. [Bài 8](/arch-monolith-or-distributed/) cho thấy mỗi lời gọi qua mạng đều gửi kèm một hóa đơn, và [bài 9](/arch-layered-and-modular-monolith/) giới thiệu mediator, một thành phần ở giữa chuyển các yêu cầu đi.
 
 Ý gốc: thay vì gọi nhau, các bên thông báo điều vừa xảy ra và các bên khác phản ứng. Ta thêm broker để chuyển các thông báo, xem cái gì hỏng, rồi đưa mediator trở lại làm người điều phối ở giữa. Mỗi mục xây tiếp trên mục trước và kết bằng một câu bạn có thể nói khi phỏng vấn.
 
@@ -374,7 +374,7 @@ Mỗi trạm làm 30 đơn mỗi phút, nên 3 trạm làm 90. Giờ cao điểm
 
 **Demo cho thấy:** với 3 trạm bếp, hàng đợi đạt đỉnh 300 và đơn cuối cao điểm chờ khoảng 3,3 phút. Với 4 trạm bếp, năng lực là 120 và không có hàng đợi. Với 2 trạm bếp, năng lực là 60, bằng đúng lượng đơn bình thường, nên hàng đợi không bao giờ hết.
 
-Một lời gọi đồng bộ ("Thanh toán, trả lời tôi rồi tôi mới đi tiếp") làm hai bên chờ nhau. Ở [bài 5](/blog/arch-quantum-scope/), những lời gọi như vậy trói các bên thành một khối cùng scale và cùng hỏng.
+Một lời gọi đồng bộ ("Thanh toán, trả lời tôi rồi tôi mới đi tiếp") làm hai bên chờ nhau. Ở [bài 5](/arch-quantum-scope/), những lời gọi như vậy trói các bên thành một khối cùng scale và cùng hỏng.
 
 > **Điểm cần nhớ khi phỏng vấn:** An asynchronous broker improves responsiveness, not performance, and a queue absorbs a rush only while it has room.
 
@@ -406,7 +406,7 @@ Còn một lỗi nữa, rất khó chịu. **Poison event (event độc)** là e
 
 Broker không có cách nói "làm cái này trước, rồi cái kia". Nếu bếp không được bắt đầu cho tới khi thanh toán xong thì sao?
 
-Khi luồng cần thứ tự chặt, hoặc một bước phải dừng rồi chạy lại, đặt một thành phần ở giữa: **mediator**, như nhạc trưởng, hay trạm tín hiệu nơi một người đặt mọi tuyến. Đó là thành phần ở [bài 9](/blog/arch-layered-and-modular-monolith/) với việc mới: chạy các bước. Chạy các bước theo thứ tự từ một chỗ gọi là **orchestration (điều phối)**. Đó là việc UI hay gateway làm ở [bài 11](/blog/arch-service-based/), nhưng ở đây người điều phối nằm bên trong hệ thống. Choreography là ngược lại: không có người điều phối, như ở mục 2.
+Khi luồng cần thứ tự chặt, hoặc một bước phải dừng rồi chạy lại, đặt một thành phần ở giữa: **mediator**, như nhạc trưởng, hay trạm tín hiệu nơi một người đặt mọi tuyến. Đó là thành phần ở [bài 9](/arch-layered-and-modular-monolith/) với việc mới: chạy các bước. Chạy các bước theo thứ tự từ một chỗ gọi là **orchestration (điều phối)**. Đó là việc UI hay gateway làm ở [bài 11](/arch-service-based/), nhưng ở đây người điều phối nằm bên trong hệ thống. Choreography là ngược lại: không có người điều phối, như ở mục 2.
 
 <Figure src={signalBox} alt="Giá cần gạt trong trạm tín hiệu của ga Sourbrodt, Bỉ" caption="Trong trạm tín hiệu, một người kéo cần gạt và đặt mọi tuyến. Các đoàn tàu không tự quyết với nhau." sourceTitle="Wikimedia Commons: Lever frame in the Sourbrodt train station signal box (Trougnouf, CC BY 4.0)" sourceUrl="https://commons.wikimedia.org/wiki/File:Lever_frame_in_the_Sourbrodt_train_station_signal_box_(DSCF5829).jpg" />
 
@@ -478,7 +478,7 @@ Xử lý lỗi có hình dạng của bên sửa lỗi: job lỗi được thử
 
 Silicon Sandwiches có cần kiểu này không?
 
-Sách chấm event-driven 5 trên 5 cho responsiveness, fault tolerance và evolvability, 2 trên 5 cho simplicity và testability, và chi phí ba dấu đô la. Nó có thể là một khối deploy hoặc nhiều khối (một quantum hoặc nhiều, [bài 5](/blog/arch-quantum-scope/)), tùy các bên có dữ liệu riêng hay không. Bạn không đọc được cả luồng ở một chỗ, test phải bao phủ nhiều thứ tự event, và một bước hỏng có thể để đơn làm dở.
+Sách chấm event-driven 5 trên 5 cho responsiveness, fault tolerance và evolvability, 2 trên 5 cho simplicity và testability, và chi phí ba dấu đô la. Nó có thể là một khối deploy hoặc nhiều khối (một quantum hoặc nhiều, [bài 5](/arch-quantum-scope/)), tùy các bên có dữ liệu riêng hay không. Bạn không đọc được cả luồng ở một chỗ, test phải bao phủ nhiều thứ tự event, và một bước hỏng có thể để đơn làm dở.
 
 <SwaEventPickStyle />
 

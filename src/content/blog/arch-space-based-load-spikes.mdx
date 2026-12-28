@@ -44,9 +44,9 @@ import stationCrowd from '../../assets/blog/arch-space-based-load-spikes/beijing
 > "Pokémon GO’s popularity quickly surged player traffic to 50X the initial target, ten times the worst-case estimate."
 > &mdash; *Luke Stone*, Google Cloud blog, 2016
 
-Going, Going, Gone, the auction from [post 1](/blog/arch-big-picture/), has one moment nobody can rehearse. Say lot 88 closes at 20:00 and 30,000 people are watching. All day a few dozen look at it. In the last two minutes thousands bid on it, and every bid must be compared with the current top bid.
+Going, Going, Gone, the auction from [post 1](/arch-big-picture/), has one moment nobody can rehearse. Say lot 88 closes at 20:00 and 30,000 people are watching. All day a few dozen look at it. In the last two minutes thousands bid on it, and every bid must be compared with the current top bid.
 
-Add web servers and nothing gets faster: they all wait for the same database. The root idea: when load spikes faster than a database can follow, keep the working data in memory next to the work and copy it to the database behind. This is space-based architecture. It rests on [post 4](/blog/arch-characteristics-defining-and-finding/) (scalability and elasticity) and [post 8](/blog/arch-monolith-or-distributed/) (a shared database is a bottleneck), and it reuses the queue from [post 12](/blog/arch-event-driven-broker-mediator/). Each section builds on the one before and ends with a sentence you can say in an interview.
+Add web servers and nothing gets faster: they all wait for the same database. The root idea: when load spikes faster than a database can follow, keep the working data in memory next to the work and copy it to the database behind. This is space-based architecture. It rests on [post 4](/arch-characteristics-defining-and-finding/) (scalability and elasticity) and [post 8](/arch-monolith-or-distributed/) (a shared database is a bottleneck), and it reuses the queue from [post 12](/arch-event-driven-broker-mediator/). Each section builds on the one before and ends with a sentence you can say in an interview.
 
 ---
 
@@ -54,7 +54,7 @@ Add web servers and nothing gets faster: they all wait for the same database. Th
 
 > A database bottleneck happens when all servers depend on one database, so its capacity limits the whole system however many servers you add.
 
-[Post 8](/blog/arch-monolith-or-distributed/) showed that programs sharing one database all wait on it. What does that look like in a two-minute rush?
+[Post 8](/arch-monolith-or-distributed/) showed that programs sharing one database all wait on it. What does that look like in a two-minute rush?
 
 Picture a toll road with twenty lanes that all merge into one booth. Opening more lanes before the booth changes nothing, because cars pass the booth one at a time. A normal web system has the same shape: many web servers, a few app servers, and one database at the bottom.
 
@@ -116,7 +116,7 @@ The deployment manager is the one that bites. Starting a unit under load takes t
 
 Accepted bids still have to be stored for good. How do they reach the database, and what if that path breaks?
 
-Each unit puts every change on a data pump, a queue that carries only what changed: the key, the new value and the action (add, update or delete). A data writer takes changes off the pump and applies them to the database. As in [post 12](/blog/arch-event-driven-broker-mediator/), a pump is a buffer between sender and receiver, here with one job.
+Each unit puts every change on a data pump, a queue that carries only what changed: the key, the new value and the action (add, update or delete). A data writer takes changes off the pump and applies them to the database. As in [post 12](/arch-event-driven-broker-mediator/), a pump is a buffer between sender and receiver, here with one job.
 
 The database becomes a system of record that trails behind: for a few seconds after a bid it does not know about it. That is fine while the writer keeps up. In a rush it may not, and the pump grows. Pump lag, how far the database is behind, is the number to watch.
 
@@ -202,9 +202,9 @@ Choose space-based for sharp spikes or a very large steady crowd (the book's rou
 
 The book scores it with stars. Scalability, elasticity and responsiveness get 5 of 5, and it is the one style that scores that high on all three. Simplicity and testability get 1, and fault tolerance gets 2. Cost is four dollar signs out of five. Peak-load tests are hard to stage, so some of that testing happens in production.
 
-[Post 12](/blog/arch-event-driven-broker-mediator/) said the auction kata fits event-driven. That still holds: a broker takes load off the parts, a grid takes load off the database. My reading: start with the cheaper one, and add space-based only if the last two minutes of lot 88 still break the database.
+[Post 12](/arch-event-driven-broker-mediator/) said the auction kata fits event-driven. That still holds: a broker takes load off the parts, a grid takes load off the database. My reading: start with the cheaper one, and add space-based only if the last two minutes of lot 88 still break the database.
 
-If you do, watch two numbers: memory per unit times the number of units, which sets the bill, and pump lag, which shows trouble early ([post 7](/blog/arch-fitness-functions-governance/) is about checking such numbers automatically). The database sits outside the quantum ([post 5](/blog/arch-quantum-scope/)), because nothing synchronous waits for it.
+If you do, watch two numbers: memory per unit times the number of units, which sets the bill, and pump lag, which shows trouble early ([post 7](/arch-fitness-functions-governance/) is about checking such numbers automatically). The database sits outside the quantum ([post 5](/arch-quantum-scope/)), because nothing synchronous waits for it.
 
 > **Say it in an interview:** Choose space-based for sharp spikes and data that fits in memory, and pay for it in simplicity, testability and cost.
 
@@ -261,9 +261,9 @@ If you do, watch two numbers: memory per unit times the number of units, which s
 > "Pokémon GO’s popularity quickly surged player traffic to 50X the initial target, ten times the worst-case estimate." (Độ nổi tiếng của Pokémon GO nhanh chóng đẩy lượng người chơi lên 50 lần mục tiêu ban đầu, gấp mười lần kịch bản xấu nhất đã tính.)
 > &mdash; *Luke Stone*, blog Google Cloud, 2016
 
-Going, Going, Gone, phiên đấu giá ở [bài 1](/blog/arch-big-picture/), có một khoảnh khắc không ai tập dượt trước được. Giả sử lot 88 đóng lúc 20:00 và 30.000 người đang xem. Cả ngày chỉ có vài chục người ghé qua. Trong hai phút cuối, hàng nghìn người đặt giá cho cùng một món, và mỗi bid phải được so với bid cao nhất lúc đó.
+Going, Going, Gone, phiên đấu giá ở [bài 1](/arch-big-picture/), có một khoảnh khắc không ai tập dượt trước được. Giả sử lot 88 đóng lúc 20:00 và 30.000 người đang xem. Cả ngày chỉ có vài chục người ghé qua. Trong hai phút cuối, hàng nghìn người đặt giá cho cùng một món, và mỗi bid phải được so với bid cao nhất lúc đó.
 
-Thêm web server cũng không nhanh hơn: server nào cũng chờ cùng một database. Ý gốc: khi tải tăng vọt nhanh hơn database theo kịp, hãy giữ dữ liệu đang dùng trong bộ nhớ ngay cạnh chỗ xử lý, rồi chép nó sang database ở phía sau. Đó là space-based architecture. Bài dựa trên [bài 4](/blog/arch-characteristics-defining-and-finding/) (scalability và elasticity) và [bài 8](/blog/arch-monolith-or-distributed/) (database dùng chung là điểm nghẽn), và dùng lại hàng đợi ở [bài 12](/blog/arch-event-driven-broker-mediator/). Mỗi mục nối tiếp mục trước và kết bằng một câu bạn có thể nói khi phỏng vấn.
+Thêm web server cũng không nhanh hơn: server nào cũng chờ cùng một database. Ý gốc: khi tải tăng vọt nhanh hơn database theo kịp, hãy giữ dữ liệu đang dùng trong bộ nhớ ngay cạnh chỗ xử lý, rồi chép nó sang database ở phía sau. Đó là space-based architecture. Bài dựa trên [bài 4](/arch-characteristics-defining-and-finding/) (scalability và elasticity) và [bài 8](/arch-monolith-or-distributed/) (database dùng chung là điểm nghẽn), và dùng lại hàng đợi ở [bài 12](/arch-event-driven-broker-mediator/). Mỗi mục nối tiếp mục trước và kết bằng một câu bạn có thể nói khi phỏng vấn.
 
 ---
 
@@ -271,7 +271,7 @@ Thêm web server cũng không nhanh hơn: server nào cũng chờ cùng một da
 
 > Điểm nghẽn database xảy ra khi mọi server cùng phụ thuộc một database, nên sức chứa của nó giới hạn cả hệ thống dù thêm bao nhiêu server.
 
-[Bài 8](/blog/arch-monolith-or-distributed/) cho thấy các chương trình dùng chung một database đều phải chờ nó. Cảnh đó trông ra sao trong hai phút cao điểm?
+[Bài 8](/arch-monolith-or-distributed/) cho thấy các chương trình dùng chung một database đều phải chờ nó. Cảnh đó trông ra sao trong hai phút cao điểm?
 
 Hình dung một con đường thu phí có hai chục làn, tất cả đổ vào một trạm duy nhất. Mở thêm làn phía trước trạm không đổi gì, vì xe nào cũng qua trạm từng chiếc một. Một hệ thống web thông thường có hình dạng y như vậy: nhiều web server, vài app server, và một database ở đáy.
 
@@ -333,7 +333,7 @@ Deployment manager là cái dễ gây đau nhất. Bật một unit lúc đang q
 
 Các bid đã nhận vẫn phải được lưu lâu dài. Chúng tới database bằng cách nào, và nếu đường đó đứt thì sao?
 
-Mỗi unit đặt từng thay đổi lên một data pump (ống dữ liệu), một hàng đợi chỉ chở phần đã đổi: khóa, giá trị mới và hành động (thêm, sửa hoặc xóa). Một data writer lấy thay đổi khỏi pump và áp vào database. Như ở [bài 12](/blog/arch-event-driven-broker-mediator/), pump là một bộ đệm giữa bên gửi và bên nhận, ở đây chỉ làm một việc.
+Mỗi unit đặt từng thay đổi lên một data pump (ống dữ liệu), một hàng đợi chỉ chở phần đã đổi: khóa, giá trị mới và hành động (thêm, sửa hoặc xóa). Một data writer lấy thay đổi khỏi pump và áp vào database. Như ở [bài 12](/arch-event-driven-broker-mediator/), pump là một bộ đệm giữa bên gửi và bên nhận, ở đây chỉ làm một việc.
 
 Database trở thành một nơi lưu bản ghi chính thức nhưng đến chậm hơn: vài giây sau một bid, nó chưa biết gì về bid đó. Không sao, miễn là writer theo kịp. Lúc cao điểm có thể nó không theo kịp, và pump dài ra. Pump lag (độ trễ của pump), tức database đang chậm bao xa, là con số cần theo dõi.
 
@@ -419,9 +419,9 @@ Chọn space-based khi tải có đột biến mạnh hoặc đám đông ổn �
 
 Sách chấm nó bằng sao. Scalability, elasticity và responsiveness đều 5 trên 5, và đó là kiểu duy nhất đạt cao như vậy ở cả ba. Simplicity và testability được 1, fault tolerance được 2. Chi phí là bốn trên năm ký hiệu đô la. Rất khó dựng một bài test tải đỉnh, nên một phần việc test đó diễn ra ở production.
 
-[Bài 12](/blog/arch-event-driven-broker-mediator/) đã nói phiên đấu giá hợp với event-driven. Điều đó vẫn đúng: broker gỡ tải khỏi các bộ phận, grid gỡ tải khỏi database. Cách mình nhìn: bắt đầu bằng cái rẻ hơn, và chỉ thêm space-based nếu hai phút cuối của lot 88 vẫn làm database gục.
+[Bài 12](/arch-event-driven-broker-mediator/) đã nói phiên đấu giá hợp với event-driven. Điều đó vẫn đúng: broker gỡ tải khỏi các bộ phận, grid gỡ tải khỏi database. Cách mình nhìn: bắt đầu bằng cái rẻ hơn, và chỉ thêm space-based nếu hai phút cuối của lot 88 vẫn làm database gục.
 
-Nếu đã dùng thì theo dõi hai con số: bộ nhớ của mỗi unit nhân với số unit, thứ quyết định hóa đơn, và pump lag, thứ báo hiệu rắc rối từ sớm ([bài 7](/blog/arch-fitness-functions-governance/) nói về việc kiểm các con số kiểu này một cách tự động). Database nằm ngoài quantum ([bài 5](/blog/arch-quantum-scope/)), vì không có gì đồng bộ phải chờ nó.
+Nếu đã dùng thì theo dõi hai con số: bộ nhớ của mỗi unit nhân với số unit, thứ quyết định hóa đơn, và pump lag, thứ báo hiệu rắc rối từ sớm ([bài 7](/arch-fitness-functions-governance/) nói về việc kiểm các con số kiểu này một cách tự động). Database nằm ngoài quantum ([bài 5](/arch-quantum-scope/)), vì không có gì đồng bộ phải chờ nó.
 
 > **Điểm cần nhớ khi phỏng vấn:** Choose space-based for sharp spikes and data that fits in memory, and pay for it in simplicity, testability and cost.
 

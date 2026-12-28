@@ -45,7 +45,7 @@ import mobProgramming from '../../assets/blog/arch-teams-negotiation-leadership/
 > "No matter what the problem is, it's a people problem."
 > &mdash; *Gerald Weinberg*
 
-Going Green, the phone buy-back company from [post 1](/blog/arch-big-picture/), has hired an architect to lead the rebuild of `Assess`, the service that checks each device. Her first Monday brings three messages before lunch:
+Going Green, the phone buy-back company from [post 1](/arch-big-picture/), has hired an architect to lead the rebuild of `Assess`, the service that checks each device. Her first Monday brings three messages before lunch:
 
 - The owner: "The kiosks can never go down."
 - A developer: "Can I just read their table? It's faster."
@@ -53,7 +53,7 @@ Going Green, the phone buy-back company from [post 1](/blog/arch-big-picture/), 
 
 None of these is a design problem, and all three will shape the design.
 
-The root idea: a design only works if people build it, and an architect cannot order them to. So she steers by deciding how much to decide, how close to stand, and how to win an argument with a reason and a number instead of a title. This post rests on [post 16](/blog/arch-decisions-and-adrs/), where the decisions you negotiate are written down with their reasons, and [post 17](/blog/arch-risk-matrix-and-risk-storming/), where risk storming shared risk with the whole team. Each section ends with a sentence you can say in an interview.
+The root idea: a design only works if people build it, and an architect cannot order them to. So she steers by deciding how much to decide, how close to stand, and how to win an argument with a reason and a number instead of a title. This post rests on [post 16](/arch-decisions-and-adrs/), where the decisions you negotiate are written down with their reasons, and [post 17](/arch-risk-matrix-and-risk-storming/), where risk storming shared risk with the whole team. Each section ends with a sentence you can say in an interview.
 
 ---
 
@@ -69,7 +69,7 @@ The size of the room matters. Too small, and she bans libraries, names classes, 
 
 <SwaTeamRoomSizes />
 
-The book names the two extremes. The **control freak** builds the small room, an easy trap for last year's strong developer. The **armchair architect** builds the big one, often because they have not coded in years or are spread over too many teams ([post 2](/blog/arch-thinking-like-an-architect/) covered why to keep coding).
+The book names the two extremes. The **control freak** builds the small room, an easy trap for last year's strong developer. The **armchair architect** builds the big one, often because they have not coded in years or are spread over too many teams ([post 2](/arch-thinking-like-an-architect/) covered why to keep coding).
 
 The room also has a door that opens both ways. If a developer finds that "price a grade" needs the device's age too, the room changes; otherwise diagram and code drift apart.
 
@@ -123,7 +123,7 @@ Three warning signs say a team has grown too big.
 
 First, the group does less than its people could: **process loss**. Adding people can slow a project (Brooks's law, after Fred Brooks), and the first symptom is merge conflicts. Before saying yes to four more, look for work that can really run in parallel; if there is none, tell the manager.
 
-Second, everyone privately thinks the new `Assess` rule format is a bad idea and nobody says so, each assuming the others understand it: **pluralistic ignorance**. The architect asks the quiet sceptic directly and backs them when they speak. Scoring alone before talking, as in risk storming ([post 17](/blog/arch-risk-matrix-and-risk-storming/)), gives that person a way to speak first.
+Second, everyone privately thinks the new `Assess` rule format is a bad idea and nobody says so, each assuming the others understand it: **pluralistic ignorance**. The architect asks the quiet sceptic directly and backs them when they speak. Scoring alone before talking, as in risk storming ([post 17](/arch-risk-matrix-and-risk-storming/)), gives that person a way to speak first.
 
 Third, everyone assumes someone else will fix the broken nightly report, so nobody does.
 
@@ -147,7 +147,7 @@ How big is too big? The book calls twelve large. Team Topologies (Matthew Skelto
 
 A twelve-person team is too many to stand over. How does she guide them anyway?
 
-With written guidance. [Post 7](/blog/arch-fitness-functions-governance/) explained why checklists work; keep three short ones: "code done", test cases and release. Every line a tool can check gets automated and removed from the checklist. Say that spot checks will happen: people follow a process better when they know it may be checked (the **Hawthorne effect**).
+With written guidance. [Post 7](/arch-fitness-functions-governance/) explained why checklists work; keep three short ones: "code done", test cases and release. Every line a tool can check gets automated and removed from the checklist. Say that spot checks will happen: people follow a process better when they know it may be checked (the **Hawthorne effect**).
 
 The second kind of guidance is **decision rights**: a written rule for who decides what, so every small choice does not need a meeting. At Going Green, for libraries:
 
@@ -169,7 +169,7 @@ Not "that will cost a lot". The book gives five steps, in order:
 
 1. **Decode.** Stakeholders, the people who pay for or depend on the system, rarely name a quality and tend to exaggerate. "Never go down" means availability matters most.
 2. **Prepare.** Know what each level costs before you walk in.
-3. **Agree, then turn words into numbers.** "I agree the kiosks matter most." Then: three nines (99.9%) allows about 86 seconds of unplanned downtime a day; five nines allows under one second. [Post 17](/blog/arch-risk-matrix-and-risk-storming/) did the same sums per year.
+3. **Agree, then turn words into numbers.** "I agree the kiosks matter most." Then: three nines (99.9%) allows about 86 seconds of unplanned downtime a day; five nines allows under one second. [Post 17](/arch-risk-matrix-and-risk-storming/) did the same sums per year.
 4. **Divide and conquer.** Say the kiosks run 10:00 to 22:00 in the malls. `Quote` at the kiosk needs a high number in those hours; `Report` can stop at night, and `Pay` can retry.
 5. **Only then, money and time.** Opening with cost starts a fight.
 
@@ -220,11 +220,11 @@ Give the reason before the rule, and state the rule as a fact. People stop liste
 
 <SwaTeamReasonFirst />
 
-"You must go through the API" ends the talk. "Customer screens must never reach internal data; that is why the firewall in [post 11](/blog/arch-service-based/) is one-way" gets a question back: how do we keep the copy fresh? That is a design conversation. Or let him find it himself: "Show me how reading the table keeps customers out of internal data, and we'll do it." Either he finds a better way, or he agrees.
+"You must go through the API" ends the talk. "Customer screens must never reach internal data; that is why the firewall in [post 11](/arch-service-based/) is one-way" gets a question back: how do we keep the copy fresh? That is a design conversation. Or let him find it himself: "Show me how reading the table keeps customers out of internal data, and we'll do it." Either he finds a better way, or he agrees.
 
-Peers are harder. The senior colleague wants one service per device type; plug-ins inside one `Assess` ([post 10](/blog/arch-pipeline-and-microkernel/)) would also work. Do not argue from search results or seniority. The book's rule is **demonstration defeats discussion**: build both for one device type in a setup close to production, and compare how long a change takes and how hard a deploy is. It costs time, so keep it for choices that are expensive to undo. If it gets personal, stop and come back tomorrow.
+Peers are harder. The senior colleague wants one service per device type; plug-ins inside one `Assess` ([post 10](/arch-pipeline-and-microkernel/)) would also work. Do not argue from search results or seniority. The book's rule is **demonstration defeats discussion**: build both for one device type in a setup close to production, and compare how long a change takes and how hard a deploy is. It costs time, so keep it for choices that are expensive to undo. If it gets personal, stop and come back tomorrow.
 
-Dictating from above is the ivory-tower architect of [post 7](/blog/arch-fitness-functions-governance/); a decision written down with its reason, as an ADR ([post 16](/blog/arch-decisions-and-adrs/)), is easier to defend.
+Dictating from above is the ivory-tower architect of [post 7](/arch-fitness-functions-governance/); a decision written down with its reason, as an ADR ([post 16](/arch-decisions-and-adrs/)), is easier to defend.
 
 > **Say it in an interview:** I give a developer the reason before the rule, and settle a peer argument by building both.
 
@@ -240,7 +240,7 @@ Respect, which is easy to lose. Some complexity comes with the problem: new phon
 
 <SwaTeamComplexityKinds />
 
-The book's defence is the 4 Cs: communication, collaboration, clear and concise. (They are not the C4 diagram model from [post 18](/blog/arch-diagramming-c4/).) In practice they are habits: say "have you considered a cache?" instead of "use a cache", and sit with the team.
+The book's defence is the 4 Cs: communication, collaboration, clear and concise. (They are not the C4 diagram model from [post 18](/arch-diagramming-c4/).) In practice they are habits: say "have you considered a cache?" instead of "use a cache", and sit with the team.
 
 <Figure src={mobProgramming} alt="Several developers sitting together in front of one large screen during a mob programming session" caption="Sitting with the team is the cheapest way to hear what the code is telling you, and to be asked before a decision is made." sourceTitle="Wikimedia Commons: Mob prog (Sisipirate, CC BY-SA 4.0)" sourceUrl="https://commons.wikimedia.org/wiki/File:Mob_prog.jpg" />
 
@@ -299,7 +299,7 @@ The book's defence is the 4 Cs: communication, collaboration, clear and concise.
 > "No matter what the problem is, it's a people problem." (Vấn đề gì đi nữa thì rốt cuộc cũng là vấn đề con người.)
 > &mdash; *Gerald Weinberg*
 
-Going Green, công ty thu mua điện thoại cũ ở [bài 1](/blog/arch-big-picture/), vừa tuyển một architect để dẫn việc làm lại `Assess`, service kiểm tra từng chiếc máy. Sáng thứ Hai đầu tiên, chưa tới giờ trưa cô ấy đã nhận ba tin nhắn:
+Going Green, công ty thu mua điện thoại cũ ở [bài 1](/arch-big-picture/), vừa tuyển một architect để dẫn việc làm lại `Assess`, service kiểm tra từng chiếc máy. Sáng thứ Hai đầu tiên, chưa tới giờ trưa cô ấy đã nhận ba tin nhắn:
 
 - Chủ công ty: "Kiosk không bao giờ được sập."
 - Một developer: "Em đọc thẳng bảng của bên kia được không? Nhanh hơn."
@@ -307,7 +307,7 @@ Going Green, công ty thu mua điện thoại cũ ở [bài 1](/blog/arch-big-pi
 
 Không tin nào là bài toán thiết kế, nhưng cả ba sẽ định hình thiết kế.
 
-Ý gốc: một thiết kế chỉ chạy được khi có người xây nó, và architect không thể ra lệnh cho họ. Nên cô ấy dẫn dắt bằng cách chọn mình quyết bao nhiêu, đứng gần đến đâu, và thắng tranh luận bằng lý do và con số thay vì chức danh. Bài này dựa trên [bài 16](/blog/arch-decisions-and-adrs/), nơi các quyết định bạn thương lượng được ghi lại cùng lý do, và [bài 17](/blog/arch-risk-matrix-and-risk-storming/), nơi risk storming chia rủi ro cho cả team. Mỗi mục kết bằng một câu bạn có thể nói khi phỏng vấn.
+Ý gốc: một thiết kế chỉ chạy được khi có người xây nó, và architect không thể ra lệnh cho họ. Nên cô ấy dẫn dắt bằng cách chọn mình quyết bao nhiêu, đứng gần đến đâu, và thắng tranh luận bằng lý do và con số thay vì chức danh. Bài này dựa trên [bài 16](/arch-decisions-and-adrs/), nơi các quyết định bạn thương lượng được ghi lại cùng lý do, và [bài 17](/arch-risk-matrix-and-risk-storming/), nơi risk storming chia rủi ro cho cả team. Mỗi mục kết bằng một câu bạn có thể nói khi phỏng vấn.
 
 ---
 
@@ -323,7 +323,7 @@ Kích thước căn phòng rất quan trọng. Chật quá thì cô ấy cấm t
 
 <SwaTeamRoomSizes />
 
-Sách đặt tên cho hai thái cực. **Control freak** dựng căn phòng chật, cái bẫy dễ rơi vào với người năm ngoái còn là developer giỏi. **Armchair architect** (architect ngồi ghế bành) dựng căn phòng rộng, thường vì đã nhiều năm không code hoặc phải ôm quá nhiều team ([bài 2](/blog/arch-thinking-like-an-architect/) đã nói vì sao nên tiếp tục code).
+Sách đặt tên cho hai thái cực. **Control freak** dựng căn phòng chật, cái bẫy dễ rơi vào với người năm ngoái còn là developer giỏi. **Armchair architect** (architect ngồi ghế bành) dựng căn phòng rộng, thường vì đã nhiều năm không code hoặc phải ôm quá nhiều team ([bài 2](/arch-thinking-like-an-architect/) đã nói vì sao nên tiếp tục code).
 
 Căn phòng còn có một cánh cửa mở được cả hai chiều. Nếu developer thấy "định giá theo mức điểm" cần cả tuổi của máy, căn phòng phải đổi; nếu không, sơ đồ và code sẽ trôi xa nhau.
 
@@ -377,7 +377,7 @@ Có ba dấu hiệu cho thấy team đã quá đông.
 
 Một, cả nhóm làm được ít hơn sức của từng người cộng lại: **process loss** (hao hụt do phối hợp). Thêm người có thể làm dự án chậm đi (luật Brooks, theo tên Fred Brooks), và triệu chứng đầu tiên là xung đột khi merge. Trước khi gật đầu nhận thêm bốn người, hãy tìm phần việc thật sự chạy song song được; nếu không có, hãy nói với quản lý.
 
-Hai, ai cũng thầm nghĩ định dạng quy tắc mới của `Assess` là ý tồi nhưng không ai nói, vì người nào cũng tưởng những người khác đã hiểu nó: **pluralistic ignorance** (ai cũng tưởng chỉ mình không hiểu). Architect hỏi thẳng người hoài nghi đang im lặng và đứng về phía họ khi họ lên tiếng. Chấm riêng trước khi bàn, như trong risk storming ([bài 17](/blog/arch-risk-matrix-and-risk-storming/)), cho người đó một cách để lên tiếng trước.
+Hai, ai cũng thầm nghĩ định dạng quy tắc mới của `Assess` là ý tồi nhưng không ai nói, vì người nào cũng tưởng những người khác đã hiểu nó: **pluralistic ignorance** (ai cũng tưởng chỉ mình không hiểu). Architect hỏi thẳng người hoài nghi đang im lặng và đứng về phía họ khi họ lên tiếng. Chấm riêng trước khi bàn, như trong risk storming ([bài 17](/arch-risk-matrix-and-risk-storming/)), cho người đó một cách để lên tiếng trước.
 
 Ba, ai cũng nghĩ người khác sẽ sửa cái báo cáo đêm đang hỏng, nên chẳng ai sửa.
 
@@ -401,7 +401,7 @@ Ba, ai cũng nghĩ người khác sẽ sửa cái báo cáo đêm đang hỏng, 
 
 Mười hai người thì đứng canh không nổi. Vậy cô ấy hướng dẫn họ bằng cách nào?
 
-Bằng hướng dẫn viết ra. [Bài 7](/blog/arch-fitness-functions-governance/) đã giải thích vì sao checklist hiệu quả; hãy giữ ba cái thật ngắn: "code xong", ca kiểm thử, và phát hành. Dòng nào công cụ kiểm được thì tự động hóa rồi xóa khỏi checklist. Hãy nói trước là sẽ có kiểm tra ngẫu nhiên: người ta làm theo quy trình tốt hơn khi biết có thể bị kiểm tra (**Hawthorne effect**, hiệu ứng Hawthorne).
+Bằng hướng dẫn viết ra. [Bài 7](/arch-fitness-functions-governance/) đã giải thích vì sao checklist hiệu quả; hãy giữ ba cái thật ngắn: "code xong", ca kiểm thử, và phát hành. Dòng nào công cụ kiểm được thì tự động hóa rồi xóa khỏi checklist. Hãy nói trước là sẽ có kiểm tra ngẫu nhiên: người ta làm theo quy trình tốt hơn khi biết có thể bị kiểm tra (**Hawthorne effect**, hiệu ứng Hawthorne).
 
 Loại hướng dẫn thứ hai là **decision rights** (quyền quyết định): quy tắc viết ra xem ai quyết việc gì, để khỏi phải họp cho từng lựa chọn nhỏ. Ở Going Green, với thư viện:
 
@@ -423,7 +423,7 @@ Hướng dẫn viết ra chạy được bên trong team. Ra ngoài team, chủ 
 
 1. **Giải mã.** Stakeholder, những người trả tiền cho hệ thống hoặc phụ thuộc vào nó, hiếm khi gọi tên một đặc tính và hay nói quá lên. "Không bao giờ được sập" nghĩa là availability (độ sẵn sàng) quan trọng nhất.
 2. **Chuẩn bị.** Biết trước mỗi mức tốn bao nhiêu rồi hãy bước vào.
-3. **Đồng ý, rồi đổi lời thành con số.** "Tôi đồng ý kiosk là quan trọng nhất." Sau đó: ba số 9 (99,9%) cho phép khoảng 86 giây ngừng ngoài kế hoạch mỗi ngày; năm số 9 cho phép chưa tới một giây. [Bài 17](/blog/arch-risk-matrix-and-risk-storming/) đã làm phép tính tương tự theo năm.
+3. **Đồng ý, rồi đổi lời thành con số.** "Tôi đồng ý kiosk là quan trọng nhất." Sau đó: ba số 9 (99,9%) cho phép khoảng 86 giây ngừng ngoài kế hoạch mỗi ngày; năm số 9 cho phép chưa tới một giây. [Bài 17](/arch-risk-matrix-and-risk-storming/) đã làm phép tính tương tự theo năm.
 4. **Chia để trị.** Giả sử kiosk trong trung tâm thương mại mở từ 10:00 tới 22:00. `Quote` ở kiosk cần con số cao trong những giờ đó; `Report` có thể dừng ban đêm, còn `Pay` có thể thử lại.
 5. **Chỉ khi đó mới nói tiền và thời gian.** Mở đầu bằng chi phí là mở đầu một cuộc cãi nhau.
 
@@ -474,11 +474,11 @@ Nói lý do trước quy tắc, và nói quy tắc như một sự thật. Ngư�
 
 <SwaTeamReasonFirst />
 
-"Bạn phải đi qua API" làm cuộc nói chuyện dừng lại. "Màn hình của khách không bao giờ được chạm tới dữ liệu nội bộ; vì vậy firewall ở [bài 11](/blog/arch-service-based/) chỉ cho một chiều" thì nhận lại một câu hỏi: vậy giữ bản sao mới bằng cách nào? Đó là một cuộc bàn thiết kế. Hoặc để anh ấy tự tìm ra: "Cho mình xem đọc thẳng bảng mà vẫn giữ khách tránh xa dữ liệu nội bộ thế nào, được thì mình làm." Hoặc anh ấy tìm ra cách hay hơn, hoặc anh ấy đồng ý.
+"Bạn phải đi qua API" làm cuộc nói chuyện dừng lại. "Màn hình của khách không bao giờ được chạm tới dữ liệu nội bộ; vì vậy firewall ở [bài 11](/arch-service-based/) chỉ cho một chiều" thì nhận lại một câu hỏi: vậy giữ bản sao mới bằng cách nào? Đó là một cuộc bàn thiết kế. Hoặc để anh ấy tự tìm ra: "Cho mình xem đọc thẳng bảng mà vẫn giữ khách tránh xa dữ liệu nội bộ thế nào, được thì mình làm." Hoặc anh ấy tìm ra cách hay hơn, hoặc anh ấy đồng ý.
 
-Với đồng nghiệp ngang hàng thì khó hơn. Architect lâu năm muốn mỗi loại thiết bị một service; còn plug-in bên trong một `Assess` duy nhất ([bài 10](/blog/arch-pipeline-and-microkernel/)) cũng chạy được. Đừng cãi bằng kết quả tìm kiếm hay thâm niên. Quy tắc của sách là **demonstration defeats discussion** (làm thử thắng tranh luận): làm cả hai cho một loại thiết bị trong môi trường gần giống production, rồi so một thay đổi mất bao lâu và deploy vất vả cỡ nào. Việc này tốn thời gian, nên chỉ dành cho những lựa chọn khó quay lại. Nếu chuyện thành chuyện cá nhân, hãy dừng lại và mai bàn tiếp.
+Với đồng nghiệp ngang hàng thì khó hơn. Architect lâu năm muốn mỗi loại thiết bị một service; còn plug-in bên trong một `Assess` duy nhất ([bài 10](/arch-pipeline-and-microkernel/)) cũng chạy được. Đừng cãi bằng kết quả tìm kiếm hay thâm niên. Quy tắc của sách là **demonstration defeats discussion** (làm thử thắng tranh luận): làm cả hai cho một loại thiết bị trong môi trường gần giống production, rồi so một thay đổi mất bao lâu và deploy vất vả cỡ nào. Việc này tốn thời gian, nên chỉ dành cho những lựa chọn khó quay lại. Nếu chuyện thành chuyện cá nhân, hãy dừng lại và mai bàn tiếp.
 
-Ra lệnh từ trên xuống chính là kiểu architect tháp ngà (ivory tower) ở [bài 7](/blog/arch-fitness-functions-governance/); một quyết định có ghi lại lý do, dưới dạng ADR ([bài 16](/blog/arch-decisions-and-adrs/)), cũng dễ bảo vệ hơn.
+Ra lệnh từ trên xuống chính là kiểu architect tháp ngà (ivory tower) ở [bài 7](/arch-fitness-functions-governance/); một quyết định có ghi lại lý do, dưới dạng ADR ([bài 16](/arch-decisions-and-adrs/)), cũng dễ bảo vệ hơn.
 
 > **Điểm cần nhớ khi phỏng vấn:** I give a developer the reason before the rule, and settle a peer argument by building both.
 
@@ -494,7 +494,7 @@ Sự tôn trọng, mà thứ này rất dễ mất. Có độ phức tạp đi k
 
 <SwaTeamComplexityKinds />
 
-Cách phòng của sách là 4 chữ C: communication, collaboration, clear, concise (giao tiếp, cộng tác, rõ ràng, ngắn gọn). (Chúng không phải mô hình sơ đồ C4 ở [bài 18](/blog/arch-diagramming-c4/).) Trên thực tế đó là thói quen: nói "bạn đã nghĩ tới cache chưa?" thay vì "dùng cache đi", và ngồi cùng team.
+Cách phòng của sách là 4 chữ C: communication, collaboration, clear, concise (giao tiếp, cộng tác, rõ ràng, ngắn gọn). (Chúng không phải mô hình sơ đồ C4 ở [bài 18](/arch-diagramming-c4/).) Trên thực tế đó là thói quen: nói "bạn đã nghĩ tới cache chưa?" thay vì "dùng cache đi", và ngồi cùng team.
 
 <Figure src={mobProgramming} alt="Vài developer ngồi cùng nhau trước một màn hình lớn trong một buổi mob programming" caption="Ngồi cùng team là cách rẻ nhất để nghe code đang nói gì, và để được hỏi ý trước khi một quyết định được đưa ra." sourceTitle="Wikimedia Commons: Mob prog (Sisipirate, CC BY-SA 4.0)" sourceUrl="https://commons.wikimedia.org/wiki/File:Mob_prog.jpg" />
 

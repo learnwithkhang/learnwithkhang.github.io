@@ -104,7 +104,7 @@ The crudest version is easy to see. Say a strategy goes long on days when the st
 Strategy A earns a Sharpe ratio of 20.6 on noise. Strategy B differs by one day: it trades on yesterday's sign, and it earns 0.56 on this draw and, averaged over 1,000 draws, about zero. Nobody would publish A. Real lookahead is quieter.
 
 - **Normalising with the whole sample.** A feature turned into a z-score with the mean and standard deviation of the entire dataset has seen the future average. It is easy to write by accident, in your own code or in code an assistant gives you, because the one-line version is the full-sample one.
-- **Data that was revised.** A price adjusted for a split that happened next year, or a financial statement keyed to its period end instead of the day it was published. The [Data post](/blog/ai-trading-data/) shows why you need the date each fact became known.
+- **Data that was revised.** A price adjusted for a split that happened next year, or a financial statement keyed to its period end instead of the day it was published. The [Data post](/ai-trading-data/) shows why you need the date each fact became known.
 - **Same-bar execution.** The signal uses the close, and the trade is filled at that same close. In real life the close has already happened by the time you know it.
 
 A cheap check catches most of this. Delay every signal by one more day and run again. A strategy that rests on real information loses a little. A strategy that rested on peeking collapses.
@@ -403,7 +403,7 @@ Dạng thô nhất thì dễ thấy. Giả sử một chiến lược mua khi c�
 Chiến lược A đạt Sharpe 20,6 trên nhiễu. Chiến lược B chỉ khác một ngày: nó giao dịch theo dấu của hôm qua, và được 0,56 ở lần rút này, còn trung bình trên 1.000 lần rút là quanh số không. Không ai công bố A. Lỗi nhìn trước ngoài đời kín đáo hơn nhiều.
 
 - **Chuẩn hoá bằng cả mẫu.** Một feature đổi thành z-score bằng trung bình và độ lệch chuẩn của toàn bộ dataset đã thấy mức trung bình của tương lai. Lỗi này dễ mắc phải mà không để ý, trong code của bạn hay trong code trợ lý đưa cho, vì bản một dòng chính là bản dùng cả mẫu.
-- **Dữ liệu bị điều chỉnh về sau.** Giá được điều chỉnh theo đợt chia tách của năm sau, hoặc báo cáo tài chính gắn vào ngày cuối kỳ thay vì ngày công bố. [Bài Dữ liệu](/blog/ai-trading-data/) cho thấy vì sao bạn cần biết ngày mà mỗi sự kiện bắt đầu được biết.
+- **Dữ liệu bị điều chỉnh về sau.** Giá được điều chỉnh theo đợt chia tách của năm sau, hoặc báo cáo tài chính gắn vào ngày cuối kỳ thay vì ngày công bố. [Bài Dữ liệu](/ai-trading-data/) cho thấy vì sao bạn cần biết ngày mà mỗi sự kiện bắt đầu được biết.
 - **Khớp lệnh cùng nến.** Tín hiệu dùng giá đóng cửa, và lệnh khớp đúng ở giá đóng cửa đó. Ngoài đời, lúc bạn biết giá đóng cửa thì phiên đã xong.
 
 Một phép thử rẻ bắt được phần lớn lỗi này. Trễ mọi tín hiệu thêm một ngày rồi chạy lại. Chiến lược dựa trên thông tin thật chỉ mất một chút. Chiến lược dựa vào việc nhìn trước sẽ sụp.

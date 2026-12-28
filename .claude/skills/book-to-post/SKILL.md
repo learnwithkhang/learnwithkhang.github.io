@@ -70,7 +70,7 @@ Send one proposal and **wait for Khang's OK** before writing:
 - **Title**: specific; says what the reader gets. No clickbait.
 - **Angle**: one sentence on the question the post answers and for whom. The post is built around this angle, Khang's answers and the research, not around the chapter's order. A chapter summary with the words shuffled is a failure.
 - **Category**: one of `CATEGORY_IDS` in `src/data/categories.ts` (read the file; today: frontend, backend, database, devops, ai, system-design, finance). If none fits, say so and propose adding one (in non-interactive `claude -p` runs where you cannot ask, pick the closest and flag it in the hand-over; interactive runs wait for an answer at Steps 3–4) to `categories.ts` (and the category list comment in `src/content/blog/_TEMPLATE.md.txt`).
-- **Tags** and **post slug** (kebab-case; it becomes the URL `/blog/<post-slug>/`).
+- **Tags** and **post slug** (kebab-case; it becomes the URL `/<post-slug>/`).
 - **Outline**: every `##` section with the visual/artifact planned for it. Keep `##` headings short and concise for a clean Table of Contents sidebar. **Mandatory: Start with a single Hero Visual Metaphor (`<Figure src={heroVisual} ... />`) at the very top without preamble announcement, followed by an irresistible Intro Hook (Quote + Paradox / Production Incident).** Then outline each section with its visual from Step 6 B (on-page SVG figure, `<AnimatedFlow />`, interactive island, Excalidraw, `mingrammer/diagrams`) alongside real-world verified artifacts, and list the new terms each section will explain in its `<Concepts>` box. End with the three review sections of `docs/superpowers/specs/2026-12-04-review-block-and-applied-quiz-template.md` (`Remember this`, `Check yourself`, `Asked in interviews`, with their VI twins); no "Key takeaways" or "Review questions" sections.
 - **Sources**: the book (chapters) and the articles you plan to cite. Mention any book-vs-web conflict from Step 2.
 
@@ -189,7 +189,7 @@ diff <(keep < "${TMPDIR:-/tmp}/<post-slug>.before.mdx") <(keep < src/content/blo
 
 ## Step 8: Build and hand over
 
-1. Run `npm run build`. It must pass. Draft posts are skipped by the production build, so it only checks the frontmatter; also start `npm run dev` in the background, load `http://localhost:4321/blog/<post-slug>/` and confirm it returns 200 with the images showing, then stop the server you started (do not leave port 4321 taken; if a server is already running on 4321, use it and leave it alone), which catches MDX body errors and wrong image paths. Fix and re-run on failure (usual causes: description over 180 characters, a category not in `CATEGORY_IDS`, a bad `url`, `{` or `<` in prose, a wrong image path).
+1. Run `npm run build`. It must pass. Draft posts are skipped by the production build, so it only checks the frontmatter; also start `npm run dev` in the background, load `http://localhost:4321/<post-slug>/` and confirm it returns 200 with the images showing, then stop the server you started (do not leave port 4321 taken; if a server is already running on 4321, use it and leave it alone), which catches MDX body errors and wrong image paths. Fix and re-run on failure (usual causes: description over 180 characters, a category not in `CATEGORY_IDS`, a bad `url`, `{` or `<` in prose, a wrong image path).
 2. **Look at every on-page figure** before handing over. Chrome headless cannot scroll to a figure and will not open a window narrower than ~500px, so render the figures on a temporary page and delete it right after:
    ```bash
    mkdir -p src/pages/tmp-prev   # inner.astro: <Layout><main class="prose" style="max-width:890px;margin:0 auto;padding:0 16px"> …figures… </main></Layout>
@@ -203,6 +203,6 @@ diff <(keep < "${TMPDIR:-/tmp}/<post-slug>.before.mdx") <(keep < src/content/blo
    Open each PNG with `Read` and fix: labels cut at the edge, text over lines or other text, text too small, wrong colors in dark mode, Vietnamese overflow.
 3. Tell Khang:
    - the file path `src/content/blog/<post-slug>.mdx`, the diagrams in `src/assets/blog/<post-slug>/`, and any new figure components;
-   - how to preview: `npm run dev`, then open `http://localhost:4321/blog/<post-slug>/` (drafts show in dev only);
+   - how to preview: `npm run dev`, then open `http://localhost:4321/<post-slug>/` (drafts show in dev only);
    - the sources used, and anything you were unsure about;
    - that the post stays `draft: true` until **he** reads it and flips `draft` to `false`.

@@ -184,7 +184,7 @@ I tested no HOSE stock, so I cannot say which group a given Vietnamese name fall
 
 > DeepLOB is a deep learning model that treats recent order book states like an image and predicts whether the mid-price will go down, stay or go up.
 
-DeepLOB reads the last 100 states of the order book. Each state has 40 numbers: ten price levels on each side, with a price and a size for each. That table is treated like a small image. Convolutional layers first combine the price and size at a level, then neighbouring levels. An Inception module runs filters of different widths side by side, and an LSTM layer carries a memory across the 100 steps. The output is three probabilities: down, stationary, up. The previous post covers those building blocks: [Sequence Models](/blog/ai-trading-sequence-models/).
+DeepLOB reads the last 100 states of the order book. Each state has 40 numbers: ten price levels on each side, with a price and a size for each. That table is treated like a small image. Convolutional layers first combine the price and size at a level, then neighbouring levels. An Inception module runs filters of different widths side by side, and an LSTM layer carries a memory across the 100 steps. The output is three probabilities: down, stationary, up. The previous post covers those building blocks: [Sequence Models](/ai-trading-sequence-models/).
 
 <AtP16DeepLob />
 
@@ -279,7 +279,7 @@ What would change my mind: if event 3 were a market sell instead of a cancel, th
 
 ## Review questions
 
-Quiz for this post: [/blog/ai-trading-order-flow/quiz/](/blog/ai-trading-order-flow/quiz/)
+Quiz for this post: [/ai-trading-order-flow/quiz/](/ai-trading-order-flow/quiz/)
 
 1. In HOSE's worked example a buy of 1,000 shares fills 900 at 40,800 and 100 at 40,850. Why does the mid-price rise by 25 dong? *(See Section 1)*
 2. What does price-time priority say, and what happens to queue position when an order's size is raised? *(See Section 1)*
@@ -298,7 +298,7 @@ Quiz for this post: [/blog/ai-trading-order-flow/quiz/](/blog/ai-trading-order-f
 - **[Cont, Kukanov & Stoikov, The Price Impact of Order Book Events](https://arxiv.org/abs/1011.6402)**: the source of the OFI definition, the depth relation and the 65% figure.
 - **[Zhang, Zohren & Roberts, DeepLOB](https://arxiv.org/abs/1808.03668)**: the architecture, the labelling choices and the London Stock Exchange test.
 - **[Briola, Bartolucci & Aste, Deep limit order book forecasting: a microstructural guide](https://arxiv.org/abs/2403.09267)**: the tick-size study and the case for evaluating forecasts by what they would let you trade.
-- **Related in this series:** [Sequence Models](/blog/ai-trading-sequence-models/) for the layers DeepLOB reuses, and [Vietnam order types, the order book, ATO and ATC](/blog/vietnam-order-types-order-book-ato-atc/) for HOSE order types from a trader's side.
+- **Related in this series:** [Sequence Models](/ai-trading-sequence-models/) for the layers DeepLOB reuses, and [Vietnam order types, the order book, ATO and ATC](/vietnam-order-types-order-book-ato-atc/) for HOSE order types from a trader's side.
 
 </En>
 
@@ -448,7 +448,7 @@ Tôi không thử mã HOSE nào, nên không thể nói một tên cụ thể c�
 
 > DeepLOB là mô hình deep learning coi các trạng thái gần nhất của sổ lệnh như một bức ảnh, rồi dự đoán mid-price sẽ giảm, đứng yên hay tăng.
 
-DeepLOB đọc 100 trạng thái gần nhất của sổ lệnh. Mỗi trạng thái có 40 số: mười mức giá ở mỗi phía, mỗi mức có một giá và một khối lượng. Bảng đó được coi như một bức ảnh nhỏ. Các lớp tích chập trước hết ghép giá với khối lượng ở một mức, rồi ghép các mức kề nhau. Một module Inception chạy các bộ lọc nhiều độ rộng song song, và một lớp LSTM mang một bộ nhớ chạy qua cả 100 bước. Đầu ra là ba xác suất: giảm, đứng yên, tăng. Bài trước nói về các khối xây dựng này: [Mô hình chuỗi](/blog/ai-trading-sequence-models/).
+DeepLOB đọc 100 trạng thái gần nhất của sổ lệnh. Mỗi trạng thái có 40 số: mười mức giá ở mỗi phía, mỗi mức có một giá và một khối lượng. Bảng đó được coi như một bức ảnh nhỏ. Các lớp tích chập trước hết ghép giá với khối lượng ở một mức, rồi ghép các mức kề nhau. Một module Inception chạy các bộ lọc nhiều độ rộng song song, và một lớp LSTM mang một bộ nhớ chạy qua cả 100 bước. Đầu ra là ba xác suất: giảm, đứng yên, tăng. Bài trước nói về các khối xây dựng này: [Mô hình chuỗi](/ai-trading-sequence-models/).
 
 <AtP16DeepLob />
 
@@ -543,7 +543,7 @@ Kết quả cho biết gì: bức ảnh lúc cuối, 300 ở bid so với 900 �
 
 ## Câu hỏi ôn tập (Review questions)
 
-Bài kiểm tra cho bài này: [/blog/ai-trading-order-flow/quiz/](/blog/ai-trading-order-flow/quiz/)
+Bài kiểm tra cho bài này: [/ai-trading-order-flow/quiz/](/ai-trading-order-flow/quiz/)
 
 1. Trong ví dụ của HOSE, lệnh mua 1.000 cổ phiếu khớp 900 ở 40.800 và 100 ở 40.850. Vì sao giá giữa tăng 25 đồng? *(Xem Mục 1)*
 2. Ưu tiên giá rồi thời gian nói gì, và vị trí trong hàng chờ ra sao khi tăng khối lượng của một lệnh? *(Xem Mục 1)*
@@ -562,6 +562,6 @@ Bài kiểm tra cho bài này: [/blog/ai-trading-order-flow/quiz/](/blog/ai-trad
 - **[Cont, Kukanov & Stoikov, The Price Impact of Order Book Events](https://arxiv.org/abs/1011.6402)**: nguồn của định nghĩa OFI, quan hệ với độ sâu và con số 65%.
 - **[Zhang, Zohren & Roberts, DeepLOB](https://arxiv.org/abs/1808.03668)**: kiến trúc, các lựa chọn gán nhãn và thử nghiệm trên Sở Giao dịch Chứng khoán London.
 - **[Briola, Bartolucci & Aste, Deep limit order book forecasting: a microstructural guide](https://arxiv.org/abs/2403.09267)**: nghiên cứu theo bước giá và lập luận rằng nên đánh giá dự báo bằng thứ nó cho phép bạn giao dịch.
-- **Liên quan trong series:** [Mô hình chuỗi](/blog/ai-trading-sequence-models/) cho các lớp mà DeepLOB dùng lại, và [Lệnh, sổ lệnh, ATO và ATC ở Việt Nam](/blog/vietnam-order-types-order-book-ato-atc/) cho các loại lệnh HOSE nhìn từ phía người giao dịch.
+- **Liên quan trong series:** [Mô hình chuỗi](/ai-trading-sequence-models/) cho các lớp mà DeepLOB dùng lại, và [Lệnh, sổ lệnh, ATO và ATC ở Việt Nam](/vietnam-order-types-order-book-ato-atc/) cho các loại lệnh HOSE nhìn từ phía người giao dịch.
 
 </Vi>

@@ -40,11 +40,11 @@ import gitlabAdr from '../../assets/blog/arch-component-based-thinking/gitlab-ad
 > "The names of the logical components are ambiguous and don't describe the role of the component."
 > &mdash; *Mark Richards and Neal Ford*, chapter 8
 
-Day one at Going, Going, Gone, the live-auction kata from [post 1](/blog/arch-big-picture/). The brief is on the wall and there is no code yet. A teammate opens a database sketch and says: "So we need a Bidder Manager, an Item Manager, an Auction Manager and a Payment Manager."
+Day one at Going, Going, Gone, the live-auction kata from [post 1](/arch-big-picture/). The brief is on the wall and there is no code yet. A teammate opens a database sketch and says: "So we need a Bidder Manager, an Item Manager, an Auction Manager and a Payment Manager."
 
 It looks tidy. Then you ask where the code for "a bid arrives just as the item is being sold" goes. The honest answer is: in three of them. A list like this tells nobody where anything lives.
 
-This post is about finding the parts of a system. The root idea: list who uses the system and what they do, give every action a home called a component, then split a component when its users need different things. It rests on [post 5](/blog/arch-quantum-scope/), where one system had parts with different needs, and on [post 3](/blog/arch-modularity-cohesion-coupling-connascence/), where each part should hold together around one job. Each section builds on the one before and ends with a sentence you can say in an interview.
+This post is about finding the parts of a system. The root idea: list who uses the system and what they do, give every action a home called a component, then split a component when its users need different things. It rests on [post 5](/arch-quantum-scope/), where one system had parts with different needs, and on [post 3](/arch-modularity-cohesion-coupling-connascence/), where each part should hold together around one job. Each section builds on the one before and ends with a sentence you can say in an interview.
 
 ## 1. Rooms, not wiring
 
@@ -116,7 +116,7 @@ Say `Auction Session` has grown. Its sentence reads: "Opens auctions, takes paym
 
 <SwaComponentRole />
 
-This is the cohesion of [post 3](/blog/arch-modularity-cohesion-coupling-connascence/), turned into a ten-second check at a whiteboard. Two glue marks or more does not prove a bucket is wrong; it tells you where to look first. Step 2 of the demo above tries it on three statements.
+This is the cohesion of [post 3](/arch-modularity-cohesion-coupling-connascence/), turned into a ten-second check at a whiteboard. Two glue marks or more does not prove a bucket is wrong; it tells you where to look first. Step 2 of the demo above tries it on three statements.
 
 > **Say it in an interview:** Describe each component in one sentence; commas and "and" are a hint that it does more than one job.
 
@@ -132,7 +132,7 @@ So the bucket splits. `Bid Capture` serves the bidders and scales out. `Auctione
 
 <SwaComponentSplit />
 
-This is post 5 at a smaller size. [Post 4](/blog/arch-characteristics-defining-and-finding/) asked what a system must be good at, and post 5 showed that one system can have parts with different needs. Components are where you first see those parts.
+This is post 5 at a smaller size. [Post 4](/arch-characteristics-defining-and-finding/) asked what a system must be good at, and post 5 showed that one system can have parts with different needs. Components are where you first see those parts.
 
 Not every difference is a reason to split. When one side needs more of everything, one component built for that side covers both. The split earns its cost when the needs pull in opposite directions.
 
@@ -240,11 +240,11 @@ GitLab started from product categories and the book from actors and actions: two
 > "The names of the logical components are ambiguous and don't describe the role of the component." (Tên của các logical component mơ hồ và không nói lên vai trò của component.)
 > &mdash; *Mark Richards và Neal Ford*, chương 8
 
-Ngày đầu ở Going, Going, Gone, kata đấu giá trực tiếp ở [bài 1](/blog/arch-big-picture/). Đề bài dán trên tường, code thì chưa có dòng nào. Một đồng đội mở bản phác database lên và nói: "Vậy mình cần Bidder Manager, Item Manager, Auction Manager và Payment Manager."
+Ngày đầu ở Going, Going, Gone, kata đấu giá trực tiếp ở [bài 1](/arch-big-picture/). Đề bài dán trên tường, code thì chưa có dòng nào. Một đồng đội mở bản phác database lên và nói: "Vậy mình cần Bidder Manager, Item Manager, Auction Manager và Payment Manager."
 
 Nhìn rất gọn. Rồi bạn hỏi: code cho tình huống "một lượt đặt giá tới đúng lúc món đồ đang được bán" nằm ở đâu? Câu trả lời thật là: ở cả ba cái. Danh sách kiểu này không cho ai biết thứ gì nằm đâu.
 
-Bài này nói về cách tìm ra các phần của một hệ thống. Ý gốc: liệt kê ai dùng hệ thống và họ làm gì, cho mỗi hành động một chỗ ở gọi là component, rồi tách một component khi người dùng của nó cần những thứ khác nhau. Bài dựa vào [bài 5](/blog/arch-quantum-scope/), nơi một hệ thống có những phần cần thứ khác nhau, và [bài 3](/blog/arch-modularity-cohesion-coupling-connascence/), nơi mỗi phần phải gắn kết quanh một việc. Mỗi mục nối tiếp mục trước và kết bằng một câu bạn có thể nói khi phỏng vấn.
+Bài này nói về cách tìm ra các phần của một hệ thống. Ý gốc: liệt kê ai dùng hệ thống và họ làm gì, cho mỗi hành động một chỗ ở gọi là component, rồi tách một component khi người dùng của nó cần những thứ khác nhau. Bài dựa vào [bài 5](/arch-quantum-scope/), nơi một hệ thống có những phần cần thứ khác nhau, và [bài 3](/arch-modularity-cohesion-coupling-connascence/), nơi mỗi phần phải gắn kết quanh một việc. Mỗi mục nối tiếp mục trước và kết bằng một câu bạn có thể nói khi phỏng vấn.
 
 ## 1. Căn phòng, chưa phải dây điện
 
@@ -316,7 +316,7 @@ Giả sử `Auction Session` đã phình ra. Câu mô tả của nó là: "Mở 
 
 <SwaComponentRole />
 
-Đây chính là cohesion ở [bài 3](/blog/arch-modularity-cohesion-coupling-connascence/), biến thành phép kiểm tra mười giây ngay trước bảng trắng. Từ hai dấu nối trở lên không chứng minh xô đó sai; nó chỉ cho bạn biết nên nhìn vào đâu trước. Bước 2 của demo ở trên thử với ba câu mô tả.
+Đây chính là cohesion ở [bài 3](/arch-modularity-cohesion-coupling-connascence/), biến thành phép kiểm tra mười giây ngay trước bảng trắng. Từ hai dấu nối trở lên không chứng minh xô đó sai; nó chỉ cho bạn biết nên nhìn vào đâu trước. Bước 2 của demo ở trên thử với ba câu mô tả.
 
 > **Điểm cần nhớ khi phỏng vấn:** Describe each component in one sentence; commas and "and" are a hint that it does more than one job.
 
@@ -332,7 +332,7 @@ Vậy cái xô được tách. `Bid Capture` phục vụ người đặt giá v�
 
 <SwaComponentSplit />
 
-Đây là bài 5 ở quy mô nhỏ hơn. [Bài 4](/blog/arch-characteristics-defining-and-finding/) hỏi hệ thống phải giỏi cái gì, còn bài 5 cho thấy một hệ thống có thể có những phần cần thứ khác nhau. Component là nơi bạn thấy những phần đó đầu tiên.
+Đây là bài 5 ở quy mô nhỏ hơn. [Bài 4](/arch-characteristics-defining-and-finding/) hỏi hệ thống phải giỏi cái gì, còn bài 5 cho thấy một hệ thống có thể có những phần cần thứ khác nhau. Component là nơi bạn thấy những phần đó đầu tiên.
 
 Không phải khác biệt nào cũng là lý do để tách. Khi một bên cần nhiều hơn ở mọi thứ, một component xây cho bên đó là phục vụ được cả hai. Việc tách chỉ đáng giá khi các nhu cầu kéo ngược chiều nhau.
 

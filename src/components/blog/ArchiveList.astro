@@ -24,7 +24,7 @@ const { posts, initial = 8 } = Astro.props;
         <li class="archive-row" data-search={search} data-extra={i >= initial ? '' : undefined}>
           <time class="archive-date" datetime={date.toISOString()}><T en={formatDate(date)} vi={formatDateVi(date)} /></time>
           <span class="archive-cat"><T en={CATEGORY_LABELS[cat]} vi={CATEGORY_LABELS_VI[cat]} /></span>
-          <a class="archive-title" href={`/blog/${p.id}/`}><T en={title} vi={title_vi} /></a>
+          <a class="archive-title" href={`/${p.id}/`}><T en={title} vi={title_vi} /></a>
         </li>
       );
     })}

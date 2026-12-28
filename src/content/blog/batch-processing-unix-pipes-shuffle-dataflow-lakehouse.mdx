@@ -107,7 +107,7 @@ A pipe is a small in-memory buffer. If `uniq -c` falls behind, the buffer fills 
 Counting the same URLs in a Python `defaultdict` looks cleaner, but memory behaves very differently as distinct URLs multiply:
 
 - **In-memory hash table**: RAM scales with the number of **distinct keys**. Ten million hits on 500 URLs need almost nothing; ten million hits on ten million unique query strings blow past the container limit.
-- **External merge sort (`sort -S`)**: `sort` caps its RAM, sorts chunks in memory, spills them to temporary files on local disk and finishes with a multi-way merge, the same sort-then-merge idea as the SSTables of [post 4](/blog/storage-engines-logs-lsm-btree-columns/). `uniq -c` only compares adjacent lines, so it keeps one counter. The cost moves from RAM to scratch disk: each running sort spills roughly the size of its input, so size that volume for every sort that runs at the same time.
+- **External merge sort (`sort -S`)**: `sort` caps its RAM, sorts chunks in memory, spills them to temporary files on local disk and finishes with a multi-way merge, the same sort-then-merge idea as the SSTables of [post 4](/storage-engines-logs-lsm-btree-columns/). `uniq -c` only compares adjacent lines, so it keeps one counter. The cost moves from RAM to scratch disk: each running sort spills roughly the size of its input, so size that volume for every sort that runs at the same time.
 
 <BatchExternalSort />
 
@@ -164,7 +164,7 @@ Pipe là một bộ đệm nhỏ trong RAM. Nếu `uniq -c` xử lý chậm, b�
 Đếm cùng các URL đó bằng `defaultdict` của Python trông gọn hơn, nhưng bộ nhớ cư xử rất khác khi số URL riêng biệt tăng:
 
 - **Bảng băm trong RAM**: RAM tăng theo số **khoá riêng biệt**. Mười triệu lượt truy cập vào 500 URL gần như không tốn gì; mười triệu lượt vào mười triệu query string khác nhau thì vượt trần của container.
-- **External merge sort (`sort -S`)**: `sort` giới hạn RAM, sắp từng khúc trong bộ nhớ, xả ra file tạm trên đĩa cục bộ rồi trộn nhiều nhánh, cùng ý tưởng sắp-rồi-trộn như các SSTable ở [bài 4](/blog/storage-engines-logs-lsm-btree-columns/). `uniq -c` chỉ so các dòng kề nhau nên chỉ giữ một biến đếm. Chi phí chuyển từ RAM sang ổ tạm: mỗi lệnh sort đang chạy xả ra xấp xỉ bằng kích thước đầu vào của nó, nên phải tính dung lượng ổ cho mọi lệnh sort chạy cùng lúc.
+- **External merge sort (`sort -S`)**: `sort` giới hạn RAM, sắp từng khúc trong bộ nhớ, xả ra file tạm trên đĩa cục bộ rồi trộn nhiều nhánh, cùng ý tưởng sắp-rồi-trộn như các SSTable ở [bài 4](/storage-engines-logs-lsm-btree-columns/). `uniq -c` chỉ so các dòng kề nhau nên chỉ giữ một biến đếm. Chi phí chuyển từ RAM sang ổ tạm: mỗi lệnh sort đang chạy xả ra xấp xỉ bằng kích thước đầu vào của nó, nên phải tính dung lượng ổ cho mọi lệnh sort chạy cùng lúc.
 
 <BatchExternalSort />
 
@@ -197,7 +197,7 @@ Khi khoá nằm gọn trong RAM (500 URL), bảng băm thắng về thời gian 
 
 > A distributed filesystem stores files as large blocks spread across many machines. An object store keeps whole objects under keys, accessed through an API.
 
-Section 1 ran on one machine, but a petabyte of input fits on no single disk, so the files must be spread over many machines. A distributed filesystem (**DFS**) does that: it gives every job one big namespace of files and keeps them safe when disks die. Spreading data over machines is the idea of [post 7](/blog/sharding-keys-ranges-hashes-hot-spots/), with a block, not a key range, as the unit.
+Section 1 ran on one machine, but a petabyte of input fits on no single disk, so the files must be spread over many machines. A distributed filesystem (**DFS**) does that: it gives every job one big namespace of files and keeps them safe when disks die. Spreading data over machines is the idea of [post 7](/sharding-keys-ranges-hashes-hot-spots/), with a block, not a key range, as the unit.
 
 A local filesystem such as ext4 uses **4,096-byte** blocks. At petabyte scale, tracking billions of 4 KB blocks would overwhelm any metadata server and waste time on seeks. A DFS makes blocks huge: **128 MB** in HDFS. Fewer blocks mean a small metadata table, and each seek is spread over megabytes of sequential reading.
 
@@ -216,7 +216,7 @@ Over the last decade, batch storage moved from co-located DFS clusters to **obje
 | Mutability | Appends supported | Immutable objects; rewrite the whole object |
 | Listing | Fast metadata lookup | `list` scans a key prefix like a recursive `ls -R` |
 
-Because object stores have no real folders, renaming a folder of thousands of Parquet files (a column-oriented format, the idea of [post 4](/blog/storage-engines-logs-lsm-btree-columns/)) on S3 is **not atomic**: the client copies every object to a new key and deletes the old one, so readers scanning the prefix mid-move see partial output. Until **August 2024**, S3 also had no atomic "create if not exists", so formats like Iceberg coordinated commits through DynamoDB or an external catalog. Today conditional writes (`If-None-Match: *`, and `If-Match` with an ETag) make S3 reject a racing writer with `412 Precondition Failed`.
+Because object stores have no real folders, renaming a folder of thousands of Parquet files (a column-oriented format, the idea of [post 4](/storage-engines-logs-lsm-btree-columns/)) on S3 is **not atomic**: the client copies every object to a new key and deletes the old one, so readers scanning the prefix mid-move see partial output. Until **August 2024**, S3 also had no atomic "create if not exists", so formats like Iceberg coordinated commits through DynamoDB or an external catalog. Today conditional writes (`If-None-Match: *`, and `If-Match` with an ETag) make S3 reject a racing writer with `412 Precondition Failed`.
 
 <BatchS3Rename />
 
@@ -232,7 +232,7 @@ Because object stores have no real folders, renaming a folder of thousands of Pa
 
 > Hệ thống file phân tán lưu file thành các block lớn rải trên nhiều máy. Object store lưu nguyên từng object theo key và truy cập qua API.
 
-Phần 1 chạy trên một máy, nhưng một petabyte đầu vào không nằm vừa trên ổ đĩa nào, nên các file phải được trải ra nhiều máy. Hệ thống file phân tán (**DFS**) làm việc đó: nó cho mọi job một không gian tên file chung và giữ file an toàn khi ổ đĩa chết. Trải dữ liệu ra nhiều máy là ý tưởng của [bài 7](/blog/sharding-keys-ranges-hashes-hot-spots/), chỉ khác đơn vị là một block thay vì một dải khoá.
+Phần 1 chạy trên một máy, nhưng một petabyte đầu vào không nằm vừa trên ổ đĩa nào, nên các file phải được trải ra nhiều máy. Hệ thống file phân tán (**DFS**) làm việc đó: nó cho mọi job một không gian tên file chung và giữ file an toàn khi ổ đĩa chết. Trải dữ liệu ra nhiều máy là ý tưởng của [bài 7](/sharding-keys-ranges-hashes-hot-spots/), chỉ khác đơn vị là một block thay vì một dải khoá.
 
 Hệ thống file cục bộ như ext4 dùng block **4.096 byte**. Ở quy mô petabyte, việc theo dõi hàng tỉ block 4 KB sẽ đè sập mọi máy chủ metadata và tốn công seek trên đĩa. DFS làm block rất lớn: **128 MB** ở HDFS. Ít block hơn nghĩa là bảng metadata gọn, và mỗi lần seek được dàn ra trên nhiều megabyte đọc tuần tự.
 
@@ -251,7 +251,7 @@ Mười năm gần đây, chỗ cất dữ liệu batch dịch từ cụm DFS đ
 | Sửa file | Hỗ trợ nối đuôi (append) | Object bất biến; muốn sửa phải ghi lại cả object |
 | Liệt kê | Tra metadata nhanh | `list` quét theo tiền tố key như `ls -R` đệ quy |
 
-Vì object store không có thư mục thật, đổi tên một thư mục chứa hàng nghìn file Parquet (định dạng lưu theo cột, ý tưởng ở [bài 4](/blog/storage-engines-logs-lsm-btree-columns/)) trên S3 **không nguyên tử**: client copy từng object sang key mới rồi xoá bản cũ, nên bên đọc quét tiền tố đó giữa chừng sẽ thấy đầu ra dở dang. Trước **tháng 8/2024**, S3 cũng chưa có thao tác "tạo nếu chưa tồn tại" nguyên tử, nên các format như Iceberg phải phối hợp commit qua DynamoDB hoặc catalog ngoài. Nay ghi có điều kiện (`If-None-Match: *`, và `If-Match` kèm ETag) khiến S3 từ chối job ghi đến sau bằng `412 Precondition Failed`.
+Vì object store không có thư mục thật, đổi tên một thư mục chứa hàng nghìn file Parquet (định dạng lưu theo cột, ý tưởng ở [bài 4](/storage-engines-logs-lsm-btree-columns/)) trên S3 **không nguyên tử**: client copy từng object sang key mới rồi xoá bản cũ, nên bên đọc quét tiền tố đó giữa chừng sẽ thấy đầu ra dở dang. Trước **tháng 8/2024**, S3 cũng chưa có thao tác "tạo nếu chưa tồn tại" nguyên tử, nên các format như Iceberg phải phối hợp commit qua DynamoDB hoặc catalog ngoài. Nay ghi có điều kiện (`If-None-Match: *`, và `If-Match` kèm ETag) khiến S3 từ chối job ghi đến sau bằng `412 Precondition Failed`.
 
 <BatchS3Rename />
 
@@ -278,7 +278,7 @@ Files now sit on many machines, so something must decide which machine runs whic
 Batch jobs tolerate delay, so teams run them on cheap **EC2 Spot** or **GCP Preemptible** machines, which the provider reclaims far more often than real hardware fails. To avoid restarting a six-hour job from zero, frameworks run tasks independently, and a killed task is retried alone on another worker. That only works if tasks have **no external side effects** before commit.
 
 <Callout type="warning" title="When spot retries corrupt external state">
-If a Spark task sends confirmation emails, charges a card or fires `INSERT` calls at an external API while it processes records, a preemption just before the end makes the scheduler rerun that partition elsewhere, and the side effects run a second time. (An operation that gives the same result when repeated is called idempotent; [post 8](/blog/transactions-acid-isolation-anomalies-serializability/) shows how to build one.) Keep tasks pure over immutable inputs and publish the output atomically when the whole stage succeeds.
+If a Spark task sends confirmation emails, charges a card or fires `INSERT` calls at an external API while it processes records, a preemption just before the end makes the scheduler rerun that partition elsewhere, and the side effects run a second time. (An operation that gives the same result when repeated is called idempotent; [post 8](/transactions-acid-isolation-anomalies-serializability/) shows how to build one.) Keep tasks pure over immutable inputs and publish the output atomically when the whole stage succeeds.
 </Callout>
 
 <BatchSpotRetry />
@@ -302,7 +302,7 @@ Giờ file nằm trên nhiều máy, nên phải có thứ quyết định máy 
 Job batch chịu được trễ, nên các team chạy chúng trên máy giá rẻ **EC2 Spot** hay **GCP Preemptible**; nhà cung cấp thu hồi các máy này thường xuyên hơn nhiều so với phần cứng hỏng thật. Để không phải chạy lại job 6 tiếng từ đầu, framework cho các task chạy độc lập, và task bị giết sẽ được chạy lại riêng nó trên worker khác. Cách này chỉ đứng vững khi task **không gây tác dụng phụ ra bên ngoài** trước khi commit.
 
 <Callout type="warning" title="Khi chạy lại trên spot làm hỏng dữ liệu ngoài">
-Nếu một task Spark vừa xử lý dòng vừa gửi email xác nhận, trừ tiền thẻ hay bắn `INSERT` vào API bên ngoài, thì chỉ cần máy bị thu hồi sát lúc xong, scheduler sẽ chạy lại phân mảnh đó ở chỗ khác và các tác dụng phụ chạy thêm một lần nữa. (Một thao tác cho cùng kết quả khi lặp lại gọi là idempotent; [bài 8](/blog/transactions-acid-isolation-anomalies-serializability/) chỉ cách dựng nó.) Hãy giữ task thuần khiết trên đầu vào bất biến, và công bố đầu ra nguyên tử khi cả stage đã thành công.
+Nếu một task Spark vừa xử lý dòng vừa gửi email xác nhận, trừ tiền thẻ hay bắn `INSERT` vào API bên ngoài, thì chỉ cần máy bị thu hồi sát lúc xong, scheduler sẽ chạy lại phân mảnh đó ở chỗ khác và các tác dụng phụ chạy thêm một lần nữa. (Một thao tác cho cùng kết quả khi lặp lại gọi là idempotent; [bài 8](/transactions-acid-isolation-anomalies-serializability/) chỉ cách dựng nó.) Hãy giữ task thuần khiết trên đầu vào bất biến, và công bố đầu ra nguyên tử khi cả stage đã thành công.
 </Callout>
 
 <BatchSpotRetry />
@@ -343,7 +343,7 @@ Các **engine dataflow** như **Apache Spark** và **Apache Flink** đưa kiểu
 
 ### The shuffle: distributed sorting and secondary sort joins
 
-A small naming trap: shuffling a deck creates chaos, but a **distributed shuffle** creates **sorted order** across machines. Each mapper sends a record to reducer `hash(key) % N` (the hash partitioning of [post 7](/blog/sharding-keys-ranges-hashes-hot-spots/)), so every record with the same key meets at the same reducer.
+A small naming trap: shuffling a deck creates chaos, but a **distributed shuffle** creates **sorted order** across machines. Each mapper sends a record to reducer `hash(key) % N` (the hash partitioning of [post 7](/sharding-keys-ranges-hashes-hot-spots/)), so every record with the same key meets at the same reducer.
 
 To join two huge sharded datasets, a large `fact` table of clicks and a `dimension` table of user profiles, a reducer could call the user database once per click. That melts the database and waits on network round trips. A **sort-merge join** with **secondary sort** does it with no lookups:
 
@@ -355,7 +355,7 @@ To join two huge sharded datasets, a large `fact` table of clicks and a `dimensi
 
 ### When the shuffle breaks: hot keys and broadcast joins
 
-Sorting across the network is expensive, and it shares a weakness with hash sharding ([post 7](/blog/sharding-keys-ranges-hashes-hot-spots/#3-skewed-workloads-and-celebrity-hot-spots)): **key skew**. If one celebrity account receives 70% of the clicks, `hash("@star")` always lands on one reducer. Three reducers finish in a second while one chokes on 70% of the cluster's data, so the whole stage runs at that straggler's speed or dies with an OOM.
+Sorting across the network is expensive, and it shares a weakness with hash sharding ([post 7](/sharding-keys-ranges-hashes-hot-spots/#3-skewed-workloads-and-celebrity-hot-spots)): **key skew**. If one celebrity account receives 70% of the clicks, `hash("@star")` always lands on one reducer. Three reducers finish in a second while one chokes on 70% of the cluster's data, so the whole stage runs at that straggler's speed or dies with an OOM.
 
 <BatchHotKey />
 
@@ -374,7 +374,7 @@ The simulator below lets you compare uniform keys, a 70% hot key and a broadcast
 
 ### Thuật toán Shuffle: sắp xếp phân tán và Secondary Sort Join
 
-Một cái tên dễ gây hiểu lầm: xào bài thì tạo ra lộn xộn, còn **shuffle phân tán** lại tạo ra **thứ tự đã sắp** xuyên suốt nhiều máy. Mỗi mapper gửi một bản ghi tới reducer `hash(key) % N` (phân mảnh băm của [bài 7](/blog/sharding-keys-ranges-hashes-hot-spots/)), nên mọi bản ghi cùng khoá gặp nhau ở cùng một reducer.
+Một cái tên dễ gây hiểu lầm: xào bài thì tạo ra lộn xộn, còn **shuffle phân tán** lại tạo ra **thứ tự đã sắp** xuyên suốt nhiều máy. Mỗi mapper gửi một bản ghi tới reducer `hash(key) % N` (phân mảnh băm của [bài 7](/sharding-keys-ranges-hashes-hot-spots/)), nên mọi bản ghi cùng khoá gặp nhau ở cùng một reducer.
 
 Để join hai tập dữ liệu khổng lồ đã chia mảnh, bảng `fact` chứa lượt click và bảng `dimension` chứa hồ sơ người dùng, reducer có thể gọi database người dùng một lần cho mỗi cú click. Làm vậy sẽ đánh sập database và chờ mạng dài cổ. **Sort-merge join** kèm **secondary sort** làm được mà không cần tra cứu nào:
 
@@ -386,7 +386,7 @@ Một cái tên dễ gây hiểu lầm: xào bài thì tạo ra lộn xộn, cò
 
 ### Khi bước Shuffle gãy cánh: hot key và Broadcast Join
 
-Sắp xếp xuyên mạng rất đắt, và nó chung một điểm yếu với phân mảnh băm ([bài 7](/blog/sharding-keys-ranges-hashes-hot-spots/#3-skewed-workloads-and-celebrity-hot-spots)): **lệch khoá (key skew)**. Nếu một tài khoản nổi tiếng nhận 70% lượt click, `hash("@star")` luôn rơi vào đúng một reducer. Ba reducer xong trong một giây, còn một reducer phải gồng 70% dữ liệu của cả cụm, nên cả stage chạy bằng tốc độ của kẻ chậm nhất đó, hoặc chết vì tràn RAM.
+Sắp xếp xuyên mạng rất đắt, và nó chung một điểm yếu với phân mảnh băm ([bài 7](/sharding-keys-ranges-hashes-hot-spots/#3-skewed-workloads-and-celebrity-hot-spots)): **lệch khoá (key skew)**. Nếu một tài khoản nổi tiếng nhận 70% lượt click, `hash("@star")` luôn rơi vào đúng một reducer. Ba reducer xong trong một giây, còn một reducer phải gồng 70% dữ liệu của cả cụm, nên cả stage chạy bằng tốc độ của kẻ chậm nhất đó, hoặc chết vì tràn RAM.
 
 <BatchHotKey />
 
@@ -423,7 +423,7 @@ Trình mô phỏng dưới đây cho bạn so sánh khoá đều, hot key 70% v�
 
 > A SQL optimizer picks an efficient plan for a declarative query, and a DataFrame is a table manipulated through code. A lakehouse adds table features such as transactions to files in object storage.
 
-Section 4's mappers, reducers and shuffles work, but hand-writing them felt like writing assembly over petabytes, so attention swung back to **SQL**. Engines such as **Spark SQL (Catalyst)**, **Trino** and **Flink** translate declarative SQL into a physical plan (the concrete steps to run). Because you say *what* you want, a **cost-based optimizer** can use table statistics to reorder joins, push filters down so whole row groups of a Parquet file are skipped (column storage, [post 4](/blog/storage-engines-logs-lsm-btree-columns/)), read only the columns the query names, and choose broadcast or sort-merge for each join.
+Section 4's mappers, reducers and shuffles work, but hand-writing them felt like writing assembly over petabytes, so attention swung back to **SQL**. Engines such as **Spark SQL (Catalyst)**, **Trino** and **Flink** translate declarative SQL into a physical plan (the concrete steps to run). Because you say *what* you want, a **cost-based optimizer** can use table statistics to reorder joins, push filters down so whole row groups of a Parquet file are skipped (column storage, [post 4](/storage-engines-logs-lsm-btree-columns/)), read only the columns the query names, and choose broadcast or sort-merge for each join.
 
 ### The convergence: DataFrames, Arrow, and Iceberg
 
@@ -438,7 +438,7 @@ Cloud warehouses (**Snowflake**, **BigQuery**) moved onto object storage and bor
 
 **Apache Arrow** gives Python, Rust, C++ and JVM engines one shared in-memory columnar layout, so workers pass batches into PyTorch or DuckDB zero-copy, with no JSON or Pickle step.
 
-To turn Parquet files on immutable S3 into reliable ACID tables (the transaction guarantees of [post 8](/blog/transactions-acid-isolation-anomalies-serializability/)), teams adopted **open table formats** such as **Apache Iceberg** (born at Netflix). Instead of trusting slow `list` calls on a prefix, which also cannot tell live files from uncommitted or rolled-back ones, Iceberg commits every change as a new immutable snapshot. An atomic **catalog** pointer leads to a **metadata file**, then a **manifest list** (the value range of each manifest) and **manifest files** holding per-column min/max bounds, so an engine skips irrelevant Parquet files before reading a byte. A writer commits by writing new files first and then swapping the catalog pointer with compare-and-swap (replace it only if it still holds the value the writer read). If another writer won the race, it reloads the latest snapshot, rebuilds its metadata on top and retries: optimistic concurrency. Rolling back is one pointer flip to an older snapshot. Two things erode the benefit: min/max bounds only skip files when data is sorted or clustered on the filtered column, and thousands of tiny files bloat manifests, so compact them.
+To turn Parquet files on immutable S3 into reliable ACID tables (the transaction guarantees of [post 8](/transactions-acid-isolation-anomalies-serializability/)), teams adopted **open table formats** such as **Apache Iceberg** (born at Netflix). Instead of trusting slow `list` calls on a prefix, which also cannot tell live files from uncommitted or rolled-back ones, Iceberg commits every change as a new immutable snapshot. An atomic **catalog** pointer leads to a **metadata file**, then a **manifest list** (the value range of each manifest) and **manifest files** holding per-column min/max bounds, so an engine skips irrelevant Parquet files before reading a byte. A writer commits by writing new files first and then swapping the catalog pointer with compare-and-swap (replace it only if it still holds the value the writer read). If another writer won the race, it reloads the latest snapshot, rebuilds its metadata on top and retries: optimistic concurrency. Rolling back is one pointer flip to an older snapshot. Two things erode the benefit: min/max bounds only skip files when data is sorted or clustered on the filtered column, and thousands of tiny files bloat manifests, so compact them.
 
 </En>
 
@@ -448,7 +448,7 @@ To turn Parquet files on immutable S3 into reliable ACID tables (the transaction
 
 > Trình tối ưu SQL chọn kế hoạch chạy hiệu quả cho một câu query khai báo, còn DataFrame là bảng được thao tác bằng code. Lakehouse bổ sung tính năng của bảng, như transaction, cho các file trên object storage.
 
-Các mapper, reducer và shuffle ở phần 4 chạy được, nhưng tự viết tay chúng chẳng khác nào viết hợp ngữ trên quy mô petabyte, nên sự chú ý quay lại với **SQL**. Các engine như **Spark SQL (Catalyst)**, **Trino** và **Flink** dịch SQL khai báo thành kế hoạch chạy vật lý (các bước cụ thể để chạy). Vì bạn chỉ nói *muốn gì*, **bộ tối ưu dựa trên chi phí** dùng thống kê bảng để đảo thứ tự join, đẩy bộ lọc xuống để bỏ qua cả nhóm dòng của file Parquet (lưu theo cột, [bài 4](/blog/storage-engines-logs-lsm-btree-columns/)), chỉ đọc các cột câu truy vấn nhắc tới, và chọn broadcast hay sort-merge cho từng phép join.
+Các mapper, reducer và shuffle ở phần 4 chạy được, nhưng tự viết tay chúng chẳng khác nào viết hợp ngữ trên quy mô petabyte, nên sự chú ý quay lại với **SQL**. Các engine như **Spark SQL (Catalyst)**, **Trino** và **Flink** dịch SQL khai báo thành kế hoạch chạy vật lý (các bước cụ thể để chạy). Vì bạn chỉ nói *muốn gì*, **bộ tối ưu dựa trên chi phí** dùng thống kê bảng để đảo thứ tự join, đẩy bộ lọc xuống để bỏ qua cả nhóm dòng của file Parquet (lưu theo cột, [bài 4](/storage-engines-logs-lsm-btree-columns/)), chỉ đọc các cột câu truy vấn nhắc tới, và chọn broadcast hay sort-merge cho từng phép join.
 
 ### Điểm giao thoa: DataFrame, Arrow và Iceberg
 
@@ -463,7 +463,7 @@ Các kho dữ liệu đám mây (**Snowflake**, **BigQuery**) chuyển lên obje
 
 **Apache Arrow** cho Python, Rust, C++ và JVM một bố cục cột chung trong RAM, nên worker đẩy các lô dữ liệu thẳng sang PyTorch hay DuckDB theo kiểu zero-copy, không qua bước JSON hay Pickle.
 
-Để biến file Parquet trên S3 bất biến thành bảng ACID đáng tin (các bảo đảm giao dịch của [bài 8](/blog/transactions-acid-isolation-anomalies-serializability/)), các team dùng **open table format** như **Apache Iceberg** (khởi nguồn từ Netflix). Thay vì tin vào lệnh `list` chậm trên một tiền tố, vốn cũng không phân biệt được file đang dùng với file chưa commit hay đã rollback, Iceberg commit mỗi thay đổi thành một snapshot bất biến mới. Con trỏ nguyên tử ở **catalog** dẫn tới **metadata file**, rồi **manifest list** (khoảng giá trị của từng manifest) và các **manifest file** chứa min/max từng cột, nhờ đó engine bỏ qua file Parquet thừa trước khi đọc byte nào. Một writer commit bằng cách ghi file mới trước, rồi đổi con trỏ catalog bằng compare-and-swap (chỉ đổi nếu nó vẫn giữ giá trị writer đã đọc). Nếu writer khác thắng cuộc đua, nó nạp lại snapshot mới nhất, dựng lại metadata trên đó rồi thử lại: đó là optimistic concurrency. Rollback chỉ là lật con trỏ về snapshot cũ. Hai thứ làm giảm lợi ích: min/max chỉ bỏ qua được file khi dữ liệu được sắp hoặc gom theo cột đang lọc, và hàng nghìn file nhỏ làm manifest phình ra, nên phải gộp (compact) chúng.
+Để biến file Parquet trên S3 bất biến thành bảng ACID đáng tin (các bảo đảm giao dịch của [bài 8](/transactions-acid-isolation-anomalies-serializability/)), các team dùng **open table format** như **Apache Iceberg** (khởi nguồn từ Netflix). Thay vì tin vào lệnh `list` chậm trên một tiền tố, vốn cũng không phân biệt được file đang dùng với file chưa commit hay đã rollback, Iceberg commit mỗi thay đổi thành một snapshot bất biến mới. Con trỏ nguyên tử ở **catalog** dẫn tới **metadata file**, rồi **manifest list** (khoảng giá trị của từng manifest) và các **manifest file** chứa min/max từng cột, nhờ đó engine bỏ qua file Parquet thừa trước khi đọc byte nào. Một writer commit bằng cách ghi file mới trước, rồi đổi con trỏ catalog bằng compare-and-swap (chỉ đổi nếu nó vẫn giữ giá trị writer đã đọc). Nếu writer khác thắng cuộc đua, nó nạp lại snapshot mới nhất, dựng lại metadata trên đó rồi thử lại: đó là optimistic concurrency. Rollback chỉ là lật con trỏ về snapshot cũ. Hai thứ làm giảm lợi ích: min/max chỉ bỏ qua được file khi dữ liệu được sắp hoặc gom theo cột đang lọc, và hàng nghìn file nhỏ làm manifest phình ra, nên phải gộp (compact) chúng.
 
 </Vi>
 
@@ -489,19 +489,19 @@ Các kho dữ liệu đám mây (**Snowflake**, **BigQuery**) chuyển lên obje
 
 > Serving batch output means making computed results available to live requests. To protect OLTP, load them through a separate path at a controlled rate, and publish each version only when complete.
 
-Reliable tables are not the end of the story, because batch output often ends up serving live traffic: search indexes, recommendations, ML feature stores built offline. That triggers one of the costliest mistakes in data engineering: **opening a Postgres, MySQL or DynamoDB client inside Spark and writing results row by row**. Millions of single-row network writes run orders of magnitude slower than batch throughput. 200 parallel tasks saturate connection pools, lock rows and spike tail latency for real checkout and login queries, the OLTP work (live requests) that database exists for. And a task that fails halfway and retries leaves partial or duplicate state in the database, breaking the all-or-nothing promise: a write that is not idempotent, such as adding 1 to a counter, repeats its effect ([post 8](/blog/transactions-acid-isolation-anomalies-serializability/)).
+Reliable tables are not the end of the story, because batch output often ends up serving live traffic: search indexes, recommendations, ML feature stores built offline. That triggers one of the costliest mistakes in data engineering: **opening a Postgres, MySQL or DynamoDB client inside Spark and writing results row by row**. Millions of single-row network writes run orders of magnitude slower than batch throughput. 200 parallel tasks saturate connection pools, lock rows and spike tail latency for real checkout and login queries, the OLTP work (live requests) that database exists for. And a task that fails halfway and retries leaves partial or duplicate state in the database, breaking the all-or-nothing promise: a write that is not idempotent, such as adding 1 to a counter, repeats its effect ([post 8](/transactions-acid-isolation-anomalies-serializability/)).
 
 <BatchOltpMelt />
 
 ### Two safe ways to serve batch outputs
 
-Production teams decouple the batch job from the serving tier (Kafka below is a durable log that sinks read at their own pace, see [post 12](/blog/stream-processing-event-logs-cdc-windows-joins/)):
+Production teams decouple the batch job from the serving tier (Kafka below is a durable log that sinks read at their own pace, see [post 12](/stream-processing-event-logs-cdc-windows-joins/)):
 
 | Pattern | How data moves | Atomicity and impact | Best when |
 |---|---|---|---|
 | **Direct row writes** | 200 tasks send row-by-row SQL | Partial writes on retries; hurts live p99 | Almost never |
 | **Kafka buffer + commit signal** | Batch publishes a stream; sinks pull at their own pace | Network isolation; consumers hide data until a "done" event | Incremental updates to several sinks |
-| **Bulk-built immutable files** | Batch builds complete files (such as RocksDB SSTables, the sorted immutable files of [post 4](/blog/storage-engines-logs-lsm-btree-columns/)) and swaps them in atomically | No query disruption; instant rollback to the old version | Full snapshots at scale |
+| **Bulk-built immutable files** | Batch builds complete files (such as RocksDB SSTables, the sorted immutable files of [post 4](/storage-engines-logs-lsm-btree-columns/)) and swaps them in atomically | No query disruption; instant rollback to the old version | Full snapshots at scale |
 
 <BatchServingPaths />
 
@@ -523,19 +523,19 @@ Any path from batch to serving has to meet three demands: load a whole new datas
 
 > Phục vụ đầu ra batch là đưa kết quả đã tính cho các request trực tiếp dùng. Để bảo vệ OLTP, nạp qua một đường riêng với tốc độ có kiểm soát và chỉ công bố mỗi phiên bản khi đã đầy đủ.
 
-Bảng đáng tin chưa phải điểm kết, vì đầu ra của batch thường kết thúc ở chỗ phục vụ lưu lượng thật: chỉ mục tìm kiếm, gợi ý sản phẩm, feature store ML dựng sẵn ở chế độ nền. Chính chỗ này dính một sai lầm đốt tiền bậc nhất của kỹ thuật dữ liệu: **mở client Postgres, MySQL hay DynamoDB ngay trong Spark rồi ghi kết quả từng dòng**. Hàng triệu lệnh ghi mạng đơn lẻ chậm hơn thông lượng batch hàng trăm lần. 200 task song song làm nghẽn connection pool, khoá dòng và kéo độ trễ đuôi của các truy vấn thanh toán, đăng nhập thật lên cao, tức đúng việc OLTP (request thật) mà database đó sinh ra để làm. Còn task rụng giữa chừng rồi chạy lại sẽ để lại dữ liệu dở dang hoặc trùng lặp trong database, phá cam kết "được ăn cả, ngã về không": một lệnh ghi không idempotent, như cộng 1 vào bộ đếm, sẽ lặp lại tác dụng của nó ([bài 8](/blog/transactions-acid-isolation-anomalies-serializability/)).
+Bảng đáng tin chưa phải điểm kết, vì đầu ra của batch thường kết thúc ở chỗ phục vụ lưu lượng thật: chỉ mục tìm kiếm, gợi ý sản phẩm, feature store ML dựng sẵn ở chế độ nền. Chính chỗ này dính một sai lầm đốt tiền bậc nhất của kỹ thuật dữ liệu: **mở client Postgres, MySQL hay DynamoDB ngay trong Spark rồi ghi kết quả từng dòng**. Hàng triệu lệnh ghi mạng đơn lẻ chậm hơn thông lượng batch hàng trăm lần. 200 task song song làm nghẽn connection pool, khoá dòng và kéo độ trễ đuôi của các truy vấn thanh toán, đăng nhập thật lên cao, tức đúng việc OLTP (request thật) mà database đó sinh ra để làm. Còn task rụng giữa chừng rồi chạy lại sẽ để lại dữ liệu dở dang hoặc trùng lặp trong database, phá cam kết "được ăn cả, ngã về không": một lệnh ghi không idempotent, như cộng 1 vào bộ đếm, sẽ lặp lại tác dụng của nó ([bài 8](/transactions-acid-isolation-anomalies-serializability/)).
 
 <BatchOltpMelt />
 
 ### Hai cách an toàn để phục vụ đầu ra batch
 
-Các team production tách job batch khỏi tầng phục vụ (Kafka dưới đây là một nhật ký bền mà các đích đọc theo nhịp riêng, xem [bài 12](/blog/stream-processing-event-logs-cdc-windows-joins/)):
+Các team production tách job batch khỏi tầng phục vụ (Kafka dưới đây là một nhật ký bền mà các đích đọc theo nhịp riêng, xem [bài 12](/stream-processing-event-logs-cdc-windows-joins/)):
 
 | Phương án | Cách dữ liệu chảy | Tính nguyên tử và tác động | Khi nào dùng |
 |---|---|---|---|
 | **Ghi thẳng từng dòng** | 200 task gửi SQL từng bản ghi | Lộ dữ liệu dở dang khi retry; làm hỏng p99 | Hầu như không bao giờ |
 | **Đệm Kafka + tín hiệu commit** | Batch đẩy một luồng; đích tự kéo theo nhịp riêng | Cách ly mạng; consumer ẩn dữ liệu tới khi có sự kiện "done" | Cập nhật gia tăng cho nhiều đích |
-| **Dựng sẵn file bất biến** | Batch dựng trọn file (như SSTable của RocksDB, các file bất biến đã sắp của [bài 4](/blog/storage-engines-logs-lsm-btree-columns/)) rồi tráo nguyên tử | Không làm gián đoạn truy vấn; lùi về bản cũ tức thì | Snapshot toàn phần ở quy mô lớn |
+| **Dựng sẵn file bất biến** | Batch dựng trọn file (như SSTable của RocksDB, các file bất biến đã sắp của [bài 4](/storage-engines-logs-lsm-btree-columns/)) rồi tráo nguyên tử | Không làm gián đoạn truy vấn; lùi về bản cũ tức thì | Snapshot toàn phần ở quy mô lớn |
 
 <BatchServingPaths />
 

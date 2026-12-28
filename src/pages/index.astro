@@ -35,7 +35,7 @@ const stats = [
   { value: formatHours(totalMinutes), label: ui.statReading },
 ];
 ---
-<Layout title="Blog" description={content.meta.description}>
+<Layout description={content.meta.description}>
   <Nav />
   <main class="section blog-index">
     <div class="container">
@@ -77,7 +77,7 @@ const stats = [
           <ArchiveList posts={layout.archive.map((x) => x.post)} />
         </>
       )}
-      <p class="post-rss"><a href="/blog/rss.xml"><T en={ui.rssFeed.en} vi={ui.rssFeed.vi} /></a></p>
+      <p class="post-rss"><a href="/rss.xml"><T en={ui.rssFeed.en} vi={ui.rssFeed.vi} /></a></p>
     </div>
   </main>
   <Footer />

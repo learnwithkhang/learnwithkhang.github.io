@@ -52,7 +52,7 @@ On Sunday 20 September 2015, at about 3 a.m. Pacific time, DynamoDB, Amazon's da
 
 Netflix ran on AWS, yet a spokesman said it avoided any "significant impact". TechRepublic credited two habits: Netflix broke its own systems on purpose to see what failed, and it copied its data across regions so it could move viewers off the broken one.
 
-Going, Going, Gone, the auction site from [post 1](/blog/arch-big-picture/), has promises too: the auctioneer's connection must never drop, and bids must show up fast as an auction closes. How do we know they still hold next month? This post builds on what the system must be good at ([post 4](/blog/arch-characteristics-defining-and-finding/)) and the parts it is made of ([post 6](/blog/arch-component-based-thinking/)). The root idea: a promise nobody checks wears away, so turn it into a number and let a machine check it on every change. That check is a fitness function. Each section builds on the one before and ends with a sentence you can say in an interview.
+Going, Going, Gone, the auction site from [post 1](/arch-big-picture/), has promises too: the auctioneer's connection must never drop, and bids must show up fast as an auction closes. How do we know they still hold next month? This post builds on what the system must be good at ([post 4](/arch-characteristics-defining-and-finding/)) and the parts it is made of ([post 6](/arch-component-based-thinking/)). The root idea: a promise nobody checks wears away, so turn it into a number and let a machine check it on every change. That check is a fitness function. Each section builds on the one before and ends with a sentence you can say in an interview.
 
 ## 1. Vague words
 
@@ -84,9 +84,9 @@ The book sorts measures into three kinds, each with a trap.
 | Structural | The shape of the code | Does any component depend on itself through a loop? | No single number says "good architecture" |
 | Process | How the team builds and ships | Test coverage, share of deploys that succeed, deploy time | Coverage can be faked |
 
-Say 1 bid in 100 takes ten times longer than the rest. On a busy site that barely moves the average, so it looks fine while some bidders wait. Watch the maximum too, or the **p99**: sort all requests by time, and p99 is the time 99 of 100 beat. Google's SRE book prefers it to the average; the [DDIA post on tail latency](/blog/reliable-scalable-maintainable-data-systems/#why-averages-hide-tail-latency) goes deeper.
+Say 1 bid in 100 takes ten times longer than the rest. On a busy site that barely moves the average, so it looks fine while some bidders wait. Watch the maximum too, or the **p99**: sort all requests by time, and p99 is the time 99 of 100 beat. Google's SRE book prefers it to the average; the [DDIA post on tail latency](/reliable-scalable-maintainable-data-systems/#why-averages-hide-tail-latency) goes deeper.
 
-Structural measures are narrow: only small checks like the next section's path count and the coupling numbers from [post 3](/blog/arch-modularity-cohesion-coupling-connascence/).
+Structural measures are narrow: only small checks like the next section's path count and the coupling numbers from [post 3](/arch-modularity-cohesion-coupling-connascence/).
 
 <Callout type="warning" title="100% coverage, zero checks">
 Coverage counts which lines a test ran, not whether it checked anything. A test that calls `placeBid()` and asserts nothing still marks those lines as covered.
@@ -310,7 +310,7 @@ Chủ nhật 20/9/2015, khoảng 3 giờ sáng giờ miền Tây nước Mỹ, D
 
 Netflix cũng chạy trên AWS, vậy mà người phát ngôn của họ nói công ty không chịu "significant impact" (ảnh hưởng đáng kể) nào. TechRepublic chỉ ra hai thói quen: Netflix thường xuyên tự làm hỏng hệ thống của mình để xem chỗ nào không chịu nổi, và sao chép dữ liệu sang nhiều region để chuyển được người xem khỏi region đang hỏng.
 
-Going, Going, Gone, trang đấu giá ở [bài 1](/blog/arch-big-picture/), cũng có lời hứa của mình: kết nối của người điều khiển đấu giá (auctioneer) không được rớt, và giá đặt phải hiện ra nhanh khi phiên sắp kết thúc. Làm sao biết tháng sau những điều đó vẫn đúng? Bài này dựa trên việc hệ thống phải giỏi cái gì ([bài 4](/blog/arch-characteristics-defining-and-finding/)) và nó gồm những phần nào ([bài 6](/blog/arch-component-based-thinking/)). Ý gốc: lời hứa không ai kiểm sẽ mòn dần, nên hãy biến nó thành con số và để máy kiểm ở mỗi lần thay đổi. Phép kiểm đó là fitness function. Mỗi phần nối tiếp phần trước và kết bằng một câu bạn có thể nói khi phỏng vấn.
+Going, Going, Gone, trang đấu giá ở [bài 1](/arch-big-picture/), cũng có lời hứa của mình: kết nối của người điều khiển đấu giá (auctioneer) không được rớt, và giá đặt phải hiện ra nhanh khi phiên sắp kết thúc. Làm sao biết tháng sau những điều đó vẫn đúng? Bài này dựa trên việc hệ thống phải giỏi cái gì ([bài 4](/arch-characteristics-defining-and-finding/)) và nó gồm những phần nào ([bài 6](/arch-component-based-thinking/)). Ý gốc: lời hứa không ai kiểm sẽ mòn dần, nên hãy biến nó thành con số và để máy kiểm ở mỗi lần thay đổi. Phép kiểm đó là fitness function. Mỗi phần nối tiếp phần trước và kết bằng một câu bạn có thể nói khi phỏng vấn.
 
 ## 1. Những chữ mơ hồ
 
@@ -342,9 +342,9 @@ Sách chia thước đo thành ba kiểu, kiểu nào cũng có bẫy riêng.
 | Structural (cấu trúc) | Hình dạng của code | Có component nào vòng qua các component khác rồi phụ thuộc lại chính nó không? | Không có một con số duy nhất nào nói "kiến trúc tốt" |
 | Process (quy trình) | Cách team xây và phát hành | Test coverage, tỉ lệ deploy thành công, thời gian deploy | Coverage có thể làm giả |
 
-Giả sử cứ 100 lượt đặt giá có 1 lượt chậm gấp mười lần. Trên trang đông người, điều đó gần như không kéo số trung bình lên, nên trung bình vẫn đẹp trong khi vài người phải chờ. Hãy theo dõi cả giá trị lớn nhất, hoặc **p99**: xếp mọi request theo thời gian, p99 là mốc mà 99 trên 100 request nhanh hơn. Sách SRE của Google chuộng nó hơn số trung bình; [bài DDIA về độ trễ đuôi](/blog/reliable-scalable-maintainable-data-systems/#why-averages-hide-tail-latency) nói kỹ hơn.
+Giả sử cứ 100 lượt đặt giá có 1 lượt chậm gấp mười lần. Trên trang đông người, điều đó gần như không kéo số trung bình lên, nên trung bình vẫn đẹp trong khi vài người phải chờ. Hãy theo dõi cả giá trị lớn nhất, hoặc **p99**: xếp mọi request theo thời gian, p99 là mốc mà 99 trên 100 request nhanh hơn. Sách SRE của Google chuộng nó hơn số trung bình; [bài DDIA về độ trễ đuôi](/reliable-scalable-maintainable-data-systems/#why-averages-hide-tail-latency) nói kỹ hơn.
 
-Thước đo cấu trúc thì hẹp: không có điểm số cho "kiến trúc tốt", chỉ có những phép kiểm nhỏ như đếm số nhánh ở phần sau và các chỉ số coupling ở [bài 3](/blog/arch-modularity-cohesion-coupling-connascence/).
+Thước đo cấu trúc thì hẹp: không có điểm số cho "kiến trúc tốt", chỉ có những phép kiểm nhỏ như đếm số nhánh ở phần sau và các chỉ số coupling ở [bài 3](/arch-modularity-cohesion-coupling-connascence/).
 
 <Callout type="warning" title="Coverage 100%, không kiểm tra gì">
 Coverage đếm những dòng test đã chạy qua, không đếm test có kiểm tra gì không. Một bài test gọi `placeBid()` mà không assert gì vẫn khiến các dòng đó được tính là đã phủ.

@@ -48,11 +48,11 @@ import heroThompson from '../../assets/blog/arch-pipeline-and-microkernel/thomps
 > "We should have some ways of coupling programs like garden hose--screw in another segment when it becomes necessary to massage data in another way..."
 > &mdash; *Doug McIlroy*, memo of October 11, 1964
 
-Silicon Sandwiches, the chain from [post 1](/blog/arch-big-picture/), has two requests this week. First: every night, turn the till export into a sales report for each shop; the steps never change. Second: each shop wants its own promotion rules, and the rules change every month.
+Silicon Sandwiches, the chain from [post 1](/arch-big-picture/), has two requests this week. First: every night, turn the till export into a sales report for each shop; the steps never change. Second: each shop wants its own promotion rules, and the rules change every month.
 
 They look like one job but have different shapes: a fixed row of steps, and one flow with a pile of exceptions around it. Two small styles fit them, and each costs very little.
 
-[Post 6](/blog/arch-component-based-thinking/) found the parts of a system, and [post 9](/blog/arch-layered-and-modular-monolith/) showed the two cheapest ways to shape a whole program. This post shapes a program around one job. The root idea: a pipeline fits a fixed, ordered job, a microkernel fits one flow with changing rules, and both live or die by one agreed contract. Each section builds on the one before and ends with a sentence you can say in an interview.
+[Post 6](/arch-component-based-thinking/) found the parts of a system, and [post 9](/arch-layered-and-modular-monolith/) showed the two cheapest ways to shape a whole program. This post shapes a program around one job. The root idea: a pipeline fits a fixed, ordered job, a microkernel fits one flow with changing rules, and both live or die by one agreed contract. Each section builds on the one before and ends with a sentence you can say in an interview.
 
 ---
 
@@ -68,7 +68,7 @@ Think of a sandwich line: one person slices, the next fills, the next wraps, and
 
 The book names four kinds of filter. The producer starts the flow and only sends records out. The tester decides whether to pass each record on. The transformer changes or adds to a record and passes it on. The consumer ends the flow by saving or showing the result. In the picture they are "Read export", "Drop voided", "Add $2 fee" and "Sum and report".
 
-Why is it so cheap? Everything runs in one program: one thing to deploy, nothing over a network. In terms of [post 5](/blog/arch-quantum-scope/), that is one quantum, and a filter is a component in the sense of post 6. The book rates the style 4 of 5 for simplicity, 3 for testability and 2 for modularity, and 1 each for scalability, elasticity and fault tolerance. A row also moves only as fast as its slowest filter. It is cheap, not strong under heavy load.
+Why is it so cheap? Everything runs in one program: one thing to deploy, nothing over a network. In terms of [post 5](/arch-quantum-scope/), that is one quantum, and a filter is a component in the sense of post 6. The book rates the style 4 of 5 for simplicity, 3 for testability and 2 for modularity, and 1 each for scalability, elasticity and fault tolerance. A row also moves only as fast as its slowest filter. It is cheap, not strong under heavy load.
 
 > **Say it in an interview:** A pipeline is a row of one-job filters joined by one-way pipes, and it is cheap because it runs as one program.
 
@@ -146,7 +146,7 @@ Each tool was taught the same two habits: read from standard input (where a prog
 
 Now the second shape from the opening: one flow with changing rules around it. What does a microkernel look like, and what goes into the core?
 
-Going Green, the electronics recycler from [post 1](/blog/arch-big-picture/), receives phones, tablets and e-readers. Each model has its own checks and resale rules, and new models arrive every month. A first version puts one long chain in the core, with a branch per model.
+Going Green, the electronics recycler from [post 1](/arch-big-picture/), receives phones, tablets and e-readers. Each model has its own checks and resale rules, and new models arrive every month. A first version puts one long chain in the core, with a branch per model.
 
 ```text
 if model is Aster A1:        use the A1 rules
@@ -194,7 +194,7 @@ Plug-ins can ship in three ways. Compile-time plug-ins are the simple option, bu
 
 A registry and a contract keep the core still, if the split was right. How do you know it was wrong?
 
-The first sign is a volatile core. If the core changes every sprint, you misjudged what changes; move the changing parts out into plug-ins. You can measure it: count commits to the core files per month. That is a fitness function in the sense of [post 7](/blog/arch-fitness-functions-governance/), one line in the build report.
+The first sign is a volatile core. If the core changes every sprint, you misjudged what changes; move the changing parts out into plug-ins. You can measure it: count commits to the core files per month. That is a fitness function in the sense of [post 7](/arch-fitness-functions-governance/), one line in the build report.
 
 <SwaPipelineCoreChurn />
 
@@ -279,11 +279,11 @@ For Silicon Sandwiches, the nightly report is a pipeline, and the promotion rule
 > "We should have some ways of coupling programs like garden hose--screw in another segment when it becomes necessary to massage data in another way..." (Chúng ta nên có cách nối các chương trình với nhau như nối ống nước, cần xử lý dữ liệu theo cách khác thì vặn thêm một đoạn ống vào.)
 > &mdash; *Doug McIlroy*, memo ngày 11 tháng 10 năm 1964
 
-Silicon Sandwiches, chuỗi sandwich ở [bài 1](/blog/arch-big-picture/), tuần này có hai yêu cầu. Một: mỗi đêm biến file xuất từ máy tính tiền thành báo cáo doanh thu cho từng cửa hàng; các bước không bao giờ đổi. Hai: mỗi cửa hàng muốn có quy tắc khuyến mãi riêng, và quy tắc đổi mỗi tháng.
+Silicon Sandwiches, chuỗi sandwich ở [bài 1](/arch-big-picture/), tuần này có hai yêu cầu. Một: mỗi đêm biến file xuất từ máy tính tiền thành báo cáo doanh thu cho từng cửa hàng; các bước không bao giờ đổi. Hai: mỗi cửa hàng muốn có quy tắc khuyến mãi riêng, và quy tắc đổi mỗi tháng.
 
 Nhìn qua như một việc, nhưng hình dạng khác nhau: một hàng bước cố định, và một luồng chính với cả đống ngoại lệ quanh nó. Có hai style nhỏ hợp với hai hình dạng này, và mỗi style tốn rất ít chi phí.
 
-[Bài 6](/blog/arch-component-based-thinking/) đã tìm ra các phần của một hệ thống, và [bài 9](/blog/arch-layered-and-modular-monolith/) cho thấy hai cách rẻ nhất để định hình cả một chương trình. Bài này định hình chương trình quanh một việc. Ý gốc: pipeline hợp với việc cố định, có thứ tự; microkernel hợp với một luồng chính có quy tắc hay đổi; và cả hai sống hay chết nhờ một hợp đồng chung được mọi bên đồng ý. Mỗi mục xây tiếp trên mục trước và kết bằng một câu bạn có thể nói trong buổi phỏng vấn.
+[Bài 6](/arch-component-based-thinking/) đã tìm ra các phần của một hệ thống, và [bài 9](/arch-layered-and-modular-monolith/) cho thấy hai cách rẻ nhất để định hình cả một chương trình. Bài này định hình chương trình quanh một việc. Ý gốc: pipeline hợp với việc cố định, có thứ tự; microkernel hợp với một luồng chính có quy tắc hay đổi; và cả hai sống hay chết nhờ một hợp đồng chung được mọi bên đồng ý. Mỗi mục xây tiếp trên mục trước và kết bằng một câu bạn có thể nói trong buổi phỏng vấn.
 
 ---
 
@@ -299,7 +299,7 @@ Hình dung một dây chuyền làm sandwich: một người cắt bánh, ngư�
 
 Sách chia filter thành bốn loại. Nguồn (producer) bắt đầu luồng và chỉ đẩy bản ghi ra. Bộ kiểm tra (tester) quyết định có chuyển từng bản ghi đi tiếp hay không. Bộ biến đổi (transformer) sửa hoặc bổ sung bản ghi rồi chuyển tiếp. Đích (consumer) kết thúc luồng bằng cách lưu hoặc hiển thị kết quả. Trong hình là "Đọc file xuất", "Bỏ đơn hủy", "Cộng phí 2 đô" và "Cộng và báo cáo".
 
-Vì sao rẻ? Mọi thứ chạy trong một chương trình: một thứ để deploy, không có gì đi qua mạng. Theo ngôn ngữ của [bài 5](/blog/arch-quantum-scope/), đó là một quantum, và một filter là một component theo nghĩa của bài 6. Sách chấm style này 4 trên 5 về độ đơn giản, 3 về khả năng test, 2 về tính module, và 1 cho mỗi mục mở rộng (scalability), co giãn (elasticity) và chịu lỗi (fault tolerance). Một hàng cũng chỉ chạy nhanh bằng filter chậm nhất của nó. Nó rẻ, chứ không khỏe khi tải nặng.
+Vì sao rẻ? Mọi thứ chạy trong một chương trình: một thứ để deploy, không có gì đi qua mạng. Theo ngôn ngữ của [bài 5](/arch-quantum-scope/), đó là một quantum, và một filter là một component theo nghĩa của bài 6. Sách chấm style này 4 trên 5 về độ đơn giản, 3 về khả năng test, 2 về tính module, và 1 cho mỗi mục mở rộng (scalability), co giãn (elasticity) và chịu lỗi (fault tolerance). Một hàng cũng chỉ chạy nhanh bằng filter chậm nhất của nó. Nó rẻ, chứ không khỏe khi tải nặng.
 
 > **Điểm cần nhớ khi phỏng vấn:** A pipeline is a row of one-job filters joined by one-way pipes, and it is cheap because it runs as one program.
 
@@ -377,7 +377,7 @@ Mỗi công cụ được dạy hai thói quen giống nhau: đọc từ standar
 
 Giờ tới hình dạng thứ hai ở phần mở đầu: một luồng chính với quy tắc hay đổi quanh nó. Microkernel trông ra sao, và lõi chứa gì?
 
-Going Green, công ty thu mua đồ điện tử cũ ở [bài 1](/blog/arch-big-picture/), nhận điện thoại, máy tính bảng và máy đọc sách. Mỗi model có kiểm tra và quy tắc bán lại riêng, và tháng nào cũng có model mới. Bản đầu tiên đặt một chuỗi dài trong lõi, mỗi model một nhánh.
+Going Green, công ty thu mua đồ điện tử cũ ở [bài 1](/arch-big-picture/), nhận điện thoại, máy tính bảng và máy đọc sách. Mỗi model có kiểm tra và quy tắc bán lại riêng, và tháng nào cũng có model mới. Bản đầu tiên đặt một chuỗi dài trong lõi, mỗi model một nhánh.
 
 ```text
 if model is Aster A1:        use the A1 rules
@@ -425,7 +425,7 @@ Plug-in có ba cách đóng gói. Plug-in lúc biên dịch (compile-time) là c
 
 Registry và hợp đồng giữ lõi đứng yên, nếu chia đúng. Làm sao biết mình đã chia sai?
 
-Dấu hiệu đầu tiên là lõi hay đổi (volatile core). Nếu lõi đổi mỗi sprint, bạn đã đánh giá sai cái gì hay đổi; hãy dời phần hay đổi ra plug-in. Bạn đo được: đếm commit vào các file của lõi mỗi tháng. Đó là một fitness function theo nghĩa của [bài 7](/blog/arch-fitness-functions-governance/), chỉ một dòng trong báo cáo build.
+Dấu hiệu đầu tiên là lõi hay đổi (volatile core). Nếu lõi đổi mỗi sprint, bạn đã đánh giá sai cái gì hay đổi; hãy dời phần hay đổi ra plug-in. Bạn đo được: đếm commit vào các file của lõi mỗi tháng. Đó là một fitness function theo nghĩa của [bài 7](/arch-fitness-functions-governance/), chỉ một dòng trong báo cáo build.
 
 <SwaPipelineCoreChurn />
 

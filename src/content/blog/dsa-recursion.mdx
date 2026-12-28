@@ -101,7 +101,7 @@ Each case needs one earlier result, so `factorial(N)` makes N calls. A wrong ste
 
 **Why it exists.** `factorial(3)` waits for `factorial(2)`, which waits for `factorial(1)`: three unfinished calls at once, and the newest must finish first.
 
-**What it solves.** So we need a place for unfinished calls, newest on top: the **call stack**, the stack from [post 5](/blog/dsa-stacks-queues/). A call is pushed when it starts and popped when it returns. When too many wait, the stack is full: a **stack overflow**.
+**What it solves.** So we need a place for unfinished calls, newest on top: the **call stack**, the stack from [post 5](/dsa-stacks-queues/). A call is pushed when it starts and popped when it returns. When too many wait, the stack is full: a **stack overflow**.
 
 **How it works.** To do that, the computer pushes one cell per call. The trace in the run (end of section 5) shows calls start 3, 2, 1 and finish 1, 2, 3:
 
@@ -391,7 +391,7 @@ Mỗi trường hợp cần một kết quả trước đó, nên `factorial(N)`
 
 **Vì sao có nó.** `factorial(3)` chờ `factorial(2)`, lần đó chờ `factorial(1)`: ba lần gọi chưa xong cùng lúc, và lần mới nhất phải xong trước.
 
-**Nó giải quyết gì.** Vậy cần chỗ giữ các lần gọi chưa xong, mới nhất ở trên: **call stack**, chính là stack của [bài 5](/blog/dsa-stacks-queues/). Một lần gọi được push khi bắt đầu và pop khi trả về. Chờ quá nhiều thì stack đầy: **stack overflow**.
+**Nó giải quyết gì.** Vậy cần chỗ giữ các lần gọi chưa xong, mới nhất ở trên: **call stack**, chính là stack của [bài 5](/dsa-stacks-queues/). Một lần gọi được push khi bắt đầu và pop khi trả về. Chờ quá nhiều thì stack đầy: **stack overflow**.
 
 **Bên trong chạy thế nào.** Muốn vậy, máy push một ô cho mỗi lần gọi. Phần trace trong lần chạy cuối mục 5 cho thấy các lần gọi bắt đầu 3, 2, 1 và xong 1, 2, 3:
 

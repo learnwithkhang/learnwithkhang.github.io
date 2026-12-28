@@ -32,7 +32,7 @@ export async function getSeriesView(id: string): Promise<SeriesView> {
       part,
       n: i + 1,
       published: Boolean(post),
-      url: post ? `/blog/${post.id}/` : null,
+      url: post ? `/${post.id}/` : null,
       title: post?.data.title ?? part.topic.en,
       titleVi: post ? post.data.title_vi : part.topic.vi,
       mins: post ? readingTime(post.body) : null,

@@ -46,7 +46,7 @@ One idea runs through this post: **measure first, then change the biggest cost**
 | **batching** | Every item pays a fixed cost. |
 | **goroutines** | One core is not enough. |
 
-Numbers come from Go 1.27.1 on a busy Apple M2 (8 cores): `allocs/op` and `B/op` are exact, times are rough, so read the ratios. See [Benchmarking and profiling](/blog/go-benchmarking-and-profiling/) and [Runtime: scheduler, memory, GC](/blog/go-runtime-scheduler-memory-gc/).
+Numbers come from Go 1.27.1 on a busy Apple M2 (8 cores): `allocs/op` and `B/op` are exact, times are rough, so read the ratios. See [Benchmarking and profiling](/go-benchmarking-and-profiling/) and [Runtime: scheduler, memory, GC](/go-runtime-scheduler-memory-gc/).
 
 ## 1. Measure first
 
@@ -327,7 +327,7 @@ A CPU-bound job over 1,000,000 numbers on 8 cores:
 
 - Goroutines adding into one shared variable lose updates (a data race). Give each its own partial sum, or use a mutex or an atomic, and let `-race` confirm.
 - One goroutine per item was slower than the plain loop: each task was too small to pay for starting a goroutine and taking a lock.
-- Even the good version gave about 3.8 times on 8 cores, not 8. Worker pools build on this ([Concurrency patterns](/blog/go-concurrency-patterns-worker-pools-pipelines/)).
+- Even the good version gave about 3.8 times on 8 cores, not 8. Worker pools build on this ([Concurrency patterns](/go-concurrency-patterns-worker-pools-pipelines/)).
 
 > **Say it in an interview:** I ask whether the work is CPU-bound or waits on I/O and whether it splits with no shared state, then I use a few big pieces, one per core, and expect less than a linear gain.
 
@@ -403,7 +403,7 @@ Một ý xuyên suốt bài này: **đo trước, rồi mới đổi cái tốn 
 | **batching** | Mỗi phần tử đều trả một chi phí cố định. |
 | **goroutine** | Một nhân là chưa đủ. |
 
-Số liệu chạy trên Go 1.27.1, Apple M2 (8 nhân) đang bận: `allocs/op` và `B/op` chính xác, thời gian ước chừng, nên hãy đọc tỉ lệ. Xem [Benchmark và profiling](/blog/go-benchmarking-and-profiling/) và [Runtime: scheduler, bộ nhớ, GC](/blog/go-runtime-scheduler-memory-gc/).
+Số liệu chạy trên Go 1.27.1, Apple M2 (8 nhân) đang bận: `allocs/op` và `B/op` chính xác, thời gian ước chừng, nên hãy đọc tỉ lệ. Xem [Benchmark và profiling](/go-benchmarking-and-profiling/) và [Runtime: scheduler, bộ nhớ, GC](/go-runtime-scheduler-memory-gc/).
 
 ## 1. Đo trước
 
@@ -684,7 +684,7 @@ Một việc nặng CPU trên 1.000.000 số, 8 nhân:
 
 - Các goroutine cùng cộng vào một biến dùng chung thì mất cập nhật (data race). Cho mỗi cái một tổng riêng, hoặc dùng mutex hay atomic, và để `-race` xác nhận.
 - Một goroutine mỗi phần tử chậm hơn vòng lặp thường: mỗi việc quá nhỏ để bù cho chi phí tạo goroutine và lấy lock.
-- Ngay bản tốt cũng chỉ được khoảng 3,8 lần trên 8 nhân, không phải 8. Worker pool xây trên nền đó ([Mẫu concurrency](/blog/go-concurrency-patterns-worker-pools-pipelines/)).
+- Ngay bản tốt cũng chỉ được khoảng 3,8 lần trên 8 nhân, không phải 8. Worker pool xây trên nền đó ([Mẫu concurrency](/go-concurrency-patterns-worker-pools-pipelines/)).
 
 > **Điểm cần nhớ khi phỏng vấn:** I ask whether the work is CPU-bound or waits on I/O and whether it splits with no shared state, then I use a few big pieces, one per core, and expect less than a linear gain.
 

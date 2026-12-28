@@ -83,7 +83,7 @@ BenchmarkJoinLoop-8   	    3882	    180391 ns/op	  293329 B/op	     398 allocs/o
 ```
 </TerminalOutput>
 
-`-benchmem` adds two memory columns: `B/op`, the bytes allocated per call, and `allocs/op`, how many separate blocks of memory the code asked for. Each allocation costs time now and garbage-collector work later ([runtime post](/blog/go-runtime-scheduler-memory-gc/)). The `-8` suffix is `GOMAXPROCS`.
+`-benchmem` adds two memory columns: `B/op`, the bytes allocated per call, and `allocs/op`, how many separate blocks of memory the code asked for. Each allocation costs time now and garbage-collector work later ([runtime post](/go-runtime-scheduler-memory-gc/)). The `-8` suffix is `GOMAXPROCS`.
 
 **The core idea:** a benchmark runs your code in a loop the framework controls and reports time and memory per call.
 
@@ -506,7 +506,7 @@ The third-party `fgprof` samples wall-clock time, waiting included. `runtime/tra
 
 > A goroutine profile lists the goroutines that exist and where each one is stopped, so a leak shows up as a count that keeps growing.
 
-The last kind of waiting never ends. A goroutine blocked forever, usually on a channel nobody will use again, is a **goroutine leak**: it keeps its stack and everything it references, and uses no CPU, so the CPU profile cannot see it; the goroutine profile can, because it counts goroutines. ([How leaks are made](/blog/go-goroutines-channels-select/).) The smallest one, `lookup` called three times, with the pprof handlers from section 5:
+The last kind of waiting never ends. A goroutine blocked forever, usually on a channel nobody will use again, is a **goroutine leak**: it keeps its stack and everything it references, and uses no CPU, so the CPU profile cannot see it; the goroutine profile can, because it counts goroutines. ([How leaks are made](/go-goroutines-channels-select/).) The smallest one, `lookup` called three times, with the pprof handlers from section 5:
 
 ```go
 // lookup starts a helper and returns without ever reading its answer.
@@ -675,7 +675,7 @@ BenchmarkJoinLoop-8   	    3882	    180391 ns/op	  293329 B/op	     398 allocs/o
 ```
 </TerminalOutput>
 
-`-benchmem` thêm hai cột bộ nhớ: `B/op`, số byte cấp phát mỗi lần gọi, và `allocs/op`, số khối bộ nhớ riêng lẻ mà code đã xin. Mỗi lần cấp phát tốn thời gian ngay lúc đó và tốn việc cho garbage collector về sau ([bài runtime](/blog/go-runtime-scheduler-memory-gc/)). Hậu tố `-8` là `GOMAXPROCS`.
+`-benchmem` thêm hai cột bộ nhớ: `B/op`, số byte cấp phát mỗi lần gọi, và `allocs/op`, số khối bộ nhớ riêng lẻ mà code đã xin. Mỗi lần cấp phát tốn thời gian ngay lúc đó và tốn việc cho garbage collector về sau ([bài runtime](/go-runtime-scheduler-memory-gc/)). Hậu tố `-8` là `GOMAXPROCS`.
 
 **Bản chất:** benchmark chạy code trong một vòng lặp do framework điều khiển và báo thời gian cùng bộ nhớ mỗi lần gọi.
 
@@ -1098,7 +1098,7 @@ Thư viện bên thứ ba `fgprof` lấy mẫu theo thời gian đồng hồ, t�
 
 > Goroutine profile liệt kê các goroutine đang tồn tại và chỗ mỗi goroutine đang dừng, nên leak hiện ra dưới dạng con số tăng mãi.
 
-Kiểu chờ cuối cùng là kiểu không bao giờ kết thúc. Goroutine bị chặn vĩnh viễn, thường trên một channel không ai dùng nữa, là một **goroutine leak**: nó giữ stack và mọi thứ nó tham chiếu, và không dùng CPU, nên CPU profile không thấy; goroutine profile thấy được vì nó đếm goroutine. ([Leak sinh ra thế nào](/blog/go-goroutines-channels-select/).) Cái nhỏ nhất, `lookup` gọi ba lần, với các handler pprof ở mục 5:
+Kiểu chờ cuối cùng là kiểu không bao giờ kết thúc. Goroutine bị chặn vĩnh viễn, thường trên một channel không ai dùng nữa, là một **goroutine leak**: nó giữ stack và mọi thứ nó tham chiếu, và không dùng CPU, nên CPU profile không thấy; goroutine profile thấy được vì nó đếm goroutine. ([Leak sinh ra thế nào](/go-goroutines-channels-select/).) Cái nhỏ nhất, `lookup` gọi ba lần, với các handler pprof ở mục 5:
 
 ```go
 // lookup starts a helper and returns without ever reading its answer.

@@ -144,7 +144,7 @@ Three details:
 
 - `$1` marks a value; pgx sends it apart from the SQL. A case titled `x'); DROP TABLE cases;--` came back as a title, table intact.
 - `pgx.ErrNoRows` is a storage word, so the repository returns `ErrNotFound`, already mapped to 404.
-- The seam has no `context`, so each method sets a two-second limit; a later post passes the request's [context](/blog/go-context-timeouts-mutexes/) down.
+- The seam has no `context`, so each method sets a two-second limit; a later post passes the request's [context](/go-context-timeouts-mutexes/) down.
 
 Wiring is one line; the service, handler and types are post 4's files:
 
@@ -317,7 +317,7 @@ The atomic one builds the service over a repository bound to the transaction, wh
 <BeG06Tx />
 
 - Keep it short: it holds a pooled connection for its whole life.
-- Overlapping transactions (isolation levels) are another subject: [Transactions: ACID, isolation levels, anomalies, serializability](/blog/transactions-acid-isolation-anomalies-serializability/).
+- Overlapping transactions (isolation levels) are another subject: [Transactions: ACID, isolation levels, anomalies, serializability](/transactions-acid-isolation-anomalies-serializability/).
 
 **When to use it, when not.**
 
@@ -651,7 +651,7 @@ Ba chi tiết:
 
 - `$1` đánh dấu chỗ đặt giá trị; pgx gửi nó tách khỏi SQL. Một case tên `x'); DROP TABLE cases;--` quay về đúng là một tiêu đề, bảng vẫn nguyên.
 - `pgx.ErrNoRows` là từ của lưu trữ, nên repository trả `ErrNotFound`, đã ánh xạ sang 404.
-- Seam không có `context`, nên mỗi phương thức đặt giới hạn hai giây; một bài sau truyền [context](/blog/go-context-timeouts-mutexes/) của request xuống.
+- Seam không có `context`, nên mỗi phương thức đặt giới hạn hai giây; một bài sau truyền [context](/go-context-timeouts-mutexes/) của request xuống.
 
 Nối dây là một dòng; service, handler và các kiểu là file của bài 4:
 
@@ -824,7 +824,7 @@ Bản nguyên tử dựng service trên một repository gắn với transaction
 <BeG06Tx />
 
 - Giữ nó ngắn: nó giữ một connection của pool suốt đời nó.
-- Transaction chồng lên nhau (isolation level) là chủ đề khác: [Transactions: ACID, isolation levels, anomalies, serializability](/blog/transactions-acid-isolation-anomalies-serializability/).
+- Transaction chồng lên nhau (isolation level) là chủ đề khác: [Transactions: ACID, isolation levels, anomalies, serializability](/transactions-acid-isolation-anomalies-serializability/).
 
 **Khi nào dùng, khi nào không.**
 

@@ -100,7 +100,7 @@ Without that unit, a crash or a second user can leave your data half changed. H�
 | A, atomicity | "Concurrent threads cannot interleave." | Abortability: on an error or crash, every earlier write in the unit is rolled back, so a retry is safe. |
 | C, consistency | "The database enforces all business rules." | Your invariants (rules that must always hold, such as credits equal debits). The database enforces only declared constraints: foreign keys, `UNIQUE`, `CHECK`. |
 | I, isolation | "Transactions always run as if alone." | Concurrent transactions do not step on each other, though default weak isolation relaxes this a lot. |
-| D, durability | "Once committed, data can never be lost." | Committed writes reach disk (`fsync`, WAL, see [post 4](/blog/storage-engines-logs-lsm-btree-columns/)) or other nodes, subject to hardware and firmware bugs. |
+| D, durability | "Once committed, data can never be lost." | Committed writes reach disk (`fsync`, WAL, see [post 4](/storage-engines-logs-lsm-btree-columns/)) or other nodes, subject to hardware and firmware bugs. |
 
 In threaded code "atomic" means no other thread sees a half-finished operation. In a database that rule belongs to isolation. ACID atomicity is all-or-nothing recovery: if step 3 of 4 fails, steps 1 and 2 are undone, unlike Horizon's half-finished transfer. Consistency belongs to your application: without a `CHECK (balance >= 0)` the database commits an invalid state.
 
@@ -129,7 +129,7 @@ Thiếu khối đó, một lần sập máy hay một người dùng thứ hai c
 | A, atomicity | "Các luồng không chen ngang nhau." | Khả năng huỷ sạch (abortability): gặp lỗi hay sập giữa chừng thì mọi thay đổi đã ghi đều bị hoàn tác, nên retry an toàn. |
 | C, consistency | "Database tự giữ đúng mọi luật nghiệp vụ." | Bất biến của ứng dụng (luật phải luôn đúng, như tổng nợ bằng tổng có). Database chỉ ép các ràng buộc bạn khai báo: khoá ngoại, `UNIQUE`, `CHECK`. |
 | I, isolation | "Transaction nào cũng như chạy một mình." | Các giao dịch song song không giẫm chân nhau, nhưng các mức isolation yếu mặc định nới lỏng quy tắc này rất nhiều. |
-| D, durability | "Commit xong là vĩnh viễn không mất." | Dữ liệu đã commit được ghi ra đĩa (`fsync`, WAL, xem [bài 4](/blog/storage-engines-logs-lsm-btree-columns/)) hoặc sang node khác, vẫn chịu rủi ro lỗi phần cứng và firmware. |
+| D, durability | "Commit xong là vĩnh viễn không mất." | Dữ liệu đã commit được ghi ra đĩa (`fsync`, WAL, xem [bài 4](/storage-engines-logs-lsm-btree-columns/)) hoặc sang node khác, vẫn chịu rủi ro lỗi phần cứng và firmware. |
 
 Trong code đa luồng, "atomic" nghĩa là luồng khác không bao giờ thấy kết quả dang dở. Trong database, việc đó thuộc về isolation. Atomicity của ACID là phục hồi tất cả-hoặc-không-có-gì: bước 3 trên 4 lỗi thì database xoá sạch bước 1 và 2, khác với giao dịch dở dang của Horizon. Consistency là trách nhiệm của ứng dụng: không khai báo `CHECK (balance >= 0)` thì database vẫn commit trạng thái sai.
 
@@ -193,13 +193,13 @@ Read Committed vẫn gãy khi một giao dịch đọc hai dòng liên quan ở 
 
 <En>
 
-This is **read skew** (a nonrepeatable read), because Read Committed refreshes visibility on every statement. A page refresh hides it, but a multi-hour backup or integrity check captures a permanently inconsistent mix. **Snapshot Isolation** fixes it with one rule: every query in a transaction reads from a single snapshot frozen when the transaction started (not the copy a new follower takes in [post 6](/blog/replication-when-copies-disagree/)). Readers never block writers, and writers never block readers, so backups run beside live traffic.
+This is **read skew** (a nonrepeatable read), because Read Committed refreshes visibility on every statement. A page refresh hides it, but a multi-hour backup or integrity check captures a permanently inconsistent mix. **Snapshot Isolation** fixes it with one rule: every query in a transaction reads from a single snapshot frozen when the transaction started (not the copy a new follower takes in [post 6](/replication-when-copies-disagree/)). Readers never block writers, and writers never block readers, so backups run beside live traffic.
 
 </En>
 
 <Vi>
 
-Hiện tượng đó gọi là **read skew** (hay nonrepeatable read), vì ở Read Committed mỗi câu SQL tự mở một góc nhìn mới. F5 là hết, nhưng một bản backup chạy vài tiếng hay câu kiểm tra toàn vẹn sẽ chụp ra mớ dữ liệu nửa cũ nửa mới hỏng vĩnh viễn. **Snapshot Isolation** trị nó bằng một quy tắc: mọi câu lệnh trong cùng transaction chỉ thấy một snapshot đóng băng tại lúc transaction bắt đầu (không phải bản chụp mà follower mới lấy ở [bài 6](/blog/replication-when-copies-disagree/)). Người đọc không chặn người ghi, người ghi không chặn người đọc, nên backup chạy song song với traffic thật.
+Hiện tượng đó gọi là **read skew** (hay nonrepeatable read), vì ở Read Committed mỗi câu SQL tự mở một góc nhìn mới. F5 là hết, nhưng một bản backup chạy vài tiếng hay câu kiểm tra toàn vẹn sẽ chụp ra mớ dữ liệu nửa cũ nửa mới hỏng vĩnh viễn. **Snapshot Isolation** trị nó bằng một quy tắc: mọi câu lệnh trong cùng transaction chỉ thấy một snapshot đóng băng tại lúc transaction bắt đầu (không phải bản chụp mà follower mới lấy ở [bài 6](/replication-when-copies-disagree/)). Người đọc không chặn người ghi, người ghi không chặn người đọc, nên backup chạy song song với traffic thật.
 
 </Vi>
 
@@ -312,7 +312,7 @@ Four defenses, from simplest to most general:
 
 ### What changes under multi-leader and leaderless replication
 
-Locks and compare-and-set need one authoritative copy of the row. In multi-leader or leaderless stores ([post 6](/blog/replication-when-copies-disagree/); Cassandra, Dynamo-style systems) several nodes accept writes asynchronously and no single lock manager exists. They keep concurrent versions (siblings) and merge them with commutative types such as CRDTs, and if they fall back to last-write-wins on wall-clock timestamps, silent lost updates come right back.
+Locks and compare-and-set need one authoritative copy of the row. In multi-leader or leaderless stores ([post 6](/replication-when-copies-disagree/); Cassandra, Dynamo-style systems) several nodes accept writes asynchronously and no single lock manager exists. They keep concurrent versions (siblings) and merge them with commutative types such as CRDTs, and if they fall back to last-write-wins on wall-clock timestamps, silent lost updates come right back.
 
 ### A real case: Starbucks gift cards
 
@@ -341,7 +341,7 @@ Bốn cách phòng thủ, xếp từ gọn nhất tới tổng quát nhất:
 
 ### Với sao chép đa node (multi-leader và leaderless)
 
-Khoá và compare-and-set cần đúng một bản dữ liệu chuẩn của dòng. Ở hệ thống multi-leader hoặc leaderless ([bài 6](/blog/replication-when-copies-disagree/); Cassandra, hệ kiểu Dynamo), nhiều node cùng nhận ghi bất đồng bộ và không có bộ quản lý khoá trung tâm. Chúng giữ các phiên bản đồng thời (siblings) rồi gộp bằng kiểu dữ liệu giao hoán như CRDT, còn nếu quay về last-write-wins theo đồng hồ hệ thống thì lỗi lost update âm thầm trở lại.
+Khoá và compare-and-set cần đúng một bản dữ liệu chuẩn của dòng. Ở hệ thống multi-leader hoặc leaderless ([bài 6](/replication-when-copies-disagree/); Cassandra, hệ kiểu Dynamo), nhiều node cùng nhận ghi bất đồng bộ và không có bộ quản lý khoá trung tâm. Chúng giữ các phiên bản đồng thời (siblings) rồi gộp bằng kiểu dữ liệu giao hoán như CRDT, còn nếu quay về last-write-wins theo đồng hồ hệ thống thì lỗi lost update âm thầm trở lại.
 
 ### Một vụ thật: thẻ quà tặng Starbucks
 
@@ -467,7 +467,7 @@ Section 4 showed that write skew and phantoms slip through Snapshot Isolation. T
 
 ### 1. Actual serial execution (single-threaded + stored procedures)
 
-RAM can hold the active OLTP dataset (many short reads and writes) and those writes are short, so **VoltDB/H-Store**, **Redis** and **Datomic** run every write transaction one after another on **one CPU core** per partition (a [shard](/blog/sharding-keys-ranges-hashes-hot-spots/), see [post 7](/blog/sharding-keys-ranges-hashes-hot-spots/)). The catch is network latency: an interactive transaction idles across round trips waiting for the app's next query, which would crush one thread. So the app submits the whole transaction upfront as a deterministic **stored procedure**. Throughput scales across cores only if transactions stay inside one shard: VoltDB notes cross-shard writes fall to roughly 1,000 per second regardless of cluster size.
+RAM can hold the active OLTP dataset (many short reads and writes) and those writes are short, so **VoltDB/H-Store**, **Redis** and **Datomic** run every write transaction one after another on **one CPU core** per partition (a [shard](/sharding-keys-ranges-hashes-hot-spots/), see [post 7](/sharding-keys-ranges-hashes-hot-spots/)). The catch is network latency: an interactive transaction idles across round trips waiting for the app's next query, which would crush one thread. So the app submits the whole transaction upfront as a deterministic **stored procedure**. Throughput scales across cores only if transactions stay inside one shard: VoltDB notes cross-shard writes fall to roughly 1,000 per second regardless of cluster size.
 
 </En>
 
@@ -481,7 +481,7 @@ Phần 4 cho thấy write skew và phantom lọt qua Snapshot Isolation. Thuốc
 
 ### 1. Chạy tuần tự thật sự (một luồng + stored procedure)
 
-RAM chứa được dữ liệu OLTP đang dùng (nhiều lệnh đọc ghi ngắn) và các lệnh ghi đó vốn ngắn, nên **VoltDB/H-Store**, **Redis** và **Datomic** chạy mọi transaction ghi lần lượt trên **một lõi CPU** cho mỗi partition (một [shard](/blog/sharding-keys-ranges-hashes-hot-spots/), xem [bài 7](/blog/sharding-keys-ranges-hashes-hot-spots/)). Cái khó là độ trễ mạng: transaction tương tác ngồi chờ qua các vòng mạng để app gửi câu kế tiếp, bóp nghẹt thông lượng của một luồng. Vì vậy app gửi trọn transaction ngay từ đầu dưới dạng **stored procedure** có tính xác định. Thông lượng chỉ tăng theo số lõi khi transaction nằm gọn trong một shard: VoltDB cho biết ghi xuyên shard tụt xuống khoảng 1.000 lệnh mỗi giây bất kể cụm lớn cỡ nào.
+RAM chứa được dữ liệu OLTP đang dùng (nhiều lệnh đọc ghi ngắn) và các lệnh ghi đó vốn ngắn, nên **VoltDB/H-Store**, **Redis** và **Datomic** chạy mọi transaction ghi lần lượt trên **một lõi CPU** cho mỗi partition (một [shard](/sharding-keys-ranges-hashes-hot-spots/), xem [bài 7](/sharding-keys-ranges-hashes-hot-spots/)). Cái khó là độ trễ mạng: transaction tương tác ngồi chờ qua các vòng mạng để app gửi câu kế tiếp, bóp nghẹt thông lượng của một luồng. Vì vậy app gửi trọn transaction ngay từ đầu dưới dạng **stored procedure** có tính xác định. Thông lượng chỉ tăng theo số lõi khi transaction nằm gọn trong một shard: VoltDB cho biết ghi xuyên shard tụt xuống khoảng 1.000 lệnh mỗi giây bất kể cụm lớn cỡ nào.
 
 </Vi>
 
@@ -635,7 +635,7 @@ SSI kiểm tra hai dấu hiệu: đọc một phiên bản MVCC cũ mà người
 
 > A distributed transaction commits across several nodes as one unit. Two-phase commit asks every participant to prepare, then tells all of them to commit or abort.
 
-Sections 2 to 5 kept every transaction inside one database. Once the data is split into shards ([post 7](/blog/sharding-keys-ranges-hashes-hot-spots/)), one transaction can touch several machines, and atomicity needs a new tool. On one node, atomic commit is one disk's job: write the WAL, then the commit record. Split a transaction across two shards, or a database and a message broker, and sending `COMMIT` to both breaks atomicity at once: node 2 can commit and expose the row while node 1 hits an error, and you cannot un-commit it for those who already read it.
+Sections 2 to 5 kept every transaction inside one database. Once the data is split into shards ([post 7](/sharding-keys-ranges-hashes-hot-spots/)), one transaction can touch several machines, and atomicity needs a new tool. On one node, atomic commit is one disk's job: write the WAL, then the commit record. Split a transaction across two shards, or a database and a message broker, and sending `COMMIT` to both breaks atomicity at once: node 2 can commit and expose the row while node 1 hits an error, and you cannot un-commit it for those who already read it.
 
 ### Two-Phase Commit: a system of promises
 
@@ -649,7 +649,7 @@ Sections 2 to 5 kept every transaction inside one database. Once the data is spl
 
 > Giao dịch phân tán là transaction commit trên nhiều node như một khối. Two-phase commit (2PC) hỏi mọi bên tham gia đã sẵn sàng chưa, rồi bảo tất cả commit hoặc abort.
 
-Các phần 2 đến 5 giữ mọi transaction trong một database. Khi dữ liệu bị chia thành các shard ([bài 7](/blog/sharding-keys-ranges-hashes-hot-spots/)), một transaction có thể chạm nhiều máy, và atomicity cần một công cụ mới. Trên một node, atomic commit là việc của một ổ đĩa: ghi WAL rồi ghi bản ghi commit. Khi transaction trải qua hai shard, hoặc qua database và message broker, gửi thẳng `COMMIT` tới cả hai nơi phá hỏng atomicity ngay: node 2 commit và để người khác thấy dòng đó trong khi node 1 gặp lỗi, và bạn không rút lại được với những người đã đọc.
+Các phần 2 đến 5 giữ mọi transaction trong một database. Khi dữ liệu bị chia thành các shard ([bài 7](/sharding-keys-ranges-hashes-hot-spots/)), một transaction có thể chạm nhiều máy, và atomicity cần một công cụ mới. Trên một node, atomic commit là việc của một ổ đĩa: ghi WAL rồi ghi bản ghi commit. Khi transaction trải qua hai shard, hoặc qua database và message broker, gửi thẳng `COMMIT` tới cả hai nơi phá hỏng atomicity ngay: node 2 commit và để người khác thấy dòng đó trong khi node 1 gặp lỗi, và bạn không rút lại được với những người đã đọc.
 
 ### Two-Phase Commit: một hệ thống của những lời hứa
 
@@ -668,7 +668,7 @@ The blocking catch sits right after phase 1. A participant that replied `Yes` mu
 Two styles of 2PC are often lumped together:
 
 - XA across different systems (Java JTA coordinating PostgreSQL and ActiveMQ) is an old 1991 C API, not a network protocol, so the coordinator usually runs inside the application process with a local disk log. It cannot detect deadlocks across products, fails with SSI, and leaves locks in doubt if the app machine crashes.
-- Database-internal distributed transactions (Google Spanner, CockroachDB, FoundationDB, TiDB, YugabyteDB) run the same software on every participant, coordinate over replicated groups of nodes that agree on one answer (Raft or Paxos, [post 10](/blog/consistency-consensus-linearizability-logical-clocks-raft/)) instead of one app server's disk, and pair 2PC with distributed concurrency control so failover happens without hanging locks.
+- Database-internal distributed transactions (Google Spanner, CockroachDB, FoundationDB, TiDB, YugabyteDB) run the same software on every participant, coordinate over replicated groups of nodes that agree on one answer (Raft or Paxos, [post 10](/consistency-consensus-linearizability-logical-clocks-raft/)) instead of one app server's disk, and pair 2PC with distributed concurrency control so failover happens without hanging locks.
 
 </En>
 
@@ -681,7 +681,7 @@ Cái bẫy treo hệ thống nằm ngay sau pha 1. Participant đã trả `Yes` 
 Có hai kiểu 2PC thường bị gộp chung:
 
 - XA xuyên nhiều công nghệ khác nhau (Java JTA điều phối PostgreSQL và ActiveMQ) là một C API năm 1991 chứ không phải giao thức mạng, nên coordinator thường nằm trong tiến trình ứng dụng với log ghi ra đĩa máy app. XA không phát hiện được deadlock xuyên hệ thống, không chạy được với SSI, và để lock treo in-doubt nếu máy app sập.
-- Giao dịch phân tán nội bộ trong một database (Google Spanner, CockroachDB, FoundationDB, TiDB, YugabyteDB) chạy chung một phần mềm ở mọi participant, điều phối qua nhóm node nhân bản cùng thống nhất một đáp án (Raft hoặc Paxos, [bài 10](/blog/consistency-consensus-linearizability-logical-clocks-raft/)) thay vì đĩa của một máy app, và gắn 2PC với điều khiển đồng thời phân tán để chuyển dự phòng mà không treo lock.
+- Giao dịch phân tán nội bộ trong một database (Google Spanner, CockroachDB, FoundationDB, TiDB, YugabyteDB) chạy chung một phần mềm ở mọi participant, điều phối qua nhóm node nhân bản cùng thống nhất một đáp án (Raft hoặc Paxos, [bài 10](/consistency-consensus-linearizability-logical-clocks-raft/)) thay vì đĩa của một máy app, và gắn 2PC với điều khiển đồng thời phân tán để chuyển dự phòng mà không treo lock.
 
 </Vi>
 

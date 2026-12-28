@@ -40,9 +40,9 @@ import ddTables from '../../assets/blog/arch-service-based/datadog-tables-chart.
 > "Not every portion of an application needs to be microservices."
 > &mdash; *Mark Richards*, in *Fundamentals of Software Architecture*, chapter 14
 
-Silicon Sandwiches, the chain from [post 1](/blog/arch-big-picture/), now has three shops, a delivery partner and eight developers. The ordering program is still one piece, so every release waits for the slowest change: a delivery fix is ready on Monday and ships on Friday, next to a half-finished loyalty feature.
+Silicon Sandwiches, the chain from [post 1](/arch-big-picture/), now has three shops, a delivery partner and eight developers. The ordering program is still one piece, so every release waits for the slowest change: a delivery fix is ready on Monday and ships on Friday, next to a half-finished loyalty feature.
 
-Dozens of microservices sounds like a bill nobody budgeted, and staying as one program keeps the pain. The middle road is a few big services that share one database. The root idea: big services are cheap and keep a transaction whole, and what keeps them cheap is a set of rules around the shared database. It rests on [post 8](/blog/arch-monolith-or-distributed/), the first split, and on [post 9](/blog/arch-layered-and-modular-monolith/), whose modules become the services. Each section builds on the one before and ends with a sentence you can say in an interview.
+Dozens of microservices sounds like a bill nobody budgeted, and staying as one program keeps the pain. The middle road is a few big services that share one database. The root idea: big services are cheap and keep a transaction whole, and what keeps them cheap is a set of rules around the shared database. It rests on [post 8](/arch-monolith-or-distributed/), the first split, and on [post 9](/arch-layered-and-modular-monolith/), whose modules become the services. Each section builds on the one before and ends with a sentence you can say in an interview.
 
 ---
 
@@ -50,9 +50,9 @@ Dozens of microservices sounds like a bill nobody budgeted, and staying as one p
 
 > Service-based architecture splits a system into a few large domain services, deployed separately, that usually share one database.
 
-[Post 9](/blog/arch-layered-and-modular-monolith/) ended with modules inside one program. What does a module become when it gets its own deploy?
+[Post 9](/arch-layered-and-modular-monolith/) ended with modules inside one program. What does a module become when it gets its own deploy?
 
-Silicon Sandwiches might have five modules, `place-order`, `payment`, `kitchen`, `delivery` and `menu`. Give each its own deploy and you have five domain services: programs that each own one business area and run on their own. The code hardly changes. The border does: a call that was a function call is now a network call, and [post 8](/blog/arch-monolith-or-distributed/) is about what that adds.
+Silicon Sandwiches might have five modules, `place-order`, `payment`, `kitchen`, `delivery` and `menu`. Give each its own deploy and you have five domain services: programs that each own one business area and run on their own. The code hardly changes. The border does: a call that was a function call is now a network call, and [post 8](/arch-monolith-or-distributed/) is about what that adds.
 
 The database stays one. That is the trick of this style: separate programs, one shared set of tables. The book's ratings put it in the middle: cost is two dollar signs out of five, simplicity and modularity 3 of 5, and maintainability, testability, deployability and evolvability 4 of 5.
 
@@ -62,7 +62,7 @@ How does a request find its service? The screen sends a web request, most often 
 
 How many services is too many? Richards and Ford suggest no more than about 12 when they share one database. That is a rule of thumb, not a study. Every extra service is one more thing to test, deploy and watch, and one more set of connections to the database.
 
-One UI and one database mean one quantum ([post 5](/blog/arch-quantum-scope/)). Split the UI by audience, or add a second database, and you get several.
+One UI and one database mean one quantum ([post 5](/arch-quantum-scope/)). Split the UI by audience, or add a second database, and you get several.
 
 > **Say it in an interview:** A domain service is a module with its own deploy over one shared database.
 
@@ -140,7 +140,7 @@ The fix is to split the schema into logical areas, say `common`, `customer`, `or
 
 The rules are set. How do they look on a whole system, the book's Going Green design?
 
-[Post 5](/blog/arch-quantum-scope/) left Going Green open: its internal services share one database. Here is that design; the service names and layout are our own, not the book's.
+[Post 5](/arch-quantum-scope/) left Going Green open: its internal services share one database. Here is that design; the service names and layout are our own, not the book's.
 
 | Step | Service |
 |---|---|
@@ -260,9 +260,9 @@ It is not for very high scalability or elasticity needs (elasticity is 2 of 5), 
 > "Not every portion of an application needs to be microservices." (Không phải phần nào của ứng dụng cũng cần là microservice.)
 > &mdash; *Mark Richards*, trong *Fundamentals of Software Architecture*, chương 14
 
-Silicon Sandwiches, chuỗi bán sandwich ở [bài 1](/blog/arch-big-picture/), giờ có ba tiệm, một đối tác giao hàng và tám developer. Chương trình đặt hàng vẫn là một khối, nên mỗi release phải chờ thay đổi chậm nhất: bản sửa lỗi giao hàng xong từ thứ Hai, tới thứ Sáu mới lên, đi cùng một tính năng tích điểm còn làm dở.
+Silicon Sandwiches, chuỗi bán sandwich ở [bài 1](/arch-big-picture/), giờ có ba tiệm, một đối tác giao hàng và tám developer. Chương trình đặt hàng vẫn là một khối, nên mỗi release phải chờ thay đổi chậm nhất: bản sửa lỗi giao hàng xong từ thứ Hai, tới thứ Sáu mới lên, đi cùng một tính năng tích điểm còn làm dở.
 
-Hàng chục microservice nghe như một hóa đơn chưa ai tính, còn ở nguyên một chương trình thì vẫn đau như cũ. Con đường ở giữa là vài service lớn dùng chung một database. Ý gốc: service lớn thì rẻ và giữ trọn được một transaction, và thứ giữ cho nó rẻ là các quy tắc quanh database dùng chung. Bài dựa trên [bài 8](/blog/arch-monolith-or-distributed/), cú tách đầu tiên, và [bài 9](/blog/arch-layered-and-modular-monolith/), nơi các module sẽ thành service. Mỗi mục nối tiếp mục trước và kết bằng một câu bạn có thể nói khi phỏng vấn.
+Hàng chục microservice nghe như một hóa đơn chưa ai tính, còn ở nguyên một chương trình thì vẫn đau như cũ. Con đường ở giữa là vài service lớn dùng chung một database. Ý gốc: service lớn thì rẻ và giữ trọn được một transaction, và thứ giữ cho nó rẻ là các quy tắc quanh database dùng chung. Bài dựa trên [bài 8](/arch-monolith-or-distributed/), cú tách đầu tiên, và [bài 9](/arch-layered-and-modular-monolith/), nơi các module sẽ thành service. Mỗi mục nối tiếp mục trước và kết bằng một câu bạn có thể nói khi phỏng vấn.
 
 ---
 
@@ -270,9 +270,9 @@ Hàng chục microservice nghe như một hóa đơn chưa ai tính, còn ở ng
 
 > Kiến trúc service-based chia hệ thống thành vài domain service lớn, deploy riêng, thường dùng chung một database.
 
-[Bài 9](/blog/arch-layered-and-modular-monolith/) dừng ở các module trong một chương trình. Một module trở thành gì khi nó có deploy riêng?
+[Bài 9](/arch-layered-and-modular-monolith/) dừng ở các module trong một chương trình. Một module trở thành gì khi nó có deploy riêng?
 
-Silicon Sandwiches có thể có năm module: `place-order`, `payment`, `kitchen`, `delivery` và `menu`. Cho mỗi module một lần deploy riêng thì bạn có năm domain service: các chương trình, mỗi cái sở hữu một mảng nghiệp vụ và chạy riêng. Code gần như không đổi. Cái đổi là đường biên: lời gọi trước là gọi hàm, giờ là gọi qua network, và [bài 8](/blog/arch-monolith-or-distributed/) nói về cái giá kèm theo.
+Silicon Sandwiches có thể có năm module: `place-order`, `payment`, `kitchen`, `delivery` và `menu`. Cho mỗi module một lần deploy riêng thì bạn có năm domain service: các chương trình, mỗi cái sở hữu một mảng nghiệp vụ và chạy riêng. Code gần như không đổi. Cái đổi là đường biên: lời gọi trước là gọi hàm, giờ là gọi qua network, và [bài 8](/arch-monolith-or-distributed/) nói về cái giá kèm theo.
 
 Database vẫn chỉ có một. Đó là mẹo của kiểu này: các chương trình riêng, một bộ bảng dùng chung. Điểm trong sách xếp nó ở giữa: chi phí hai trên năm ký hiệu đô la, simplicity và modularity 3 trên 5, maintainability, testability, deployability và evolvability 4 trên 5.
 
@@ -282,7 +282,7 @@ Request tìm đúng service bằng cách nào? Màn hình gửi một web reques
 
 Bao nhiêu service là quá nhiều? Richards và Ford gợi ý không quá khoảng 12 khi chúng dùng chung một database. Đó là quy tắc kinh nghiệm, không phải nghiên cứu. Mỗi service thêm vào là thêm một thứ phải test, deploy và theo dõi, và thêm một nhóm kết nối tới database.
 
-Một UI và một database là một quantum ([bài 5](/blog/arch-quantum-scope/)). Tách UI theo đối tượng dùng, hoặc thêm database thứ hai, thì bạn có nhiều quantum.
+Một UI và một database là một quantum ([bài 5](/arch-quantum-scope/)). Tách UI theo đối tượng dùng, hoặc thêm database thứ hai, thì bạn có nhiều quantum.
 
 > **Điểm cần nhớ khi phỏng vấn:** A domain service is a module with its own deploy over one shared database.
 
@@ -360,7 +360,7 @@ Cách sửa là chia schema thành các vùng logic, ví dụ `common`, `custome
 
 Các quy tắc đã đủ. Chúng trông thế nào trên cả một hệ thống, thiết kế Going Green trong sách?
 
-[Bài 5](/blog/arch-quantum-scope/) để ngỏ Going Green: các service nội bộ của nó dùng chung một database. Đây là thiết kế đó; tên service và cách bố trí là của riêng mình, không phải của sách.
+[Bài 5](/arch-quantum-scope/) để ngỏ Going Green: các service nội bộ của nó dùng chung một database. Đây là thiết kế đó; tên service và cách bố trí là của riêng mình, không phải của sách.
 
 | Bước | Service |
 |---|---|

@@ -2,7 +2,7 @@
 //
 //   node scripts/quiz/shot.mjs <port> <post-slug> <set-id> <out-dir> [--questions]
 //
-// Needs `npx astro dev --port <port>` running in this folder. Opens /blog/<post-slug>/quiz/ in headless
+// Needs `npx astro dev --port <port>` running in this folder. Opens /<post-slug>/quiz/ in headless
 // Chrome with fresh storage, goes to the set, and writes <out-dir>/<set-id>-light-en.png, -light-vi.png and
 // -dark-vi.png (the scenario, its figure and the first question). With --questions it also answers every
 // question of the set and writes <set-id>-q1.png ... q5.png (light EN, explanation open), so long options

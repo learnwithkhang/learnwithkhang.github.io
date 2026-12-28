@@ -1,12 +1,12 @@
 <div align="center">
 
-# Khang Nguyen: engineering blog
+# Learn with Khang
 
 A bilingual (English / Vietnamese) blog: 169 posts in 12 series, with a review quiz for most posts.
 
-**[fluteintherain.github.io/blog](https://fluteintherain.github.io/blog/)** · [Portfolio](https://fluteintherain.github.io) · [LinkedIn](https://linkedin.com/in/khang-nguyen-455678208)
+**[learnwithkhang.github.io](https://learnwithkhang.github.io/)** · [LinkedIn](https://linkedin.com/in/khang-nguyen-455678208)
 
-[![Deploy to GitHub Pages](https://github.com/FluteInTheRain/blog/actions/workflows/deploy.yml/badge.svg)](https://github.com/FluteInTheRain/blog/actions/workflows/deploy.yml)
+[![Deploy to GitHub Pages](https://github.com/learnwithkhang/learnwithkhang.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/learnwithkhang/learnwithkhang.github.io/actions/workflows/deploy.yml)
 ![Astro 7](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
 ![React 19](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
@@ -18,7 +18,7 @@ A bilingual (English / Vietnamese) blog: 169 posts in 12 series, with a review q
 
 </div>
 
-> **Tóm tắt (VI):** Đây là mã nguồn blog học tập song ngữ Anh–Việt của Khang Nguyen, xây bằng Astro và React, chạy trên GitHub Pages tại `/blog/`. Blog có 169 bài trong 12 series, kèm quiz ôn tập; tiến độ quiz đồng bộ được giữa các thiết bị qua một Cloudflare Worker nhỏ. Phần dưới viết bằng tiếng Anh.
+> **Tóm tắt (VI):** Đây là mã nguồn blog học tập song ngữ Anh–Việt của Khang Nguyen, xây bằng Astro và React, chạy trên GitHub Pages. Blog có 169 bài trong 12 series, kèm quiz ôn tập; tiến độ quiz đồng bộ được giữa các thiết bị qua một Cloudflare Worker nhỏ. Phần dưới viết bằng tiếng Anh.
 
 ## Contents
 
@@ -162,10 +162,10 @@ The figures are Astro components drawn with the site's own figure kit (`src/comp
 You need Node.js 24 (the version CI uses) and npm.
 
 ```bash
-git clone https://github.com/FluteInTheRain/blog.git
-cd blog
+git clone https://github.com/learnwithkhang/learnwithkhang.github.io.git
+cd learnwithkhang.github.io
 npm ci
-npm run dev          # http://localhost:4321/blog/
+npm run dev          # http://localhost:4321/
 ```
 
 | Command | What it does |
@@ -183,7 +183,7 @@ Before opening a pull request, run `npm run build` and `node --test`; both must 
 ```text
 .
 ├── src/
-│   ├── pages/           routes (served under /blog): index, post, series, category, quiz, RSS
+│   ├── pages/           routes: index, post, series, category, quiz, RSS
 │   ├── components/      Astro/React components (blog/, mdx/, quiz/, series/, demos/)
 │   ├── content/blog/    the 169 posts (MDX) and the post template
 │   ├── data/            site copy (EN + VI), series definitions, quiz data and registry

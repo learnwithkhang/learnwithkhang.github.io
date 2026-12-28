@@ -42,9 +42,9 @@ import basecampShot from '../../assets/blog/arch-choosing-a-style-and-patterns/b
 > "Don't distribute your computing!"
 > &mdash; *David Heinemeier Hansson*, in "The Majestic Monolith" (2016)
 
-Day three on the Going, Going, Gone auction site from [post 1](/blog/arch-big-picture/). The lead walks over and asks: "So, microservices?" You know nine style names by now. You do not know which question to ask first.
+Day three on the Going, Going, Gone auction site from [post 1](/arch-big-picture/). The lead walks over and asks: "So, microservices?" You know nine style names by now. You do not know which question to ask first.
 
-The root idea: choose a style last. A few questions about what the system must be good at narrow the shape before any name is used; then a few patterns fit inside any style. This post rests on [post 4](/blog/arch-characteristics-defining-and-finding/) and the styles of posts 9 to 14. The real case: Basecamp explained in 2016 why it kept one program. Each section builds on the one before and ends with a sentence you can say in an interview.
+The root idea: choose a style last. A few questions about what the system must be good at narrow the shape before any name is used; then a few patterns fit inside any style. This post rests on [post 4](/arch-characteristics-defining-and-finding/) and the styles of posts 9 to 14. The real case: Basecamp explained in 2016 why it kept one program. Each section builds on the one before and ends with a sentence you can say in an interview.
 
 ---
 
@@ -52,13 +52,13 @@ The root idea: choose a style last. A few questions about what the system must b
 
 > An architecture style is the overall shape of a system. You choose it last, after ranking the characteristics the system needs.
 
-Why not pick the style that sounds right? Nobody picks "truck" before knowing the load, the road and the budget. Seven things go in first. The second matters most: almost any style can run an auction or a sandwich chain, and what separates them is how well each carries the characteristics you ranked in [post 4](/blog/arch-characteristics-defining-and-finding/). That is why the book rates styles on characteristics, not on domains.
+Why not pick the style that sounds right? Nobody picks "truck" before knowing the load, the road and the budget. Seven things go in first. The second matters most: almost any style can run an auction or a sandwich chain, and what separates them is how well each carries the characteristics you ranked in [post 4](/arch-characteristics-defining-and-finding/). That is why the book rates styles on characteristics, not on domains.
 
 <SwaChoosingInputs />
 
-The seventh is the odd one. Richards and Ford call it **architecture isomorphism**: the shape of the problem should look like the shape of the architecture. A product that must bend for every customer is a small core with plug-ins, the microkernel from [post 10](/blog/arch-pipeline-and-microkernel/). A tightly coupled problem split into dozens of tiny services fights its own shape.
+The seventh is the odd one. Richards and Ford call it **architecture isomorphism**: the shape of the problem should look like the shape of the architecture. A product that must bend for every customer is a small core with plug-ins, the microkernel from [post 10](/arch-pipeline-and-microkernel/). A tightly coupled problem split into dozens of tiny services fights its own shape.
 
-The seven are for judgement, not a score. And there is no perfect answer, only the **least worst** one from [post 2](/blog/arch-thinking-like-an-architect/): the trade-offs you can live with.
+The seven are for judgement, not a score. And there is no perfect answer, only the **least worst** one from [post 2](/arch-thinking-like-an-architect/): the trade-offs you can live with.
 
 > **Say it in an interview:** Know the ranked characteristics before any style name, because almost any style can run almost any domain.
 
@@ -70,11 +70,11 @@ The seven are for judgement, not a score. And there is no perfect answer, only t
 
 With the characteristics known, three questions come in a fixed order.
 
-**Fork 1: one quantum or several?** A quantum, from [post 5](/blog/arch-quantum-scope/), is the smallest part that deploys and runs on its own, with its data. One set of characteristics means one quantum, and a single program may do. If two parts need different things, say a booking page that must stay up all night and a monthly billing run that must never lose a row, you have several.
+**Fork 1: one quantum or several?** A quantum, from [post 5](/arch-quantum-scope/), is the smallest part that deploys and runs on its own, with its data. One set of characteristics means one quantum, and a single program may do. If two parts need different things, say a booking page that must stay up all night and a monthly billing run that must never lose a row, you have several.
 
 **Fork 2: where does the data live?** One database, or each service owns its data. The forks are tied: services that share one database share its fate, so they are still one quantum.
 
-**Fork 3: call and wait, or send and move on?** The book's rule is synchronous calls by default and asynchronous messages when you must. A synchronous call (the caller waits for the answer, like a phone call) is simpler to write, test and debug. An asynchronous message (the sender moves on, like a voicemail) buys speed and scale, and pays in races, lost messages and harder debugging, as [post 8](/blog/arch-monolith-or-distributed/) shows. A queue therefore needs a reason, and section 4 gives one.
+**Fork 3: call and wait, or send and move on?** The book's rule is synchronous calls by default and asynchronous messages when you must. A synchronous call (the caller waits for the answer, like a phone call) is simpler to write, test and debug. An asynchronous message (the sender moves on, like a voicemail) buys speed and scale, and pays in races, lost messages and harder debugging, as [post 8](/arch-monolith-or-distributed/) shows. A queue therefore needs a reason, and section 4 gives one.
 
 <SwaChoosingDecisionFlow />
 
@@ -96,11 +96,11 @@ Try the flow on two briefs. The demo scores each style against a brief (my own s
 
 The nine styles from posts 9 to 14 fall into three families, by cost and by how many quanta they usually run as.
 
-**One quantum, cheap and simple.** Layered and modular monolith ([post 9](/blog/arch-layered-and-modular-monolith/)), pipeline and microkernel ([post 10](/blog/arch-pipeline-and-microkernel/)). Everything deploys together, so there is little to run. The price: they scale and survive failures as one lump.
+**One quantum, cheap and simple.** Layered and modular monolith ([post 9](/arch-layered-and-modular-monolith/)), pipeline and microkernel ([post 10](/arch-pipeline-and-microkernel/)). Everything deploys together, so there is little to run. The price: they scale and survive failures as one lump.
 
-**In between.** Service-based ([post 11](/blog/arch-service-based/)): a handful of big services, usually over one database, more deployable and testable, still modest in cost.
+**In between.** Service-based ([post 11](/arch-service-based/)): a handful of big services, usually over one database, more deployable and testable, still modest in cost.
 
-**Distributed, strong in one area each.** Event-driven ([post 12](/blog/arch-event-driven-broker-mediator/)) is strong on responsiveness and fault tolerance. Space-based ([post 13](/blog/arch-space-based-load-spikes/)) is strong on scale and sudden bursts. Microservices ([post 14](/blog/arch-soa-and-microservices/)) is strong on nearly all engineering qualities. All cost more and are harder to reason about. SOA (post 14's central-engine style) costs a lot and rates low on most engineering qualities, so I treat it as a style to recognise, not a first pick.
+**Distributed, strong in one area each.** Event-driven ([post 12](/arch-event-driven-broker-mediator/)) is strong on responsiveness and fault tolerance. Space-based ([post 13](/arch-space-based-load-spikes/)) is strong on scale and sudden bursts. Microservices ([post 14](/arch-soa-and-microservices/)) is strong on nearly all engineering qualities. All cost more and are harder to reason about. SOA (post 14's central-engine style) costs a lot and rates low on most engineering qualities, so I treat it as a style to recognise, not a first pick.
 
 <SwaChoosingStyleMap />
 
@@ -168,7 +168,7 @@ Hexagonal architecture (also called ports and adapters, credited by the book to 
 
 <SwaChoosingHexagon />
 
-One honest flaw: it treats the database as just another plug, but in service-based and microservice designs the schema belongs with the domain and changes with the business rules. Use it to keep the domain apart from the plumbing, not to hide the data. For the distributed case the book names a sidecar with a service mesh ([post 14](/blog/arch-soa-and-microservices/)): a helper next to each service that carries the shared operational parts, upgraded once by one team.
+One honest flaw: it treats the database as just another plug, but in service-based and microservice designs the schema belongs with the domain and changes with the business rules. Use it to keep the domain apart from the plumbing, not to hide the data. For the distributed case the book names a sidecar with a service mesh ([post 14](/arch-soa-and-microservices/)): a helper next to each service that carries the shared operational parts, upgraded once by one team.
 
 > **Say it in an interview:** A pattern is a known answer you still weigh; hexagonal keeps the domain apart from the plumbing, but the database is not just another plug.
 
@@ -200,7 +200,7 @@ It pays off only when reads and writes differ sharply in volume, shape or access
 
 > Orchestration has one central component that runs the steps of a workflow. Choreography has services react to each other's events, with no one in charge.
 
-CQRS split storage; the last pattern splits control. [Post 12](/blog/arch-event-driven-broker-mediator/) compared a broker (peers react to events, called choreography) with a mediator (a boss runs the steps, called orchestration). The same trade-off shows up in any distributed style. One place holding the workflow gives easier error handling, recovery and state, and becomes a bottleneck and a single point of failure. Peers scale and fail on their own, and nobody owns the state. Weigh it for each workflow.
+CQRS split storage; the last pattern splits control. [Post 12](/arch-event-driven-broker-mediator/) compared a broker (peers react to events, called choreography) with a mediator (a boss runs the steps, called orchestration). The same trade-off shows up in any distributed style. One place holding the workflow gives easier error handling, recovery and state, and becomes a bottleneck and a single point of failure. Peers scale and fail on their own, and nobody owns the state. Weigh it for each workflow.
 
 > **Say it in an interview:** One place holding the workflow makes recovery easy but is a bottleneck; peers scale alone but nobody owns the state.
 
@@ -212,7 +212,7 @@ CQRS split storage; the last pattern splits control. [Post 12](/blog/arch-event-
 
 Should you follow what is popular? Preferred styles shift for real reasons: pain left by the last style, new tools such as containers, a merger, a licence bill. Follow because the reasons apply to you, skip because yours differ. Basecamp's post is an exception made loudly, with its reasons attached.
 
-The process ends with three things for the next person: a topology, a short written decision for the hardest parts ([post 16](/blog/arch-decisions-and-adrs/)), and a check that guards the key rule ([post 7](/blog/arch-fitness-functions-governance/)).
+The process ends with three things for the next person: a topology, a short written decision for the hardest parts ([post 16](/arch-decisions-and-adrs/)), and a check that guards the key rule ([post 7](/arch-fitness-functions-governance/)).
 
 <SwaChoosingThreeOutputs />
 
@@ -272,9 +272,9 @@ The process ends with three things for the next person: a topology, a short writ
 > "Don't distribute your computing!" (Đừng phân tán việc tính toán của bạn!)
 > &mdash; *David Heinemeier Hansson*, trong "The Majestic Monolith" (2016)
 
-Ngày thứ ba ở trang đấu giá Going, Going, Gone từ [bài 1](/blog/arch-big-picture/). Anh lead đi tới hỏi: "Vậy dùng microservices nhé?" Giờ bạn biết chín cái tên style. Nhưng bạn chưa biết nên hỏi câu nào trước.
+Ngày thứ ba ở trang đấu giá Going, Going, Gone từ [bài 1](/arch-big-picture/). Anh lead đi tới hỏi: "Vậy dùng microservices nhé?" Giờ bạn biết chín cái tên style. Nhưng bạn chưa biết nên hỏi câu nào trước.
 
-Ý gốc: chọn style sau cùng. Vài câu hỏi về điều hệ thống phải giỏi sẽ thu hẹp hình dạng trước khi tên nào xuất hiện; rồi vài pattern dùng được trong mọi style. Bài dựa trên [bài 4](/blog/arch-characteristics-defining-and-finding/) và bài 9 đến 14. Ca thật: Basecamp giải thích năm 2016 vì sao giữ một chương trình. Mỗi mục xây trên mục trước và kết bằng một câu bạn nói được khi phỏng vấn.
+Ý gốc: chọn style sau cùng. Vài câu hỏi về điều hệ thống phải giỏi sẽ thu hẹp hình dạng trước khi tên nào xuất hiện; rồi vài pattern dùng được trong mọi style. Bài dựa trên [bài 4](/arch-characteristics-defining-and-finding/) và bài 9 đến 14. Ca thật: Basecamp giải thích năm 2016 vì sao giữ một chương trình. Mỗi mục xây trên mục trước và kết bằng một câu bạn nói được khi phỏng vấn.
 
 ---
 
@@ -282,13 +282,13 @@ Ngày thứ ba ở trang đấu giá Going, Going, Gone từ [bài 1](/blog/arch
 
 > Architecture style là hình dạng tổng thể của hệ thống. Bạn chọn nó sau cùng, khi đã xếp hạng các characteristic hệ thống cần.
 
-Sao không chọn luôn style nghe hợp nhất? Chẳng ai chọn "xe tải" trước khi biết hàng nặng bao nhiêu, đường nào, ngân sách ra sao. Có bảy thứ cần biết trước. Thứ hai quan trọng nhất: gần như style nào cũng chạy được một phiên đấu giá hay một chuỗi sandwich, và điều tách chúng ra là mỗi style mang các đặc tính bạn đã xếp hạng ở [bài 4](/blog/arch-characteristics-defining-and-finding/) tốt đến đâu. Vì thế sách chấm điểm style theo đặc tính, không theo nghiệp vụ.
+Sao không chọn luôn style nghe hợp nhất? Chẳng ai chọn "xe tải" trước khi biết hàng nặng bao nhiêu, đường nào, ngân sách ra sao. Có bảy thứ cần biết trước. Thứ hai quan trọng nhất: gần như style nào cũng chạy được một phiên đấu giá hay một chuỗi sandwich, và điều tách chúng ra là mỗi style mang các đặc tính bạn đã xếp hạng ở [bài 4](/arch-characteristics-defining-and-finding/) tốt đến đâu. Vì thế sách chấm điểm style theo đặc tính, không theo nghiệp vụ.
 
 <SwaChoosingInputs />
 
-Thứ bảy hơi lạ. Richards và Ford gọi nó là **đồng dạng kiến trúc (architecture isomorphism)**: hình dạng của bài toán nên giống hình dạng của kiến trúc. Sản phẩm phải uốn theo từng khách hàng là một lõi nhỏ với các plug-in, tức microkernel ở [bài 10](/blog/arch-pipeline-and-microkernel/). Một bài toán vốn gắn chặt mà chẻ thành hàng chục service nhỏ là đi ngược hình dạng của chính nó.
+Thứ bảy hơi lạ. Richards và Ford gọi nó là **đồng dạng kiến trúc (architecture isomorphism)**: hình dạng của bài toán nên giống hình dạng của kiến trúc. Sản phẩm phải uốn theo từng khách hàng là một lõi nhỏ với các plug-in, tức microkernel ở [bài 10](/arch-pipeline-and-microkernel/). Một bài toán vốn gắn chặt mà chẻ thành hàng chục service nhỏ là đi ngược hình dạng của chính nó.
 
-Bảy thứ này để cân nhắc, không phải để cộng điểm. Và không có đáp án hoàn hảo, chỉ có cái **tệ ít nhất (least worst)** ở [bài 2](/blog/arch-thinking-like-an-architect/): bộ đánh đổi mà bạn sống được.
+Bảy thứ này để cân nhắc, không phải để cộng điểm. Và không có đáp án hoàn hảo, chỉ có cái **tệ ít nhất (least worst)** ở [bài 2](/arch-thinking-like-an-architect/): bộ đánh đổi mà bạn sống được.
 
 > **Điểm cần nhớ khi phỏng vấn:** Know the ranked characteristics before any style name, because almost any style can run almost any domain.
 
@@ -300,11 +300,11 @@ Bảy thứ này để cân nhắc, không phải để cộng điểm. Và khô
 
 Khi đã biết các đặc tính, ba câu hỏi đến theo thứ tự cố định.
 
-**Ngã rẽ 1: một quantum hay nhiều?** Quantum, ở [bài 5](/blog/arch-quantum-scope/), là phần nhỏ nhất deploy và chạy được một mình, tính cả dữ liệu của nó. Một bộ đặc tính nghĩa là một quantum, và một chương trình đơn có thể làm được. Nếu hai phần cần hai thứ khác nhau, chẳng hạn trang đặt lịch phải sống suốt đêm và đợt chạy thanh toán cuối tháng không được mất dòng nào, thì bạn có nhiều quantum.
+**Ngã rẽ 1: một quantum hay nhiều?** Quantum, ở [bài 5](/arch-quantum-scope/), là phần nhỏ nhất deploy và chạy được một mình, tính cả dữ liệu của nó. Một bộ đặc tính nghĩa là một quantum, và một chương trình đơn có thể làm được. Nếu hai phần cần hai thứ khác nhau, chẳng hạn trang đặt lịch phải sống suốt đêm và đợt chạy thanh toán cuối tháng không được mất dòng nào, thì bạn có nhiều quantum.
 
 **Ngã rẽ 2: dữ liệu nằm ở đâu?** Một database, hay mỗi service giữ dữ liệu riêng. Hai ngã rẽ dính nhau: các service dùng chung một database chung số phận với nó, nên vẫn là một quantum.
 
-**Ngã rẽ 3: gọi rồi chờ, hay gửi rồi đi tiếp?** Quy tắc của sách là mặc định dùng lời gọi đồng bộ, chỉ dùng message bất đồng bộ khi bắt buộc. Lời gọi đồng bộ (bên gọi chờ câu trả lời, như gọi điện) dễ viết, test, gỡ lỗi hơn. Message bất đồng bộ (bên gửi đi tiếp luôn, như để lại tin nhắn thoại) đổi lấy tốc độ và scale, và trả giá bằng race condition, message mất và gỡ lỗi khó hơn, như [bài 8](/blog/arch-monolith-or-distributed/) đã cho thấy. Vì vậy hàng đợi cần có lý do, và mục 4 đưa ra một lý do.
+**Ngã rẽ 3: gọi rồi chờ, hay gửi rồi đi tiếp?** Quy tắc của sách là mặc định dùng lời gọi đồng bộ, chỉ dùng message bất đồng bộ khi bắt buộc. Lời gọi đồng bộ (bên gọi chờ câu trả lời, như gọi điện) dễ viết, test, gỡ lỗi hơn. Message bất đồng bộ (bên gửi đi tiếp luôn, như để lại tin nhắn thoại) đổi lấy tốc độ và scale, và trả giá bằng race condition, message mất và gỡ lỗi khó hơn, như [bài 8](/arch-monolith-or-distributed/) đã cho thấy. Vì vậy hàng đợi cần có lý do, và mục 4 đưa ra một lý do.
 
 <SwaChoosingDecisionFlow />
 
@@ -326,11 +326,11 @@ Thử luồng này với hai đề bài. Demo chấm điểm từng style theo �
 
 Chín style từ bài 9 đến bài 14 chia thành ba nhóm, theo chi phí và theo việc thường chạy thành bao nhiêu quantum.
 
-**Một quantum, rẻ và đơn giản.** Layered và modular monolith ([bài 9](/blog/arch-layered-and-modular-monolith/)), pipeline và microkernel ([bài 10](/blog/arch-pipeline-and-microkernel/)). Mọi thứ deploy cùng nhau nên có ít thứ phải vận hành. Cái giá: chúng scale và chịu lỗi như một khối.
+**Một quantum, rẻ và đơn giản.** Layered và modular monolith ([bài 9](/arch-layered-and-modular-monolith/)), pipeline và microkernel ([bài 10](/arch-pipeline-and-microkernel/)). Mọi thứ deploy cùng nhau nên có ít thứ phải vận hành. Cái giá: chúng scale và chịu lỗi như một khối.
 
-**Ở giữa.** Service-based ([bài 11](/blog/arch-service-based/)): vài service lớn, thường dùng chung một database, deploy và test dễ hơn, chi phí vẫn vừa phải.
+**Ở giữa.** Service-based ([bài 11](/arch-service-based/)): vài service lớn, thường dùng chung một database, deploy và test dễ hơn, chi phí vẫn vừa phải.
 
-**Phân tán, mỗi style mạnh một mảng.** Event-driven ([bài 12](/blog/arch-event-driven-broker-mediator/)) mạnh về độ phản hồi và chịu lỗi. Space-based ([bài 13](/blog/arch-space-based-load-spikes/)) mạnh về scale và đợt tăng đột biến. Microservices ([bài 14](/blog/arch-soa-and-microservices/)) mạnh ở gần như mọi chất lượng kỹ thuật. Tất cả đều đắt hơn và khó nắm hơn. SOA (style dùng engine trung tâm ở bài 14) rất đắt mà điểm kỹ thuật thấp ở hầu hết các mục, nên mình coi nó là style để nhận ra, không phải lựa chọn đầu tiên.
+**Phân tán, mỗi style mạnh một mảng.** Event-driven ([bài 12](/arch-event-driven-broker-mediator/)) mạnh về độ phản hồi và chịu lỗi. Space-based ([bài 13](/arch-space-based-load-spikes/)) mạnh về scale và đợt tăng đột biến. Microservices ([bài 14](/arch-soa-and-microservices/)) mạnh ở gần như mọi chất lượng kỹ thuật. Tất cả đều đắt hơn và khó nắm hơn. SOA (style dùng engine trung tâm ở bài 14) rất đắt mà điểm kỹ thuật thấp ở hầu hết các mục, nên mình coi nó là style để nhận ra, không phải lựa chọn đầu tiên.
 
 <SwaChoosingStyleMap />
 
@@ -398,7 +398,7 @@ Hexagonal architecture (còn gọi là ports and adapters, sách ghi công cho A
 
 <SwaChoosingHexagon />
 
-Một điểm yếu thẳng thắn: nó coi database chỉ là một đầu cắm nữa, trong khi ở thiết kế service-based và microservices, schema thuộc về domain và đổi theo quy tắc nghiệp vụ. Hãy dùng nó để tách domain khỏi phần ống nước, không phải để giấu dữ liệu. Với trường hợp phân tán, sách nêu sidecar kèm service mesh ([bài 14](/blog/arch-soa-and-microservices/)): một bộ phận phụ đặt cạnh mỗi service, mang phần vận hành dùng chung, một team nâng cấp một lần là xong.
+Một điểm yếu thẳng thắn: nó coi database chỉ là một đầu cắm nữa, trong khi ở thiết kế service-based và microservices, schema thuộc về domain và đổi theo quy tắc nghiệp vụ. Hãy dùng nó để tách domain khỏi phần ống nước, không phải để giấu dữ liệu. Với trường hợp phân tán, sách nêu sidecar kèm service mesh ([bài 14](/arch-soa-and-microservices/)): một bộ phận phụ đặt cạnh mỗi service, mang phần vận hành dùng chung, một team nâng cấp một lần là xong.
 
 > **Điểm cần nhớ khi phỏng vấn:** A pattern is a known answer you still weigh; hexagonal keeps the domain apart from the plumbing, but the database is not just another plug.
 
@@ -430,7 +430,7 @@ Nó chỉ đáng khi lượng đọc và ghi chênh nhau nhiều về khối lư
 
 > Orchestration có một thành phần trung tâm điều khiển từng bước của workflow. Choreography để các service tự phản ứng với event của nhau, không ai chỉ huy.
 
-CQRS tách chỗ lưu; pattern cuối tách quyền điều khiển. [Bài 12](/blog/arch-event-driven-broker-mediator/) đã so broker (các bên ngang hàng phản ứng với event, gọi là choreography) với mediator (một ông chủ chạy các bước, gọi là orchestration). Cùng sự đánh đổi đó hiện ra ở mọi style phân tán. Một nơi giữ workflow cho phép xử lý lỗi, khôi phục và theo dõi trạng thái dễ hơn, và đổi lại thành nút thắt cổ chai và điểm hỏng duy nhất. Các bên ngang hàng scale và hỏng độc lập, và không ai giữ trạng thái. Hãy cân cho từng workflow.
+CQRS tách chỗ lưu; pattern cuối tách quyền điều khiển. [Bài 12](/arch-event-driven-broker-mediator/) đã so broker (các bên ngang hàng phản ứng với event, gọi là choreography) với mediator (một ông chủ chạy các bước, gọi là orchestration). Cùng sự đánh đổi đó hiện ra ở mọi style phân tán. Một nơi giữ workflow cho phép xử lý lỗi, khôi phục và theo dõi trạng thái dễ hơn, và đổi lại thành nút thắt cổ chai và điểm hỏng duy nhất. Các bên ngang hàng scale và hỏng độc lập, và không ai giữ trạng thái. Hãy cân cho từng workflow.
 
 > **Điểm cần nhớ khi phỏng vấn:** One place holding the workflow makes recovery easy but is a bottleneck; peers scale alone but nobody owns the state.
 
@@ -442,7 +442,7 @@ CQRS tách chỗ lưu; pattern cuối tách quyền điều khiển. [Bài 12](/
 
 Có nên chạy theo cái đang thịnh hành không? Style được ưa chuộng đổi theo những lý do có thật: nỗi đau mà style trước để lại, công cụ mới như container, một vụ sáp nhập, một hóa đơn bản quyền. Theo vì lý do đó áp dụng cho bạn, bỏ qua vì lý do của bạn khác. Bài của Basecamp là một ngoại lệ được tuyên bố to rõ, kèm lý do.
 
-Quy trình kết thúc bằng ba thứ trao cho người sau: một topology, một quyết định viết ngắn cho các phần khó nhất ([bài 16](/blog/arch-decisions-and-adrs/)), và một phép kiểm tra bảo vệ quy tắc chính ([bài 7](/blog/arch-fitness-functions-governance/)).
+Quy trình kết thúc bằng ba thứ trao cho người sau: một topology, một quyết định viết ngắn cho các phần khó nhất ([bài 16](/arch-decisions-and-adrs/)), và một phép kiểm tra bảo vệ quy tắc chính ([bài 7](/arch-fitness-functions-governance/)).
 
 <SwaChoosingThreeOutputs />
 

@@ -50,7 +50,7 @@ In October 2025 a lab called Nof1 gave six language models $10,000 each to trade
 
 Nof1's founder, Jay A. Zhang, said the team intentionally put the models in a difficult position. Two weeks of one contest cannot tell you which model can trade. It does show how fast an agent's score moves, and how little a short score says about the agent.
 
-This is the last post of the series, and it is about everything around such an agent: the data it reads, the checks on what it may do, and the person who can stop it. Along the way it puts the earlier 21 posts in place, including [Reinforcement Learning](/blog/ai-trading-reinforcement-learning/) and [Agents](/blog/ai-trading-agents/), which this one builds on.
+This is the last post of the series, and it is about everything around such an agent: the data it reads, the checks on what it may do, and the person who can stop it. Along the way it puts the earlier 21 posts in place, including [Reinforcement Learning](/ai-trading-reinforcement-learning/) and [Agents](/ai-trading-agents/), which this one builds on.
 
 <Callout type="note" title="TL;DR">
 
@@ -77,7 +77,7 @@ Plain version first: a model is a part, and a system has to get data in, decide,
 
 <AtP22Stack />
 
-Layers 1 to 4 are where most of this series lives: [data](/blog/ai-trading-data/), signals, research agents and [portfolio construction](/blog/ai-trading-portfolio/). Layers 5 to 7 are what stands between a proposal and the exchange. The split follows how each side fails. A model that is wrong still produces a clean-looking output, so the layers that depend on models fail quietly. The layers that guard the exchange have to keep working when those are wrong, so they cannot depend on the same kind of judgement.
+Layers 1 to 4 are where most of this series lives: [data](/ai-trading-data/), signals, research agents and [portfolio construction](/ai-trading-portfolio/). Layers 5 to 7 are what stands between a proposal and the exchange. The split follows how each side fails. A model that is wrong still produces a clean-looking output, so the layers that depend on models fail quietly. The layers that guard the exchange have to keep working when those are wrong, so they cannot depend on the same kind of judgement.
 
 The right-hand column is the part people forget. At every layer somebody decided what the layer may use or do: the data sources, the tools an agent gets, the risk budget, the limits. Those decisions are made once, by a person, and written down.
 
@@ -128,7 +128,7 @@ A true Sharpe of 1 needs four years of data, and a true Sharpe of 0.5 needs sixt
 
 <AtP22LuckBand />
 
-The best of six finishes up about 15% in the median contest, and it reaches +22.3% or more in 21.9% of them. That +22.3% is what Qwen3 Max finished with. This does not say Qwen3 Max had no skill, only that one two-week result cannot separate skill from the winner's luck. The [Backtest](/blog/ai-trading-backtest/) post covers the proper tools, such as walk-forward tests and the deflated Sharpe ratio, for the same problem.
+The best of six finishes up about 15% in the median contest, and it reaches +22.3% or more in 21.9% of them. That +22.3% is what Qwen3 Max finished with. This does not say Qwen3 Max had no skill, only that one two-week result cannot separate skill from the winner's luck. The [Backtest](/ai-trading-backtest/) post covers the proper tools, such as walk-forward tests and the deflated Sharpe ratio, for the same problem.
 
 **Dates the model may have read.** An LLM has seen text up to its training cutoff. If your backtest period lies inside that window, the model may already know how the story ended. Glasserman and Lin tested this on news headlines and found that removing company names changed the in-window results, and that the pull of what the model already knew about a company (they call it the distraction effect) mattered more than look-ahead. Either way, test on dates after the cutoff and run the same prompt several times, since the same prompt can return different answers.
 
@@ -140,7 +140,7 @@ Test the system by parts as well as whole. Replay the data layer with point-in-t
 
 > A gate is code that checks every order and rejects it by default. A stop button halts trading without relying on any model.
 
-On 1 August 2012, Knight Capital's order router, SMARS, took 212 small customer orders and turned them into millions of orders. The SEC order counts over 4 million executions in 154 stocks, more than 397 million shares, in about 45 minutes. Knight lost over $460 million. The cause was a deployment: one of eight servers did not get the new code and kept old, unused "Power Peg" code, and no second person reviewed the deployment. At 8:01 a.m., before the open, the system sent 97 e-mails with the error "Power Peg disabled". They were not designed as alerts, and nobody acted on them. The engineering story is in the [Production](/blog/ai-trading-production/) post. Here the point is which controls were missing.
+On 1 August 2012, Knight Capital's order router, SMARS, took 212 small customer orders and turned them into millions of orders. The SEC order counts over 4 million executions in 154 stocks, more than 397 million shares, in about 45 minutes. Knight lost over $460 million. The cause was a deployment: one of eight servers did not get the new code and kept old, unused "Power Peg" code, and no second person reviewed the deployment. At 8:01 a.m., before the open, the system sent 97 e-mails with the error "Power Peg disabled". They were not designed as alerts, and nobody acted on them. The engineering story is in the [Production](/ai-trading-production/) post. Here the point is which controls were missing.
 
 <AtP22KnightGap />
 
@@ -186,7 +186,7 @@ Nothing in this post is investment advice or a recommendation to trade. It descr
 
 <AtP22SeriesMap />
 
-Read in this order, the series is a tour of the layers. [The Market](/blog/ai-trading-the-market/) and [Data](/blog/ai-trading-data/) are the ground. [Signals](/blog/ai-trading-signals/) through [Alpha](/blog/ai-trading-alpha/) are layer 2, built up from simple statistics to deep nets and graphs. [Financial NLP](/blog/ai-trading-financial-nlp/) and [Agents](/blog/ai-trading-agents/) add the research layer. [Reinforcement Learning](/blog/ai-trading-reinforcement-learning/) shows an agent learning from rewards, and how it learns to exploit your backtest, which is the same lesson as section 3. The risk gate and monitoring layers are where [Backtest](/blog/ai-trading-backtest/) and [Production](/blog/ai-trading-production/) end up.
+Read in this order, the series is a tour of the layers. [The Market](/ai-trading-the-market/) and [Data](/ai-trading-data/) are the ground. [Signals](/ai-trading-signals/) through [Alpha](/ai-trading-alpha/) are layer 2, built up from simple statistics to deep nets and graphs. [Financial NLP](/ai-trading-financial-nlp/) and [Agents](/ai-trading-agents/) add the research layer. [Reinforcement Learning](/ai-trading-reinforcement-learning/) shows an agent learning from rewards, and how it learns to exploit your backtest, which is the same lesson as section 3. The risk gate and monitoring layers are where [Backtest](/ai-trading-backtest/) and [Production](/ai-trading-production/) end up.
 
 ## 7. Worked case: ten orders through the gate
 
@@ -290,7 +290,7 @@ Tháng 10/2025, một phòng lab tên Nof1 đưa cho sáu mô hình ngôn ngữ 
 
 Người sáng lập Nof1, Jay A. Zhang, nói nhóm cố ý đặt các mô hình vào thế khó. Hai tuần của một cuộc thi không cho biết mô hình nào biết giao dịch. Nó chỉ cho thấy điểm của một agent đổi nhanh cỡ nào, và một con điểm ngắn hạn nói được rất ít về agent đó.
 
-Đây là bài cuối của series, và nó nói về mọi thứ xung quanh một agent như vậy: dữ liệu nó đọc, các kiểm soát lên việc nó được làm, và người có thể bấm dừng. Trên đường đi, bài xếp 21 bài trước vào đúng chỗ, gồm [Học tăng cường](/blog/ai-trading-reinforcement-learning/) và [Agent](/blog/ai-trading-agents/), hai bài mà bài này dựng lên trên.
+Đây là bài cuối của series, và nó nói về mọi thứ xung quanh một agent như vậy: dữ liệu nó đọc, các kiểm soát lên việc nó được làm, và người có thể bấm dừng. Trên đường đi, bài xếp 21 bài trước vào đúng chỗ, gồm [Học tăng cường](/ai-trading-reinforcement-learning/) và [Agent](/ai-trading-agents/), hai bài mà bài này dựng lên trên.
 
 <Callout type="note" title="Tóm tắt nhanh">
 
@@ -317,7 +317,7 @@ Nói thẳng trước: mô hình là một bộ phận, còn hệ thống phải
 
 <AtP22Stack />
 
-Lớp 1 đến 4 là chỗ phần lớn series này đã đi qua: [dữ liệu](/blog/ai-trading-data/), tín hiệu, agent nghiên cứu và [dựng danh mục](/blog/ai-trading-portfolio/). Lớp 5 đến 7 là thứ đứng giữa một đề xuất và sàn giao dịch. Cách chia này theo cách mỗi bên hỏng. Mô hình sai vẫn cho ra kết quả trông sạch sẽ, nên các lớp phụ thuộc mô hình hỏng một cách âm thầm. Các lớp canh cửa sàn phải còn chạy khi chúng sai, nên không thể dựa vào cùng một kiểu phán đoán.
+Lớp 1 đến 4 là chỗ phần lớn series này đã đi qua: [dữ liệu](/ai-trading-data/), tín hiệu, agent nghiên cứu và [dựng danh mục](/ai-trading-portfolio/). Lớp 5 đến 7 là thứ đứng giữa một đề xuất và sàn giao dịch. Cách chia này theo cách mỗi bên hỏng. Mô hình sai vẫn cho ra kết quả trông sạch sẽ, nên các lớp phụ thuộc mô hình hỏng một cách âm thầm. Các lớp canh cửa sàn phải còn chạy khi chúng sai, nên không thể dựa vào cùng một kiểu phán đoán.
 
 Cột bên phải là phần người ta hay quên. Ở lớp nào cũng có người quyết định lớp đó được dùng gì hay làm gì: nguồn dữ liệu, tool nào agent được cấp, ngân sách rủi ro, các hạn mức. Những quyết định ấy do một người đưa ra một lần và được ghi lại.
 
@@ -368,7 +368,7 @@ Một chiến lược có Sharpe thật bằng 1 cần bốn năm dữ liệu, S
 
 <AtP22LuckBand />
 
-Người tốt nhất trong sáu lãi khoảng 15% ở cuộc thi trung vị, và đạt +22,3% trở lên trong 21,9% số cuộc. +22,3% chính là mức Qwen3 Max kết thúc. Điều này không có nghĩa Qwen3 Max không có kỹ năng, chỉ có nghĩa một kết quả hai tuần không tách được kỹ năng khỏi vận may của người thắng. Bài [Backtest](/blog/ai-trading-backtest/) có các công cụ đúng cho cùng vấn đề này, như walk-forward và deflated Sharpe ratio.
+Người tốt nhất trong sáu lãi khoảng 15% ở cuộc thi trung vị, và đạt +22,3% trở lên trong 21,9% số cuộc. +22,3% chính là mức Qwen3 Max kết thúc. Điều này không có nghĩa Qwen3 Max không có kỹ năng, chỉ có nghĩa một kết quả hai tuần không tách được kỹ năng khỏi vận may của người thắng. Bài [Backtest](/ai-trading-backtest/) có các công cụ đúng cho cùng vấn đề này, như walk-forward và deflated Sharpe ratio.
 
 **Những ngày mô hình có thể đã đọc.** LLM đã thấy văn bản đến mốc cắt huấn luyện của nó. Nếu giai đoạn backtest nằm trong cửa sổ đó, mô hình có thể đã biết câu chuyện kết thúc ra sao. Glasserman và Lin thử trên tiêu đề tin và thấy bỏ tên công ty đi làm kết quả trong cửa sổ thay đổi, và sức kéo của những gì mô hình đã biết về công ty (họ gọi là hiệu ứng gây phân tâm) quan trọng hơn việc nhìn trước tương lai. Dù theo cách nào, hãy kiểm tra trên những ngày sau mốc cắt và chạy cùng một prompt vài lần, vì cùng một prompt có thể ra những câu trả lời khác nhau.
 
@@ -380,7 +380,7 @@ Kiểm thử theo từng phần chứ không chỉ cả khối. Phát lại lớ
 
 > Cổng là đoạn code kiểm tra mọi lệnh và mặc định từ chối. Nút dừng là thứ ngừng giao dịch mà không phụ thuộc vào mô hình nào.
 
-Ngày 1/8/2012, bộ định tuyến lệnh SMARS của Knight Capital nhận 212 lệnh nhỏ của khách và biến chúng thành hàng triệu lệnh. Lệnh của SEC ghi hơn 4 triệu lượt khớp trong 154 cổ phiếu, hơn 397 triệu cổ phiếu, trong khoảng 45 phút. Knight lỗ hơn 460 triệu USD. Nguyên nhân là một đợt triển khai: một trong tám server không nhận code mới và vẫn giữ code "Power Peg" cũ, không dùng nữa, và không ai thứ hai soát lại lần triển khai. Lúc 8:01 sáng, trước giờ mở cửa, hệ thống gửi 97 e-mail báo lỗi "Power Peg disabled". Chúng không được thiết kế làm cảnh báo, và không ai xử lý. Phần kỹ thuật nằm ở bài [Triển khai](/blog/ai-trading-production/). Ở đây điều đáng bàn là những kiểm soát nào đã thiếu.
+Ngày 1/8/2012, bộ định tuyến lệnh SMARS của Knight Capital nhận 212 lệnh nhỏ của khách và biến chúng thành hàng triệu lệnh. Lệnh của SEC ghi hơn 4 triệu lượt khớp trong 154 cổ phiếu, hơn 397 triệu cổ phiếu, trong khoảng 45 phút. Knight lỗ hơn 460 triệu USD. Nguyên nhân là một đợt triển khai: một trong tám server không nhận code mới và vẫn giữ code "Power Peg" cũ, không dùng nữa, và không ai thứ hai soát lại lần triển khai. Lúc 8:01 sáng, trước giờ mở cửa, hệ thống gửi 97 e-mail báo lỗi "Power Peg disabled". Chúng không được thiết kế làm cảnh báo, và không ai xử lý. Phần kỹ thuật nằm ở bài [Triển khai](/ai-trading-production/). Ở đây điều đáng bàn là những kiểm soát nào đã thiếu.
 
 <AtP22KnightGap />
 
@@ -426,7 +426,7 @@ Không có gì trong bài này là lời khuyên đầu tư hay khuyến nghị 
 
 <AtP22SeriesMap />
 
-Đọc theo thứ tự này, series là một chuyến đi qua các lớp. [Thị trường](/blog/ai-trading-the-market/) và [Dữ liệu](/blog/ai-trading-data/) là nền đất. Từ [Tín hiệu](/blog/ai-trading-signals/) đến [Alpha](/blog/ai-trading-alpha/) là lớp 2, dựng từ thống kê đơn giản lên học sâu và đồ thị. [NLP tài chính](/blog/ai-trading-financial-nlp/) và [Agent](/blog/ai-trading-agents/) thêm lớp nghiên cứu. [Học tăng cường](/blog/ai-trading-reinforcement-learning/) cho thấy một agent học từ phần thưởng, và cách nó học cách khai thác backtest của bạn, cùng một bài học với mục 3. Cổng rủi ro và lớp giám sát là chỗ [Backtest](/blog/ai-trading-backtest/) và [Triển khai](/blog/ai-trading-production/) dẫn tới.
+Đọc theo thứ tự này, series là một chuyến đi qua các lớp. [Thị trường](/ai-trading-the-market/) và [Dữ liệu](/ai-trading-data/) là nền đất. Từ [Tín hiệu](/ai-trading-signals/) đến [Alpha](/ai-trading-alpha/) là lớp 2, dựng từ thống kê đơn giản lên học sâu và đồ thị. [NLP tài chính](/ai-trading-financial-nlp/) và [Agent](/ai-trading-agents/) thêm lớp nghiên cứu. [Học tăng cường](/ai-trading-reinforcement-learning/) cho thấy một agent học từ phần thưởng, và cách nó học cách khai thác backtest của bạn, cùng một bài học với mục 3. Cổng rủi ro và lớp giám sát là chỗ [Backtest](/ai-trading-backtest/) và [Triển khai](/ai-trading-production/) dẫn tới.
 
 ## 7. Ca thực tế: mười lệnh đi qua cổng
 

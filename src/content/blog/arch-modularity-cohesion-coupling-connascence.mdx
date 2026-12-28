@@ -48,7 +48,7 @@ import connascenceIo from '../../assets/blog/arch-modularity-cohesion-coupling-c
 
 On 22 March 2016, after a dispute over a package name, a developer unpublished 273 of his packages from npm. One was `left-pad`, a tiny package that pads the start of a string. Shortly after 2:30 PM, npm saw hundreds of failed installs per minute in projects that depended on it "directly or indirectly". Those teams had changed nothing; a small piece far beneath them had disappeared.
 
-The same thing happens inside one codebase. Take Silicon Sandwiches, the sandwich chain from [post 1](/blog/arch-big-picture/). Its ordering code has five modules: `Orders`, `Promotions`, `Payment`, `Delivery` and `Menu`.
+The same thing happens inside one codebase. Take Silicon Sandwiches, the sandwich chain from [post 1](/arch-big-picture/). Its ordering code has five modules: `Orders`, `Promotions`, `Payment`, `Delivery` and `Menu`.
 
 A developer switches one shop's promotion from a fixed amount off to a percentage off. Next morning `Payment` rejects orders whose totals are a cent off from what `Orders` sent. Nobody touched `Payment`. How? Section 7 answers it.
 
@@ -293,7 +293,7 @@ The rule is to keep each part's details inside its border and share only a small
 
 Ngày 22/3/2016, sau một vụ tranh chấp tên package, một developer gỡ 273 package của mình khỏi npm. Trong đó có `left-pad`, một package rất nhỏ chỉ để chèn ký tự vào đầu chuỗi. Ngay sau 14:30, npm thấy hàng trăm lượt cài đặt lỗi mỗi phút ở những dự án phụ thuộc vào nó "directly or indirectly" (trực tiếp hoặc gián tiếp). Các team đó không sửa dòng code nào; chỉ là một mảnh nhỏ nằm sâu bên dưới đã biến mất.
 
-Chuyện này cũng xảy ra ngay trong một codebase. Lấy Silicon Sandwiches, chuỗi bánh sandwich ở [bài 1](/blog/arch-big-picture/). Code đặt món của họ có năm module: `Orders`, `Promotions`, `Payment`, `Delivery` và `Menu`.
+Chuyện này cũng xảy ra ngay trong một codebase. Lấy Silicon Sandwiches, chuỗi bánh sandwich ở [bài 1](/arch-big-picture/). Code đặt món của họ có năm module: `Orders`, `Promotions`, `Payment`, `Delivery` và `Menu`.
 
 Một developer đổi khuyến mãi của một cửa hàng từ giảm số tiền cố định sang giảm theo phần trăm. Sáng hôm sau, `Payment` từ chối những đơn có tổng tiền lệch một xu so với con số `Orders` gửi sang. Không ai đụng vào `Payment`. Sao lại thế? Mục 7 sẽ trả lời.
 

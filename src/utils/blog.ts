@@ -34,7 +34,7 @@ export function formatDateVi(d: Date) {
   return d.toLocaleDateString('vi-VN', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'UTC' });
 }
 
-export const categoryUrl = (id: CategoryId) => `/blog/category/${id}/`;
+export const categoryUrl = (id: CategoryId) => `/category/${id}/`;
 
 /** Categories that have at least one published post, in the order defined in categories.ts. */
 export function usedCategories(posts: { data: { category: CategoryId } }[]) {

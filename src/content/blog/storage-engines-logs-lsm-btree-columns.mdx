@@ -75,7 +75,7 @@ You will probably never write a storage engine. You will pick one, choose its ke
 
 > An append-only log is a file where new records are only added at the end. Writes are cheap, but finding a record needs an index or a full scan.
 
-A database has two jobs: keep what you give it, and give it back when you ask. The simplest way to do the first is to append every write to the end of a file. Appending is about the cheapest thing a disk can do. Reading is the problem: to find the latest value of a key you scan the whole file and keep the last match, so a file twice as long means lookups twice as slow. This is the same shape as the event log of [post 3](/blog/data-models-and-query-languages/): new facts go on the end, nothing is erased.
+A database has two jobs: keep what you give it, and give it back when you ask. The simplest way to do the first is to append every write to the end of a file. Appending is about the cheapest thing a disk can do. Reading is the problem: to find the latest value of a key you scan the whole file and keep the last match, so a file twice as long means lookups twice as slow. This is the same shape as the event log of [post 3](/data-models-and-query-languages/): new facts go on the end, nothing is erased.
 
 <StorageALogNotebook />
 
@@ -112,7 +112,7 @@ Có lẽ bạn sẽ không bao giờ tự viết một storage engine. Nhưng b�
 
 > Log chỉ ghi nối thêm là file mà bản ghi mới chỉ được thêm vào cuối. Ghi rất rẻ, nhưng muốn tìm một bản ghi thì cần index hoặc quét toàn bộ.
 
-Database có hai việc: giữ thứ bạn đưa, và trả lại khi bạn hỏi. Cách đơn giản nhất cho việc thứ nhất là nối mỗi lần ghi vào cuối một file. Ghi nối thêm (append) gần như là việc rẻ nhất mà ổ đĩa làm được. Đọc mới là chuyện khó: muốn lấy giá trị mới nhất của một khoá, bạn phải quét cả file và giữ lại kết quả khớp cuối cùng, nên file dài gấp đôi thì mỗi lần tra cũng chậm gấp đôi. Đây cùng một dạng với event log ở [bài 3](/blog/data-models-and-query-languages/): sự kiện mới nối vào cuối, không gì bị xoá.
+Database có hai việc: giữ thứ bạn đưa, và trả lại khi bạn hỏi. Cách đơn giản nhất cho việc thứ nhất là nối mỗi lần ghi vào cuối một file. Ghi nối thêm (append) gần như là việc rẻ nhất mà ổ đĩa làm được. Đọc mới là chuyện khó: muốn lấy giá trị mới nhất của một khoá, bạn phải quét cả file và giữ lại kết quả khớp cuối cùng, nên file dài gấp đôi thì mỗi lần tra cũng chậm gấp đôi. Đây cùng một dạng với event log ở [bài 3](/data-models-and-query-languages/): sự kiện mới nối vào cuối, không gì bị xoá.
 
 <StorageALogNotebook />
 
@@ -433,7 +433,7 @@ Bài năm 2016 của Evan Klitzke cho Uber giải thích vì sao họ chuyển t
 
 <En>
 
-So changing only `birth_year` "had to issue at least four physical updates": the new row, plus a new entry in each of the three indexes, because all of them must point at the new `ctid`. With a dozen indexes, "an update to a field that is only covered by a single index must be propagated into all 12 indexes". Postgres replicas (copies of the database on other machines, the subject of [post 6](/blog/replication-when-copies-disagree/)) replay the WAL, so the same bytes also cross the network to every replica; Klitzke calls it "a replication amplification problem".
+So changing only `birth_year` "had to issue at least four physical updates": the new row, plus a new entry in each of the three indexes, because all of them must point at the new `ctid`. With a dozen indexes, "an update to a field that is only covered by a single index must be propagated into all 12 indexes". Postgres replicas (copies of the database on other machines, the subject of [post 6](/replication-when-copies-disagree/)) replay the WAL, so the same bytes also cross the network to every replica; Klitzke calls it "a replication amplification problem".
 
 <StorageBReplicaFanout />
 
@@ -455,7 +455,7 @@ After moving one region's user database tier to MyRocks, they used "50 percent l
 
 <Vi>
 
-Vậy nên chỉ đổi `birth_year` "phải phát ra ít nhất bốn lần update vật lý": dòng mới, cộng một entry mới trong mỗi index trong ba index, vì tất cả đều phải trỏ tới `ctid` mới. Với một chục index, "update một trường chỉ nằm trong một index vẫn phải lan sang cả 12 index". Replica Postgres (bản sao của database trên máy khác, chủ đề của [bài 6](/blog/replication-when-copies-disagree/)) replay WAL, nên cùng số byte đó còn đi qua mạng tới mọi replica; Klitzke gọi đó là "vấn đề khuếch đại replication".
+Vậy nên chỉ đổi `birth_year` "phải phát ra ít nhất bốn lần update vật lý": dòng mới, cộng một entry mới trong mỗi index trong ba index, vì tất cả đều phải trỏ tới `ctid` mới. Với một chục index, "update một trường chỉ nằm trong một index vẫn phải lan sang cả 12 index". Replica Postgres (bản sao của database trên máy khác, chủ đề của [bài 6](/replication-when-copies-disagree/)) replay WAL, nên cùng số byte đó còn đi qua mạng tới mọi replica; Klitzke gọi đó là "vấn đề khuếch đại replication".
 
 <StorageBReplicaFanout />
 

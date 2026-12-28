@@ -1,5 +1,5 @@
 // Add a new blog category here: it becomes valid in post frontmatter and gets its own page
-// at /blog/category/<id>/ as soon as one published post uses it.
+// at /category/<id>/ as soon as one published post uses it.
 export const CATEGORY_IDS = ['frontend', 'backend', 'database', 'devops', 'ai', 'system-design', 'finance', 'ui-ux'] as const;
 export type CategoryId = (typeof CATEGORY_IDS)[number];
 

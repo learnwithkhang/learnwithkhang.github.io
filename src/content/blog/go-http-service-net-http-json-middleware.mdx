@@ -46,7 +46,7 @@ import heroSorter from '../../assets/blog/go-http-service-net-http-json-middlewa
 
 <Figure src={heroSorter} alt="A British Post Office high-speed letter sorting machine on display at The Postal Museum" caption="Every letter goes through the same machine in the same order, and the machine never needs to know what the letter says. A middleware chain gives every HTTP request the same treatment before your handler sees it. This is a Post Office high-speed letter sorting machine (153-box version)." sourceTitle="Wikimedia Commons: BLW High Speed Sorting Machine (Mike Peel, CC BY-SA 2.0 UK), from The Postal Museum collection" sourceUrl="https://commons.wikimedia.org/wiki/File:BLW_High_Speed_Sorting_Machine..jpg" />
 
-A **handler** is a function that gets a request and writes a response. Everything else wraps it. The example is a todo API with a mutex-guarded store (the pattern from [the mutex post](/blog/go-context-timeouts-mutexes/)).
+A **handler** is a function that gets a request and writes a response. Everything else wraps it. The example is a todo API with a mutex-guarded store (the pattern from [the mutex post](/go-context-timeouts-mutexes/)).
 
 ## 1. Handlers and routing with ServeMux
 
@@ -723,7 +723,7 @@ t.Logf("routed: %d", routed.Code)
 
 <Figure src={heroSorter} alt="Một máy phân loại thư tốc độ cao của Bưu điện Anh, trưng bày tại The Postal Museum" caption="Lá thư nào cũng qua cùng một cỗ máy, theo cùng một thứ tự, và cỗ máy không cần biết nội dung thư. Chuỗi middleware làm điều tương tự: mọi HTTP request được xử lý giống nhau trước khi tới handler của bạn. Đây là máy phân loại thư tốc độ cao của Bưu điện Anh (bản 153 ngăn)." sourceTitle="Wikimedia Commons: BLW High Speed Sorting Machine (Mike Peel, CC BY-SA 2.0 UK), from The Postal Museum collection" sourceUrl="https://commons.wikimedia.org/wiki/File:BLW_High_Speed_Sorting_Machine..jpg" />
 
-**Handler** là một hàm nhận request và ghi ra response. Mọi thứ khác bọc quanh nó. Ví dụ là một API todo có store được mutex bảo vệ (kiểu đã có ở [bài mutex](/blog/go-context-timeouts-mutexes/)).
+**Handler** là một hàm nhận request và ghi ra response. Mọi thứ khác bọc quanh nó. Ví dụ là một API todo có store được mutex bảo vệ (kiểu đã có ở [bài mutex](/go-context-timeouts-mutexes/)).
 
 ## 1. Handler và định tuyến với ServeMux
 

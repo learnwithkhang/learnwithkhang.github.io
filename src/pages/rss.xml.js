@@ -6,14 +6,14 @@ import { getPublishedPosts } from '../utils/blog';
 export async function GET(context) {
   const posts = await getPublishedPosts();
   return rss({
-    title: `${content.person.name} — Blog`,
+    title: content.meta.title,
     description: content.meta.description,
-    site: new URL('/blog/', context.site).href,
+    site: new URL('/', context.site).href,
     items: posts.map((p) => ({
       title: p.data.title,
       description: p.data.description,
       pubDate: p.data.date,
-      link: `/blog/${p.id}/`,
+      link: `/${p.id}/`,
       categories: [CATEGORY_LABELS[p.data.category], ...p.data.tags],
     })),
     customData: '<language>en</language>',

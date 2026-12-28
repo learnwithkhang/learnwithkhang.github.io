@@ -1,4 +1,4 @@
-// Blog series: an ordered set of posts with a cover page at /blog/series/<id>/.
+// Blog series: an ordered set of posts with a cover page at /series/<id>/.
 // To add a series: add an entry below. Posts are matched by their slug (file name in
 // src/content/blog/). Unpublished (draft) posts show as "soon" on the cover page and
 // are skipped by the prev/next links in production.
@@ -3265,7 +3265,7 @@ export function seriesOfPost(slug: string) {
   return null;
 }
 
-export const seriesUrl = (id: string) => `/blog/series/${id}/`;
+export const seriesUrl = (id: string) => `/series/${id}/`;
 
 /** position of an act in its series (0-based); drives the per-act colour classes `act-0`…`act-3` */
 export function actIndex(series: Series, actId: string): number {

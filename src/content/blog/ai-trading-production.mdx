@@ -55,7 +55,7 @@ No model was wrong that morning. The failure sat in the part of the system that 
 
 <Figure src={figSec} alt="Cropped page of the SEC order: paragraph 17, stating 212 parent orders, 4 million executions in 154 stocks, more than 397 million shares in approximately 45 minutes, and a 460 million dollar realised loss" caption="Paragraph 17 of the SEC order, the source of the numbers in the figure above. US government document." sourceTitle="SEC Release 34-70694, In the Matter of Knight Capital Americas LLC" sourceUrl="https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf" />
 
-This is the post that follows [Backtest](/blog/ai-trading-backtest/). A backtest tells you whether an idea could have made money. Production asks whether the system around it can make that money without losing more by accident. Six questions drive it:
+This is the post that follows [Backtest](/ai-trading-backtest/). A backtest tells you whether an idea could have made money. Production asks whether the system around it can make that money without losing more by accident. Six questions drive it:
 
 1. **What a live pipeline contains** beyond the notebook.
 2. **How code reaches the servers**, and how one missed copy lost $460 million.
@@ -89,7 +89,7 @@ A notebook reads a file, computes features, fits a model and draws an equity cur
 
 Read the boxes from left to right. Data must arrive on time and complete. Features must be computed exactly as they were in training, or the model sees inputs it has never met. The model needs a version number, so you know which one traded on a given day. Target weights say what you want to hold, orders are the difference between that and what you hold now, and pre-trade checks decide whether each order may leave. After the broker and the exchange come the fills, and a daily reconciliation of what you hold against what you meant to hold. Monitoring and the kill switch sit at the end of the loop, which is where Knight had none that worked.
 
-Sculley and colleagues at Google describe how this part of an ML system rots. Data preparation grows "organically, as new signals are identified and new information sources added" into what they call a pipeline jungle, "a jungle of scrapes, joins, and sampling steps, often with intermediate files output". Their advice is to think about data collection and feature extraction as a whole, before the jungle forms. The [Data](/blog/ai-trading-data/) post has the starting point: one honest table with a `known_at` column. In production, add a log of every input each decision used, so a bad day can be replayed.
+Sculley and colleagues at Google describe how this part of an ML system rots. Data preparation grows "organically, as new signals are identified and new information sources added" into what they call a pipeline jungle, "a jungle of scrapes, joins, and sampling steps, often with intermediate files output". Their advice is to think about data collection and feature extraction as a whole, before the jungle forms. The [Data](/ai-trading-data/) post has the starting point: one honest table with a `known_at` column. In production, add a log of every input each decision used, so a bad day can be replayed.
 
 Data failures cost real money too. The SEC order records an event from October 2011. Knight ran a weekend disaster-recovery test with test data, and when trading began on Monday its market-making desk kept generating automated quotes from that test data. The loss was nearly $7.5 million. The SEC adds that Knight "did not have a mechanism to test whether their systems were relying on stale data."
 
@@ -184,7 +184,7 @@ The same guide gives the rest of the rules your pipeline has to encode:
 - **Price band.** A normal session allows ±7% around the reference price. Say a stock has a reference price of 25,000 dong: the ceiling is 25,000 + 25,000 x 7% = 26,750 and the floor 23,250, before rounding to the tick. A target price outside the band is an order that cannot trade.
 - **Lot sizes.** A round lot is 100 shares, the biggest single order is 500,000 shares, and an odd lot is 1 to 99 shares. A target of 1,200,000 shares needs at least three orders.
 - **Tick size.** 10 dong below 10,000, 50 dong from 10,000 to 49,950, 100 dong from 50,000.
-- **Stock status.** The exchange flags stocks as warned, controlled, restricted or suspended. A restricted stock trades only in 15-minute periodic auctions, and in the last 5 minutes of each you cannot amend or cancel. Your data feed should carry these flags, as the [Data](/blog/ai-trading-data/) post argued for delistings.
+- **Stock status.** The exchange flags stocks as warned, controlled, restricted or suspended. A restricted stock trades only in 15-minute periodic auctions, and in the last 5 minutes of each you cannot amend or cancel. Your data feed should carry these flags, as the [Data](/ai-trading-data/) post argued for delistings.
 
 <Concepts>
 
@@ -363,7 +363,7 @@ Sáng hôm đó không có mô hình nào sai. Cái hỏng nằm ở phần bi�
 
 <Figure src={figSec} alt="Trang cắt từ lệnh của SEC: đoạn 17 nêu 212 lệnh mẹ, 4 triệu lần khớp ở 154 mã, hơn 397 triệu cổ phiếu trong khoảng 45 phút, và khoản lỗ đã chốt 460 triệu USD" caption="Đoạn 17 trong lệnh của SEC, nguồn của các con số ở hình trên. Văn bản của chính phủ Mỹ." sourceTitle="SEC Release 34-70694, In the Matter of Knight Capital Americas LLC" sourceUrl="https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf" />
 
-Bài này tiếp nối [Backtest](/blog/ai-trading-backtest/). Backtest cho biết một ý tưởng có thể đã kiếm tiền hay không. Triển khai hỏi: hệ thống bao quanh ý tưởng đó có kiếm được số tiền ấy mà không vô tình mất nhiều hơn không. Sáu câu hỏi dẫn dắt bài:
+Bài này tiếp nối [Backtest](/ai-trading-backtest/). Backtest cho biết một ý tưởng có thể đã kiếm tiền hay không. Triển khai hỏi: hệ thống bao quanh ý tưởng đó có kiếm được số tiền ấy mà không vô tình mất nhiều hơn không. Sáu câu hỏi dẫn dắt bài:
 
 1. **Pipeline chạy thật gồm những gì** ngoài notebook.
 2. **Code tới server bằng cách nào**, và một bản chép sót làm mất 460 triệu USD ra sao.
@@ -397,7 +397,7 @@ Notebook đọc một file, tính feature, fit mô hình rồi vẽ đường v�
 
 Đọc các ô từ trái sang phải. Dữ liệu phải về đúng giờ và đủ. Feature phải được tính y như lúc train, nếu không mô hình nhận những đầu vào nó chưa từng gặp. Mô hình cần số phiên bản, để biết phiên bản nào đã giao dịch vào ngày nào. Tỉ trọng mục tiêu cho biết bạn muốn giữ gì, lệnh là phần chênh giữa đó và cái đang giữ, kiểm tra trước lệnh quyết định mỗi lệnh có được đi hay không. Sau broker và sàn là kết quả khớp, rồi việc đối chiếu hằng ngày giữa cái đang giữ và cái định giữ. Giám sát và công tắc dừng nằm ở cuối vòng, và đó là chỗ Knight không có cái nào chạy được.
 
-Sculley và các đồng tác giả ở Google mô tả phần này của một hệ thống ML mục ra sao. Khâu chuẩn bị dữ liệu mọc lên "một cách tự nhiên, khi có tín hiệu mới và nguồn thông tin mới" thành thứ họ gọi là pipeline jungle, "một khu rừng gồm scrape, join và các bước lấy mẫu, thường kèm file trung gian". Lời khuyên của họ là nghĩ về thu thập dữ liệu và trích xuất feature như một tổng thể, trước khi khu rừng kịp mọc. Bài [Dữ liệu](/blog/ai-trading-data/) đã có điểm xuất phát: một bảng trung thực với cột `known_at`. Khi chạy thật, thêm một bản log mọi đầu vào mà mỗi quyết định đã dùng, để một ngày xấu có thể phát lại được.
+Sculley và các đồng tác giả ở Google mô tả phần này của một hệ thống ML mục ra sao. Khâu chuẩn bị dữ liệu mọc lên "một cách tự nhiên, khi có tín hiệu mới và nguồn thông tin mới" thành thứ họ gọi là pipeline jungle, "một khu rừng gồm scrape, join và các bước lấy mẫu, thường kèm file trung gian". Lời khuyên của họ là nghĩ về thu thập dữ liệu và trích xuất feature như một tổng thể, trước khi khu rừng kịp mọc. Bài [Dữ liệu](/ai-trading-data/) đã có điểm xuất phát: một bảng trung thực với cột `known_at`. Khi chạy thật, thêm một bản log mọi đầu vào mà mỗi quyết định đã dùng, để một ngày xấu có thể phát lại được.
 
 Lỗi dữ liệu cũng tốn tiền thật. Lệnh của SEC ghi lại một sự kiện tháng 10/2011. Knight chạy thử khôi phục thảm hoạ vào cuối tuần bằng dữ liệu test, và khi giao dịch bắt đầu vào thứ Hai, bàn tạo lập thị trường của họ vẫn tiếp tục sinh báo giá tự động từ dữ liệu test đó. Khoản lỗ gần 7,5 triệu USD. SEC nói thêm rằng Knight "không có cơ chế kiểm tra xem các hệ thống có đang dựa vào dữ liệu cũ hay không".
 
@@ -492,7 +492,7 @@ Cũng tài liệu đó cho các quy định còn lại mà pipeline phải mã h
 - **Biên độ giá.** Phiên thông thường cho phép ±7% quanh giá tham chiếu. Giả sử một cổ phiếu có giá tham chiếu 25.000 đồng: giá trần là 25.000 + 25.000 x 7% = 26.750 và giá sàn 23.250, chưa làm tròn theo bước giá. Mức giá mục tiêu nằm ngoài biên độ là một lệnh không thể khớp.
 - **Đơn vị giao dịch.** Lô chẵn là 100 cổ phiếu, một lệnh đặt tối đa 500.000 cổ phiếu, lô lẻ là 1 tới 99 cổ phiếu. Mục tiêu 1.200.000 cổ phiếu cần ít nhất ba lệnh.
 - **Bước giá.** 10 đồng dưới 10.000, 50 đồng từ 10.000 tới 49.950, 100 đồng từ 50.000.
-- **Trạng thái cổ phiếu.** Sàn gắn cờ cổ phiếu bị cảnh báo, kiểm soát, hạn chế hoặc đình chỉ. Cổ phiếu bị hạn chế chỉ giao dịch trong các đợt khớp lệnh định kỳ 15 phút, và 5 phút cuối của mỗi đợt không được sửa hay huỷ. Nguồn dữ liệu của bạn nên mang các cờ này, như bài [Dữ liệu](/blog/ai-trading-data/) đã nói về chuyện huỷ niêm yết.
+- **Trạng thái cổ phiếu.** Sàn gắn cờ cổ phiếu bị cảnh báo, kiểm soát, hạn chế hoặc đình chỉ. Cổ phiếu bị hạn chế chỉ giao dịch trong các đợt khớp lệnh định kỳ 15 phút, và 5 phút cuối của mỗi đợt không được sửa hay huỷ. Nguồn dữ liệu của bạn nên mang các cờ này, như bài [Dữ liệu](/ai-trading-data/) đã nói về chuyện huỷ niêm yết.
 
 <Concepts>
 

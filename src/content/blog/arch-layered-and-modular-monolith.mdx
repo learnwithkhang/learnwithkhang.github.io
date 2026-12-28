@@ -44,9 +44,9 @@ import packwerkList from '../../assets/blog/arch-layered-and-modular-monolith/pa
 
 In September 2020, Shopify's engineers wrote that their core app had over 2.8 million lines of Ruby and 500,000 commits, with hundreds of developers adding features. They did not break it into services. They built walls inside it and added a tool that rejects a change that crosses one.
 
-You can do the small version on day one. Say you join Silicon Sandwiches, the sandwich chain from [post 1](/blog/arch-big-picture/), as it builds its ordering site. Three developers, six weeks, a small budget. Which folders come first?
+You can do the small version on day one. Say you join Silicon Sandwiches, the sandwich chain from [post 1](/arch-big-picture/), as it builds its ordering site. Three developers, six weeks, a small budget. Which folders come first?
 
-[Post 6](/blog/arch-component-based-thinking/) found the parts of a system, and [post 8](/blog/arch-monolith-or-distributed/) showed two ways to cut the top level: by technology or by business. This post takes the cheapest program for each cut: a layered program (by technology) and a modular monolith (by business). The root idea: both are cheap to start, each hurts on a different kind of change, and neither stays tidy unless a check fails the build when someone breaks the rules. Each section builds on the one before and ends with a sentence you can say in an interview.
+[Post 6](/arch-component-based-thinking/) found the parts of a system, and [post 8](/arch-monolith-or-distributed/) showed two ways to cut the top level: by technology or by business. This post takes the cheapest program for each cut: a layered program (by technology) and a modular monolith (by business). The root idea: both are cheap to start, each hurts on a different kind of change, and neither stays tidy unless a check fails the build when someone breaks the rules. Each section builds on the one before and ends with a sentence you can say in an interview.
 
 ---
 
@@ -56,7 +56,7 @@ You can do the small version on day one. Say you join Silicon Sandwiches, the sa
 
 Post 8's technical cut is everyone's default start. What does it look like in a program?
 
-Think of a restaurant: waiters, kitchen, pantry. Each group does one kind of job and talks only to the group next to it. A layered program groups code the same way. The book's usual set is four layers: Presentation formats the screen, Business decides, Persistence builds the queries, and the Database stores the rows. ([Backend layered architecture](/blog/backend-go-layered-architecture/) shows the split in code.)
+Think of a restaurant: waiters, kitchen, pantry. Each group does one kind of job and talks only to the group next to it. A layered program groups code the same way. The book's usual set is four layers: Presentation formats the screen, Business decides, Persistence builds the queries, and the Database stores the rows. ([Backend layered architecture](/backend-go-layered-architecture/) shows the split in code.)
 
 Take one request at Silicon Sandwiches: a cook taps "mark order 17 as ready". The screen sends the request. The rules check that the order was cooked. The query layer updates one row, and the database stores it.
 
@@ -130,7 +130,7 @@ An open or closed layer is a rule. How does a rule survive month six?
 
 A screen developer reads the database directly to load a page fast. Nobody notices. Two months later a table changes and two layers break. A closed layer is only a promise until something checks it.
 
-[Post 7](/blog/arch-fitness-functions-governance/) built fitness functions for exactly this. Here a check runs in the build and fails the pull request when a call goes where it should not. Tools include ArchUnit, NetArchTest, PyTestArch and TSArch.
+[Post 7](/arch-fitness-functions-governance/) built fitness functions for exactly this. Here a check runs in the build and fails the pull request when a call goes where it should not. Tools include ArchUnit, NetArchTest, PyTestArch and TSArch.
 
 ```text
 rule: no code in presentation may call persistence
@@ -163,13 +163,13 @@ silicon-sandwiches/
   menu/           screens, rules, data
 ```
 
-In a package name the difference is one word moved: `shop.presentation.order` becomes `shop.order.presentation`. That is a modular monolith. It is still one deployable program, usually with one database, so still one quantum ([post 5](/blog/arch-quantum-scope/)).
+In a package name the difference is one word moved: `shop.presentation.order` becomes `shop.order.presentation`. That is a modular monolith. It is still one deployable program, usually with one database, so still one quantum ([post 5](/arch-quantum-scope/)).
 
 <SwaLayeredTwoSlicings />
 
 What do you gain? In the book's ratings, modularity, maintainability, deployability and evolvability each go from 1 to 2 of 5. Testability stays at 2, and scalability, elasticity and fault tolerance stay at 1. Modest, but cheap: the same code, cut differently.
 
-Each module is also a future service: boundaries drawn today make a later split cheaper ([post 11](/blog/arch-service-based/)). Modules also suit teams that own a whole feature; a team split by screens, backend and database must coordinate on every feature.
+Each module is also a future service: boundaries drawn today make a later split cheaper ([post 11](/arch-service-based/)). Modules also suit teams that own a whole feature; a team split by screens, backend and database must coordinate on every feature.
 
 > **Say it in an interview:** A modular monolith cuts the same program by business area, so a feature stays in one folder, but it is still one deployable and one quantum.
 
@@ -221,7 +221,7 @@ What about violations that already existed? Packwerk writes them to a deprecated
 
 <Figure src={packwerkList} alt="Shopify's screenshot captioned as the list of deprecated references for the components/online_store package" caption="Existing violations are written down per package so teams can work them off, while new ones fail the check right away." sourceTitle="Shopify Engineering: Enforcing Modularity in Rails Apps with Packwerk" sourceUrl="https://shopify.engineering/enforcing-modularity-rails-apps-packwerk" />
 
-Shopify still split out two pieces, each for a stated reason: storefront rendering is read-only with very high throughput, so it scales apart from the merchant screens ([post 5](/blog/arch-quantum-scope/)), and credit card vaulting handles sensitive data that should not flow through the rest.
+Shopify still split out two pieces, each for a stated reason: storefront rendering is read-only with very high throughput, so it scales apart from the merchant screens ([post 5](/arch-quantum-scope/)), and credit card vaulting handles sensitive data that should not flow through the rest.
 
 > **Say it in an interview:** A monolith can have walls, and walls need a check that fails the pull request, with old violations listed to work down and new ones blocked from day one.
 
@@ -298,9 +298,9 @@ Both styles are wrong when the system needs heavy load or high availability. One
 
 Tháng 9 năm 2020, các kỹ sư Shopify viết rằng app lõi của họ có hơn 2,8 triệu dòng Ruby và 500.000 commit, với hàng trăm developer cùng thêm tính năng. Họ không tách nó thành service. Họ xây tường ngay bên trong nó, rồi thêm một công cụ từ chối mọi thay đổi vượt qua một bức tường.
 
-Bạn làm được bản nhỏ của việc này từ ngày đầu. Giả sử bạn vào Silicon Sandwiches, chuỗi sandwich ở [bài 1](/blog/arch-big-picture/), đúng lúc họ làm site đặt hàng. Ba developer, sáu tuần, ngân sách nhỏ. Bạn tạo thư mục nào trước?
+Bạn làm được bản nhỏ của việc này từ ngày đầu. Giả sử bạn vào Silicon Sandwiches, chuỗi sandwich ở [bài 1](/arch-big-picture/), đúng lúc họ làm site đặt hàng. Ba developer, sáu tuần, ngân sách nhỏ. Bạn tạo thư mục nào trước?
 
-[Bài 6](/blog/arch-component-based-thinking/) tìm ra các phần của hệ thống, và [bài 8](/blog/arch-monolith-or-distributed/) cho thấy hai cách cắt cấp cao nhất: theo kỹ thuật hoặc theo nghiệp vụ. Bài này lấy chương trình rẻ nhất cho mỗi cách cắt: chương trình theo tầng (layered, cắt theo kỹ thuật) và modular monolith (cắt theo nghiệp vụ). Ý gốc: cả hai đều rẻ khi bắt đầu, mỗi cách đau ở một loại thay đổi khác, và cả hai đều bừa bộn dần nếu không có check làm build thất bại khi ai đó phá quy tắc. Mỗi mục xây tiếp mục trước và kết bằng một câu bạn nói được khi phỏng vấn.
+[Bài 6](/arch-component-based-thinking/) tìm ra các phần của hệ thống, và [bài 8](/arch-monolith-or-distributed/) cho thấy hai cách cắt cấp cao nhất: theo kỹ thuật hoặc theo nghiệp vụ. Bài này lấy chương trình rẻ nhất cho mỗi cách cắt: chương trình theo tầng (layered, cắt theo kỹ thuật) và modular monolith (cắt theo nghiệp vụ). Ý gốc: cả hai đều rẻ khi bắt đầu, mỗi cách đau ở một loại thay đổi khác, và cả hai đều bừa bộn dần nếu không có check làm build thất bại khi ai đó phá quy tắc. Mỗi mục xây tiếp mục trước và kết bằng một câu bạn nói được khi phỏng vấn.
 
 ---
 
@@ -310,7 +310,7 @@ Bạn làm được bản nhỏ của việc này từ ngày đầu. Giả sử 
 
 Cách cắt theo kỹ thuật của bài 8 là điểm xuất phát mặc định của mọi người. Trong một chương trình nó trông thế nào?
 
-Hãy nghĩ tới một nhà hàng: phục vụ, bếp, kho. Mỗi nhóm làm một loại việc và chỉ nói chuyện với nhóm ngay cạnh. Chương trình theo tầng gom code theo cách đó. Bộ thường gặp trong sách là bốn tầng: Presentation dựng màn hình, Business ra quyết định, Persistence viết truy vấn, và Database lưu các dòng dữ liệu. (Bài [Backend layered architecture](/blog/backend-go-layered-architecture/) cho thấy cách chia này bằng code.)
+Hãy nghĩ tới một nhà hàng: phục vụ, bếp, kho. Mỗi nhóm làm một loại việc và chỉ nói chuyện với nhóm ngay cạnh. Chương trình theo tầng gom code theo cách đó. Bộ thường gặp trong sách là bốn tầng: Presentation dựng màn hình, Business ra quyết định, Persistence viết truy vấn, và Database lưu các dòng dữ liệu. (Bài [Backend layered architecture](/backend-go-layered-architecture/) cho thấy cách chia này bằng code.)
 
 Lấy một request ở Silicon Sandwiches: đầu bếp bấm "đánh dấu đơn 17 đã xong". Màn hình gửi request. Phần quy tắc kiểm tra đơn đã nấu xong chưa. Tầng truy vấn cập nhật một dòng, và database lưu lại.
 
@@ -384,7 +384,7 @@ Tầng mở hay đóng đều là quy tắc. Quy tắc sống sót qua tháng th
 
 Một dev màn hình đọc thẳng database cho trang tải nhanh. Chẳng ai để ý. Hai tháng sau một bảng đổi, hai tầng cùng hỏng. Tầng đóng chỉ là một lời hứa, cho tới khi có thứ gì đó kiểm tra nó.
 
-[Bài 7](/blog/arch-fitness-functions-governance/) xây fitness function đúng cho việc này. Ở đây một check chạy trong build và làm pull request thất bại khi có lời gọi đi sai chỗ. Công cụ gồm ArchUnit, NetArchTest, PyTestArch và TSArch.
+[Bài 7](/arch-fitness-functions-governance/) xây fitness function đúng cho việc này. Ở đây một check chạy trong build và làm pull request thất bại khi có lời gọi đi sai chỗ. Công cụ gồm ArchUnit, NetArchTest, PyTestArch và TSArch.
 
 ```text
 rule: no code in presentation may call persistence
@@ -417,13 +417,13 @@ silicon-sandwiches/
   menu/           screens, rules, data
 ```
 
-Trong tên package, khác biệt chỉ là dời một từ: `shop.presentation.order` thành `shop.order.presentation`. Đó là modular monolith. Nó vẫn là một chương trình deploy một khối, thường dùng một database, nên vẫn là một quantum ([bài 5](/blog/arch-quantum-scope/)).
+Trong tên package, khác biệt chỉ là dời một từ: `shop.presentation.order` thành `shop.order.presentation`. Đó là modular monolith. Nó vẫn là một chương trình deploy một khối, thường dùng một database, nên vẫn là một quantum ([bài 5](/arch-quantum-scope/)).
 
 <SwaLayeredTwoSlicings />
 
 Bạn được gì? Theo bảng điểm của sách, modularity, maintainability, deployability và evolvability đều tăng từ 1 lên 2 trên 5. Testability vẫn ở 2, còn scalability, elasticity và fault tolerance vẫn ở 1. Khiêm tốn, nhưng rẻ: cùng một đống code, cắt theo cách khác.
 
-Mỗi module cũng là một service tương lai: ranh giới vẽ từ hôm nay làm việc tách sau này rẻ hơn ([bài 11](/blog/arch-service-based/)). Module cũng hợp với team làm trọn một tính năng; team chia theo màn hình, backend, database thì phải phối hợp ở mọi tính năng.
+Mỗi module cũng là một service tương lai: ranh giới vẽ từ hôm nay làm việc tách sau này rẻ hơn ([bài 11](/arch-service-based/)). Module cũng hợp với team làm trọn một tính năng; team chia theo màn hình, backend, database thì phải phối hợp ở mọi tính năng.
 
 > **Điểm cần nhớ khi phỏng vấn:** A modular monolith cuts the same program by business area, so a feature stays in one folder, but it is still one deployable and one quantum.
 
@@ -475,7 +475,7 @@ Còn vi phạm đã có sẵn? Packwerk ghi chúng vào danh sách deprecated re
 
 <Figure src={packwerkList} alt="Ảnh chụp của Shopify, chú thích là danh sách deprecated references của package components/online_store" caption="Vi phạm cũ được ghi lại theo từng package để team xử lý dần, còn vi phạm mới làm check thất bại ngay." sourceTitle="Shopify Engineering: Enforcing Modularity in Rails Apps with Packwerk" sourceUrl="https://shopify.engineering/enforcing-modularity-rails-apps-packwerk" />
 
-Shopify vẫn tách hai phần ra, mỗi phần có lý do nêu rõ. Storefront rendering chỉ đọc và thông lượng rất cao, nên scale riêng khỏi màn hình của chủ shop (câu chuyện ở [bài 5](/blog/arch-quantum-scope/)). Credit card vaulting xử lý dữ liệu nhạy cảm không nên chảy qua phần còn lại.
+Shopify vẫn tách hai phần ra, mỗi phần có lý do nêu rõ. Storefront rendering chỉ đọc và thông lượng rất cao, nên scale riêng khỏi màn hình của chủ shop (câu chuyện ở [bài 5](/arch-quantum-scope/)). Credit card vaulting xử lý dữ liệu nhạy cảm không nên chảy qua phần còn lại.
 
 > **Điểm cần nhớ khi phỏng vấn:** A monolith can have walls, and walls need a check that fails the pull request, with old violations listed to work down and new ones blocked from day one.
 

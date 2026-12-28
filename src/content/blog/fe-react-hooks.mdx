@@ -46,7 +46,7 @@ import Vi from '../../components/mdx/Vi.astro';
 
 <En>
 
-The [previous post](/blog/fe-react-rendering/) ended with a rule: rendering must be pure. A component takes props and state and returns what the screen should show, and does nothing else. Yet real pages send requests, start timers and listen for events. Where does that code go?
+The [previous post](/fe-react-rendering/) ended with a rule: rendering must be pure. A component takes props and state and returns what the screen should show, and does nothing else. Yet real pages send requests, start timers and listen for events. Where does that code go?
 
 One idea answers most of this post. **Every render is one call of your function, with its own values.** When the call returns, its local variables are gone. So for each thing you write, ask: does it belong to this call, or must it outlive it? A hook is how a call reaches something that outlives it.
 
@@ -131,7 +131,7 @@ When does it run? A render calls your function, the commit changes the DOM, and 
 
 > A cleanup is the function an effect returns to stop what it started. React runs it before the effect runs again and when the component unmounts.
 
-An effect often starts something that keeps going: an interval, a subscription, a connection. The component can leave the screen, and the thing stays. That is a memory leak, as in [post 5](/blog/fe-javascript-browser/).
+An effect often starts something that keeps going: an interval, a subscription, a connection. The component can leave the screen, and the thing stays. That is a memory leak, as in [post 5](/fe-javascript-browser/).
 
 The function returned by the effect is its **cleanup**. React runs it before running the effect again, still holding the old values, and once more when the component is removed. So a change of room disconnects the old room, then connects the new one.
 
@@ -175,7 +175,7 @@ Interviewers often ask with the names of class components, so know which piece p
 | `componentDidMount` | Effect with `[]` |
 | `componentDidUpdate` | Effect with dependencies |
 | `componentWillUnmount` | Cleanup of the effect |
-| `shouldComponentUpdate` | `memo`, which skips a render when props are equal ([next post](/blog/fe-react-state-performance/)) |
+| `shouldComponentUpdate` | `memo`, which skips a render when props are equal ([next post](/fe-react-state-performance/)) |
 | `getDerivedStateFromError`, `componentDidCatch` | No hook yet, so still a class |
 
 The rows are close, not equal. `componentDidMount` runs before the browser paints, while `useEffect` usually runs after, so `useLayoutEffect` is the nearer match in timing. An effect with `[roomId]` also runs on mount, which `componentDidUpdate` does not.
@@ -194,7 +194,7 @@ A new `key` or another type at the same place is not an update. The old componen
 
 > A race condition in fetching happens when an older response arrives after a newer one and replaces it. The effect's cleanup prevents this by ignoring or aborting the old request.
 
-Loading data for what is on screen is a common effect. It has the problem of [post 5](/blog/fe-javascript-browser/): answers can arrive in a different order from the requests. Select An, then Chi. If An's answer comes last, the page says Chi and shows An.
+Loading data for what is on screen is a common effect. It has the problem of [post 5](/fe-javascript-browser/): answers can arrive in a different order from the requests. Select An, then Chi. If An's answer comes last, the page says Chi and shows An.
 
 <Fe07Race />
 
@@ -222,7 +222,7 @@ An `AbortController` in the cleanup, calling `abort()`, also stops the request i
 
 <Fe07RaceDemo />
 
-Writing this by hand leaves things out. The request starts only after the component appears, so a parent and then its child load one after another. Nothing is cached, so going back loads again. Effects also do not run during server rendering. Projects usually rely on their framework's data loading or a library such as TanStack Query, which the [next post](/blog/fe-react-state-performance/) covers.
+Writing this by hand leaves things out. The request starts only after the component appears, so a parent and then its child load one after another. Nothing is cached, so going back loads again. Effects also do not run during server rendering. Projects usually rely on their framework's data loading or a library such as TanStack Query, which the [next post](/fe-react-state-performance/) covers.
 
 > **Say it in an interview:** When an effect fetches, an older response can overwrite a newer one. I set an ignore flag in the cleanup or abort the request. For caching and loading states I would use a data library.
 
@@ -232,7 +232,7 @@ Writing this by hand leaves things out. The request starts only after the compon
 
 The ignore flag worked because each call of the effect has its own variable. The same fact causes a famous bug.
 
-Every render creates new functions, and each function sees the values of **its** render. This is a closure, from [post 4](/blog/fe-javascript-language/). A function that is kept for a long time, by an interval or a listener, keeps seeing the old values. That is a **stale closure**.
+Every render creates new functions, and each function sees the values of **its** render. This is a closure, from [post 4](/fe-javascript-language/). A function that is kept for a long time, by an interval or a listener, keeps seeing the old values. That is a **stale closure**.
 
 ```jsx
 useEffect(() => {
@@ -317,7 +317,7 @@ const total = price * quantity;
 | You want to | Do this instead of an effect |
 |---|---|
 | Compute from props or state | Compute it during render |
-| Cache a slow calculation | `useMemo` (stores a result, [next post](/blog/fe-react-state-performance/)) |
+| Cache a slow calculation | `useMemo` (stores a result, [next post](/fe-react-state-performance/)) |
 | Reset all state when the item changes | Give the component `key={itemId}` |
 | React to a click or a submit | Do it in the event handler |
 | Tell the parent about a change | Call `onChange` in the same handler |
@@ -361,7 +361,7 @@ The code of a custom hook runs again on every render of its component, so it fol
 
 > **Say it in an interview:** A custom hook is a function starting with use that calls other hooks. It reuses stateful logic between components, and each call has its own separate state.
 
-So a call can now remember, reach outside and clean up after itself. As the app grows, several components want the same value, and keeping it high up makes many of them render at each key press. Where should each piece of state live, and why does typing feel slow? That is the [next post](/blog/fe-react-state-performance/).
+So a call can now remember, reach outside and clean up after itself. As the app grows, several components want the same value, and keeping it high up makes many of them render at each key press. Where should each piece of state live, and why does typing feel slow? That is the [next post](/fe-react-state-performance/).
 
 ## Remember this
 
@@ -467,7 +467,7 @@ So a call can now remember, reach outside and clean up after itself. As the app 
 
 <Vi>
 
-[Bài trước](/blog/fe-react-rendering/) kết lại bằng một quy tắc: render phải pure. Component nhận props với state, trả về thứ cần hiện trên màn hình, ngoài ra không làm gì khác. Nhưng trang thật thì phải gửi request, chạy timer, nghe event. Mấy đoạn code đó để ở đâu?
+[Bài trước](/fe-react-rendering/) kết lại bằng một quy tắc: render phải pure. Component nhận props với state, trả về thứ cần hiện trên màn hình, ngoài ra không làm gì khác. Nhưng trang thật thì phải gửi request, chạy timer, nghe event. Mấy đoạn code đó để ở đâu?
 
 Gần như cả bài xoay quanh một ý. **Mỗi lần render là một lần gọi function của bạn, với bộ giá trị riêng.** Gọi xong, biến cục bộ mất hết. Nên viết gì cũng nên tự hỏi: cái này chỉ thuộc về lần gọi hiện tại, hay phải sống lâu hơn nó? Hook chính là cách một lần gọi với tới những thứ sống lâu hơn.
 
@@ -552,7 +552,7 @@ Vậy chính xác nó chạy lúc nào? Render là gọi function, commit là s�
 
 > Cleanup là function mà effect trả về để dừng những gì nó đã khởi động. React chạy cleanup trước khi effect chạy lại và khi component unmount.
 
-Effect hay khởi động những thứ cứ chạy mãi: interval, subscription, kết nối. Component rời màn hình mà thứ đó vẫn còn. Đó là memory leak như ở [bài 5](/blog/fe-javascript-browser/).
+Effect hay khởi động những thứ cứ chạy mãi: interval, subscription, kết nối. Component rời màn hình mà thứ đó vẫn còn. Đó là memory leak như ở [bài 5](/fe-javascript-browser/).
 
 Function mà effect return chính là **cleanup**. React chạy nó trước lần chạy effect tiếp theo, lúc này nó vẫn giữ giá trị cũ, và chạy thêm lần nữa khi component bị gỡ. Nhờ vậy đổi phòng là ngắt phòng cũ trước rồi mới nối phòng mới.
 
@@ -596,7 +596,7 @@ Người phỏng vấn hay hỏi bằng tên method của class component, nên 
 | `componentDidMount` | Effect với `[]` |
 | `componentDidUpdate` | Effect có dependency |
 | `componentWillUnmount` | Cleanup của effect |
-| `shouldComponentUpdate` | `memo`, bỏ qua render khi props giống lần trước ([bài sau](/blog/fe-react-state-performance/)) |
+| `shouldComponentUpdate` | `memo`, bỏ qua render khi props giống lần trước ([bài sau](/fe-react-state-performance/)) |
 | `getDerivedStateFromError`, `componentDidCatch` | Chưa có hook, vẫn phải viết class |
 
 Các dòng này gần giống chứ không bằng nhau. `componentDidMount` chạy trước khi trình duyệt paint, còn `useEffect` thường chạy sau, nên xét về thời điểm thì `useLayoutEffect` mới gần hơn. Effect với `[roomId]` cũng chạy cả lúc mount, còn `componentDidUpdate` thì không.
@@ -615,7 +615,7 @@ Có cả cha lẫn con thì thứ tự làm nhiều người bất ngờ. Render
 
 > Race condition khi fetch xảy ra lúc response cũ về sau response mới và đè lên nó. Cleanup của effect ngăn việc này bằng cách bỏ qua hoặc hủy request cũ.
 
-Tải dữ liệu cho thứ đang hiện trên màn hình là kiểu effect rất hay gặp. Nó dính đúng vấn đề ở [bài 5](/blog/fe-javascript-browser/): câu trả lời có thể về không theo thứ tự gửi đi. Chọn An rồi chọn Chi. Nếu câu trả lời của An về sau cùng thì trang ghi đang chọn Chi mà lại hiện hồ sơ An.
+Tải dữ liệu cho thứ đang hiện trên màn hình là kiểu effect rất hay gặp. Nó dính đúng vấn đề ở [bài 5](/fe-javascript-browser/): câu trả lời có thể về không theo thứ tự gửi đi. Chọn An rồi chọn Chi. Nếu câu trả lời của An về sau cùng thì trang ghi đang chọn Chi mà lại hiện hồ sơ An.
 
 <Fe07Race />
 
@@ -643,7 +643,7 @@ Gọi `abort()` của `AbortController` trong cleanup thì hủy luôn request, 
 
 <Fe07RaceDemo />
 
-Tự viết thế này vẫn còn thiếu nhiều thứ. Component hiện ra rồi request mới bắt đầu, nên cha tải xong con mới tải, nối đuôi nhau. Không có cache, quay lại là tải lại. Effect cũng không chạy khi server render. Dự án thật thường dùng cơ chế tải dữ liệu của framework hoặc thư viện như TanStack Query, [bài sau](/blog/fe-react-state-performance/) sẽ nói tới.
+Tự viết thế này vẫn còn thiếu nhiều thứ. Component hiện ra rồi request mới bắt đầu, nên cha tải xong con mới tải, nối đuôi nhau. Không có cache, quay lại là tải lại. Effect cũng không chạy khi server render. Dự án thật thường dùng cơ chế tải dữ liệu của framework hoặc thư viện như TanStack Query, [bài sau](/fe-react-state-performance/) sẽ nói tới.
 
 > **Nói khi phỏng vấn:** Fetch trong effect thì response cũ có thể đè lên response mới. Tôi bật cờ ignore trong cleanup hoặc abort request. Cần cache và trạng thái loading thì tôi dùng thư viện data.
 
@@ -653,7 +653,7 @@ Tự viết thế này vẫn còn thiếu nhiều thứ. Component hiện ra r�
 
 Cờ ignore chạy được là nhờ mỗi lần effect chạy có biến riêng. Cũng chính điều đó đẻ ra một bug rất nổi tiếng.
 
-Mỗi lần render tạo ra function mới, và function nào chỉ nhìn thấy giá trị của **lần render đó**. Đây là closure ở [bài 4](/blog/fe-javascript-language/). Function nào bị giữ lại lâu, do interval hay listener, thì cứ nhìn mãi giá trị cũ. Đó là **stale closure**.
+Mỗi lần render tạo ra function mới, và function nào chỉ nhìn thấy giá trị của **lần render đó**. Đây là closure ở [bài 4](/fe-javascript-language/). Function nào bị giữ lại lâu, do interval hay listener, thì cứ nhìn mãi giá trị cũ. Đó là **stale closure**.
 
 ```jsx
 useEffect(() => {
@@ -738,7 +738,7 @@ const total = price * quantity;
 | Bạn muốn | Làm thế này thay cho effect |
 |---|---|
 | Tính từ props hay state | Tính luôn lúc render |
-| Cache một phép tính chậm | `useMemo` (lưu lại kết quả, [bài sau](/blog/fe-react-state-performance/)) |
+| Cache một phép tính chậm | `useMemo` (lưu lại kết quả, [bài sau](/fe-react-state-performance/)) |
 | Reset toàn bộ state khi đổi món | Gắn `key={itemId}` cho component |
 | Phản ứng khi click hay submit | Làm ngay trong event handler |
 | Báo cho cha biết có thay đổi | Gọi `onChange` trong cùng handler đó |
@@ -782,7 +782,7 @@ Code trong custom hook chạy lại mỗi lần component của nó render, nên
 
 > **Nói khi phỏng vấn:** Custom hook là function tên bắt đầu bằng use, bên trong gọi hook khác. Nó tái sử dụng logic có state giữa các component, và mỗi lời gọi có state riêng.
 
-Đến đây một lần gọi đã biết nhớ, biết với ra ngoài và biết tự dọn. App lớn lên thì nhiều component cần chung một giá trị, mà đẩy nó lên cao thì mỗi phím gõ lại kéo cả đám render. State nên đặt ở đâu, và vì sao gõ chữ thấy giật? Đó là chuyện của [bài sau](/blog/fe-react-state-performance/).
+Đến đây một lần gọi đã biết nhớ, biết với ra ngoài và biết tự dọn. App lớn lên thì nhiều component cần chung một giá trị, mà đẩy nó lên cao thì mỗi phím gõ lại kéo cả đám render. State nên đặt ở đâu, và vì sao gõ chữ thấy giật? Đó là chuyện của [bài sau](/fe-react-state-performance/).
 
 ## Cần nhớ
 

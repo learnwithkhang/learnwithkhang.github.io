@@ -78,7 +78,7 @@ CPU-bound work (hashing) gains nothing from more than about `GOMAXPROCS` workers
 **The core idea:** the scheduler puts many goroutines on few threads; `GOMAXPROCS` caps how many run Go code at once.
 
 - **"A goroutine is a thread."** No. Switching goroutines happens in user space, and a goroutine starts with about 2 KB of stack where a thread reserves a megabyte or more. That is why 100,000 goroutines are normal and 100,000 threads are not.
-- **Cheap is not free.** A goroutine doing microseconds of work costs more to start than the work, so "a goroutine at every split" recursion can be slower than sequential code. Stop splitting below a size threshold. Pools are in [Concurrency patterns](/blog/go-concurrency-patterns-worker-pools-pipelines/).
+- **Cheap is not free.** A goroutine doing microseconds of work costs more to start than the work, so "a goroutine at every split" recursion can be slower than sequential code. Stop splitting below a size threshold. Pools are in [Concurrency patterns](/go-concurrency-patterns-worker-pools-pipelines/).
 
 > **Say it in an interview:** G is a goroutine, M an OS thread, P a logical processor with a run queue; an M needs a P to run Go code, and `GOMAXPROCS` is the number of Ps.
 
@@ -476,7 +476,7 @@ Việc nặng CPU (băm) không được lợi gì khi có hơn khoảng `GOMAXP
 **Bản chất:** scheduler đặt nhiều goroutine lên ít thread; `GOMAXPROCS` chặn trên số goroutine chạy code Go cùng lúc.
 
 - **"Goroutine là một thread."** Không. Chuyển goroutine diễn ra ở user space, và goroutine bắt đầu với stack khoảng 2 KB, trong khi một thread dành sẵn một megabyte trở lên. Vì vậy 100.000 goroutine là bình thường còn 100.000 thread thì không.
-- **Rẻ không có nghĩa là miễn phí.** Goroutine chỉ làm vài micro giây thì tốn khi khởi động hơn chính việc đó, nên đệ quy "mỗi lần chia một goroutine" có thể chậm hơn code tuần tự. Hãy ngừng chia dưới một ngưỡng kích thước. Pool nằm ở [Concurrency patterns](/blog/go-concurrency-patterns-worker-pools-pipelines/).
+- **Rẻ không có nghĩa là miễn phí.** Goroutine chỉ làm vài micro giây thì tốn khi khởi động hơn chính việc đó, nên đệ quy "mỗi lần chia một goroutine" có thể chậm hơn code tuần tự. Hãy ngừng chia dưới một ngưỡng kích thước. Pool nằm ở [Concurrency patterns](/go-concurrency-patterns-worker-pools-pipelines/).
 
 > **Điểm cần nhớ khi phỏng vấn:** G is a goroutine, M an OS thread, P a logical processor with a run queue; an M needs a P to run Go code, and `GOMAXPROCS` is the number of Ps.
 

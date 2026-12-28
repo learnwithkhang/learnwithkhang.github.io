@@ -8,7 +8,7 @@
 # and exits non-zero if any check fails.
 #   framing     book/chapter framing left in the post ("chapter 4", "the book says", ...); want 0
 #   hex         hard-coded hex colours ADDED since <base-ref> in src/components (use CSS tokens); want 0
-#   http        status of /blog/<slug>/ on the dev server; want 200
+#   http        status of /<slug>/ on the dev server; want 200
 #   overlay     Vite error overlay present in the page; want 0
 #   badIslands  astro-island component/renderer URLs that do not return 200; want 0
 set -uo pipefail

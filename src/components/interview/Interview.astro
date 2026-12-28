@@ -22,7 +22,7 @@ const main = new Set(mainLine(iv));
 const posts = new Map((await getCollection('blog')).map((p) => [p.id, headingSlugPairs(p.body ?? '')]));
 const href = (r: Interview['turns'][number]['reread'], lang: 'en' | 'vi') => {
   const a = r.anchor && lang === 'vi' ? posts.get(r.post)?.[r.anchor] ?? r.anchor : r.anchor;
-  return `/blog/${r.post}/${a ? `#${a}` : ''}`;
+  return `/${r.post}/${a ? `#${a}` : ''}`;
 };
 ---
 <section class="iv" data-iv={slug} data-iv-steps={JSON.stringify(steps(iv))} aria-label="Interview">

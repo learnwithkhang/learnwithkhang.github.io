@@ -89,8 +89,8 @@ const viAnchor = slugPairs[reread.anchor] ?? reread.anchor;
       <span class="quiz-text"><QuizText en={q.explanation.say.en} vi={q.explanation.say.vi} /></span>
     </p>
     <p class="quiz-reread">
-      <a data-lang-en href={`/blog/${postSlug}/#${reread.anchor}`}>Read again: {reread.label.en}</a>
-      <a data-lang-vi href={`/blog/${postSlug}/#${viAnchor}`}>Đọc lại: {reread.label.vi}</a>
+      <a data-lang-en href={`/${postSlug}/#${reread.anchor}`}>Read again: {reread.label.en}</a>
+      <a data-lang-vi href={`/${postSlug}/#${viAnchor}`}>Đọc lại: {reread.label.vi}</a>
     </p>
     <button type="button" class="quiz-btn quiz-next" hidden>
       <T en="Next" vi="Tiếp" />

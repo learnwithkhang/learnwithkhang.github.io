@@ -44,9 +44,9 @@ import uberTouch from '../../assets/blog/arch-soa-and-microservices/uber-touch.p
 > "The microservice community favours an alternative approach: smart endpoints and dumb pipes."
 > &mdash; *James Lewis and Martin Fowler*, in their article "Microservices"
 
-The Going, Going, Gone team from [post 1](/blog/arch-big-picture/) gets a small ticket: a bid may not rise by less than the minimum step. In one design this ticket touches four things that must be tested and released together. In another it touches one.
+The Going, Going, Gone team from [post 1](/arch-big-picture/) gets a small ticket: a bid may not rise by less than the minimum step. In one design this ticket touches four things that must be tested and released together. In another it touches one.
 
-The root idea: the biggest split gives every service its own code and data, and you pay in network, data and teams. It rests on [post 8](/blog/arch-monolith-or-distributed/), where every call over a network sends a bill, on [post 11](/blog/arch-service-based/), a few big services over one shared database, and on [post 12](/blog/arch-event-driven-broker-mediator/), parts that react to events. Each section builds on the one before and ends with a sentence you can say in an interview.
+The root idea: the biggest split gives every service its own code and data, and you pay in network, data and teams. It rests on [post 8](/arch-monolith-or-distributed/), where every call over a network sends a bill, on [post 11](/arch-service-based/), a few big services over one shared database, and on [post 12](/arch-event-driven-broker-mediator/), parts that react to events. Each section builds on the one before and ends with a sentence you can say in an interview.
 
 ---
 
@@ -54,7 +54,7 @@ The root idea: the biggest split gives every service its own code and data, and 
 
 > Service-oriented architecture (SOA) splits a company's software into layers of shared services, with a central orchestration engine, often an enterprise service bus, coordinating the calls.
 
-[Post 11](/blog/arch-service-based/) kept a few big services over one shared database. The first big attempt at sharing went further: share everything. What did that service-oriented architecture (SOA) look like around 2005, and why did it seem sensible?
+[Post 11](/arch-service-based/) kept a few big services over one shared database. The first big attempt at sharing went further: share everything. What did that service-oriented architecture (SOA) look like around 2005, and why did it seem sensible?
 
 Picture dozens of programs that all need the same things: look up a customer, calculate a price, charge a card. Writing each once and letting everyone call it sounds like pure savings. The book says it made sense when licences were charged per machine, so every duplicate copy cost real money.
 
@@ -76,7 +76,7 @@ Sharing sounded cheap. What does one shared `Bidder` service cost?
 
 Six programs read the one `Bidder` record: bidding, billing, the seller portal, notices, search and reports. So it must hold everything all six need: a bid limit, a card, an address, a payout account. Add one field and all six and the engine are affected: seven things retested and released together.
 
-The book states the idea plainly: reuse is bought with coupling. The more widely something is shared, the more places a change can break. The team that owns the engine also becomes a queue everyone waits in. And the slicing is technical: "place a bid" crosses the business layer, the engine, the enterprise layer and the data, so a domain change like our minimum step cuts across all of them. [Post 9](/blog/arch-layered-and-modular-monolith/) called that technical partitioning.
+The book states the idea plainly: reuse is bought with coupling. The more widely something is shared, the more places a change can break. The team that owns the engine also becomes a queue everyone waits in. And the slicing is technical: "place a bid" crosses the business layer, the engine, the enterprise layer and the data, so a domain change like our minimum step cuts across all of them. [Post 9](/arch-layered-and-modular-monolith/) called that technical partitioning.
 
 <SwaMicroservicesReuseRipple />
 
@@ -104,7 +104,7 @@ Each context keeps its own copy of what it needs, on purpose: the book says micr
 
 <SwaMicroservicesBoundedContexts />
 
-Data follows the same rule: **database per service**. Only the owning service touches its tables; others ask through its contract. Two services in one database are not behind a wall, because either can read the other's tables. The book allows a few closely tied services, about five or six, to share one on purpose as a wider context. With dozens of services on one database, a schema change touches all of them, as [post 11](/blog/arch-service-based/) showed.
+Data follows the same rule: **database per service**. Only the owning service touches its tables; others ask through its contract. Two services in one database are not behind a wall, because either can read the other's tables. The book allows a few closely tied services, about five or six, to share one on purpose as a wider context. With dozens of services on one database, a schema change touches all of them, as [post 11](/arch-service-based/) showed.
 
 Code can break a wall just as quietly. If two services link the same library of business classes, a change to the library reaches both. Sharing a logging helper is fine. Sharing the `Bidder` class is not.
 
@@ -122,9 +122,9 @@ Think of shipping containers: each is sized for its contents, but a crane that m
 
 <Figure src={containers} alt="Eimskip container terminal at the Port of Reykjavík" caption="Boxes are sized for their contents. A service should be sized for the needs of its job, not for a rule about lines or tables." sourceTitle="Wikimedia Commons: Eimskip container terminal at Port of Reykjavík (Quintin Soloviev, CC BY 4.0)" sourceUrl="https://commons.wikimedia.org/wiki/File:Eimskip_container_terminal_at_Port_of_Reykjav%C3%ADk.jpg" />
 
-The book gives three tests; nobody gets the size right the first time. **Purpose**: a service does one significant thing. **Transactions**: data that must be saved together stays in one service. **Chatter**: services that talk constantly should be merged, because every call pays the network bill from [post 8](/blog/arch-monolith-or-distributed/). The word *micro* describes the job, not the line count.
+The book gives three tests; nobody gets the size right the first time. **Purpose**: a service does one significant thing. **Transactions**: data that must be saved together stays in one service. **Chatter**: services that talk constantly should be merged, because every call pays the network bill from [post 8](/arch-monolith-or-distributed/). The word *micro* describes the job, not the line count.
 
-As [post 5](/blog/arch-quantum-scope/) set up: bid capture needs high availability and a lot of scale, billing does not, so they earn separate services that scale and deploy on their own.
+As [post 5](/arch-quantum-scope/) set up: bid capture needs high availability and a lot of scale, billing does not, so they earn separate services that scale and deploy on their own.
 
 Two traps: **grains of sand**, services so small that one bid becomes a chain of calls, and the **entity trap**, one service per table, which splits what must change together.
 
@@ -166,7 +166,7 @@ The rule: a sidecar carries operational code only. The moment it holds a bid rul
 
 After a winning bid, who charges the card, books shipping and tells the seller, and what if shipping fails?
 
-[Post 12](/blog/arch-event-driven-broker-mediator/) gave the two ways to coordinate, and both apply here. With choreography each service reacts to the one before it, and a failure is hard to follow because nobody holds the whole story. With orchestration a small orchestrator owns one workflow and calls each service in turn. It concentrates the coupling in one place, so keep it small and local to one workflow.
+[Post 12](/arch-event-driven-broker-mediator/) gave the two ways to coordinate, and both apply here. With choreography each service reacts to the one before it, and a failure is hard to follow because nobody holds the whole story. With orchestration a small orchestrator owns one workflow and calls each service in turn. It concentrates the coupling in one place, so keep it small and local to one workflow.
 
 Either way there is no transaction across services: if shipping fails after the card was charged, the card stays charged until your code says otherwise. The pattern is a **saga**: do the steps, and when one fails, run a **compensating action** for each finished step, such as a refund, last saved first. Meanwhile the order is pending.
 
@@ -220,7 +220,7 @@ Think twice when most workflows need a transaction across services, when each re
 
 <SwaMicroservicesPick />
 
-One check ties back to [post 5](/blog/arch-quantum-scope/): many services only give many quanta if each owns its database. Put thirty services on one database and the system is still one quantum.
+One check ties back to [post 5](/arch-quantum-scope/): many services only give many quanta if each owns its database. Put thirty services on one database and the system is still one quantum.
 
 > **Say it in an interview:** Choose microservices when teams must release alone and automation can carry it; otherwise the price buys little.
 
@@ -277,9 +277,9 @@ One check ties back to [post 5](/blog/arch-quantum-scope/): many services only g
 > "The microservice community favours an alternative approach: smart endpoints and dumb pipes." (Cộng đồng microservice chuộng một hướng khác: endpoint thông minh, đường ống ngu.)
 > &mdash; *James Lewis và Martin Fowler*, trong bài "Microservices"
 
-Team Going, Going, Gone ở [bài 1](/blog/arch-big-picture/) nhận một ticket nhỏ: một lượt đặt giá không được tăng ít hơn bước giá tối thiểu. Ở thiết kế này, ticket đụng tới bốn thứ phải test và release cùng nhau. Ở thiết kế kia, nó chỉ đụng tới một.
+Team Going, Going, Gone ở [bài 1](/arch-big-picture/) nhận một ticket nhỏ: một lượt đặt giá không được tăng ít hơn bước giá tối thiểu. Ở thiết kế này, ticket đụng tới bốn thứ phải test và release cùng nhau. Ở thiết kế kia, nó chỉ đụng tới một.
 
-Ý gốc: cách chia lớn nhất cho mỗi service code và dữ liệu riêng, và cái giá trả bằng network, dữ liệu và các team. Bài dựa trên [bài 8](/blog/arch-monolith-or-distributed/), nơi mỗi lời gọi qua mạng đều gửi một hóa đơn, trên [bài 11](/blog/arch-service-based/), vài service lớn dùng chung một database, và trên [bài 12](/blog/arch-event-driven-broker-mediator/), các phần phản ứng với event. Mỗi phần xây trên phần trước và kết bằng một câu bạn có thể nói khi phỏng vấn.
+Ý gốc: cách chia lớn nhất cho mỗi service code và dữ liệu riêng, và cái giá trả bằng network, dữ liệu và các team. Bài dựa trên [bài 8](/arch-monolith-or-distributed/), nơi mỗi lời gọi qua mạng đều gửi một hóa đơn, trên [bài 11](/arch-service-based/), vài service lớn dùng chung một database, và trên [bài 12](/arch-event-driven-broker-mediator/), các phần phản ứng với event. Mỗi phần xây trên phần trước và kết bằng một câu bạn có thể nói khi phỏng vấn.
 
 ---
 
@@ -287,7 +287,7 @@ Team Going, Going, Gone ở [bài 1](/blog/arch-big-picture/) nhận một ticke
 
 > Service-oriented architecture (SOA) chia phần mềm của công ty thành các tầng service dùng chung, với một orchestration engine trung tâm, thường là enterprise service bus, điều phối các lời gọi.
 
-[Bài 11](/blog/arch-service-based/) giữ vài service lớn trên một database chung. Lần thử dùng chung lớn đầu tiên đi xa hơn: dùng chung mọi thứ. Kiến trúc hướng dịch vụ (SOA) hồi 2005 trông thế nào, và vì sao lúc đó thấy hợp lý?
+[Bài 11](/arch-service-based/) giữ vài service lớn trên một database chung. Lần thử dùng chung lớn đầu tiên đi xa hơn: dùng chung mọi thứ. Kiến trúc hướng dịch vụ (SOA) hồi 2005 trông thế nào, và vì sao lúc đó thấy hợp lý?
 
 Hình dung hàng chục chương trình cùng cần những việc giống nhau: tra khách hàng, tính giá, trừ tiền thẻ. Viết mỗi việc một lần rồi cho mọi người gọi nghe như tiết kiệm thuần túy. Sách nói điều đó có lý khi license tính theo từng máy, nên mỗi bản sao thừa là tiền thật.
 
@@ -309,7 +309,7 @@ Dùng chung nghe có vẻ rẻ. Một service `Bidder` dùng chung tốn gì?
 
 Sáu chương trình cùng đọc một bản ghi `Bidder`: đấu giá, thanh toán, cổng người bán, thông báo, tìm kiếm và báo cáo. Nên nó phải chứa mọi thứ cả sáu cần: mức trần giá, thẻ, địa chỉ, tài khoản nhận tiền. Thêm một trường là cả sáu bên và engine bị ảnh hưởng: bảy thứ test và release cùng nhau.
 
-Sách nói thẳng ý này: tái sử dụng mua bằng coupling. Càng dùng chung rộng, thay đổi càng có nhiều chỗ để làm hỏng. Team giữ engine còn thành một hàng đợi mà mọi người phải chờ. Cách chia cũng theo kỹ thuật: "đặt giá" đi qua lớp nghiệp vụ, engine, lớp enterprise rồi tới dữ liệu, nên một thay đổi nghiệp vụ như bước giá tối thiểu cắt ngang tất cả. [Bài 9](/blog/arch-layered-and-modular-monolith/) gọi đó là technical partitioning.
+Sách nói thẳng ý này: tái sử dụng mua bằng coupling. Càng dùng chung rộng, thay đổi càng có nhiều chỗ để làm hỏng. Team giữ engine còn thành một hàng đợi mà mọi người phải chờ. Cách chia cũng theo kỹ thuật: "đặt giá" đi qua lớp nghiệp vụ, engine, lớp enterprise rồi tới dữ liệu, nên một thay đổi nghiệp vụ như bước giá tối thiểu cắt ngang tất cả. [Bài 9](/arch-layered-and-modular-monolith/) gọi đó là technical partitioning.
 
 <SwaMicroservicesReuseRipple />
 
@@ -337,7 +337,7 @@ Mỗi context giữ bản sao riêng của thứ nó cần, có chủ ý: sách 
 
 <SwaMicroservicesBoundedContexts />
 
-Dữ liệu theo cùng quy tắc: **database per service (mỗi service một database)**. Chỉ service sở hữu mới đụng vào bảng của nó, bên khác hỏi qua hợp đồng. Hai service chung một database thì không còn sau tường, vì bên nào cũng đọc được bảng của bên kia. Sách cho phép vài service gắn bó chặt, khoảng năm hay sáu, dùng chung một database có chủ ý như một context rộng hơn. Với hàng chục service chung một database, một thay đổi schema đụng tới tất cả, như [bài 11](/blog/arch-service-based/) đã cho thấy.
+Dữ liệu theo cùng quy tắc: **database per service (mỗi service một database)**. Chỉ service sở hữu mới đụng vào bảng của nó, bên khác hỏi qua hợp đồng. Hai service chung một database thì không còn sau tường, vì bên nào cũng đọc được bảng của bên kia. Sách cho phép vài service gắn bó chặt, khoảng năm hay sáu, dùng chung một database có chủ ý như một context rộng hơn. Với hàng chục service chung một database, một thay đổi schema đụng tới tất cả, như [bài 11](/arch-service-based/) đã cho thấy.
 
 Code cũng phá tường lặng lẽ không kém. Nếu hai service cùng link một thư viện chứa các class nghiệp vụ, đổi thư viện là ảnh hưởng cả hai. Dùng chung một helper ghi log thì không sao. Dùng chung class `Bidder` thì không được.
 
@@ -355,9 +355,9 @@ Hãy nghĩ tới container vận chuyển: mỗi thùng có cỡ vừa với hà
 
 <Figure src={containers} alt="Bến container của Eimskip ở cảng Reykjavík" caption="Thùng có cỡ theo hàng bên trong. Một service nên có cỡ theo nhu cầu của công việc nó làm, không theo quy tắc về số dòng hay số bảng." sourceTitle="Wikimedia Commons: Eimskip container terminal at Port of Reykjavík (Quintin Soloviev, CC BY 4.0)" sourceUrl="https://commons.wikimedia.org/wiki/File:Eimskip_container_terminal_at_Port_of_Reykjav%C3%ADk.jpg" />
 
-Sách đưa ba phép thử; không ai chia đúng cỡ ngay lần đầu. **Mục đích**: service làm một việc quan trọng. **Transaction**: dữ liệu phải lưu cùng nhau thì nằm chung một service. **Nói chuyện nhiều**: các service chat liên tục thì nên gộp lại, vì mỗi lời gọi đều trả hóa đơn network của [bài 8](/blog/arch-monolith-or-distributed/). Chữ *micro* mô tả công việc, không phải số dòng code.
+Sách đưa ba phép thử; không ai chia đúng cỡ ngay lần đầu. **Mục đích**: service làm một việc quan trọng. **Transaction**: dữ liệu phải lưu cùng nhau thì nằm chung một service. **Nói chuyện nhiều**: các service chat liên tục thì nên gộp lại, vì mỗi lời gọi đều trả hóa đơn network của [bài 8](/arch-monolith-or-distributed/). Chữ *micro* mô tả công việc, không phải số dòng code.
 
-Như [bài 5](/blog/arch-quantum-scope/) đã đặt ra: bid capture cần availability cao và scale lớn, billing thì không, nên chúng đáng có service riêng để scale và deploy độc lập.
+Như [bài 5](/arch-quantum-scope/) đã đặt ra: bid capture cần availability cao và scale lớn, billing thì không, nên chúng đáng có service riêng để scale và deploy độc lập.
 
 Hai cái bẫy: **grains of sand (hạt cát)**, service nhỏ tới mức một lượt đặt giá thành chuỗi lời gọi, và **entity trap (bẫy thực thể)**, một service cho mỗi bảng, tách rời những thứ phải đổi cùng nhau.
 
@@ -399,7 +399,7 @@ Quy tắc: sidecar chỉ mang code vận hành. Vừa nhét một quy tắc đ�
 
 Sau một lượt thắng, ai trừ tiền thẻ, đặt giao hàng và báo người bán, và nếu giao hàng hỏng thì sao?
 
-[Bài 12](/blog/arch-event-driven-broker-mediator/) đã nêu hai cách điều phối, và cả hai đều dùng được ở đây. Với choreography mỗi service phản ứng với service trước nó, và khó lần theo lỗi vì không ai nắm cả câu chuyện. Với orchestration một orchestrator nhỏ sở hữu một workflow và gọi từng service lần lượt. Nó dồn coupling vào một chỗ, nên hãy giữ nó nhỏ và gắn với một workflow.
+[Bài 12](/arch-event-driven-broker-mediator/) đã nêu hai cách điều phối, và cả hai đều dùng được ở đây. Với choreography mỗi service phản ứng với service trước nó, và khó lần theo lỗi vì không ai nắm cả câu chuyện. Với orchestration một orchestrator nhỏ sở hữu một workflow và gọi từng service lần lượt. Nó dồn coupling vào một chỗ, nên hãy giữ nó nhỏ và gắn với một workflow.
 
 Cách nào cũng không có transaction xuyên service: nếu giao hàng hỏng sau khi thẻ đã bị trừ, thẻ vẫn bị trừ cho tới khi code của bạn nói khác. Mẫu đó là **saga**: chạy các bước, và khi một bước hỏng thì chạy một **compensating action (hành động bù)** cho từng bước đã xong, như hoàn tiền, bước lưu sau cùng hoàn tác trước. Trong lúc đó đơn đang chờ.
 
@@ -453,7 +453,7 @@ Hãy cân nhắc kỹ khi phần lớn workflow cần transaction xuyên service
 
 <SwaMicroservicesPick />
 
-Một phép kiểm nối lại với [bài 5](/blog/arch-quantum-scope/): nhiều service chỉ cho nhiều quantum nếu mỗi service có database riêng. Đặt ba mươi service lên một database thì hệ thống vẫn là một quantum.
+Một phép kiểm nối lại với [bài 5](/arch-quantum-scope/): nhiều service chỉ cho nhiều quantum nếu mỗi service có database riêng. Đặt ba mươi service lên một database thì hệ thống vẫn là một quantum.
 
 > **Điểm cần nhớ khi phỏng vấn:** Choose microservices when teams must release alone and automation can carry it; otherwise the price buys little.
 

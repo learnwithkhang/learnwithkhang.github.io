@@ -2908,7 +2908,7 @@ html[data-theme='dark'] .sd-stat.is-good b { color: #4ade80; }
 .blog-search input:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-color: var(--red); }
 @media (max-width: 1199px) { .blog-search { flex-basis: 100%; } }
 
-/* ---------- Post quiz (/blog/<post>/quiz/) ---------- */
+/* ---------- Post quiz (/<post>/quiz/) ---------- */
 .quiz { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
 .quiz-head { max-width: 760px; margin-bottom: 36px; }
 .quiz-kicker { margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--red); }

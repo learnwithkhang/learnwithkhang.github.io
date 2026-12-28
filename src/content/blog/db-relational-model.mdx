@@ -213,7 +213,7 @@ SELECT id, name, email FROM customer WHERE id = 3;
 ```
 </TerminalOutput>
 
-Knowing the stage tells you where to look. A request that is correct but slow is usually a planner or storage matter. Two users overwriting each other is a matter for the part that handles locks and commits, the last row of the table above. A refused insert is a rule enforced while the executor writes. This series stays on one machine; spreading data over many machines is a different problem, covered by the [DDIA series](/blog/replication-when-copies-disagree/).
+Knowing the stage tells you where to look. A request that is correct but slow is usually a planner or storage matter. Two users overwriting each other is a matter for the part that handles locks and commits, the last row of the table above. A refused insert is a rule enforced while the executor writes. This series stays on one machine; spreading data over many machines is a different problem, covered by the [DDIA series](/replication-when-copies-disagree/).
 
 > **Say it in an interview:** A SQL statement goes through the parser, planner, executor and storage, with a further part beside them that keeps concurrent work safe; knowing which part owns a problem tells you where to look.
 
@@ -455,7 +455,7 @@ SELECT id, name, email FROM customer WHERE id = 3;
 ```
 </TerminalOutput>
 
-Biết việc nào do chặng nào lo thì biết phải tìm ở đâu. Kết quả đúng mà chậm thường là chuyện của planner hoặc storage. Hai người dùng ghi đè lên nhau là chuyện của phần lo khóa và commit, hàng cuối trong bảng trên. Còn insert bị từ chối là do executor kiểm tra quy tắc lúc ghi. Series này chỉ nói về một máy. Chia dữ liệu ra nhiều máy là bài toán khác, đã có trong [series DDIA](/blog/replication-when-copies-disagree/).
+Biết việc nào do chặng nào lo thì biết phải tìm ở đâu. Kết quả đúng mà chậm thường là chuyện của planner hoặc storage. Hai người dùng ghi đè lên nhau là chuyện của phần lo khóa và commit, hàng cuối trong bảng trên. Còn insert bị từ chối là do executor kiểm tra quy tắc lúc ghi. Series này chỉ nói về một máy. Chia dữ liệu ra nhiều máy là bài toán khác, đã có trong [series DDIA](/replication-when-copies-disagree/).
 
 > **Nói khi phỏng vấn:** Một câu SQL đi qua parser, planner, executor rồi storage, bên cạnh đó là một phần lo cho nhiều yêu cầu chạy cùng lúc được an toàn. Biết việc nào của phần nào thì biết phải tìm lỗi ở đâu.
 

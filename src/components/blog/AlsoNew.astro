@@ -25,7 +25,7 @@ const { posts } = Astro.props;
             </div>
             <div class="also-new-text">
               <p class="post-card-kicker"><T en={CATEGORY_LABELS[cat]} vi={CATEGORY_LABELS_VI[cat]} /></p>
-              <h3 class="also-new-title"><a href={`/blog/${p.id}/`}><T en={shortTitle(title)} vi={shortTitle(title_vi ?? title)} /></a></h3>
+              <h3 class="also-new-title"><a href={`/${p.id}/`}><T en={shortTitle(title)} vi={shortTitle(title_vi ?? title)} /></a></h3>
             </div>
           </li>
         );

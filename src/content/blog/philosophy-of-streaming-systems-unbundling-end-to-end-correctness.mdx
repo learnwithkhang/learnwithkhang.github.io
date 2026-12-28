@@ -48,21 +48,21 @@ import InterviewQ from '../../components/mdx/InterviewQ.astro';
 
 <En>
 
-A transaction can be perfectly correct and the customer can still be charged twice. A cache, a search index and a report table can each be right and still disagree with the database. [Post 8](/blog/transactions-acid-isolation-anomalies-serializability/), [post 10](/blog/consistency-consensus-linearizability-logical-clocks-raft/) and [post 12](/blog/stream-processing-event-logs-cdc-windows-joins/) gave you safe changes, agreement and streams; this post joins them into one system. The design that fixes most of it: **write each input once to an ordered log and derive every other copy from that log.**
+A transaction can be perfectly correct and the customer can still be charged twice. A cache, a search index and a report table can each be right and still disagree with the database. [Post 8](/transactions-acid-isolation-anomalies-serializability/), [post 10](/consistency-consensus-linearizability-logical-clocks-raft/) and [post 12](/stream-processing-event-logs-cdc-windows-joins/) gave you safe changes, agreement and streams; this post joins them into one system. The design that fixes most of it: **write each input once to an ordered log and derive every other copy from that log.**
 
 ## 1. Data integration without total order
 
 > Data integration keeps several specialised stores consistent with each other. Without total order, events need ordering only where they are related, per key or through explicit causal links.
 
-One database rarely does every job. You might use PostgreSQL for orders, Elasticsearch for search, Redis for sessions and a warehouse for reports. The hard part is keeping them in sync. The **system of record** is the store where new input is written first. **Derived data** ([post 1](/blog/trade-offs-in-data-systems-architecture/)) is anything built from it that you can rebuild: an index, a cache, a materialized view.
+One database rarely does every job. You might use PostgreSQL for orders, Elasticsearch for search, Redis for sessions and a warehouse for reports. The hard part is keeping them in sync. The **system of record** is the store where new input is written first. **Derived data** ([post 1](/trade-offs-in-data-systems-architecture/)) is anything built from it that you can rebuild: an index, a cache, a materialized view.
 
-If the application writes to PostgreSQL and then to Elasticsearch (a **dual write**, as [post 12](/blog/stream-processing-event-logs-cdc-windows-joins/) showed), two concurrent requests can land in opposite order in the two stores. Neither store knows who won, so they disagree for good. If one of the two writes fails, they drift apart as well.
+If the application writes to PostgreSQL and then to Elasticsearch (a **dual write**, as [post 12](/stream-processing-event-logs-cdc-windows-joins/) showed), two concurrent requests can land in opposite order in the two stores. Neither store knows who won, so they disagree for good. If one of the two writes fails, they drift apart as well.
 
 <UnbundledADualWrite />
 
 ### Funnel writes through one log
 
-Write once to a log, either an event log or **Change Data Capture (CDC)**, which streams a database's inserts, updates and deletes out of its transaction log ([post 12](/blog/stream-processing-event-logs-cdc-windows-joins/)). Every consumer then reads the same changes in the same order. Jay Kreps' essay *The Log* describes a company's systems as one distributed database in which the log is the truth and every store is a specialised index. Consumers run asynchronously, which also contains faults: if search is down for five minutes, the log buffers events and checkout keeps working. A returning consumer resumes from its saved offset.
+Write once to a log, either an event log or **Change Data Capture (CDC)**, which streams a database's inserts, updates and deletes out of its transaction log ([post 12](/stream-processing-event-logs-cdc-windows-joins/)). Every consumer then reads the same changes in the same order. Jay Kreps' essay *The Log* describes a company's systems as one distributed database in which the log is the truth and every store is a specialised index. Consumers run asynchronously, which also contains faults: if search is down for five minutes, the log buffers events and checkout keeps working. A returning consumer resumes from its saved offset.
 
 <UnbundledALogFunnel />
 
@@ -70,12 +70,12 @@ Write once to a log, either an event log or **Change Data Capture (CDC)**, which
 
 A strict global order of every event is easy on one machine. It breaks as the system grows:
 
-- **Sharded throughput**: once writes exceed one server, you split the log ([post 7](/blog/sharding-keys-ranges-hashes-hot-spots/)), and events in two shards have no defined order between them.
+- **Sharded throughput**: once writes exceed one server, you split the log ([post 7](/sharding-keys-ranges-hashes-hot-spots/)), and events in two shards have no defined order between them.
 - **Several regions**: cross-datacenter round trips take tens to hundreds of milliseconds, so each region runs its own leader.
 - **Microservices**: each service owns its database, so there is no shared log at all.
 - **Offline clients**: a phone updates its local state long before the server sees the event.
 
-Enforcing a total order is **total order broadcast**, which is equivalent to **consensus** ([post 10](/blog/consistency-consensus-linearizability-logical-clocks-raft/)). Consensus funnels the stream through one leader, so one totally ordered line cannot be scaled out across machines.
+Enforcing a total order is **total order broadcast**, which is equivalent to **consensus** ([post 10](/consistency-consensus-linearizability-logical-clocks-raft/)). Consensus funnels the stream through one leader, so one totally ordered line cannot be scaled out across machines.
 
 <UnbundledATotalOrder />
 
@@ -85,7 +85,7 @@ So order is kept per shard, not globally. Unrelated events can arrive in any ord
 
 <UnbundledARace />
 
-There are three imperfect fixes without a global lock. **Logical clocks** (Lamport timestamps, [post 10](/blog/consistency-consensus-linearizability-logical-clocks-raft/)) number events in a total order consistent with causality, but the numbers alone cannot tell a cause from a concurrent event (version vectors can, [post 6](/blog/replication-when-copies-disagree/)), and receivers must buffer out-of-order messages. **Explicit causal references** log what the user saw before acting and attach that ID to the action, so consumers wait for the prerequisite. **CRDTs** ([post 6](/blog/replication-when-copies-disagree/)) converge state after reordered edits, but cannot undo a side effect that has already left the system.
+There are three imperfect fixes without a global lock. **Logical clocks** (Lamport timestamps, [post 10](/consistency-consensus-linearizability-logical-clocks-raft/)) number events in a total order consistent with causality, but the numbers alone cannot tell a cause from a concurrent event (version vectors can, [post 6](/replication-when-copies-disagree/)), and receivers must buffer out-of-order messages. **Explicit causal references** log what the user saw before acting and attach that ID to the action, so consumers wait for the prerequisite. **CRDTs** ([post 6](/replication-when-copies-disagree/)) converge state after reordered edits, but cannot undo a side effect that has already left the system.
 
 > **Say it in an interview:** Write once to an ordered log and derive every other store from it; dual writes diverge and one total order cannot scale, so keep order per shard and use causal references.
 
@@ -105,7 +105,7 @@ With an event log, a schema change does not need a big-bang migration. Keep the 
 
 ### From Lambda to unified reprocessing
 
-Replay also recomputes results over history. The **Lambda architecture** (Nathan Marz) processes an immutable raw store twice, with a batch engine ([post 11](/blog/batch-processing-unix-pipes-shuffle-dataflow-lakehouse/)) and a separate fast stream engine, and merges both at read time. Keeping the same business logic in two frameworks doubled the bugs. The **Kappa** style (Kreps' term) uses one stream codebase and backfills by replaying the log through it. That needs a replayable input, **exactly-once output** so a crashed task's partial writes are discarded, and **event-time windows** ([post 12](/blog/stream-processing-event-logs-cdc-windows-joins/)): replaying last year's events against today's wall clock would scramble every window.
+Replay also recomputes results over history. The **Lambda architecture** (Nathan Marz) processes an immutable raw store twice, with a batch engine ([post 11](/batch-processing-unix-pipes-shuffle-dataflow-lakehouse/)) and a separate fast stream engine, and merges both at read time. Keeping the same business logic in two frameworks doubled the bugs. The **Kappa** style (Kreps' term) uses one stream codebase and backfills by replaying the log through it. That needs a replayable input, **exactly-once output** so a crashed task's partial writes are discarded, and **event-time windows** ([post 12](/stream-processing-event-logs-cdc-windows-joins/)): replaying last year's events against today's wall clock would scramble every window.
 
 <UnbundledALambdaKappa />
 
@@ -119,7 +119,7 @@ Replay also recomputes results over history. The **Lambda architecture** (Nathan
 
 A database already replays a log inside itself, and seeing that shows it is really a set of parts joined by a log.
 
-Run `CREATE INDEX` and the database scans a consistent snapshot, writes the index, catches up on transactions committed during the scan, then follows every future write. That is **snapshot + backlog + ongoing change stream**: the same steps as adding a follower replica ([post 6](/blog/replication-when-copies-disagree/)), and the same bootstrap Debezium performs when it hooks CDC onto Kafka. The snapshot matters because a change stream carries only changes from some point on.
+Run `CREATE INDEX` and the database scans a consistent snapshot, writes the index, catches up on transactions committed during the scan, then follows every future write. That is **snapshot + backlog + ongoing change stream**: the same steps as adding a follower replica ([post 6](/replication-when-copies-disagree/)), and the same bootstrap Debezium performs when it hooks CDC onto Kafka. The snapshot matters because a change stream carries only changes from some point on.
 
 <UnbundledACreateIndex />
 
@@ -170,7 +170,7 @@ Push changes over **WebSockets** or **Server-Sent Events** and the write path re
 
 > End-to-end correctness means the guarantee covers the whole path from the user to the data. A unique request ID checked where the write happens stops retries from applying twice.
 
-The write path now reaches the user's device, and that edge is where the worst failures happen. A bank transfer wrapped in a serializable transaction ([post 8](/blog/transactions-acid-isolation-anomalies-serializability/)) still fails in one place. `COMMIT` leaves the server, the phone loses signal before the HTTP `200 OK` arrives, the app times out and retries on a new connection. TCP suppresses duplicate packets **only inside one connection**. To the database, the retry is a fresh transaction, so it runs the transfer a second time. Two-phase commit between app servers and databases does not reach the phone either.
+The write path now reaches the user's device, and that edge is where the worst failures happen. A bank transfer wrapped in a serializable transaction ([post 8](/transactions-acid-isolation-anomalies-serializability/)) still fails in one place. `COMMIT` leaves the server, the phone loses signal before the HTTP `200 OK` arrives, the app times out and retries on a new connection. TCP suppresses duplicate packets **only inside one connection**. To the database, the retry is a fresh transaction, so it runs the transfer a second time. Two-phase commit between app servers and databases does not reach the phone either.
 
 <UnbundledBDoubleCharge />
 
@@ -182,7 +182,7 @@ Saltzer, Reed and Clark (1984): *"The function in question can completely and co
 
 ### A real case: Stripe's idempotency keys
 
-A client sends a charge to Stripe and the connection drops before the response arrives. The client cannot tell whether the charge happened (a lost request and a lost response look the same), and Stripe's write-up warns that blindly calling again would charge the customer twice. So a sender that retries can only promise **at-least-once** delivery. The fix lives at the endpoints. An operation is **idempotent** when running it twice has the same effect as once ([post 8](/blog/transactions-acid-isolation-anomalies-serializability/)), and a key makes any request idempotent. The client generates a unique **`Idempotency-Key`** per operation (a random string such as a V4 UUID) and sends it in the header of the `POST`. The server links the key to that request's state, so if the first attempt succeeded and only the response was lost, the retry gets the saved result back. A deliberate second charge gets a new key, because a key names one intention. Clients retry with **exponential backoff plus jitter** so a struggling server is not hit by a thundering herd.
+A client sends a charge to Stripe and the connection drops before the response arrives. The client cannot tell whether the charge happened (a lost request and a lost response look the same), and Stripe's write-up warns that blindly calling again would charge the customer twice. So a sender that retries can only promise **at-least-once** delivery. The fix lives at the endpoints. An operation is **idempotent** when running it twice has the same effect as once ([post 8](/transactions-acid-isolation-anomalies-serializability/)), and a key makes any request idempotent. The client generates a unique **`Idempotency-Key`** per operation (a random string such as a V4 UUID) and sends it in the header of the `POST`. The server links the key to that request's state, so if the first attempt succeeded and only the response was lost, the retry gets the saved result back. A deliberate second charge gets a new key, because a key names one intention. Clients retry with **exponential backoff plus jitter** so a struggling server is not hit by a thundering herd.
 
 Do the same inside your own database. Pass the same `request_id` from the client all the way to a `UNIQUE` column, written in the same transaction as the balance changes, so the ID and the effect succeed or fail together even if the server crashes in between:
 
@@ -300,21 +300,21 @@ You do not need Merkle trees on day one. Run a nightly job that sums your input 
 
 <Vi>
 
-Một transaction có thể đúng hoàn toàn mà khách vẫn bị trừ tiền hai lần. Cache, search index và bảng báo cáo có thể mỗi cái đều đúng mà vẫn lệch với database. [Bài 8](/blog/transactions-acid-isolation-anomalies-serializability/), [bài 10](/blog/consistency-consensus-linearizability-logical-clocks-raft/) và [bài 12](/blog/stream-processing-event-logs-cdc-windows-joins/) cho bạn thay đổi an toàn, sự đồng thuận và stream; bài này ghép chúng thành một hệ thống. Thiết kế xử lý được phần lớn các lỗi đó: **ghi mỗi dữ liệu đầu vào một lần vào một log có thứ tự, rồi suy xuất mọi bản sao khác từ log đó.**
+Một transaction có thể đúng hoàn toàn mà khách vẫn bị trừ tiền hai lần. Cache, search index và bảng báo cáo có thể mỗi cái đều đúng mà vẫn lệch với database. [Bài 8](/transactions-acid-isolation-anomalies-serializability/), [bài 10](/consistency-consensus-linearizability-logical-clocks-raft/) và [bài 12](/stream-processing-event-logs-cdc-windows-joins/) cho bạn thay đổi an toàn, sự đồng thuận và stream; bài này ghép chúng thành một hệ thống. Thiết kế xử lý được phần lớn các lỗi đó: **ghi mỗi dữ liệu đầu vào một lần vào một log có thứ tự, rồi suy xuất mọi bản sao khác từ log đó.**
 
 ## 1. Tích hợp dữ liệu không cần thứ tự toàn phần
 
 > Tích hợp dữ liệu là giữ nhiều kho chuyên dụng khớp với nhau. Khi không có thứ tự toàn phần, chỉ cần sắp thứ tự cho các event liên quan, theo key hoặc bằng liên kết nhân quả tường minh.
 
-Hiếm khi một database làm hết mọi việc. Bạn có thể dùng PostgreSQL cho đơn hàng, Elasticsearch cho tìm kiếm, Redis cho session và một kho dữ liệu cho báo cáo. Khó nhất là giữ chúng đồng bộ. **System of record** (kho gốc) là nơi dữ liệu đầu vào được ghi đầu tiên. **Derived data** (dữ liệu suy xuất, [bài 1](/blog/trade-offs-in-data-systems-architecture/)) là mọi thứ dựng từ kho gốc mà bạn có thể dựng lại: index, cache, materialized view.
+Hiếm khi một database làm hết mọi việc. Bạn có thể dùng PostgreSQL cho đơn hàng, Elasticsearch cho tìm kiếm, Redis cho session và một kho dữ liệu cho báo cáo. Khó nhất là giữ chúng đồng bộ. **System of record** (kho gốc) là nơi dữ liệu đầu vào được ghi đầu tiên. **Derived data** (dữ liệu suy xuất, [bài 1](/trade-offs-in-data-systems-architecture/)) là mọi thứ dựng từ kho gốc mà bạn có thể dựng lại: index, cache, materialized view.
 
-Nếu ứng dụng ghi vào PostgreSQL rồi ghi tiếp vào Elasticsearch (**dual write**, như [bài 12](/blog/stream-processing-event-logs-cdc-windows-joins/) đã cho thấy), hai request đồng thời có thể tới hai kho theo thứ tự ngược nhau. Không kho nào biết ai thắng, nên chúng lệch nhau vĩnh viễn. Một trong hai lần ghi mà lỗi thì cũng lệch.
+Nếu ứng dụng ghi vào PostgreSQL rồi ghi tiếp vào Elasticsearch (**dual write**, như [bài 12](/stream-processing-event-logs-cdc-windows-joins/) đã cho thấy), hai request đồng thời có thể tới hai kho theo thứ tự ngược nhau. Không kho nào biết ai thắng, nên chúng lệch nhau vĩnh viễn. Một trong hai lần ghi mà lỗi thì cũng lệch.
 
 <UnbundledADualWrite />
 
 ### Đưa mọi lệnh ghi qua một file log chung
 
-Ghi một lần vào log, bằng event log hoặc **Change Data Capture (CDC)**, tức là đẩy các lệnh insert, update, delete ra khỏi transaction log của database ([bài 12](/blog/stream-processing-event-logs-cdc-windows-joins/)). Khi đó mọi consumer đọc cùng thay đổi theo cùng thứ tự. Bài *The Log* của Jay Kreps coi hệ thống của cả công ty như một database phân tán, trong đó log là sự thật và mỗi kho là một index chuyên biệt. Consumer chạy bất đồng bộ nên lỗi cũng bị khoanh lại: search sập năm phút thì log giữ sự kiện lại và thanh toán vẫn chạy. Khi search sống lại, consumer đọc tiếp từ offset đã lưu.
+Ghi một lần vào log, bằng event log hoặc **Change Data Capture (CDC)**, tức là đẩy các lệnh insert, update, delete ra khỏi transaction log của database ([bài 12](/stream-processing-event-logs-cdc-windows-joins/)). Khi đó mọi consumer đọc cùng thay đổi theo cùng thứ tự. Bài *The Log* của Jay Kreps coi hệ thống của cả công ty như một database phân tán, trong đó log là sự thật và mỗi kho là một index chuyên biệt. Consumer chạy bất đồng bộ nên lỗi cũng bị khoanh lại: search sập năm phút thì log giữ sự kiện lại và thanh toán vẫn chạy. Khi search sống lại, consumer đọc tiếp từ offset đã lưu.
 
 <UnbundledALogFunnel />
 
@@ -322,12 +322,12 @@ Ghi một lần vào log, bằng event log hoặc **Change Data Capture (CDC)**,
 
 Xếp mọi sự kiện thành một thứ tự toàn cục chặt chẽ thì dễ trên một máy. Hệ thống lớn lên là nó vỡ:
 
-- **Throughput phải chia shard**: ghi vượt sức một server thì bạn tách log ra ([bài 7](/blog/sharding-keys-ranges-hashes-hot-spots/)), và sự kiện ở hai shard không có thứ tự xác định với nhau.
+- **Throughput phải chia shard**: ghi vượt sức một server thì bạn tách log ra ([bài 7](/sharding-keys-ranges-hashes-hot-spots/)), và sự kiện ở hai shard không có thứ tự xác định với nhau.
 - **Nhiều region**: một vòng mạng giữa các datacenter mất vài chục đến vài trăm mili giây, nên mỗi region có leader riêng.
 - **Microservice**: mỗi service có database riêng, nên không có log chung nào.
 - **Client offline**: điện thoại cập nhật trạng thái cục bộ từ lâu trước khi server thấy sự kiện.
 
-Ép thứ tự toàn phần là **total order broadcast**, tương đương **consensus** ([bài 10](/blog/consistency-consensus-linearizability-logical-clocks-raft/)). Consensus dồn luồng qua một leader, nên một dòng có thứ tự toàn phần không mở rộng ngang qua nhiều máy được.
+Ép thứ tự toàn phần là **total order broadcast**, tương đương **consensus** ([bài 10](/consistency-consensus-linearizability-logical-clocks-raft/)). Consensus dồn luồng qua một leader, nên một dòng có thứ tự toàn phần không mở rộng ngang qua nhiều máy được.
 
 <UnbundledATotalOrder />
 
@@ -337,7 +337,7 @@ Vậy thứ tự được giữ theo từng shard, không phải toàn cục. Ha
 
 <UnbundledARace />
 
-Có ba cách sửa chưa hoàn hảo mà không cần khóa toàn cục. **Logical clock** (Lamport timestamp, [bài 10](/blog/consistency-consensus-linearizability-logical-clocks-raft/)) đánh số sự kiện theo một thứ tự toàn phần khớp với quan hệ nhân quả, nhưng riêng các con số không phân biệt được nguyên nhân với sự kiện đồng thời (version vector làm được, [bài 6](/blog/replication-when-copies-disagree/)), và bên nhận phải đệm các tin tới lệch thứ tự. **Tham chiếu nhân quả tường minh** ghi lại điều người dùng đã thấy trước khi hành động và gắn ID đó vào sự kiện hành động, để consumer chờ đủ điều kiện tiên quyết. **CRDT** ([bài 6](/blog/replication-when-copies-disagree/)) hội tụ trạng thái sau các chỉnh sửa lệch thứ tự, nhưng không rút lại được tác dụng phụ đã ra khỏi hệ thống.
+Có ba cách sửa chưa hoàn hảo mà không cần khóa toàn cục. **Logical clock** (Lamport timestamp, [bài 10](/consistency-consensus-linearizability-logical-clocks-raft/)) đánh số sự kiện theo một thứ tự toàn phần khớp với quan hệ nhân quả, nhưng riêng các con số không phân biệt được nguyên nhân với sự kiện đồng thời (version vector làm được, [bài 6](/replication-when-copies-disagree/)), và bên nhận phải đệm các tin tới lệch thứ tự. **Tham chiếu nhân quả tường minh** ghi lại điều người dùng đã thấy trước khi hành động và gắn ID đó vào sự kiện hành động, để consumer chờ đủ điều kiện tiên quyết. **CRDT** ([bài 6](/replication-when-copies-disagree/)) hội tụ trạng thái sau các chỉnh sửa lệch thứ tự, nhưng không rút lại được tác dụng phụ đã ra khỏi hệ thống.
 
 > **Điểm cần nhớ khi phỏng vấn:** Write once to an ordered log and derive every other store from it; dual writes diverge and one total order cannot scale, so keep order per shard and use causal references.
 
@@ -357,7 +357,7 @@ Có event log thì đổi schema không cần cắt chuyển một phát. Giữ 
 
 ### Từ kiến trúc Lambda sang xử lý lại hợp nhất
 
-Replay cũng tính lại kết quả trên toàn bộ lịch sử. **Kiến trúc Lambda** (Nathan Marz) xử lý một kho thô bất biến hai lần, bằng engine batch ([bài 11](/blog/batch-processing-unix-pipes-shuffle-dataflow-lakehouse/)) và một engine stream nhanh riêng, rồi gộp kết quả lúc đọc. Giữ cùng một logic nghiệp vụ trong hai framework làm lỗi nhân đôi. Kiểu **Kappa** (thuật ngữ của Kreps) dùng một codebase stream và backfill bằng cách replay log qua nó. Cách này cần đầu vào replay được, **exactly-once output** để các lần ghi dở của task bị crash bị loại bỏ, và **cửa sổ theo event time** ([bài 12](/blog/stream-processing-event-logs-cdc-windows-joins/)): replay sự kiện năm ngoái theo đồng hồ hôm nay sẽ làm xáo trộn mọi cửa sổ.
+Replay cũng tính lại kết quả trên toàn bộ lịch sử. **Kiến trúc Lambda** (Nathan Marz) xử lý một kho thô bất biến hai lần, bằng engine batch ([bài 11](/batch-processing-unix-pipes-shuffle-dataflow-lakehouse/)) và một engine stream nhanh riêng, rồi gộp kết quả lúc đọc. Giữ cùng một logic nghiệp vụ trong hai framework làm lỗi nhân đôi. Kiểu **Kappa** (thuật ngữ của Kreps) dùng một codebase stream và backfill bằng cách replay log qua nó. Cách này cần đầu vào replay được, **exactly-once output** để các lần ghi dở của task bị crash bị loại bỏ, và **cửa sổ theo event time** ([bài 12](/stream-processing-event-logs-cdc-windows-joins/)): replay sự kiện năm ngoái theo đồng hồ hôm nay sẽ làm xáo trộn mọi cửa sổ.
 
 <UnbundledALambdaKappa />
 
@@ -371,7 +371,7 @@ Replay cũng tính lại kết quả trên toàn bộ lịch sử. **Kiến trú
 
 Database vốn đã replay log ngay bên trong, và nhìn vào đó thấy nó thực chất là một bộ các mảnh nối với nhau bằng log.
 
-Chạy `CREATE INDEX`, database quét một snapshot nhất quán, ghi index, bắt kịp các transaction commit trong lúc quét, rồi theo dõi mọi lần ghi sau đó. Đó là **snapshot + backlog + luồng thay đổi đang chạy**: cùng các bước với việc thêm một follower ([bài 6](/blog/replication-when-copies-disagree/)), và cùng cách Debezium khởi động khi gắn CDC vào Kafka. Snapshot quan trọng vì luồng thay đổi chỉ mang các thay đổi từ một thời điểm trở đi.
+Chạy `CREATE INDEX`, database quét một snapshot nhất quán, ghi index, bắt kịp các transaction commit trong lúc quét, rồi theo dõi mọi lần ghi sau đó. Đó là **snapshot + backlog + luồng thay đổi đang chạy**: cùng các bước với việc thêm một follower ([bài 6](/replication-when-copies-disagree/)), và cùng cách Debezium khởi động khi gắn CDC vào Kafka. Snapshot quan trọng vì luồng thay đổi chỉ mang các thay đổi từ một thời điểm trở đi.
 
 <UnbundledACreateIndex />
 
@@ -422,7 +422,7 @@ Mọi dataset suy xuất có một **đường ghi** (write path) tính sẵn k�
 
 > Tính đúng đắn đầu-cuối nghĩa là sự bảo đảm phủ cả đường đi từ người dùng tới dữ liệu. Một request ID duy nhất, được kiểm tra tại nơi ghi, chặn việc retry áp dụng hai lần.
 
-Giờ đường ghi đã vươn tới thiết bị người dùng, và rìa đó là nơi xảy ra các lỗi tệ nhất. Một lệnh chuyển tiền bọc trong transaction serializable ([bài 8](/blog/transactions-acid-isolation-anomalies-serializability/)) vẫn hỏng ở một chỗ. `COMMIT` rời server, điện thoại mất sóng trước khi HTTP `200 OK` về tới, app timeout và retry trên một kết nối mới. TCP chỉ loại gói trùng **bên trong một kết nối**. Với database, retry là một transaction mới, nên nó chạy lệnh chuyển tiền lần thứ hai. Two-phase commit giữa app server và database cũng không với tới chiếc điện thoại.
+Giờ đường ghi đã vươn tới thiết bị người dùng, và rìa đó là nơi xảy ra các lỗi tệ nhất. Một lệnh chuyển tiền bọc trong transaction serializable ([bài 8](/transactions-acid-isolation-anomalies-serializability/)) vẫn hỏng ở một chỗ. `COMMIT` rời server, điện thoại mất sóng trước khi HTTP `200 OK` về tới, app timeout và retry trên một kết nối mới. TCP chỉ loại gói trùng **bên trong một kết nối**. Với database, retry là một transaction mới, nên nó chạy lệnh chuyển tiền lần thứ hai. Two-phase commit giữa app server và database cũng không với tới chiếc điện thoại.
 
 <UnbundledBDoubleCharge />
 
@@ -434,7 +434,7 @@ Saltzer, Reed và Clark (1984): *"The function in question can completely and co
 
 ### Ca thực tế: idempotency key của Stripe
 
-Client gửi lệnh tính tiền tới Stripe và kết nối đứt trước khi có phản hồi. Client không biết khoản tiền đã bị trừ hay chưa (request mất và phản hồi mất trông giống hệt nhau), và bài viết của Stripe cảnh báo cứ gọi lại bừa sẽ tính tiền khách hai lần. Vì thế bên gửi có retry chỉ hứa được giao **ít nhất một lần (at-least-once)**. Cách sửa nằm ở hai đầu. Một thao tác **idempotent** (luỹ đẳng) khi chạy hai lần cho kết quả giống chạy một lần ([bài 8](/blog/transactions-acid-isolation-anomalies-serializability/)), và một key biến bất kỳ request nào thành idempotent. Client tạo một **`Idempotency-Key`** duy nhất cho mỗi thao tác (chuỗi ngẫu nhiên như UUID v4) và gửi trong header của `POST`. Server gắn key với trạng thái của request đó, nên nếu lần đầu thành công mà chỉ phản hồi bị mất thì lần retry nhận lại kết quả đã lưu. Một lần tính tiền thứ hai có chủ ý thì dùng key mới, vì một key đặt tên cho một ý định. Client retry bằng **exponential backoff cộng jitter** để server đang yếu không bị cả đàn request đổ vào cùng lúc (thundering herd).
+Client gửi lệnh tính tiền tới Stripe và kết nối đứt trước khi có phản hồi. Client không biết khoản tiền đã bị trừ hay chưa (request mất và phản hồi mất trông giống hệt nhau), và bài viết của Stripe cảnh báo cứ gọi lại bừa sẽ tính tiền khách hai lần. Vì thế bên gửi có retry chỉ hứa được giao **ít nhất một lần (at-least-once)**. Cách sửa nằm ở hai đầu. Một thao tác **idempotent** (luỹ đẳng) khi chạy hai lần cho kết quả giống chạy một lần ([bài 8](/transactions-acid-isolation-anomalies-serializability/)), và một key biến bất kỳ request nào thành idempotent. Client tạo một **`Idempotency-Key`** duy nhất cho mỗi thao tác (chuỗi ngẫu nhiên như UUID v4) và gửi trong header của `POST`. Server gắn key với trạng thái của request đó, nên nếu lần đầu thành công mà chỉ phản hồi bị mất thì lần retry nhận lại kết quả đã lưu. Một lần tính tiền thứ hai có chủ ý thì dùng key mới, vì một key đặt tên cho một ý định. Client retry bằng **exponential backoff cộng jitter** để server đang yếu không bị cả đàn request đổ vào cùng lúc (thundering herd).
 
 Làm y vậy ngay trong database của bạn. Truyền cùng một `request_id` từ client xuống tới một cột `UNIQUE`, ghi trong cùng transaction với các thay đổi số dư, để ID và tác dụng cùng thành công hoặc cùng thất bại kể cả khi server sập giữa chừng:
 

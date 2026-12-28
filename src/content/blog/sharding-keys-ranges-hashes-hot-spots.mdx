@@ -57,7 +57,7 @@ import InterviewQ from '../../components/mdx/InterviewQ.astro';
 
 <Figure src={heroImg} alt="Aerial view of rows of shipping containers lined up alongside freight rail tracks in an intermodal yard" caption="An intermodal yard packs cargo into fixed-size containers so cranes can shift whole units onto new trains without unpacking them. Sharding works best on the same principle. Photo: Sam LaRussa, CC BY 2.0." sourceTitle="Wikimedia Commons: Intermodal (CSX Bedford Park)" sourceUrl="https://commons.wikimedia.org/wiki/File:Intermodal_(48250806881).jpg" />
 
-A single server holds far more data than most teams expect. When it finally runs out of disk, IOPS or write capacity, replicas ([post 6](/blog/replication-when-copies-disagree/)) stop helping, because every replica still absorbs every write. You have to cut the data into pieces and put each piece on its own machine. Each piece is a **shard** (also called a partition, range, region or tablet). Notion and Discord show where teams get burned once they do.
+A single server holds far more data than most teams expect. When it finally runs out of disk, IOPS or write capacity, replicas ([post 6](/replication-when-copies-disagree/)) stop helping, because every replica still absorbs every write. You have to cut the data into pieces and put each piece on its own machine. Each piece is a **shard** (also called a partition, range, region or tablet). Notion and Discord show where teams get burned once they do.
 
 <ShardingAOneNode />
 
@@ -91,7 +91,7 @@ Sharding by tenant also isolates one tenant's expensive export from the rest, ma
 
 <Figure src={heroImg} alt="Toàn cảnh từ trên cao một bãi trung chuyển container xếp thành từng hàng dọc đường ray tàu hoả" caption="Bãi trung chuyển đóng hàng vào các container chuẩn kích thước để cần cẩu nhấc trọn vẹn từng thùng sang đoàn tàu mới mà không cần bóc dỡ bên trong. Chia shard hiệu quả cũng dựa trên đúng nguyên tắc đó. Ảnh: Sam LaRussa, CC BY 2.0." sourceTitle="Wikimedia Commons: Intermodal (CSX Bedford Park)" sourceUrl="https://commons.wikimedia.org/wiki/File:Intermodal_(48250806881).jpg" />
 
-Một máy chủ đơn lẻ chứa được nhiều dữ liệu hơn hẳn suy nghĩ của đa số đội ngũ. Chỉ khi đĩa, IOPS hay tốc độ ghi chạm trần thì replica ([bài 6](/blog/replication-when-copies-disagree/)) mới hết tác dụng, vì replica nào cũng vẫn phải nhận đủ mọi lệnh ghi. Lúc đó bạn phải cắt dữ liệu thành từng mảnh và đặt mỗi mảnh trên một máy riêng. Mỗi mảnh là một **shard** (còn gọi là partition, range, region hay tablet). Notion và Discord cho thấy cái bẫy nằm ở đâu khi bắt đầu chia.
+Một máy chủ đơn lẻ chứa được nhiều dữ liệu hơn hẳn suy nghĩ của đa số đội ngũ. Chỉ khi đĩa, IOPS hay tốc độ ghi chạm trần thì replica ([bài 6](/replication-when-copies-disagree/)) mới hết tác dụng, vì replica nào cũng vẫn phải nhận đủ mọi lệnh ghi. Lúc đó bạn phải cắt dữ liệu thành từng mảnh và đặt mỗi mảnh trên một máy riêng. Mỗi mảnh là một **shard** (còn gọi là partition, range, region hay tablet). Notion và Discord cho thấy cái bẫy nằm ở đâu khi bắt đầu chia.
 
 <ShardingAOneNode />
 
@@ -203,7 +203,7 @@ The hash of section 2 spreads distinct keys evenly, yet it cannot spread one key
 
 <ShardingAHotKeySkew />
 
-Discord describes the same wall. A big announcement that notifies `@everyone` sends a crowd to read one channel, and every read lands on the replicas of one `(channel_id, bucket)` partition. A quorum read ([post 6](/blog/replication-when-copies-disagree/)) waits for several replicas, so the slowdown spreads to every node holding that partition. Salting would not help, because this is a read storm on one key and salting would make each read fan out. Discord put Rust data services between the API and the database, routed by channel with consistent hashing (section 4 explains it), so one worker sees all reads for a channel and turns the crowd into a single query. With the move from 177 Cassandra nodes to 72 ScyllaDB nodes, Discord reports historical-read p99 falling from 40–125 ms to about 15 ms.
+Discord describes the same wall. A big announcement that notifies `@everyone` sends a crowd to read one channel, and every read lands on the replicas of one `(channel_id, bucket)` partition. A quorum read ([post 6](/replication-when-copies-disagree/)) waits for several replicas, so the slowdown spreads to every node holding that partition. Salting would not help, because this is a read storm on one key and salting would make each read fan out. Discord put Rust data services between the API and the database, routed by channel with consistent hashing (section 4 explains it), so one worker sees all reads for a channel and turns the crowd into a single query. With the move from 177 Cassandra nodes to 72 ScyllaDB nodes, Discord reports historical-read p99 falling from 40–125 ms to about 15 ms.
 
 <ShardingDiscordCoalescing />
 
@@ -265,7 +265,7 @@ Hàm băm ở mục 2 rải đều các khoá khác nhau, nhưng không rải đ
 
 <ShardingAHotKeySkew />
 
-Discord mô tả đúng bức tường này. Một thông báo lớn gọi `@everyone` khiến cả đám đông cùng đọc một kênh, và mọi lệnh đọc dội vào các replica của một partition `(channel_id, bucket)`. Đọc quorum ([bài 6](/blog/replication-when-copies-disagree/)) phải chờ nhiều replica, nên độ trễ lan sang mọi node giữ partition đó. Thêm muối không giúp được, vì đây là bão đọc trên một khoá và muối chỉ làm mỗi lệnh đọc phải hỏi nhiều khoá. Discord đặt các data service viết bằng Rust giữa API và database, định tuyến theo kênh bằng consistent hashing (mục 4 giải thích), nên một worker thấy toàn bộ lệnh đọc của một kênh và biến đám đông thành đúng một truy vấn. Cùng với việc chuyển từ 177 node Cassandra sang 72 node ScyllaDB, Discord cho biết p99 đọc tin cũ giảm từ 40–125 ms xuống khoảng 15 ms.
+Discord mô tả đúng bức tường này. Một thông báo lớn gọi `@everyone` khiến cả đám đông cùng đọc một kênh, và mọi lệnh đọc dội vào các replica của một partition `(channel_id, bucket)`. Đọc quorum ([bài 6](/replication-when-copies-disagree/)) phải chờ nhiều replica, nên độ trễ lan sang mọi node giữ partition đó. Thêm muối không giúp được, vì đây là bão đọc trên một khoá và muối chỉ làm mỗi lệnh đọc phải hỏi nhiều khoá. Discord đặt các data service viết bằng Rust giữa API và database, định tuyến theo kênh bằng consistent hashing (mục 4 giải thích), nên một worker thấy toàn bộ lệnh đọc của một kênh và biến đám đông thành đúng một truy vấn. Cùng với việc chuyển từ 177 node Cassandra sang 72 node ScyllaDB, Discord cho biết p99 đọc tin cũ giảm từ 40–125 ms xuống khoảng 15 ms.
 
 <ShardingDiscordCoalescing />
 
@@ -393,12 +393,12 @@ Rebalancing keeps moving shards between machines, so nobody can hardcode where a
 
 ### Keeping the shard map consistent without split-brain
 
-Every node, proxy or smart client must learn when a shard changes owner. If two controllers disagree about who owns shard 17, you get **split-brain** ([post 6](/blog/replication-when-copies-disagree/)) and corrupted data.
+Every node, proxy or smart client must learn when a shard changes owner. If two controllers disagree about who owns shard 17, you get **split-brain** ([post 6](/replication-when-copies-disagree/)) and corrupted data.
 
 <ShardingBSplitBrain />
 
-- **Consensus-backed coordination** (a small group of nodes that agree on one answer, [post 10](/blog/consistency-consensus-linearizability-logical-clocks-raft/)): HBase and SolrCloud use ZooKeeper, Kubernetes uses etcd, and Kafka, CockroachDB, YugabyteDB, TiDB and ScyllaDB embed Raft. Routers watch that store, so there is one authoritative owner.
-- **Gossip:** Riak spreads cluster state peer to peer. It tolerates briefly conflicting views, which suits only leaderless systems ([post 6](/blog/replication-when-copies-disagree/)) built for weak consistency.
+- **Consensus-backed coordination** (a small group of nodes that agree on one answer, [post 10](/consistency-consensus-linearizability-logical-clocks-raft/)): HBase and SolrCloud use ZooKeeper, Kubernetes uses etcd, and Kafka, CockroachDB, YugabyteDB, TiDB and ScyllaDB embed Raft. Routers watch that store, so there is one authoritative owner.
+- **Gossip:** Riak spreads cluster state peer to peer. It tolerates briefly conflicting views, which suits only leaderless systems ([post 6](/replication-when-copies-disagree/)) built for weak consistency.
 
 Even with Raft or ZooKeeper, watch the **cutover window** while a shard moves from node A to B: requests in flight to A need a clean redirect or retry. Use DNS to find the stable addresses of routers, never for a fast-changing key-to-shard map.
 
@@ -456,12 +456,12 @@ Rebalancing liên tục dời shard giữa các máy, nên không ai cố địn
 
 ### Giữ bản đồ shard thống nhất mà không bị split-brain
 
-Mọi node, proxy hay smart client đều phải biết ngay khi một shard đổi chủ. Nếu hai bộ điều khiển cùng tưởng mình giữ bản đồ đúng cho shard 17, hệ thống bị **split-brain** ([bài 6](/blog/replication-when-copies-disagree/)) và hỏng dữ liệu.
+Mọi node, proxy hay smart client đều phải biết ngay khi một shard đổi chủ. Nếu hai bộ điều khiển cùng tưởng mình giữ bản đồ đúng cho shard 17, hệ thống bị **split-brain** ([bài 6](/replication-when-copies-disagree/)) và hỏng dữ liệu.
 
 <ShardingBSplitBrain />
 
-- **Điều phối dựa trên đồng thuận (consensus)** (một nhóm nhỏ node thống nhất về một câu trả lời duy nhất, [bài 10](/blog/consistency-consensus-linearizability-logical-clocks-raft/)): HBase và SolrCloud dùng ZooKeeper, Kubernetes dùng etcd, còn Kafka, CockroachDB, YugabyteDB, TiDB và ScyllaDB nhúng Raft. Bộ định tuyến theo dõi kho này nên chỉ có một chủ sở hữu hợp lệ.
-- **Gossip:** Riak truyền trạng thái cụm từ node sang node. Cách này chấp nhận có lúc các máy thấy bản đồ lệch nhau, chỉ hợp với hệ leaderless ([bài 6](/blog/replication-when-copies-disagree/)) chấp nhận nhất quán yếu.
+- **Điều phối dựa trên đồng thuận (consensus)** (một nhóm nhỏ node thống nhất về một câu trả lời duy nhất, [bài 10](/consistency-consensus-linearizability-logical-clocks-raft/)): HBase và SolrCloud dùng ZooKeeper, Kubernetes dùng etcd, còn Kafka, CockroachDB, YugabyteDB, TiDB và ScyllaDB nhúng Raft. Bộ định tuyến theo dõi kho này nên chỉ có một chủ sở hữu hợp lệ.
+- **Gossip:** Riak truyền trạng thái cụm từ node sang node. Cách này chấp nhận có lúc các máy thấy bản đồ lệch nhau, chỉ hợp với hệ leaderless ([bài 6](/replication-when-copies-disagree/)) chấp nhận nhất quán yếu.
 
 Kể cả có Raft hay ZooKeeper, hãy để ý **khoảng chuyển giao (cutover window)** lúc shard dời từ máy A sang B: request đang bay tới A cần được chuyển hướng hoặc retry sạch sẽ. Dùng DNS để tìm địa chỉ ổn định của router, đừng dùng nó để tra bản đồ khoá-tới-shard vốn đổi liên tục.
 

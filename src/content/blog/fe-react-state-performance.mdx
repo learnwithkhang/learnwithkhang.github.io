@@ -52,9 +52,9 @@ import Vi from '../../components/mdx/Vi.astro';
 
 <En>
 
-The [previous post](/blog/fe-react-hooks/) left the app working and growing. State is now spread over many components, the same data is fetched in several places, and typing in a search box feels slow. This last post of the series covers what decides all of that: where data lives, how server data is cached, how to make rendering cheaper, how to survive errors, and what React 19 added.
+The [previous post](/fe-react-hooks/) left the app working and growing. State is now spread over many components, the same data is fetched in several places, and typing in a search box feels slow. This last post of the series covers what decides all of that: where data lives, how server data is cached, how to make rendering cheaper, how to survive errors, and what React 19 added.
 
-One pair of questions holds it together. For every piece of data, ask **who owns it, and who has to re-render when it changes?** Re-rendering means that React calls a component again, as [the rendering post](/blog/fe-react-rendering/) described.
+One pair of questions holds it together. For every piece of data, ask **who owns it, and who has to re-render when it changes?** Re-rendering means that React calls a component again, as [the rendering post](/fe-react-rendering/) described.
 
 ## 1. Local, lifted and derived state
 
@@ -350,15 +350,15 @@ Eight posts, one table. Each row is a question you are likely to hear and the pl
 
 | Question | Post and section |
 |---|---|
-| What happens after you type a URL? | [How the Web works](/blog/fe-how-the-web-works/), 1 and 6 |
-| What are CORS, XSS and CSRF? | [How the Web works](/blog/fe-how-the-web-works/), 4 and 5 |
-| What is semantic HTML? | [HTML](/blog/fe-html/), 4 |
-| How is specificity decided? | [CSS](/blog/fe-css/), 2 |
-| What is a closure? | [JavaScript, the language](/blog/fe-javascript-language/), 6 |
-| Explain the event loop | [JavaScript in the browser](/blog/fe-javascript-browser/), 3 |
-| When does a component re-render, and why keys? | [React rendering](/blog/fe-react-rendering/), 5 and 6 |
-| When do you need an effect, and what is cleanup? | [React hooks](/blog/fe-react-hooks/), 2, 3 and 8 |
-| What is the component lifecycle? | [React hooks](/blog/fe-react-hooks/), 4 |
+| What happens after you type a URL? | [How the Web works](/fe-how-the-web-works/), 1 and 6 |
+| What are CORS, XSS and CSRF? | [How the Web works](/fe-how-the-web-works/), 4 and 5 |
+| What is semantic HTML? | [HTML](/fe-html/), 4 |
+| How is specificity decided? | [CSS](/fe-css/), 2 |
+| What is a closure? | [JavaScript, the language](/fe-javascript-language/), 6 |
+| Explain the event loop | [JavaScript in the browser](/fe-javascript-browser/), 3 |
+| When does a component re-render, and why keys? | [React rendering](/fe-react-rendering/), 5 and 6 |
+| When do you need an effect, and what is cleanup? | [React hooks](/fe-react-hooks/), 2, 3 and 8 |
+| What is the component lifecycle? | [React hooks](/fe-react-hooks/), 4 |
 | Context or Redux? | This post, 2 and 3 |
 | How would you make a slow React screen fast? | This post, 1, 5 and 6 |
 
@@ -467,9 +467,9 @@ That closes the series. From a URL to a screen that updates itself, the habit th
 
 <Vi>
 
-[Bài trước](/blog/fe-react-hooks/) dừng ở lúc app đã chạy được và bắt đầu to ra. State nằm rải ở nhiều component, cùng một dữ liệu bị tải ở vài nơi, và gõ vào ô tìm kiếm thì thấy giật. Bài cuối của series nói về những thứ quyết định mấy chuyện đó: dữ liệu để ở đâu, cache dữ liệu server thế nào, làm sao để render đỡ tốn, gặp lỗi thì sao, và React 19 có gì mới.
+[Bài trước](/fe-react-hooks/) dừng ở lúc app đã chạy được và bắt đầu to ra. State nằm rải ở nhiều component, cùng một dữ liệu bị tải ở vài nơi, và gõ vào ô tìm kiếm thì thấy giật. Bài cuối của series nói về những thứ quyết định mấy chuyện đó: dữ liệu để ở đâu, cache dữ liệu server thế nào, làm sao để render đỡ tốn, gặp lỗi thì sao, và React 19 có gì mới.
 
-Cả bài xoay quanh một cặp câu hỏi. Với mỗi dữ liệu, hãy hỏi **ai sở hữu nó, và khi nó đổi thì ai phải re-render?** Re-render là React gọi lại component, như [bài về render](/blog/fe-react-rendering/) đã nói.
+Cả bài xoay quanh một cặp câu hỏi. Với mỗi dữ liệu, hãy hỏi **ai sở hữu nó, và khi nó đổi thì ai phải re-render?** Re-render là React gọi lại component, như [bài về render](/fe-react-rendering/) đã nói.
 
 ## 1. State tại chỗ, đưa lên và state suy ra
 
@@ -765,15 +765,15 @@ Tám bài gói trong một bảng. Mỗi dòng là một câu dễ gặp và ch�
 
 | Câu hỏi | Bài và phần |
 |---|---|
-| Gõ URL xong thì chuyện gì xảy ra? | [Web hoạt động thế nào](/blog/fe-how-the-web-works/), phần 1 và 6 |
-| CORS, XSS, CSRF là gì? | [Web hoạt động thế nào](/blog/fe-how-the-web-works/), phần 4 và 5 |
-| Semantic HTML là gì? | [HTML](/blog/fe-html/), phần 4 |
-| Specificity tính thế nào? | [CSS](/blog/fe-css/), phần 2 |
-| Closure là gì? | [JavaScript, ngôn ngữ](/blog/fe-javascript-language/), phần 6 |
-| Giải thích event loop | [JavaScript trong trình duyệt](/blog/fe-javascript-browser/), phần 3 |
-| Khi nào component re-render, key để làm gì? | [React render](/blog/fe-react-rendering/), phần 5 và 6 |
-| Khi nào cần effect, cleanup là gì? | [React hooks](/blog/fe-react-hooks/), phần 2, 3 và 8 |
-| Lifecycle của component là gì? | [React hooks](/blog/fe-react-hooks/), phần 4 |
+| Gõ URL xong thì chuyện gì xảy ra? | [Web hoạt động thế nào](/fe-how-the-web-works/), phần 1 và 6 |
+| CORS, XSS, CSRF là gì? | [Web hoạt động thế nào](/fe-how-the-web-works/), phần 4 và 5 |
+| Semantic HTML là gì? | [HTML](/fe-html/), phần 4 |
+| Specificity tính thế nào? | [CSS](/fe-css/), phần 2 |
+| Closure là gì? | [JavaScript, ngôn ngữ](/fe-javascript-language/), phần 6 |
+| Giải thích event loop | [JavaScript trong trình duyệt](/fe-javascript-browser/), phần 3 |
+| Khi nào component re-render, key để làm gì? | [React render](/fe-react-rendering/), phần 5 và 6 |
+| Khi nào cần effect, cleanup là gì? | [React hooks](/fe-react-hooks/), phần 2, 3 và 8 |
+| Lifecycle của component là gì? | [React hooks](/fe-react-hooks/), phần 4 |
 | Context hay Redux? | Bài này, phần 2 và 3 |
 | Màn hình React bị chậm thì làm sao? | Bài này, phần 1, 5 và 6 |
 
