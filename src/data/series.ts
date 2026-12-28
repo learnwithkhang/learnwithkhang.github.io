@@ -58,6 +58,8 @@ export interface SeriesPath {
 
 export interface Series {
   id: string;
+  /** Vietnamese name for tiles; the English one is `cover.title` */
+  shortVi: string;
   title: L10n;
   kicker: L10n;
   tagline: L10n;
@@ -73,6 +75,7 @@ export interface Series {
 
 const refactoringUi: Series = {
   id: 'refactoring-ui',
+  shortVi: 'Thiết kế UI cho lập trình viên',
   title: {
     en: 'UI design for developers',
     vi: 'Thiết kế UI cho developer',
@@ -334,6 +337,7 @@ const D = {
 
 const ddia: Series = {
   id: 'ddia',
+  shortVi: 'Hệ thống dữ liệu dưới áp lực',
   title: {
     en: 'Data systems, explained by the outages that shaped them',
     vi: 'Hệ thống dữ liệu, giải thích qua những sự cố đã định hình chúng',
@@ -611,6 +615,7 @@ const G = {
 
 const golang: Series = {
   id: 'golang',
+  shortVi: 'Go hoạt động thế nào',
   title: {
     en: 'Go for interviews',
     vi: 'Go cho phỏng vấn',
@@ -889,6 +894,7 @@ const S = {
 
 const stocksBasics: Series = {
   id: 'stocks-basics',
+  shortVi: 'Chứng khoán cơ bản',
   title: {
     en: 'Stock market basics',
     vi: 'Chứng khoán cơ bản',
@@ -1112,6 +1118,7 @@ const B = {
 
 const backend: Series = {
   id: 'backend',
+  shortVi: 'Backend với Go',
   title: {
     en: 'Backend with Go and Gin',
     vi: 'Backend với Go và Gin',
@@ -1369,6 +1376,7 @@ const AT = {
 
 const aiTrading: Series = {
   id: 'ai-trading',
+  shortVi: 'AI cho hệ thống thị trường',
   title: {
     en: 'AI for market systems, from the first order to the agent that decides',
     vi: 'AI trong chứng khoán, từ cây lệnh đầu tiên tới agent ra quyết định',
@@ -1730,6 +1738,7 @@ const A = {
 
 const softwareArchitecture: Series = {
   id: 'software-architecture',
+  shortVi: 'Kiến trúc phần mềm',
   title: {
     en: 'Software architecture, one trade-off at a time',
     vi: 'Kiến trúc phần mềm và những lần đánh đổi',
@@ -2083,6 +2092,7 @@ const N = {
 
 const net: Series = {
   id: 'net',
+  shortVi: 'Mạng máy tính',
   title: {
     en: 'Computer networking for Senior SWE interviews',
     vi: 'Mạng máy tính cho phỏng vấn Senior SWE',
@@ -2353,6 +2363,7 @@ const DS = {
 
 const dsa: Series = {
   id: 'dsa',
+  shortVi: 'Cấu trúc dữ liệu và giải thuật',
   title: {
     en: 'Data structures and algorithms, the common-sense way',
     vi: 'Cấu trúc dữ liệu và giải thuật, hiểu bằng lẽ thường',
@@ -2682,6 +2693,7 @@ const DB = {
 
 const db: Series = {
   id: 'db',
+  shortVi: 'Cơ sở dữ liệu quan hệ',
   title: {
     en: 'Relational databases, from the query down to the disk',
     vi: 'Cơ sở dữ liệu quan hệ, từ câu truy vấn xuống tận đĩa',
@@ -2972,6 +2984,7 @@ const db: Series = {
 
 const systemDesign: Series = {
   id: 'system-design',
+  shortVi: 'Phỏng vấn thiết kế hệ thống',
   title: {
     en: 'System design interviews, one round at a time',
     vi: 'Phỏng vấn thiết kế hệ thống, từng buổi một',
@@ -3111,6 +3124,7 @@ const systemDesign: Series = {
 
 const frontend: Series = {
   id: 'frontend',
+  shortVi: 'Frontend',
   title: {
     en: 'Frontend: the Web, then React',
     vi: 'Frontend: nền tảng Web, rồi tới React',

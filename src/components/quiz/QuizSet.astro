@@ -25,7 +25,7 @@ const { set, index, total, offset, postSlug, slugPairs, totalQuestions } = Astro
     <h2 class="quiz-set-title"><T en={set.title.en} vi={set.title.vi} /></h2>
   </header>
 
-  <div class="quiz-set-body">
+  <div class:list={['quiz-set-body', { 'has-figure': !!set.context.media?.length }]}>
     <aside class="quiz-context" aria-label="Scenario">
       <p class="quiz-context-label"><T en="Scenario" vi="Tình huống" /></p>
       <QuizContext en={set.context.text.en} vi={set.context.text.vi} />

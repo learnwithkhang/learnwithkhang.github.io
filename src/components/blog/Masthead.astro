@@ -1,0 +1,22 @@
+---
+// Nameplate of the home page: the site name across the full width, one sentence, and the numbers.
+import content, { ui } from '../../data/content';
+import T from '../T.astro';
+interface Props { stats: { value: string; label: { en: string; vi: string } }[] }
+const { stats } = Astro.props;
+---
+<header class="mast">
+  <h1 class="mast-name">{content.meta.title}</h1>
+  <div class="mast-line">
+    <p class="mast-lede"><T en={ui.mastLede.en} vi={ui.mastLede.vi} /></p>
+    <p class="mast-stats">
+      {stats.map((s) => <span><b>{s.value}</b> <T en={s.label.en} vi={s.label.vi} /></span>)}
+    </p>
+  </div>
+</header>
+
+<script>
+  // Without this script the small name in the menu simply stays visible.
+  const mast = document.querySelector('.mast');
+  if (mast) new IntersectionObserver(([e]) => mast.classList.toggle('is-in-view', e.isIntersecting), { rootMargin: '-68px 0px 0px' }).observe(mast);
+</script>

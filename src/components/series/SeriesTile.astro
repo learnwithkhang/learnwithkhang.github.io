@@ -1,0 +1,24 @@
+---
+// One series on the home page. `tone` null = photo above the text. A tone = no photo: the name is
+// set large on a solid colour, for series whose cover photo is already used by another series.
+import { Image } from 'astro:assets';
+import type { SeriesView } from '../../utils/series';
+import { ui } from '../../data/content';
+import T from '../T.astro';
+interface Props { view: SeriesView; tone?: 'red' | 'ink' | 'gold' | null; wide?: boolean }
+const { view, tone = null, wide = false } = Astro.props;
+const { series, publishedCount } = view;
+const { lead = '', accent, rest = '' } = series.cover.title;
+---
+<article class:list={['tile', { 'is-wide': wide }, tone && `tile-${tone}`]}>
+  {!tone && (
+    <div class="tile-media">
+      <Image src={series.cover.image} alt="" style={`object-position: ${series.cover.position}`} widths={[400, 720, 1080]} sizes={wide ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 900px) 33vw, 100vw'} loading="lazy" />
+    </div>
+  )}
+  <div class="tile-text">
+    <h3 class="tile-title"><a href={view.url}><T en={`${lead}${accent}${rest}`} vi={series.shortVi} /></a></h3>
+    <p class="tile-tagline"><T en={series.tagline.en} vi={series.tagline.vi} /></p>
+    <p class="tile-meta">{publishedCount} <T en={ui.postsCount.en} vi={ui.postsCount.vi} /></p>
+  </div>
+</article>
