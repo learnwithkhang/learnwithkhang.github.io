@@ -1,0 +1,736 @@
+---
+title: "Graph patterns: grids, job order and groups"
+title_vi: "Các dạng bài đồ thị: grid, thứ tự công việc và nhóm"
+description: "Recognise the graph inside a problem: grid search, BFS from many starts, topological sort, cycle detection and union-find, and how to choose."
+description_vi: "Nhận ra đồ thị nằm trong đề: tìm đường trên grid, BFS nhiều nguồn, topological sort, phát hiện cycle, union-find và cách chọn."
+date: 2026-12-28
+category: "system-design"
+tags: ["dsa", "algorithms", "graph", "python", "interview"]
+cover: "../../assets/series/cover-data-hard-drive.jpg"
+cover_alt: "An IDE hard drive with its cover removed, showing the silver platter, the actuator arm and the read/write head."
+sources:
+  - { title: "Breadth-first search", author: "CP-Algorithms", url: "https://cp-algorithms.com/graph/breadth-first-search.html" }
+  - { title: "Topological sorting", author: "CP-Algorithms", url: "https://cp-algorithms.com/graph/topological-sort.html" }
+  - { title: "graphlib: functionality to operate with graph-like structures", author: "Python docs", url: "https://docs.python.org/3/library/graphlib.html" }
+  - { title: "Disjoint Set Union", author: "CP-Algorithms", url: "https://cp-algorithms.com/data_structures/disjoint_set_union.html" }
+  - { title: "Algorithms, 4th ed., 1.5 Case study: union-find", author: "Robert Sedgewick and Kevin Wayne (Princeton University)", url: "https://algs4.cs.princeton.edu/15uf/" }
+---
+
+import Dsp17Choose from '../../components/mdx/Dsp17Choose.astro';
+import Dsp17Grid from '../../components/mdx/Dsp17Grid.astro';
+import Dsp17Order from '../../components/mdx/Dsp17Order.astro';
+import Dsp17OrderDemo from '../../components/mdx/Dsp17OrderDemo.astro';
+import Dsp17Union from '../../components/mdx/Dsp17Union.astro';
+import Dsp17UnionDemo from '../../components/mdx/Dsp17UnionDemo.astro';
+import Dsp17Wave from '../../components/mdx/Dsp17Wave.astro';
+import Dsp17WaveDemo from '../../components/mdx/Dsp17WaveDemo.astro';
+import En from '../../components/mdx/En.astro';
+import InterviewQ from '../../components/mdx/InterviewQ.astro';
+import TerminalOutput from '../../components/mdx/TerminalOutput.astro';
+import Vi from '../../components/mdx/Vi.astro';
+
+<En>
+
+The [previous post](/dsa-backtracking/) walked a tree of choices and undid each choice, so that the same place could be reached again by another route. It left open the grids and the tasks that depend on each other, where visiting each place once is enough.
+
+Those are graph problems, although the word "graph" rarely appears in them. In each one, ask three things: **what are the vertices, what are the edges, and what must I remember about each vertex?**
+
+| What the question says | Pattern | Section |
+|---|---|---|
+| A map, a maze, a board; fewest moves | BFS on a grid | 1 |
+| The nearest of several exits, shops or servers; something spreading from many places | BFS from many starts | 2 |
+| This must happen before that; is there a circular dependency? | Topological sort | 3 |
+| Links arrive one by one; are these two in the same group? | Union-find | 4 |
+
+## 1. A grid is a graph
+
+> A grid is a graph whose vertices are its squares and whose edges join squares side by side. The neighbours are computed from the row and column, so no adjacency list is stored.
+
+**How to spot it.** The input is a table of characters or numbers, and you may move up, down, left or right. Our problem: a maze of 5 rows and 8 columns, where `S` is the start, `E` the way out and `#` a wall. What is the shortest way out, in moves?
+
+<Dsp17Grid />
+
+A free square is a vertex, and a step to a free square beside it is an edge. One small function replaces the adjacency list of [post 13](/dsa-graphs/):
+
+```python
+def neighbours(grid, row, col):
+    for r, c in ((row - 1, col), (row + 1, col), (row, col - 1), (row, col + 1)):
+        if 0 <= r < len(grid) and 0 <= c < len(grid[0]) and grid[r][c] != "#":
+            yield r, c
+```
+
+**The slow way.** Try every path that does not cross itself, as the previous post did: step onto a square, search on from it, then undo the step. The shortest path that reaches `E` wins.
+
+It is correct, but a square is entered again for every route that leads to it. The time grows exponentially with the number of squares R × C. The space is `O(R × C)`, for the current path.
+
+**The fast way.** The work repeated is exploring the same square. BFS keeps a set `seen` and lets each square into the queue once.
+
+Nothing is lost by ignoring the later routes. The queue hands out squares in order of distance: first every square 1 move away, then every square 2 moves away. So the first route that reaches a square is a shortest one, and a later route to it cannot be shorter. Each square is handled once with at most 4 neighbours: `O(R × C)` time and space.
+
+**Code.**
+
+```python
+def escape_bfs(maze, start):
+    queue = deque([(start, 0)])
+    seen = {start}
+    steps = 0
+    while queue:
+        (row, col), moves = queue.popleft()
+        steps += 1
+        if maze[row][col] == "E":
+            return moves, steps
+        for square in neighbours(maze, row, col):
+            if square not in seen:
+                seen.add(square)
+                queue.append((square, moves + 1))
+    return None, steps
+```
+
+An open room shows the gap:
+
+| Open room | 3×3 | 4×4 | 5×5 | 6×6 |
+|---|---|---|---|---|
+| Every path, squares entered | 51 | 1,271 | 90,111 | 18,470,411 |
+| BFS, squares taken | 9 | 16 | 25 | 36 |
+
+The same code answers other questions. The size of one connected area is the number of squares that end up in `seen`. Whether two squares are connected is whether the second one ever gets there. Neither needs distances, so DFS does them just as well.
+
+**Common mistakes.**
+
+- Marking a square as seen when it leaves the queue instead of when it enters. The same square can then be queued several times.
+- Forgetting the bounds check. In Python `grid[-1]` is the last row, so walking off the top raises no error and silently wraps to the bottom.
+- Using DFS for the shortest way. It finds a way, often a long one.
+
+> **Say it in an interview:** A grid is a graph: squares are vertices, side-by-side squares share an edge. BFS with a seen set finds the fewest moves in O(rows × columns).
+
+**Left open →** the maze had one start. What if there are many?
+
+## 2. BFS from many starts
+
+> Multi-source BFS puts every starting vertex into the queue at distance 0 before the search begins. Each vertex then gets its distance to the nearest start in a single pass.
+
+**How to spot it.** The words are "nearest of several", or something spreads from several places at once. Our problem: a floor with two exits. For every free square, how many moves to the nearest exit?
+
+**The slow way.** Run one BFS from each exit and keep, for every square, the smallest number. With K exits this is `O(K × R × C)`, and the floor is walked K times.
+
+**The fast way.** The repeated work is visiting a square once per exit, when only the closest exit matters. So put all the exits into the queue at distance 0 and run BFS once.
+
+<Dsp17Wave />
+
+Why is it correct? Imagine one extra square, a "virtual start", with an edge to every exit. A plain BFS from it reaches all exits at distance 1, then everything else in order of distance. Our queue is that search with its first step already done. A square is claimed by whichever wave arrives first, and that wave comes from the nearest exit. Time and space are `O(R × C)`, however many exits there are.
+
+**Code.** The only change from a single start is that `starts` is a list.
+
+```python
+def distances_from(floor, starts):
+    distance = {square: 0 for square in starts}
+    queue = deque(starts)
+    steps = 0
+    while queue:
+        row, col = queue.popleft()
+        steps += 1
+        for square in neighbours(floor, row, col):
+            if square not in distance:
+                distance[square] = distance[row, col] + 1
+                queue.append(square)
+    return distance, steps
+```
+
+```python
+def nearest_exit_together(floor):
+    return distances_from(floor, exits(floor))
+```
+
+<Dsp17WaveDemo />
+
+**Common mistakes.**
+
+- Running the search once per start out of habit. The answer is right and the time is multiplied by K.
+- Starting with one exit, then adding the others while the loop runs. All of them must be in the queue, at distance 0, before the first square is taken.
+- Forgetting squares that no exit can reach. They are missing from `distance`, so the caller must decide what to report.
+
+> **Say it in an interview:** For the nearest of many sources, I push them all into the queue at distance zero and run one BFS, which is linear in the size of the grid.
+
+**Left open →** an edge in a maze works both ways. What if it has a direction, such as "this job must run before that one"?
+
+## 3. Topological sort and finding a cycle
+
+> A topological order lists the vertices of a directed graph so that every edge points forward. It exists only when the graph has no directed cycle.
+
+**How to spot it.** Courses with prerequisites, build targets, installation steps, spreadsheet cells that use other cells. Our problem: six jobs run at the end of a trading day. `positions` needs `trades`; `pnl` and `risk` need `positions` and `prices`; `report` needs `pnl` and `risk`. In what order can they run?
+
+Jobs are vertices. An edge goes from a job to each job that waits for it, so this graph is **directed**: an edge works one way only.
+
+<Dsp17Order />
+
+**The slow way.** Look through the whole list for a job whose needs are all done, run it, and start looking again from the top. With V jobs and E needs, each of the V rounds may read everything, so the time is `O(V × (V + E))`.
+
+**The fast way.** The repeated work is checking the same needs again and again. Instead, keep for each job a count of the needs not yet done. When a job finishes, lower the count of only the jobs that were waiting for it. A count that reaches 0 sends that job to a ready queue. This is known as Kahn's algorithm.
+
+It is correct because a job enters the queue only after everything it needs has been taken. Every job is handled once and every edge once: `O(V + E)` time and space.
+
+It also finds cycles at no extra cost. Suppose the queue is empty and jobs remain. Each of them still waits for another remaining job. Follow "waits for" from one to the next: the jobs are limited, so you must come back to one already visited. That is a cycle. So an order shorter than V means no valid order exists.
+
+**Code.** `needs` maps each job to the list of jobs it needs.
+
+```python
+def order_by_counting(needs):
+    waiting = {job: len(before) for job, before in needs.items()}
+    unlocks = {job: [] for job in needs}
+    for job, before in needs.items():
+        for other in before:
+            unlocks[other].append(job)
+    ready = deque(job for job in needs if waiting[job] == 0)
+    order, steps = [], 0
+    while ready:
+        job = ready.popleft()
+        order.append(job)
+        steps += 1
+        for later in unlocks[job]:
+            steps += 1
+            waiting[later] -= 1
+            if waiting[later] == 0:
+                ready.append(later)
+    return (order if len(order) == len(needs) else None), steps
+```
+
+<Dsp17OrderDemo />
+
+The standard library has this: `graphlib.TopologicalSorter(needs).static_order()` takes the same dictionary and raises `CycleError` when there is a cycle. DFS can solve it too, by listing vertices in reverse order of finishing.
+
+**Common mistakes.**
+
+- Drawing the edges backwards, which gives the order reversed.
+- Returning `order` without comparing its length with V. A cycle then produces a short answer and no error.
+- Saying that every leftover job is on the cycle. Some are only stuck behind it.
+
+> **Say it in an interview:** I count the unmet prerequisites of each node, keep a queue of the zeros, and lower the counts as I go. If I cannot output every node, there is a cycle.
+
+**Left open →** here the graph was known in advance. What if edges keep arriving and you must answer in between?
+
+## 4. Union-find
+
+> Union-find keeps items in separate groups. `find` returns the representative of an item's group, and `union` merges two groups.
+
+**How to spot it.** Pairs arrive one at a time, groups only ever merge, and questions come in between: "are these two in the same group?" or "how many groups are there?". Our problem: a broker links two accounts when they share a device. After each new link, the risk team asks whether two given accounts belong to one owner group.
+
+**The slow way.** Keep an adjacency list and run BFS for each question. One question costs `O(V + E)`, and the next question walks the same links again.
+
+**The fast way.** The repeated work is rediscovering who belongs together. So store the answer as it forms: each account points to a **parent**, and following parents ends at the **root**, which names the group. Two accounts are together exactly when they have the same root. A link between two groups points one root at the other, so every member of the first group now reaches the second root.
+
+Done carelessly, the trees grow into long chains. Two rules prevent that:
+
+- **Union by size:** hang the smaller tree under the root of the larger one. An item gets one level deeper only when its group at least doubles, so no tree is deeper than log₂ n.
+- **Path compression:** after a `find` has walked up to the root, point every item it passed straight at that root. Later calls are shorter.
+
+<Dsp17Union />
+
+Together they make the cost of one call **nearly constant, amortised**: `O(α(n))`, where α, the inverse Ackermann function, is at most 4 or so for any input you will meet. "Amortised" means averaged over a long sequence of calls; a single call can still walk a longer path. Space is `O(n)`.
+
+**Code.**
+
+```python
+    def __init__(self, items):
+        self.parent = {item: item for item in items}
+        self.size = {item: 1 for item in self.parent}
+        self.groups = len(self.parent)
+        self.steps = 0
+
+    def find(self, item):
+        root = item
+        self.steps += 1
+        while self.parent[root] != root:
+            root = self.parent[root]
+            self.steps += 1
+        while self.parent[item] != root:
+            self.parent[item], item = root, self.parent[item]
+        return root
+```
+
+```python
+    def union(self, first, second):
+        a, b = self.find(first), self.find(second)
+        if a == b:
+            return False
+        if self.size[a] < self.size[b]:
+            a, b = b, a
+        self.parent[b] = a
+        self.size[a] += self.size[b]
+        self.groups -= 1
+        return True
+```
+
+`union` returns `False` when the two were already in one group. In a graph whose edges have no direction, that means the new edge closes a cycle.
+
+<Dsp17UnionDemo />
+
+**Common mistakes.**
+
+- Comparing `parent[a] == parent[b]`. Only the roots, from `find`, say which group.
+- Attaching item to item. Always attach root to root.
+- Using it when links can be removed. This structure merges groups and cannot split them.
+- Using it to find cycles among jobs. It ignores direction; use section 3.
+
+> **Say it in an interview:** Union-find with union by size and path compression answers "same group?" in nearly constant amortised time. It handles merging, not removing.
+
+**Left open →** four patterns and the three searches of post 13: how to pick one under pressure?
+
+## 5. Which one to choose
+
+> Choose by the question asked: an order, a group, a cheapest route or a fewest number of moves. Then check what the edges look like: direction, cost, and whether they keep arriving.
+
+<Dsp17Choose />
+
+| Method | It answers | Needs | Time |
+|---|---|---|---|
+| DFS | What can be reached? Is there a path? | Any graph | O(V + E) |
+| BFS | Fewest edges from one vertex | All edges cost the same | O(V + E) |
+| Multi-source BFS | Fewest edges from the nearest of many | All edges cost the same | O(V + E) |
+| Dijkstra | Cheapest route | Costs that are not negative | O((V + E) log V) with a heap |
+| Topological sort | An order, or "there is a cycle" | Directed edges | O(V + E) |
+| Union-find | Same group? How many groups? | No direction, links only added | O(α(n)) amortised |
+
+On a grid, V is R × C and E is less than 2 × V, so `O(V + E)` is `O(R × C)`.
+
+To count groups in a graph you already have, DFS or BFS is enough. Union-find earns its place when links keep coming.
+
+Measured steps:
+
+<TerminalOutput command="python3 p23_graph_patterns.py" label="Python 3.15.2 · darwin/arm64" caption="Real run of the demo. In the job chain the jobs are listed last first, which is the worst order for scanning. In the accounts test, one question follows every new link. Union-find counts 1 step per find plus 1 per parent link followed.">
+```text
+shortest way out of the maze: 15 moves
+order of the jobs: prices > trades > positions > risk > pnl > report
+
+open room, side x side         3x3         4x4         5x5         6x6
+every path: steps             51       1,271      90,111  18,470,411
+BFS: steps                     9          16          25          36
+
+100x100 hall, exits           1        4       16       64
+one by one: steps      10,000   40,000  160,000  640,000
+together: steps        10,000   10,000   10,000   10,000
+
+jobs in a chain             100    1,000    5,000
+scanning: steps         5,050    500,500 12,502,500
+counting: steps           199      1,999      9,999
+
+accounts                    100    1,000    5,000
+search: steps           2,652    254,830  6,242,601
+union-find: steps         681      6,975     34,971
+```
+</TerminalOutput>
+
+> **Say it in an interview:** First I name the vertices and edges, then I let the question pick the method, and I say its cost before writing code.
+
+## Remember this
+
+1. A grid is a graph: compute the neighbours, and check the bounds.
+2. BFS plus a seen set gives the fewest moves; mark a square when it enters the queue.
+3. Many starts: all of them in the queue at distance 0, one search.
+4. A topological order shorter than V means a cycle.
+5. Union-find: same root, same group. It cannot remove links.
+
+| Pattern | Template | Time |
+|---|---|---|
+| Grid BFS | queue, seen, 4 neighbours | O(R × C) |
+| Multi-source BFS | queue starts with every source | O(V + E) |
+| Topological sort | waiting counts, ready queue | O(V + E) |
+| Union-find | parent, size, find, union | O(α(n)) amortised |
+
+## Asked in interviews
+
+<InterviewQ q="How do you treat a grid as a graph?">
+- Each free square is a vertex; side-by-side free squares share an edge.
+- Neighbours come from row and column, with a bounds check.
+</InterviewQ>
+
+<InterviewQ q="Why does BFS give the shortest path in a maze?">
+- The queue hands out squares in order of distance.
+- The first route to a square is therefore a shortest one.
+</InterviewQ>
+
+<InterviewQ q="How do you find the distance from every cell to the nearest of several sources?">
+- Put all sources in the queue at distance 0 and run one BFS.
+- O(R × C), however many sources.
+</InterviewQ>
+
+<InterviewQ q="How do you order tasks with prerequisites?">
+- Count the unmet needs of each task and queue the zeros.
+- Taking a task lowers the counts of those waiting for it. O(V + E).
+</InterviewQ>
+
+<InterviewQ q="How do you detect a cycle in a directed graph?">
+- Topological sort: if fewer than V vertices come out, there is a cycle.
+- Or DFS: an edge back to a vertex still on the current path.
+</InterviewQ>
+
+<InterviewQ q="What is union-find and when do you use it?">
+- A forest of parent links; the root names the group.
+- For groups that only merge, with questions in between.
+</InterviewQ>
+
+<InterviewQ q="What do path compression and union by size do to the cost?">
+- Union by size alone keeps every operation O(log n).
+- With both, O(α(n)) amortised: nearly constant, not exactly constant.
+</InterviewQ>
+
+<InterviewQ q="BFS, Dijkstra or union-find: how do you choose?">
+- Fewest moves: BFS. Different costs, none negative: Dijkstra.
+- "Same group" while links arrive: union-find.
+</InterviewQ>
+
+Practise them in [interview round 4: recursion, trees and graphs](/dsa-interview-trees-graphs/).
+
+</En>
+
+<Vi>
+
+[Bài trước](/dsa-backtracking/) đi trên cây lựa chọn và hoàn tác sau mỗi bước, để một chỗ còn được tới lại bằng đường khác. Còn hai loại bài nó để ngỏ: bài trên grid và bài về những việc phụ thuộc nhau, nơi mỗi chỗ chỉ cần thăm một lần.
+
+Đó đều là bài đồ thị, dù đề ít khi nhắc tới chữ "graph". Gặp bài nào cũng hỏi ba câu: **đỉnh là gì, cạnh là gì, và phải nhớ gì về mỗi đỉnh?**
+
+| Đề nói gì | Dạng bài | Mục |
+|---|---|---|
+| Bản đồ, mê cung, bàn cờ; ít bước nhất | BFS trên grid | 1 |
+| Cửa thoát, cửa hàng hay server gần nhất; thứ gì đó lan ra từ nhiều chỗ | BFS nhiều nguồn | 2 |
+| Cái này phải xong trước cái kia; có phụ thuộc vòng không? | Topological sort | 3 |
+| Liên kết tới từng cái; hai cái này có cùng nhóm không? | Union-find | 4 |
+
+## 1. Grid cũng là graph
+
+> Grid chính là một graph: mỗi ô là một đỉnh, hai ô kề cạnh có một cạnh nối. Hàng xóm tính ra từ hàng và cột nên không phải lưu adjacency list.
+
+**Dấu hiệu nhận ra.** Đề cho một bảng ký tự hoặc số, và được đi lên, xuống, trái, phải. Bài của mình: mê cung 5 hàng 8 cột, `S` là chỗ xuất phát, `E` là lối ra, `#` là tường. Ra khỏi mê cung ngắn nhất mất mấy bước?
+
+<Dsp17Grid />
+
+Ô trống là đỉnh, bước sang ô trống bên cạnh là một cạnh. Một hàm nhỏ thay cho cả adjacency list ở [bài 13](/dsa-graphs/):
+
+```python
+def neighbours(grid, row, col):
+    for r, c in ((row - 1, col), (row + 1, col), (row, col - 1), (row, col + 1)):
+        if 0 <= r < len(grid) and 0 <= c < len(grid[0]) and grid[r][c] != "#":
+            yield r, c
+```
+
+**Cách chậm.** Thử mọi đường không tự cắt nhau, đúng kiểu bài trước: bước vào một ô, tìm tiếp từ đó, rồi rút bước đó lại. Đường nào tới `E` ngắn nhất thì lấy.
+
+Cách này đúng, nhưng một ô bị bước vào lại với mỗi đường dẫn tới nó. Thời gian tăng theo hàm mũ của số ô R × C. Bộ nhớ `O(R × C)` cho đường đang đi.
+
+**Cách nhanh.** Việc bị lặp là khám phá lại cùng một ô. BFS giữ một set `seen` và chỉ cho mỗi ô vào queue một lần.
+
+Bỏ qua những đường tới sau không làm mất gì. Queue trả ô ra theo thứ tự khoảng cách: hết các ô cách 1 bước rồi mới tới các ô cách 2 bước. Nên đường đầu tiên chạm vào một ô đã là đường ngắn nhất, đường tới sau không thể ngắn hơn. Mỗi ô xử lý một lần với tối đa 4 hàng xóm: thời gian và bộ nhớ đều `O(R × C)`.
+
+**Code.**
+
+```python
+def escape_bfs(maze, start):
+    queue = deque([(start, 0)])
+    seen = {start}
+    steps = 0
+    while queue:
+        (row, col), moves = queue.popleft()
+        steps += 1
+        if maze[row][col] == "E":
+            return moves, steps
+        for square in neighbours(maze, row, col):
+            if square not in seen:
+                seen.add(square)
+                queue.append((square, moves + 1))
+    return None, steps
+```
+
+Một căn phòng trống cho thấy khoảng cách giữa hai cách:
+
+| Phòng trống | 3×3 | 4×4 | 5×5 | 6×6 |
+|---|---|---|---|---|
+| Thử mọi đường, số lần vào ô | 51 | 1,271 | 90,111 | 18,470,411 |
+| BFS, số ô lấy ra | 9 | 16 | 25 | 36 |
+
+Khung code này còn giải được câu khác trên grid. Diện tích một vùng liền nhau là số ô nằm trong `seen` lúc chạy xong. Hai ô có thông nhau không thì xem ô thứ hai có lọt vào đó không. Cả hai câu không cần khoảng cách, nên dùng DFS cũng được.
+
+**Lỗi hay gặp.**
+
+- Đánh dấu seen lúc lấy ô ra khỏi queue thay vì lúc cho vào. Một ô khi đó có thể vào queue nhiều lần.
+- Quên kiểm tra mép. Trong Python `grid[-1]` là hàng cuối, nên đi quá mép trên không báo lỗi gì mà lặng lẽ vòng xuống đáy.
+- Dùng DFS để tìm đường ngắn nhất. Nó tìm ra một đường, thường là đường dài.
+
+> **Điểm cần nhớ khi phỏng vấn:** A grid is a graph: squares are vertices, side-by-side squares share an edge. BFS with a seen set finds the fewest moves in O(rows × columns).
+
+**Còn bỏ ngỏ →** mê cung này chỉ có một điểm xuất phát. Có nhiều điểm thì sao?
+
+## 2. BFS từ nhiều điểm xuất phát
+
+> BFS nhiều nguồn (multi-source BFS) cho mọi điểm xuất phát vào queue với khoảng cách 0 ngay từ đầu. Chạy một lượt là mỗi đỉnh có khoảng cách tới điểm gần nhất.
+
+**Dấu hiệu nhận ra.** Đề có chữ "gần nhất trong số nhiều chỗ", hoặc có thứ gì lan ra cùng lúc từ nhiều nơi. Bài của mình: một mặt sàn có hai cửa thoát. Mỗi ô trống cách cửa gần nhất mấy bước?
+
+**Cách chậm.** Chạy BFS từ từng cửa rồi giữ số nhỏ nhất cho mỗi ô. Có K cửa thì tốn `O(K × R × C)`, tức là đi hết sàn K lần.
+
+**Cách nhanh.** Việc bị lặp là thăm một ô một lần cho mỗi cửa, trong khi chỉ cửa gần nhất mới có nghĩa. Vậy cho hết các cửa vào queue với khoảng cách 0 rồi BFS đúng một lần.
+
+<Dsp17Wave />
+
+Vì sao đúng? Cứ tưởng tượng thêm một ô giả làm điểm xuất phát, nối tới mọi cửa. BFS bình thường từ ô đó sẽ tới tất cả các cửa ở khoảng cách 1, rồi tới phần còn lại theo thứ tự xa dần. Queue của mình chính là lượt tìm đó, chỉ là bước đầu đã làm sẵn. Đợt sóng nào tới ô trước thì ô thuộc về nó, mà đợt đó xuất phát từ cửa gần nhất. Bao nhiêu cửa thì thời gian và bộ nhớ vẫn là `O(R × C)`.
+
+**Code.** Khác với một điểm xuất phát ở chỗ `starts` là một list.
+
+```python
+def distances_from(floor, starts):
+    distance = {square: 0 for square in starts}
+    queue = deque(starts)
+    steps = 0
+    while queue:
+        row, col = queue.popleft()
+        steps += 1
+        for square in neighbours(floor, row, col):
+            if square not in distance:
+                distance[square] = distance[row, col] + 1
+                queue.append(square)
+    return distance, steps
+```
+
+```python
+def nearest_exit_together(floor):
+    return distances_from(floor, exits(floor))
+```
+
+<Dsp17WaveDemo />
+
+**Lỗi hay gặp.**
+
+- Quen tay chạy mỗi nguồn một lượt. Kết quả vẫn đúng nhưng thời gian nhân lên K lần.
+- Cho một cửa vào trước rồi thêm các cửa khác khi vòng lặp đang chạy. Mọi cửa phải nằm trong queue với khoảng cách 0 trước khi lấy ô đầu tiên ra.
+- Quên những ô không cửa nào tới được. Chúng không có trong `distance`, nên phía gọi hàm phải quyết định trả về gì.
+
+> **Điểm cần nhớ khi phỏng vấn:** For the nearest of many sources, I push them all into the queue at distance zero and run one BFS, which is linear in the size of the grid.
+
+**Còn bỏ ngỏ →** cạnh trong mê cung đi được hai chiều. Nếu cạnh có hướng, kiểu "job này phải chạy trước job kia" thì sao?
+
+## 3. Topological sort và tìm cycle
+
+> Topological order là cách xếp các đỉnh của một graph có hướng sao cho mọi cạnh đều chỉ về phía sau trong danh sách. Chỉ xếp được khi graph không có cycle.
+
+**Dấu hiệu nhận ra.** Môn học có môn tiên quyết, thứ tự build, các bước cài đặt, ô trong bảng tính dùng giá trị ô khác. Bài của mình: cuối ngày giao dịch phải chạy sáu job. `positions` cần `trades`; `pnl` và `risk` cần `positions` và `prices`; `report` cần `pnl` và `risk`. Chạy theo thứ tự nào?
+
+Mỗi job là một đỉnh. Cạnh đi từ một job tới job đang đợi nó, nên đây là graph **có hướng**: cạnh chỉ đi một chiều.
+
+<Dsp17Order />
+
+**Cách chậm.** Dò cả danh sách tìm một job mà mọi thứ nó cần đã xong, chạy nó, rồi dò lại từ đầu. Có V job và E mối phụ thuộc, mỗi vòng trong V vòng có thể phải đọc hết, nên tốn `O(V × (V + E))`.
+
+**Cách nhanh.** Việc bị lặp là kiểm tra đi kiểm tra lại cùng những phụ thuộc đó. Thay vào đó, mỗi job giữ một con số: còn bao nhiêu thứ nó cần mà chưa xong. Một job chạy xong thì chỉ giảm số của những job đang đợi nó. Số về 0 thì job đó vào queue ready. Cách này gọi là thuật toán Kahn.
+
+Nó đúng vì một job chỉ vào queue khi mọi thứ nó cần đã được lấy ra. Mỗi job xử lý một lần, mỗi cạnh một lần: thời gian và bộ nhớ `O(V + E)`.
+
+Nó còn phát hiện cycle mà không tốn thêm gì. Giả sử queue đã rỗng mà vẫn còn job. Job nào trong số đó cũng đang đợi một job còn lại khác. Cứ lần theo "đang đợi ai": số job có hạn nên sớm muộn cũng quay về một job đã đi qua. Đó là cycle. Vậy thứ tự thu được ngắn hơn V nghĩa là không có cách xếp nào hợp lệ.
+
+**Code.** `needs` cho biết mỗi job cần những job nào.
+
+```python
+def order_by_counting(needs):
+    waiting = {job: len(before) for job, before in needs.items()}
+    unlocks = {job: [] for job in needs}
+    for job, before in needs.items():
+        for other in before:
+            unlocks[other].append(job)
+    ready = deque(job for job in needs if waiting[job] == 0)
+    order, steps = [], 0
+    while ready:
+        job = ready.popleft()
+        order.append(job)
+        steps += 1
+        for later in unlocks[job]:
+            steps += 1
+            waiting[later] -= 1
+            if waiting[later] == 0:
+                ready.append(later)
+    return (order if len(order) == len(needs) else None), steps
+```
+
+<Dsp17OrderDemo />
+
+Thư viện chuẩn có sẵn: `graphlib.TopologicalSorter(needs).static_order()` nhận đúng dictionary này và raise `CycleError` khi có cycle. DFS cũng giải được, bằng cách liệt kê các đỉnh theo thứ tự ngược với lúc duyệt xong.
+
+**Lỗi hay gặp.**
+
+- Vẽ cạnh ngược, ra thứ tự ngược.
+- Trả về `order` mà không so độ dài với V. Có cycle thì ra kết quả thiếu mà không báo lỗi.
+- Nói job nào còn sót cũng nằm trên cycle. Có job chỉ bị kẹt phía sau cycle thôi.
+
+> **Điểm cần nhớ khi phỏng vấn:** I count the unmet prerequisites of each node, keep a queue of the zeros, and lower the counts as I go. If I cannot output every node, there is a cycle.
+
+**Còn bỏ ngỏ →** ở đây biết trước cả graph. Nếu cạnh cứ tới dần và phải trả lời xen giữa thì sao?
+
+## 4. Union-find: gộp nhóm
+
+> Union-find giữ các phần tử trong những nhóm tách rời. `find` trả về phần tử đại diện của nhóm, `union` gộp hai nhóm làm một.
+
+**Dấu hiệu nhận ra.** Các cặp tới từng cái một, nhóm chỉ gộp chứ không tách, và giữa chừng có câu hỏi "hai cái này cùng nhóm không?" hay "đang có mấy nhóm?". Bài của mình: công ty chứng khoán nối hai account khi chúng dùng chung thiết bị. Sau mỗi liên kết mới, đội quản lý rủi ro hỏi hai account nào đó có cùng một nhóm chủ sở hữu không.
+
+**Cách chậm.** Giữ adjacency list, mỗi câu hỏi chạy một lượt BFS. Một câu tốn `O(V + E)`, câu sau lại đi đúng những liên kết đó lần nữa.
+
+**Cách nhanh.** Việc bị lặp là tìm lại xem ai chung nhóm với ai. Vậy lưu luôn câu trả lời trong lúc nó hình thành: mỗi account trỏ tới một **parent**, cứ đi theo parent sẽ tới **root**, và root là tên của nhóm. Hai account cùng nhóm khi và chỉ khi cùng root. Nối hai nhóm là cho một root trỏ vào root kia, thế là cả nhóm thứ nhất đều dẫn tới root mới.
+
+Làm ẩu thì cây mọc thành chuỗi dài. Hai quy tắc chặn việc đó:
+
+- **Union by size:** treo cây nhỏ dưới root của cây lớn. Một phần tử chỉ sâu thêm một tầng khi nhóm của nó ít nhất gấp đôi, nên không cây nào sâu quá log₂ n.
+- **Path compression:** `find` đi lên tới root xong thì cho mọi phần tử vừa đi qua trỏ thẳng vào root. Những lần gọi sau ngắn lại.
+
+<Dsp17Union />
+
+Dùng cả hai thì mỗi lần gọi tốn **gần như hằng số, tính amortised**: `O(α(n))`, với α là hàm Ackermann nghịch đảo, cỡ 4 trở xuống với mọi input ngoài thực tế. "Amortised" là tính trung bình trên cả một chuỗi dài lệnh gọi; một lần gọi riêng lẻ vẫn có thể đi đường dài hơn. Bộ nhớ `O(n)`.
+
+**Code.**
+
+```python
+    def __init__(self, items):
+        self.parent = {item: item for item in items}
+        self.size = {item: 1 for item in self.parent}
+        self.groups = len(self.parent)
+        self.steps = 0
+
+    def find(self, item):
+        root = item
+        self.steps += 1
+        while self.parent[root] != root:
+            root = self.parent[root]
+            self.steps += 1
+        while self.parent[item] != root:
+            self.parent[item], item = root, self.parent[item]
+        return root
+```
+
+```python
+    def union(self, first, second):
+        a, b = self.find(first), self.find(second)
+        if a == b:
+            return False
+        if self.size[a] < self.size[b]:
+            a, b = b, a
+        self.parent[b] = a
+        self.size[a] += self.size[b]
+        self.groups -= 1
+        return True
+```
+
+`union` trả về `False` khi hai phần tử vốn đã cùng nhóm. Với graph vô hướng, điều đó nghĩa là cạnh mới khép thành một cycle.
+
+<Dsp17UnionDemo />
+
+**Lỗi hay gặp.**
+
+- So `parent[a] == parent[b]`. Chỉ root lấy từ `find` mới cho biết nhóm.
+- Nối phần tử với phần tử. Luôn nối root với root.
+- Dùng khi liên kết có thể bị gỡ. Cấu trúc này chỉ gộp, không tách được.
+- Dùng để tìm cycle giữa các job. Nó không quan tâm tới hướng; việc đó là của mục 3.
+
+> **Điểm cần nhớ khi phỏng vấn:** Union-find with union by size and path compression answers "same group?" in nearly constant amortised time. It handles merging, not removing.
+
+**Còn bỏ ngỏ →** bốn dạng ở đây cộng ba cách tìm ở bài 13: lúc đang căng thì chọn thế nào?
+
+## 5. Chọn cách nào
+
+> Chọn theo câu đề hỏi: một thứ tự, một nhóm, đường rẻ nhất hay ít bước nhất. Sau đó xem cạnh thế nào: có hướng không, giá bao nhiêu, có tới thêm dần không.
+
+<Dsp17Choose />
+
+| Cách | Trả lời câu gì | Điều kiện | Thời gian |
+|---|---|---|---|
+| DFS | Tới được những đâu? Có đường không? | Graph nào cũng được | O(V + E) |
+| BFS | Ít cạnh nhất từ một đỉnh | Mọi cạnh giá như nhau | O(V + E) |
+| BFS nhiều nguồn | Ít cạnh nhất từ nguồn gần nhất | Mọi cạnh giá như nhau | O(V + E) |
+| Dijkstra | Đường rẻ nhất | Giá không âm | O((V + E) log V) với heap |
+| Topological sort | Một thứ tự, hoặc "có cycle" | Cạnh có hướng | O(V + E) |
+| Union-find | Cùng nhóm không? Mấy nhóm? | Vô hướng, chỉ thêm liên kết | O(α(n)) amortised |
+
+Trên grid, V là R × C còn E nhỏ hơn 2 × V, nên `O(V + E)` chính là `O(R × C)`.
+
+Đếm số nhóm trên một graph đã có sẵn thì DFS hay BFS là đủ. Union-find đáng dùng khi liên kết cứ tới thêm.
+
+Số bước đo được:
+
+<TerminalOutput command="python3 p23_graph_patterns.py" label="Python 3.15.2 · darwin/arm64" caption="Chạy thật từ demo. Ở chuỗi job, danh sách ghi ngược từ job cuối, là thứ tự tệ nhất cho cách dò. Ở bài account, sau mỗi liên kết mới có một câu hỏi. Union-find tính 1 bước cho mỗi find cộng 1 cho mỗi liên kết parent đi qua.">
+```text
+shortest way out of the maze: 15 moves
+order of the jobs: prices > trades > positions > risk > pnl > report
+
+open room, side x side         3x3         4x4         5x5         6x6
+every path: steps             51       1,271      90,111  18,470,411
+BFS: steps                     9          16          25          36
+
+100x100 hall, exits           1        4       16       64
+one by one: steps      10,000   40,000  160,000  640,000
+together: steps        10,000   10,000   10,000   10,000
+
+jobs in a chain             100    1,000    5,000
+scanning: steps         5,050    500,500 12,502,500
+counting: steps           199      1,999      9,999
+
+accounts                    100    1,000    5,000
+search: steps           2,652    254,830  6,242,601
+union-find: steps         681      6,975     34,971
+```
+</TerminalOutput>
+
+> **Điểm cần nhớ khi phỏng vấn:** First I name the vertices and edges, then I let the question pick the method, and I say its cost before writing code.
+
+## Cần nhớ
+
+1. Grid là graph: tự tính hàng xóm, và nhớ kiểm tra mép.
+2. BFS kèm set seen cho ít bước nhất; đánh dấu ô ngay lúc cho vào queue.
+3. Nhiều điểm xuất phát: cho hết vào queue với khoảng cách 0, tìm một lượt.
+4. Topological order ngắn hơn V là có cycle.
+5. Union-find: cùng root là cùng nhóm. Không gỡ được liên kết.
+
+| Dạng bài | Khung | Thời gian |
+|---|---|---|
+| BFS trên grid | queue, seen, 4 hàng xóm | O(R × C) |
+| BFS nhiều nguồn | queue chứa sẵn mọi nguồn | O(V + E) |
+| Topological sort | số đang đợi, queue ready | O(V + E) |
+| Union-find | parent, size, find, union | O(α(n)) amortised |
+
+## Câu hỏi phỏng vấn
+
+<InterviewQ label="Gợi ý trả lời" q="Coi grid là graph thế nào?">
+- Mỗi ô trống là một đỉnh; hai ô trống kề cạnh có một cạnh nối.
+- Hàng xóm tính từ hàng và cột, nhớ kiểm tra mép.
+</InterviewQ>
+
+<InterviewQ label="Gợi ý trả lời" q="Vì sao BFS cho đường ngắn nhất trong mê cung?">
+- Queue trả ô ra theo thứ tự khoảng cách.
+- Nên đường đầu tiên tới một ô đã là đường ngắn nhất.
+</InterviewQ>
+
+<InterviewQ label="Gợi ý trả lời" q="Tính khoảng cách từ mọi ô tới nguồn gần nhất trong nhiều nguồn thế nào?">
+- Cho mọi nguồn vào queue với khoảng cách 0 rồi BFS một lần.
+- O(R × C), bao nhiêu nguồn cũng vậy.
+</InterviewQ>
+
+<InterviewQ label="Gợi ý trả lời" q="Xếp thứ tự các task có task tiên quyết ra sao?">
+- Đếm số phụ thuộc chưa xong của mỗi task, cho những task bằng 0 vào queue.
+- Lấy một task thì giảm số của các task đang đợi nó. O(V + E).
+</InterviewQ>
+
+<InterviewQ label="Gợi ý trả lời" q="Phát hiện cycle trong graph có hướng bằng cách nào?">
+- Topological sort: ra ít hơn V đỉnh là có cycle.
+- Hoặc DFS: gặp cạnh quay về một đỉnh còn nằm trên đường đang đi.
+</InterviewQ>
+
+<InterviewQ label="Gợi ý trả lời" q="Union-find là gì, dùng khi nào?">
+- Một rừng cây nối bằng parent; root là tên của nhóm.
+- Dùng khi nhóm chỉ gộp thêm và có câu hỏi xen giữa.
+</InterviewQ>
+
+<InterviewQ label="Gợi ý trả lời" q="Path compression và union by size làm chi phí thay đổi ra sao?">
+- Chỉ union by size thì mỗi thao tác là O(log n).
+- Dùng cả hai là O(α(n)) amortised: gần như hằng số, không phải đúng hằng số.
+</InterviewQ>
+
+<InterviewQ label="Gợi ý trả lời" q="BFS, Dijkstra hay union-find: chọn thế nào?">
+- Ít bước nhất: BFS. Giá khác nhau và không âm: Dijkstra.
+- Hỏi "cùng nhóm không" trong lúc liên kết còn tới: union-find.
+</InterviewQ>
+
+Muốn tập trả lời như phỏng vấn thật thì làm [buổi 4: đệ quy, cây và đồ thị](/dsa-interview-trees-graphs/).
+
+</Vi>

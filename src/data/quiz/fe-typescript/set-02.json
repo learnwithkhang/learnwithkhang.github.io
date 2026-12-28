@@ -1,0 +1,405 @@
+{
+  "id": "set-02",
+  "title": {
+    "en": "Must-know: building and using types",
+    "vi": "Bắt buộc nắm: dựng và dùng kiểu"
+  },
+  "context": {
+    "text": {
+      "en": "Direct questions on utility types, functions, conditional types, settings and unions.",
+      "vi": "Câu hỏi thẳng về utility type, hàm, conditional type, thiết lập và union."
+    }
+  },
+  "questions": [
+    {
+      "id": "s02q1",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "keyof, typeof, Partial, Pick, Omit, Record",
+      "stem": {
+        "en": "What does Partial<Product> give?",
+        "vi": "Partial<Product> cho ra cái gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Product with only the first property",
+            "vi": "Product chỉ còn property đầu tiên"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Product with every property read-only",
+            "vi": "Product mà property nào cũng chỉ đọc"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Product with every property optional",
+            "vi": "Product mà property nào cũng optional"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Product with every property required",
+            "vi": "Product mà property nào cũng bắt buộc"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Partial marks each property with ?, which suits the body of an update.",
+          "vi": "Partial gắn ? cho từng property, hợp làm body của request cập nhật."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Choosing properties is the job of Pick.",
+            "vi": "Chọn property là việc của Pick."
+          },
+          "b": {
+            "en": "That is Readonly.",
+            "vi": "Đó là Readonly."
+          },
+          "d": {
+            "en": "That is Required, the opposite.",
+            "vi": "Đó là Required, ngược lại."
+          }
+        },
+        "reread": {
+          "anchor": "8-keyof-typeof-partial-pick-omit-record",
+          "label": {
+            "en": "keyof, typeof, Partial, Pick, Omit, Record",
+            "vi": "keyof, typeof, Partial, Pick, Omit, Record"
+          }
+        },
+        "say": {
+          "en": "Partial makes all properties optional.",
+          "vi": "Partial biến mọi property thành optional."
+        }
+      },
+      "ref": "keyof, typeof, Partial, Pick, Omit, Record"
+    },
+    {
+      "id": "s02q2",
+      "level": "understand",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "basic",
+      "topic": "Function types",
+      "stem": {
+        "en": "A parameter has the type onDone: () => void. What does void say here?",
+        "vi": "Một tham số có kiểu onDone: () => void. Chữ void ở đây nói gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The result of the callback is not used",
+            "vi": "Kết quả của callback không được dùng tới"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The callback is required to return undefined",
+            "vi": "Callback bắt buộc phải trả về đúng undefined"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The callback must not take arguments",
+            "vi": "Callback không được nhận tham số"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The callback never finishes running",
+            "vi": "Callback không bao giờ chạy xong"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "void means the caller ignores whatever comes back, so push in a forEach callback is fine.",
+          "vi": "void nghĩa là bên gọi bỏ qua thứ trả về, nên push trong callback của forEach vẫn ổn."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "A function that returns a value is still accepted here.",
+            "vi": "Hàm có trả về giá trị vẫn đặt vào được."
+          },
+          "c": {
+            "en": "The empty parentheses describe the parameters, not void.",
+            "vi": "Cặp ngoặc rỗng mới nói về tham số, không phải void."
+          },
+          "d": {
+            "en": "That is never.",
+            "vi": "Đó là never."
+          }
+        },
+        "reread": {
+          "anchor": "6-function-types",
+          "label": {
+            "en": "Function types",
+            "vi": "Kiểu của hàm"
+          }
+        },
+        "say": {
+          "en": "A void callback may return something; nobody will use it.",
+          "vi": "Callback kiểu void có trả gì cũng được, chẳng ai dùng."
+        }
+      },
+      "ref": "Function types"
+    },
+    {
+      "id": "s02q3",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Mapped and conditional types",
+      "stem": {
+        "en": "type Item<T> = T extends (infer U)[] ? U : T. What is Item<string[] | number>?",
+        "vi": "type Item<T> = T extends (infer U)[] ? U : T. Vậy Item<string[] | number> là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "string[] | number",
+            "vi": "string[] | number"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "string | number",
+            "vi": "string | number"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "string",
+            "vi": "string"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "never",
+            "vi": "never"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The condition applies to each member: string[] gives string, number stays number.",
+          "vi": "Điều kiện áp cho từng thành viên: string[] ra string, number giữ nguyên."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The array member matches the condition, so it is replaced by its element.",
+            "vi": "Thành viên là mảng khớp điều kiện nên được thay bằng kiểu phần tử."
+          },
+          "c": {
+            "en": "number is not dropped: it takes the second branch and stays.",
+            "vi": "number không bị bỏ: nó đi nhánh sau và được giữ."
+          },
+          "d": {
+            "en": "Neither member produces never.",
+            "vi": "Không thành viên nào cho ra never."
+          }
+        },
+        "reread": {
+          "anchor": "9-mapped-and-conditional-types",
+          "label": {
+            "en": "Mapped and conditional types",
+            "vi": "Mapped type và conditional type"
+          }
+        },
+        "say": {
+          "en": "A conditional type on a bare type parameter distributes over a union.",
+          "vi": "Conditional type trên type parameter trần sẽ chia ra theo từng thành viên của union."
+        }
+      },
+      "ref": "Mapped and conditional types"
+    },
+    {
+      "id": "s02q4",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "diagnose",
+      "topic": "strict and common mistakes",
+      "stem": {
+        "en": "With strict on, list[0].toUpperCase() compiles for list: string[] and crashes on an empty list. Why?",
+        "vi": "Đã bật strict mà list[0].toUpperCase() với list: string[] vẫn biên dịch được, gặp mảng rỗng thì crash. Vì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "strict does not include any check for null",
+            "vi": "strict không có kiểm tra nào cho null"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "An empty array has the type any at run time",
+            "vi": "Mảng rỗng lúc chạy mang kiểu any"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "toUpperCase is allowed on undefined values in strict",
+            "vi": "undefined vẫn được phép gọi toUpperCase khi bật strict"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "noUncheckedIndexedAccess is not part of strict",
+            "vi": "noUncheckedIndexedAccess không nằm trong strict"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "By default an index gives string. The extra setting gives string | undefined and forces a check.",
+          "vi": "Mặc định truy cập theo index cho kiểu string. Bật thiết lập kia thì thành string | undefined và buộc phải kiểm tra."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "strictNullChecks is part of strict.",
+            "vi": "strictNullChecks nằm trong strict."
+          },
+          "b": {
+            "en": "No types exist at run time.",
+            "vi": "Lúc chạy không tồn tại kiểu nào."
+          },
+          "c": {
+            "en": "Calling it on undefined is an error when the type says undefined.",
+            "vi": "Khi kiểu có ghi undefined thì gọi như vậy là lỗi."
+          }
+        },
+        "reread": {
+          "anchor": "12-strict-and-common-mistakes",
+          "label": {
+            "en": "strict and common mistakes",
+            "vi": "strict và các lỗi hay mắc"
+          }
+        },
+        "say": {
+          "en": "I turn on noUncheckedIndexedAccess when index reads can miss.",
+          "vi": "Đọc theo index mà có thể hụt thì tôi bật noUncheckedIndexedAccess."
+        }
+      },
+      "ref": "strict and common mistakes"
+    },
+    {
+      "id": "s02q5",
+      "level": "analyze",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 4,
+      "kind": "why",
+      "topic": "Discriminated unions: states that cannot happen",
+      "stem": {
+        "en": "Why is a union with a status field safer than loading, data and error as separate fields?",
+        "vi": "Vì sao union có field status an toàn hơn ba field rời loading, data, error?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Impossible mixes of the three cannot be typed",
+            "vi": "Tổ hợp vô lý của ba thứ không viết ra được"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It checks the server answer while running",
+            "vi": "Nó kiểm tra câu trả lời của server khi chạy"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It makes the three fields read-only",
+            "vi": "Nó biến ba field thành chỉ đọc"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It removes the need to check any field at all",
+            "vi": "Nó giúp khỏi phải kiểm tra bất kỳ field nào"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Each member holds only the fields that make sense together, so loading with an error has no type.",
+          "vi": "Mỗi thành viên chỉ chứa những field đi được với nhau, nên đang tải mà kèm lỗi thì không có kiểu nào nhận."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "No type checks anything at run time.",
+            "vi": "Không kiểu nào kiểm tra được gì lúc chạy."
+          },
+          "c": {
+            "en": "A union says nothing about readonly.",
+            "vi": "Union không liên quan tới readonly."
+          },
+          "d": {
+            "en": "You still check status; that check is what narrows.",
+            "vi": "Vẫn phải kiểm tra status, chính bước đó mới thu hẹp kiểu."
+          }
+        },
+        "reread": {
+          "anchor": "5-discriminated-unions-states-that-cannot-happen",
+          "label": {
+            "en": "Discriminated unions: states that cannot happen",
+            "vi": "Discriminated union: state vô lý thì không viết ra được"
+          }
+        },
+        "say": {
+          "en": "I make impossible states unrepresentable with a discriminated union.",
+          "vi": "Tôi dùng discriminated union để state vô lý không viết ra được."
+        }
+      },
+      "ref": "Discriminated unions: states that cannot happen"
+    }
+  ]
+}

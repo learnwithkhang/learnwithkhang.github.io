@@ -1,0 +1,12 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Dsp15BannerDemo.tsx';
+---
+<DemoFrame title="Hang the banner, one move at a time" titleVi="Treo banner, mỗi lần một bước">
+  <p><span data-lang-en>Press Next and watch which pole is dropped: always the shorter of L and R. Change the poles.</span><span data-lang-vi>Bấm Bước tiếp và xem cột nào bị bỏ: luôn là cột thấp hơn giữa L và R. Đổi bộ cột để thử.</span></p>
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>The shorter of the two poles is dropped at every step, so N poles take N − 1 steps.</span><span data-lang-vi>Mỗi bước bỏ cột thấp hơn trong hai cột, nên N cột chỉ mất N − 1 bước.</span></p>
+  </noscript>
+</DemoFrame>

@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/FeTsGuardDemo.tsx';
+---
+<DemoFrame title="The same bad data, with as and with a check" titleVi="Cùng dữ liệu hỏng, một bên dùng as, một bên kiểm tra">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>With as, wrong data goes into the program and produces a wrong total or a crash later. A check at the edge rejects it before anything uses it.</span><span data-lang-vi>Dùng as thì dữ liệu sai đi thẳng vào chương trình, rồi ra tổng tiền sai hoặc crash ở đâu đó phía sau. Kiểm tra ngay ở cửa vào thì nó bị chặn trước khi ai kịp dùng.</span></p>
+  </noscript>
+</DemoFrame>

@@ -1,0 +1,20 @@
+---
+// Set map for the quiz of dsa-backtracking.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={270}
+  labelEn="A courier leaves the depot and visits stops, among them a clinic and a pharmacy."
+  labelVi="Shipper rời kho đi các điểm giao, trong đó có phòng khám và nhà thuốc."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Delivery route</tspan><tspan data-lang-vi>Tuyến giao hàng</tspan></text>
+  <Node x={10} y={108} w={160} icon="folder" en="Depot" vi="Kho" />
+  <Node x={240} y={44} w={170} icon="user" en="Clinic" vi="Phòng khám" />
+  <Node x={240} y={108} w={170} icon="user" en="Pharmacy" vi="Nhà thuốc" />
+  <Node x={240} y={172} w={170} icon="user" en="Other stops" vi="Điểm khác" />
+  <Edge pts={[[174,126],[236,74]]} />
+  <Edge pts={[[174,134],[236,134]]} />
+  <Edge pts={[[174,142],[236,194]]} />
+  <text x={16} y={256} class="t-note"><tspan data-lang-en>Each stop is visited once, starting from the depot</tspan><tspan data-lang-vi>Xuất phát từ kho, mỗi điểm ghé đúng một lần</tspan></text>
+</Frame>

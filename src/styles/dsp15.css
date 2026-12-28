@@ -1,0 +1,9 @@
+/* Demos of dsa-array-patterns. Layout and tokens of the demo row; everything else comes from fe-figures.css. */
+.dsp15-row { display: flex; gap: 4px; align-items: flex-end; }
+.dsp15-col { flex: 1 1 0; min-width: 0; max-width: 56px; display: grid; gap: 3px; justify-items: stretch; text-align: center; font: 13px var(--font-mono, monospace); color: var(--text); }
+.dsp15-bar { display: flex; align-items: flex-end; justify-content: center; border: 1px solid var(--text-muted); border-radius: 6px 6px 0 0; background: var(--bg-alt); padding-bottom: 2px; }
+.dsp15-col.on .dsp15-bar { border-color: var(--gold); background: var(--gold-tint-bg); }
+.dsp15-col.end .dsp15-bar { border-color: var(--red); background: var(--red-tint-bg); }
+.dsp15-col.off { opacity: .45; }
+.dsp15-mark { min-height: 18px; font-weight: 700; color: var(--red); }
+.dsp15-sub { min-height: 18px; color: var(--text-muted); }

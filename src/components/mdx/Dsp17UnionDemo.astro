@@ -1,0 +1,12 @@
+---
+import '../../styles/fe-figures.css';
+import '../../styles/dsp17.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Dsp17UnionDemo.tsx';
+---
+<DemoFrame title="Link accounts and watch the trees" titleVi="Nối account rồi nhìn các cây">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Without rules the links can form one long chain. Union by size and path compression keep the trees flat.</span><span data-lang-vi>Không có quy tắc thì các liên kết có thể thành một chuỗi dài. Union by size và path compression giữ cây thấp.</span></p>
+  </noscript>
+</DemoFrame>

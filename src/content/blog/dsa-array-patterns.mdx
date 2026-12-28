@@ -1,0 +1,760 @@
+---
+title: "Array patterns: stop redoing the same work"
+title_vi: "Các dạng bài trên mảng: đừng làm lại việc đã làm"
+description: "Six array patterns, each from the slow way to the fast one: two pointers, sliding window, prefix sums, merging intervals, monotonic stack, fast and slow pointers."
+description_vi: "Sáu dạng bài trên mảng, đi từ cách chậm tới cách nhanh: two pointers, sliding window, prefix sum, gộp khoảng, monotonic stack, con trỏ nhanh và chậm."
+date: 2026-12-28
+category: "system-design"
+tags: ["dsa", "algorithms", "two-pointers", "sliding-window", "python", "interview"]
+cover: "../../assets/series/cover-data-hard-drive.jpg"
+cover_alt: "An IDE hard drive with its cover removed, showing the silver platter, the actuator arm and the read/write head."
+sources:
+  - { title: "Two Pointers", author: "USACO Guide", url: "https://usaco.guide/silver/two-pointers" }
+  - { title: "Introduction to Prefix Sums", author: "USACO Guide", url: "https://usaco.guide/silver/prefix-sums" }
+  - { title: "Stacks: nearest smaller element with a monotonic stack", author: "USACO Guide", url: "https://usaco.guide/gold/stacks" }
+  - { title: "Tortoise and Hare Algorithm (linked list cycle detection)", author: "CP-Algorithms", url: "https://cp-algorithms.com/others/tortoise_and_hare.html" }
+  - { title: "Sorting techniques", author: "Python docs", url: "https://docs.python.org/3/howto/sorting.html" }
+---
+
+import Dsp15Banner from '../../components/mdx/Dsp15Banner.astro';
+import Dsp15BannerDemo from '../../components/mdx/Dsp15BannerDemo.astro';
+import Dsp15Intervals from '../../components/mdx/Dsp15Intervals.astro';
+import Dsp15Loop from '../../components/mdx/Dsp15Loop.astro';
+import Dsp15Prefix from '../../components/mdx/Dsp15Prefix.astro';
+import Dsp15StackDemo from '../../components/mdx/Dsp15StackDemo.astro';
+import Dsp15WindowDemo from '../../components/mdx/Dsp15WindowDemo.astro';
+import En from '../../components/mdx/En.astro';
+import InterviewQ from '../../components/mdx/InterviewQ.astro';
+import TerminalOutput from '../../components/mdx/TerminalOutput.astro';
+import Vi from '../../components/mdx/Vi.astro';
+
+<En>
+
+Post 14 ([space and optimization](/dsa-space-and-optimization/)) said to look for work the slow solution repeats, and to remove it with a hash table. Many array questions repeat work that no single lookup removes. The question to carry through this post is: **what do we read twice, and what can we keep so that once is enough?**
+
+| What the question says | Pattern | Section |
+|---|---|---|
+| two positions, and a rule for which one to give up | two pointers | 1 |
+| shortest or longest unbroken run | sliding window | 2 |
+| sum of a range, or how many ranges have a sum | prefix sums | 3 |
+| time ranges that overlap | merging intervals | 4 |
+| next bigger or smaller item | monotonic stack | 5 |
+| following "next" links that may loop | fast and slow pointers | 6 |
+
+## 1. Two pointers
+
+> Two pointers keeps two positions in an array and moves one of them at each step. It works when one comparison proves that the position you leave behind cannot give a better answer.
+
+Poles of different heights stand one metre apart along a street. A banner hangs as a rectangle between two of them, so its area is the distance between the poles times the height of the shorter one. Which pair gives the largest banner for heights `[3, 7, 2, 5, 4, 6]`?
+
+**How to spot it.** The answer is a pair of positions, and its value depends on both ends and the distance between them.
+
+**The slow way.** Try every pair and keep the largest area. N(N − 1)/2 pairs: O(N²) time, O(1) space.
+
+**The fast way.** Start with the outermost poles, the widest banner there is. Say the left pole is the shorter one. Every other banner that uses it has an inner partner, so it is narrower, and it is still no taller than that left pole. None of them can beat the one just measured. So the left pole is finished, and the pointer moves inward.
+
+<Dsp15Banner />
+
+N − 1 steps: O(N) time, O(1) space.
+
+<Dsp15BannerDemo />
+
+**Code.**
+
+```python
+def largest_banner_slow(poles):
+    best = 0
+    for left in range(len(poles)):
+        for right in range(left + 1, len(poles)):
+            best = max(best, (right - left) * min(poles[left], poles[right]))
+    return best
+
+
+def largest_banner(poles):
+    left, right = 0, len(poles) - 1
+    best = 0
+    while left < right:
+        first, second = poles[left], poles[right]
+        best = max(best, (right - left) * min(first, second))
+        if first <= second:
+            left += 1
+        else:
+            right -= 1
+    return best
+```
+
+**Common mistakes.**
+
+- Moving the taller pole. The height stays capped by the shorter one while the width shrinks, so the best pair can be lost.
+
+Two pointers can also walk the same way, one through each of two sorted lists, moving the smaller value.
+
+> **Say it in an interview:** I put one pointer at each end and move the one that limits the answer, because every other pair using it is already no better. That is O(N) time and O(1) space.
+
+**Left open →** here only the two ends mattered. What if the answer is everything between the two pointers?
+
+## 2. Sliding window
+
+> A sliding window is a run of neighbouring items between two pointers. The right edge grows it, the left edge shrinks it, and a running value is updated instead of recomputed.
+
+A log holds the number of lots in each trade, in order: `[2, 3, 1, 2, 4, 3]`. What is the shortest run of consecutive trades that adds up to at least 7 lots?
+
+**How to spot it.** The words are "consecutive", "shortest" or "longest", with a condition on the whole run: a sum, a count, the number of different items.
+
+**The slow way.** From every start, add trades until the total reaches 7. Start 1 adds again almost everything start 0 just added. O(N²) time, O(1) space.
+
+**The fast way.** Keep one total. Move the right edge forward and add the new trade. While the total is at least 7, record the length, then subtract the trade at the left edge and move it forward. The left edge never goes back. Once a run starting at `left` has reached 7, any later end only makes it longer, so that start is finished. This needs trades that are never negative, so adding one cannot lower the total.
+
+<Dsp15WindowDemo />
+
+**Code.**
+
+```python
+def shortest_run(volumes, target):
+    """Needs volumes >= 0 and target > 0. Returns 0 when no run reaches it."""
+    best = total = left = 0
+    for right in range(len(volumes)):
+        total += volumes[right]
+        while total >= target:
+            length = right - left + 1
+            if best == 0 or length < best:
+                best = length
+            total -= volumes[left]
+            left += 1
+    return best
+```
+
+Each pointer moves at most N times, so the inner `while` does not make it N²: O(N) time, O(1) space.
+
+**Common mistakes.**
+
+- `if` instead of `while`: after a large trade, the window may need to shrink several times.
+- Negative numbers. For `[-3, 2]` and a target of 2 this code returns 0, though the run `[2]` works.
+
+[Interview round 2](/dsa-interview-strings/) practises a window over text.
+
+> **Say it in an interview:** I grow the window on the right and shrink it on the left while it still qualifies, keeping a running total. Each item enters and leaves at most once, so it is O(N).
+
+**Left open →** with negative numbers the window cannot know which edge to move. How do we get the sum of a run then?
+
+## 3. Prefix sums
+
+> A prefix sum is the total of all items up to a position. The sum of any run is the difference of two prefix sums.
+
+An account records its net cash flow each day: `[3, -1, -2, 4, -2]`. How many runs of consecutive days add up to exactly 2?
+
+**How to spot it.** The question asks for sums of ranges, often many of them, or for how many ranges have a given sum. Numbers may be negative.
+
+**The slow way.** Try every start and every end, keeping a total as the end moves. O(N²) time, O(1) space.
+
+**The fast way.** Keep the running total from the first day. A run from day i to day j equals the total after j minus the total before i. So a run ending today sums to 2 exactly when some earlier total equals today's total minus 2. The slow way searches for those starts one by one. A dictionary (post 4) that counts the totals seen so far answers in one lookup.
+
+<Dsp15Prefix />
+
+It starts as `{0: 1}`: the total 0 has been seen once, before any day, which lets a run that begins on day 1 be counted.
+
+**Code.**
+
+```python
+def count_stretches(flows, target):
+    seen = {0: 1}
+    total = count = 0
+    for flow in flows:
+        total += flow
+        count += seen.get(total - target, 0)
+        seen[total] = seen.get(total, 0) + 1
+    return count
+```
+
+O(N) time on average, and O(N) space for the dictionary.
+
+**Common mistakes.**
+
+- Forgetting `{0: 1}`, which loses every run that starts at the first item.
+- Recording today's total before looking up. With a target of 0, the empty run would be counted.
+- Storing only whether a total was seen. The same total can occur several times, and each one is a different run.
+
+For many range sums over a fixed array, build the totals once; each answer is one subtraction.
+
+> **Say it in an interview:** The sum of a range is the difference of two prefix sums. I count earlier prefixes in a hash map, so each position asks once for total minus k.
+
+**Left open →** so far a range was a slice of positions. What if each item is itself a range, and ranges overlap?
+
+## 4. Merging intervals
+
+> Merging intervals turns overlapping ranges into the fewest ranges that cover the same points. Sort by start, then each range only needs to be compared with the last merged one.
+
+A trading gateway has maintenance windows by hour: `(13, 15)`, `(9, 11)`, `(10, 12)`, `(15, 16)`. When is it really down?
+
+**How to spot it.** The input is pairs of start and end: meetings, bookings, outages. The question is about overlap, free time or the total covered.
+
+**The slow way.** Compare every pair. When two overlap, replace them with one and start again, until a full pass finds nothing. A pass checks up to N(N − 1)/2 pairs and there can be N − 1 merges, so O(N³) time in the worst case, O(N) space.
+
+**The fast way.** The slow way rechecks pairs because a match may hide anywhere. Sorting by start removes that: every later window starts no earlier than the current one. If the next window starts after the last merged block ends, nothing that follows can reach back into it, so the block is final.
+
+<Dsp15Intervals />
+
+**Code.**
+
+```python
+def overlaps(first, second):
+    return first[0] <= second[1] and second[0] <= first[1]
+```
+
+```python
+def merge(windows):
+    merged = []
+    for start, end in sorted(windows):
+        if merged and overlaps(merged[-1], (start, end)):
+            merged[-1] = (merged[-1][0], max(merged[-1][1], end))
+        else:
+            merged.append((start, end))
+    return merged
+```
+
+Sorting costs O(N log N) (post 8) and the pass costs O(N), so O(N log N) time and O(N) space.
+
+**Common mistakes.**
+
+- Taking the new end as it is. With `(9, 17)` then `(10, 11)` the block must still end at 17, so use `max`.
+- Not deciding what touching means. `<=` merges `(13, 15)` with `(15, 16)`. If the end is not part of the window, use `<`.
+
+> **Say it in an interview:** I sort by start time, then keep extending the last block while the next one overlaps it. It is O(N log N) because of the sort.
+
+**Left open →** sorting threw away the original order. What if the answer depends on who comes next in that order?
+
+## 5. Monotonic stack
+
+> A monotonic stack keeps its values in one direction, for example never rising from bottom to top. It holds the items still waiting for an answer, and a new item releases every waiting item it beats.
+
+Closing prices of six days are `[31, 29, 28, 30, 33, 32]`. For each day, how many days pass until the price is higher? Use 0 if it never is.
+
+**How to spot it.** For each item you need the next, or previous, item that is larger or smaller.
+
+**The slow way.** From each day, scan forward to the first higher price. In a falling market every scan runs to the end: O(N²) time, and O(1) space besides the answers.
+
+**The fast way.** Scans from neighbouring days cross the same days again. Turn the question round: read each day once and keep the days that have no answer yet on a stack (post 5). Today's price answers every waiting day that is cheaper. Those days are on top, because a day is pushed only after all cheaper ones are popped, so prices never rise from bottom to top. When the top is not cheaper, nothing below it is either.
+
+<Dsp15StackDemo />
+
+**Code.**
+
+```python
+def days_until_higher(prices):
+    waits = [0] * len(prices)
+    waiting = []
+    for day in range(len(prices)):
+        while waiting and prices[day] > prices[waiting[-1]]:
+            earlier = waiting.pop()
+            waits[earlier] = day - earlier
+        waiting.append(day)
+    return waits
+```
+
+Each day is pushed once and popped at most once: O(N) time, O(N) space.
+
+**Common mistakes.**
+
+- Storing prices instead of positions. The answer is a distance, so the position is needed.
+- `>=` instead of `>`, which treats an equal price as higher.
+- Forgetting the days left on the stack. They keep the 0 the list started with.
+
+> **Say it in an interview:** The stack holds the indexes still waiting for a larger value. Each index is pushed and popped at most once, so the whole pass is O(N).
+
+**Left open →** an array lets us jump anywhere. What if each item only says which one comes next?
+
+## 6. Fast and slow pointers
+
+> Two pointers follow the same chain of "next" links, one a step at a time and one two steps at a time. If the chain loops, they meet; if it ends, the fast one reaches the end.
+
+A site keeps its redirects in a dictionary: `/a` to `/b`, `/b` to `/c` and so on. Following them from one page, do you arrive somewhere or go round forever?
+
+**How to spot it.** Each item has exactly one "next": a linked list (post 9), a redirect, a referrer. The question is about a loop or the middle.
+
+**The slow way.** Remember every visited page in a set and stop when one repeats. O(N) time and O(N) space.
+
+**The fast way.** Here the slow part is the memory, not the time. Walk two pointers: `slow` moves one link, `fast` moves two. A chain that ends stops `fast`. In a loop, both eventually go round it, and each turn `fast` closes the gap by exactly one page. A gap that shrinks by one must reach 0, so it cannot be jumped over.
+
+<Dsp15Loop />
+
+**Code.**
+
+```python
+def loops_with_set(redirects, start):
+    seen = set()
+    page = start
+    while page in redirects:
+        if page in seen:
+            return True
+        seen.add(page)
+        page = redirects[page]
+    return False
+
+
+def loops(redirects, start):
+    slow = fast = start
+    while fast in redirects and redirects[fast] in redirects:
+        slow = redirects[slow]
+        fast = redirects[redirects[fast]]
+        if slow == fast:
+            return True
+    return False
+```
+
+O(N) time and O(1) space. It also finds the middle of a linked list: when `fast` ends, `slow` is halfway.
+
+**Common mistakes.**
+
+- Moving `fast` without checking that both links exist.
+- Comparing before the first move. Both start on the same page, so it reports a loop at once.
+- Assuming the meeting page is where the loop begins. It may be further round; here they meet on `/d`, and the loop starts at `/c`.
+
+All six, measured:
+
+<TerminalOutput command="python3 p21_array_patterns.py" label="Python 3.15.2 · darwin/arm64" caption="Each cell is slow then fast. When N doubles, slow reads grow about four times, fast ones about twice, and the slow merge about eight times. Two pointers read more than the set but remember two pages.">
+```text
+items read from the input, slow -> fast
+N =                                      100                     200                     400
+banner                          9,900 -> 198           39,800 -> 398          159,600 -> 798
+shortest run                    3,775 -> 151           15,050 -> 301           60,100 -> 601
+count stretches                 5,050 -> 100           20,100 -> 200           80,200 -> 400
+days until higher               9,900 -> 198           39,800 -> 398          159,600 -> 798
+
+overlap checks, slow -> fast (the sort is not counted)
+merge windows                  125,049 -> 99        1,000,099 -> 199        8,000,199 -> 399
+
+redirect lookups and pages remembered, set -> two pointers
+redirect loop           100 / 100 -> 400 / 2    200 / 200 -> 800 / 2  400 / 400 -> 1,600 / 2
+```
+</TerminalOutput>
+
+> **Say it in an interview:** I move one pointer by one and another by two. They meet if and only if there is a loop, and it needs only O(1) extra space.
+
+## Remember this
+
+1. Ask what the slow way reads twice.
+2. Two pointers need a reason to drop a side.
+3. A window on sums needs no negative numbers.
+4. A range sum is one prefix minus another.
+5. Sort intervals by start.
+6. A monotonic stack holds the items still waiting.
+
+| Pattern | Template | Time, extra space |
+|---|---|---|
+| two pointers | both ends, move the limiting one | O(N), O(1) |
+| sliding window | add right, `while` valid drop left | O(N), O(1) for a sum |
+| prefix sums | count `total - k` in a dictionary | O(N), O(N) |
+| merging intervals | sort, extend the last block | O(N log N), O(N) |
+| monotonic stack | pop what the new item beats, push it | O(N), O(N) |
+| fast and slow | one step and two steps | O(N), O(1) |
+
+All six keep a small memory of the past and never go back to reconsider a choice. That stops working when the question asks for every combination of choices, such as every set of orders that fits a budget. [The next post](/dsa-backtracking/) takes that on. [Interview round 1](/dsa-interview-arrays-hashing/) practises two pointers against the clock.
+
+## Asked in interviews
+
+<InterviewQ q="When can you use two pointers?">
+- When one comparison shows that a position can never help again.
+- Typical cases: sorted input, or an answer limited by one of the two ends.
+</InterviewQ>
+
+<InterviewQ q="Why is a sliding window O(N) despite the loop inside the loop?">
+- The left edge only moves forward, at most N times in total.
+- So both edges together take at most 2N moves.
+</InterviewQ>
+
+<InterviewQ q="When does a sliding window on sums give wrong answers?">
+- With negative numbers, growing can lower the total.
+- Use prefix sums there.
+</InterviewQ>
+
+<InterviewQ q="How do you count subarrays that sum to k?">
+- Keep a running total and a dictionary of earlier totals.
+- At each position add the count of `total - k`; start with `{0: 1}`.
+</InterviewQ>
+
+<InterviewQ q="How do you merge overlapping intervals?">
+- Sort by start, then extend the last block while the next overlaps.
+- O(N log N); say whether touching intervals merge.
+</InterviewQ>
+
+<InterviewQ q="What is a monotonic stack for?">
+- Next or previous larger or smaller item.
+- O(N), since each item is pushed and popped at most once.
+</InterviewQ>
+
+<InterviewQ q="How do you detect a cycle in a linked list without extra memory?">
+- One pointer moves one node, the other two.
+- They meet inside a loop; without one, the fast pointer reaches the end.
+</InterviewQ>
+
+<InterviewQ q="How do you pick the pattern for an array question?">
+- Say the slow way and name what it repeats.
+- Match: pair, run, range sum, ranges, next larger, links.
+</InterviewQ>
+
+</En>
+<Vi>
+
+Bài 14 ([space và tối ưu](/dsa-space-and-optimization/)) dặn: tìm phần việc mà cách giải chậm làm đi làm lại, rồi dùng hash table để bỏ nó. Nhưng nhiều bài trên mảng lặp việc theo kiểu mà một lần tra bảng không gỡ được. Có sáu dạng gặp đi gặp lại. Câu hỏi đi suốt bài là: **mình đang đọc cái gì tới hai lần, và cần giữ lại gì để chỉ phải đọc một lần?**
+
+| Đề bài nói gì | Dạng bài | Mục |
+|---|---|---|
+| hai vị trí, và có luật để bỏ một bên | two pointers | 1 |
+| đoạn liên tiếp ngắn nhất hoặc dài nhất | sliding window | 2 |
+| tổng một khoảng, hoặc đếm số khoảng có tổng cho trước | prefix sum | 3 |
+| các khoảng thời gian chồng nhau | gộp khoảng | 4 |
+| phần tử lớn hơn hoặc nhỏ hơn kế tiếp | monotonic stack | 5 |
+| đi theo link "tiếp theo", có thể bị vòng | con trỏ nhanh và chậm | 6 |
+
+## 1. Two pointers: hai con trỏ
+
+> Two pointers giữ hai vị trí trên mảng và mỗi bước dời một vị trí. Nó dùng được khi một phép so sánh đủ chứng minh vị trí vừa bỏ lại không thể cho đáp án tốt hơn.
+
+Dọc con phố có một hàng cột cao thấp khác nhau, cột này cách cột kia một mét. Banner hình chữ nhật treo giữa hai cột, nên diện tích bằng khoảng cách hai cột nhân chiều cao cột thấp hơn. Với các cột cao `[3, 7, 2, 5, 4, 6]`, chọn cặp nào thì banner lớn nhất?
+
+**Dấu hiệu nhận ra.** Đáp án là một cặp vị trí, giá trị của nó tính từ hai đầu và khoảng cách giữa chúng.
+
+**Cách chậm.** Thử mọi cặp, giữ diện tích lớn nhất. Có N(N − 1)/2 cặp: thời gian O(N²), bộ nhớ thêm O(1).
+
+**Cách nhanh.** Bắt đầu từ hai cột ngoài cùng, tức là banner rộng nhất có thể. Giả sử cột trái thấp hơn. Mọi banner khác dùng cột trái đều phải bắt cặp với một cột nằm phía trong, nên hẹp hơn, mà chiều cao vẫn không vượt được cột trái. Không cái nào thắng nổi banner vừa đo. Vậy cột trái hết vai trò, dời con trỏ vào trong.
+
+<Dsp15Banner />
+
+Mỗi bước bỏ một cột nên có N − 1 bước: thời gian O(N), bộ nhớ O(1).
+
+<Dsp15BannerDemo />
+
+**Code.**
+
+```python
+def largest_banner_slow(poles):
+    best = 0
+    for left in range(len(poles)):
+        for right in range(left + 1, len(poles)):
+            best = max(best, (right - left) * min(poles[left], poles[right]))
+    return best
+
+
+def largest_banner(poles):
+    left, right = 0, len(poles) - 1
+    best = 0
+    while left < right:
+        first, second = poles[left], poles[right]
+        best = max(best, (right - left) * min(first, second))
+        if first <= second:
+            left += 1
+        else:
+            right -= 1
+    return best
+```
+
+**Lỗi hay gặp.**
+
+- Dời cột cao hơn. Chiều cao vẫn bị cột thấp chặn mà bề rộng lại giảm, nên có thể mất luôn cặp tốt nhất.
+
+Hai con trỏ cũng có thể đi cùng chiều, mỗi con trỏ trên một list đã sắp xếp: giá trị nào nhỏ hơn thì dời bên đó.
+
+> **Điểm cần nhớ khi phỏng vấn:** I put one pointer at each end and move the one that limits the answer, because every other pair using it is already no better. That is O(N) time and O(1) space.
+
+**Còn bỏ ngỏ →** ở đây chỉ hai đầu là quan trọng. Nếu đáp án là toàn bộ phần nằm giữa hai con trỏ thì sao?
+
+## 2. Sliding window: cửa sổ trượt
+
+> Sliding window là một đoạn liên tiếp nằm giữa hai con trỏ. Mép phải nới đoạn ra, mép trái co lại, còn giá trị của đoạn thì cập nhật dần chứ không tính lại từ đầu.
+
+Log ghi số lô của từng lệnh khớp theo thứ tự: `[2, 3, 1, 2, 4, 3]`. Đoạn lệnh liên tiếp ngắn nhất có tổng từ 7 lô trở lên dài bao nhiêu?
+
+**Dấu hiệu nhận ra.** Đề có chữ "liên tiếp", "ngắn nhất" hoặc "dài nhất", kèm điều kiện trên cả đoạn: tổng, số lần đếm, số loại khác nhau.
+
+**Cách chậm.** Từ mỗi vị trí bắt đầu, cộng dần tới khi tổng đạt 7. Bắt đầu từ vị trí 1 là cộng lại gần hết những gì vị trí 0 vừa cộng. Thời gian O(N²), bộ nhớ O(1).
+
+**Cách nhanh.** Chỉ giữ một biến tổng. Dời mép phải tới và cộng lệnh mới vào. Chừng nào tổng còn từ 7 trở lên thì ghi lại độ dài, trừ lệnh ở mép trái ra rồi dời mép trái tới. Mép trái không bao giờ lùi. Đoạn bắt đầu từ `left` đã đạt 7 thì kéo mép phải xa hơn chỉ làm nó dài thêm, nên điểm bắt đầu đó coi như xong. Lý lẽ này cần một điều kiện: không lệnh nào âm, để thêm lệnh vào thì tổng không thể giảm.
+
+<Dsp15WindowDemo />
+
+**Code.**
+
+```python
+def shortest_run(volumes, target):
+    """Needs volumes >= 0 and target > 0. Returns 0 when no run reaches it."""
+    best = total = left = 0
+    for right in range(len(volumes)):
+        total += volumes[right]
+        while total >= target:
+            length = right - left + 1
+            if best == 0 or length < best:
+                best = length
+            total -= volumes[left]
+            left += 1
+    return best
+```
+
+Mỗi con trỏ dời tối đa N lần, nên vòng `while` bên trong không biến nó thành N²: thời gian O(N), bộ nhớ O(1).
+
+**Lỗi hay gặp.**
+
+- Viết `if` thay vì `while`: sau một lệnh lớn, cửa sổ có thể phải co vài lần liền.
+- Có số âm. Với `[-3, 2]` và target 2, đoạn code này trả về 0, dù đoạn `[2]` đạt yêu cầu.
+
+[Buổi phỏng vấn thử 2](/dsa-interview-strings/) luyện cửa sổ trượt trên chuỗi.
+
+> **Điểm cần nhớ khi phỏng vấn:** I grow the window on the right and shrink it on the left while it still qualifies, keeping a running total. Each item enters and leaves at most once, so it is O(N).
+
+**Còn bỏ ngỏ →** có số âm thì cửa sổ không biết nên dời mép nào. Khi đó lấy tổng một đoạn bằng cách nào?
+
+## 3. Prefix sum: tổng cộng dồn
+
+> Prefix sum là tổng mọi phần tử tính từ đầu tới một vị trí. Tổng của một đoạn bất kỳ bằng hiệu của hai prefix sum.
+
+Một tài khoản ghi dòng tiền ròng mỗi ngày: `[3, -1, -2, 4, -2]`. Có bao nhiêu đoạn ngày liên tiếp có tổng đúng bằng 2?
+
+**Dấu hiệu nhận ra.** Đề hỏi tổng của các khoảng, thường là hỏi rất nhiều lần, hoặc đếm xem bao nhiêu khoảng có tổng cho trước. Số có thể âm.
+
+**Cách chậm.** Thử mọi ngày bắt đầu và mọi ngày kết thúc, cộng dồn khi ngày kết thúc tiến lên. Thời gian O(N²), bộ nhớ O(1).
+
+**Cách nhanh.** Giữ tổng cộng dồn từ ngày đầu. Đoạn từ ngày i tới ngày j bằng tổng sau ngày j trừ tổng trước ngày i. Vậy một đoạn kết thúc hôm nay có tổng 2 đúng khi trước đó có một tổng bằng tổng hôm nay trừ 2. Cách chậm đi dò từng ngày bắt đầu như thế. Một dictionary (bài 4) đếm các tổng đã gặp thì trả lời bằng một lần tra.
+
+<Dsp15Prefix />
+
+Dictionary khởi đầu là `{0: 1}`: tổng 0 đã gặp một lần, trước khi có ngày nào. Nhờ vậy đoạn bắt đầu từ ngày 1 mới được đếm.
+
+**Code.**
+
+```python
+def count_stretches(flows, target):
+    seen = {0: 1}
+    total = count = 0
+    for flow in flows:
+        total += flow
+        count += seen.get(total - target, 0)
+        seen[total] = seen.get(total, 0) + 1
+    return count
+```
+
+Thời gian trung bình O(N), bộ nhớ O(N) cho dictionary.
+
+**Lỗi hay gặp.**
+
+- Quên `{0: 1}`, mất hết các đoạn bắt đầu từ phần tử đầu tiên.
+- Ghi tổng hôm nay vào rồi mới tra. Với target 0, đoạn rỗng cũng bị đếm.
+- Chỉ lưu tổng đó đã gặp hay chưa. Một tổng có thể xuất hiện nhiều lần, mỗi lần là một đoạn khác.
+
+Nếu mảng không đổi mà bị hỏi tổng khoảng liên tục thì dựng sẵn list tổng một lần, sau đó mỗi câu hỏi chỉ là một phép trừ.
+
+> **Điểm cần nhớ khi phỏng vấn:** The sum of a range is the difference of two prefix sums. I count earlier prefixes in a hash map, so each position asks once for total minus k.
+
+**Còn bỏ ngỏ →** nãy giờ một khoảng là một đoạn vị trí. Nếu bản thân mỗi phần tử đã là một khoảng, và chúng chồng lên nhau thì sao?
+
+## 4. Gộp các khoảng chồng nhau
+
+> Gộp khoảng là biến các khoảng chồng nhau thành ít khoảng nhất mà vẫn phủ đúng những điểm đó. Sắp theo điểm bắt đầu, rồi mỗi khoảng chỉ cần so với khối vừa gộp cuối cùng.
+
+Một gateway giao dịch có lịch bảo trì theo giờ: `(13, 15)`, `(9, 11)`, `(10, 12)`, `(15, 16)`. Thật ra nó ngừng hoạt động vào những lúc nào?
+
+**Dấu hiệu nhận ra.** Đầu vào là các cặp bắt đầu và kết thúc: lịch họp, đặt chỗ, đợt sập hệ thống. Câu hỏi xoay quanh chỗ chồng nhau, thời gian trống hoặc tổng thời gian bị chiếm.
+
+**Cách chậm.** So mọi cặp. Gặp hai khoảng chồng nhau thì thay bằng một khoảng rồi quét lại từ đầu, tới khi một lượt không thấy gì. Mỗi lượt kiểm tra tối đa N(N − 1)/2 cặp và có thể phải gộp N − 1 lần, nên trường hợp xấu nhất là thời gian O(N³), bộ nhớ O(N).
+
+**Cách nhanh.** Cách chậm phải kiểm lại các cặp vì khoảng khớp có thể nằm ở bất cứ đâu. Sắp theo điểm bắt đầu là hết chuyện đó: khoảng nào đứng sau cũng bắt đầu không sớm hơn khoảng đang xét. Khoảng kế tiếp mà bắt đầu sau khi khối cuối đã kết thúc thì mọi khoảng phía sau cũng không với lại được, nên khối đó đã chốt.
+
+<Dsp15Intervals />
+
+**Code.**
+
+```python
+def overlaps(first, second):
+    return first[0] <= second[1] and second[0] <= first[1]
+```
+
+```python
+def merge(windows):
+    merged = []
+    for start, end in sorted(windows):
+        if merged and overlaps(merged[-1], (start, end)):
+            merged[-1] = (merged[-1][0], max(merged[-1][1], end))
+        else:
+            merged.append((start, end))
+    return merged
+```
+
+Sắp xếp tốn O(N log N) (bài 8), lượt quét tốn O(N), tổng lại thời gian O(N log N), bộ nhớ O(N).
+
+**Lỗi hay gặp.**
+
+- Lấy luôn điểm kết thúc mới. Gặp `(9, 17)` rồi `(10, 11)` thì khối vẫn phải kết thúc lúc 17, nên phải lấy `max`.
+- Không chốt trước hai khoảng chạm nhau tính sao. `<=` thì gộp `(13, 15)` với `(15, 16)`. Nếu giờ kết thúc không thuộc khoảng thì dùng `<`.
+
+> **Điểm cần nhớ khi phỏng vấn:** I sort by start time, then keep extending the last block while the next one overlaps it. It is O(N log N) because of the sort.
+
+**Còn bỏ ngỏ →** sắp xếp đã xáo mất thứ tự ban đầu. Nếu đáp án phụ thuộc vào ai đứng sau ai trong thứ tự đó thì sao?
+
+## 5. Monotonic stack: stack đơn điệu
+
+> Monotonic stack là stack mà giá trị luôn đi theo một chiều, ví dụ từ đáy lên đỉnh không bao giờ tăng. Nó giữ các phần tử còn chờ đáp án, và phần tử mới tới sẽ giải phóng mọi phần tử nó vượt qua.
+
+Giá đóng cửa sáu ngày là `[31, 29, 28, 30, 33, 32]`. Với mỗi ngày, phải chờ bao nhiêu ngày thì giá cao hơn? Không bao giờ có thì ghi 0.
+
+**Dấu hiệu nhận ra.** Với mỗi phần tử, cần tìm phần tử lớn hơn hoặc nhỏ hơn đầu tiên ở phía sau (hoặc phía trước).
+
+**Cách chậm.** Từ mỗi ngày quét tới ngày đầu tiên có giá cao hơn. Thị trường giảm liên tục thì lượt quét nào cũng chạy tới cuối: thời gian O(N²), ngoài list đáp án chỉ tốn O(1) bộ nhớ.
+
+**Cách nhanh.** Các lượt quét từ những ngày sát nhau cứ đi lại cùng một đoạn. Hỏi ngược lại: đọc mỗi ngày đúng một lần, ngày nào chưa có đáp án thì để trên stack (bài 5). Giá hôm nay là đáp án cho mọi ngày đang chờ có giá thấp hơn. Những ngày đó nằm ngay trên đỉnh, vì một ngày chỉ được push sau khi mọi ngày rẻ hơn nó đã bị pop, nên từ đáy lên đỉnh giá không tăng. Đỉnh stack đã không rẻ hơn thì bên dưới cũng vậy.
+
+<Dsp15StackDemo />
+
+**Code.**
+
+```python
+def days_until_higher(prices):
+    waits = [0] * len(prices)
+    waiting = []
+    for day in range(len(prices)):
+        while waiting and prices[day] > prices[waiting[-1]]:
+            earlier = waiting.pop()
+            waits[earlier] = day - earlier
+        waiting.append(day)
+    return waits
+```
+
+Mỗi ngày được push một lần và pop nhiều nhất một lần: thời gian O(N), bộ nhớ O(N).
+
+**Lỗi hay gặp.**
+
+- Lưu giá thay vì vị trí. Đáp án là khoảng cách, nên phải biết vị trí.
+- Viết `>=` thay vì `>`, coi giá bằng nhau là cao hơn.
+- Quên các ngày còn nằm lại trên stack. Chúng giữ số 0 khởi tạo ban đầu.
+
+> **Điểm cần nhớ khi phỏng vấn:** The stack holds the indexes still waiting for a larger value. Each index is pushed and popped at most once, so the whole pass is O(N).
+
+**Còn bỏ ngỏ →** mảng cho mình nhảy tới đâu cũng được. Nếu mỗi phần tử chỉ cho biết phần tử kế tiếp thì sao?
+
+## 6. Con trỏ nhanh và chậm
+
+> Hai con trỏ cùng đi theo một chuỗi link "tiếp theo", một con mỗi lượt một bước, một con mỗi lượt hai bước. Chuỗi có vòng thì chúng gặp nhau, chuỗi có điểm cuối thì con nhanh chạm cuối.
+
+Một trang web lưu các redirect trong dictionary: `/a` sang `/b`, `/b` sang `/c`, cứ thế. Đi theo từ một trang thì cuối cùng có tới đích không, hay quay vòng mãi?
+
+**Dấu hiệu nhận ra.** Mỗi phần tử có đúng một cái "tiếp theo": linked list (bài 9), redirect, người giới thiệu. Đề hỏi về vòng lặp hoặc điểm giữa.
+
+**Cách chậm.** Nhớ mọi trang đã qua vào một set, gặp lại là dừng. Thời gian O(N), bộ nhớ O(N).
+
+**Cách nhanh.** Lần này cái tốn là bộ nhớ, không phải thời gian. Cho hai con trỏ cùng đi: `slow` đi một link, `fast` đi hai. Chuỗi có điểm cuối thì `fast` đụng cuối và dừng. Chuỗi có vòng thì sớm muộn cả hai đều chạy trong vòng, và mỗi lượt `fast` rút khoảng cách đúng một trang. Khoảng cách giảm từng đơn vị thì chắc chắn về 0, không thể nhảy vọt qua nhau.
+
+<Dsp15Loop />
+
+**Code.**
+
+```python
+def loops_with_set(redirects, start):
+    seen = set()
+    page = start
+    while page in redirects:
+        if page in seen:
+            return True
+        seen.add(page)
+        page = redirects[page]
+    return False
+
+
+def loops(redirects, start):
+    slow = fast = start
+    while fast in redirects and redirects[fast] in redirects:
+        slow = redirects[slow]
+        fast = redirects[redirects[fast]]
+        if slow == fast:
+            return True
+    return False
+```
+
+Thời gian O(N), bộ nhớ O(1). Cũng kiểu đi này tìm được điểm giữa của linked list: `fast` tới cuối thì `slow` đang ở giữa.
+
+**Lỗi hay gặp.**
+
+- Cho `fast` đi mà không kiểm tra đủ hai link phía trước.
+- So sánh trước khi đi bước đầu. Hai con đang đứng chung một trang nên báo có vòng ngay.
+- Tưởng trang gặp nhau là chỗ vòng bắt đầu. Nó có thể nằm sâu hơn trong vòng: ở đây hai con gặp nhau tại `/d`, còn vòng bắt đầu từ `/c`.
+
+Số đo của cả sáu bài:
+
+<TerminalOutput command="python3 p21_array_patterns.py" label="Python 3.15.2 · darwin/arm64" caption="Mỗi ô là chậm rồi tới nhanh. N tăng gấp đôi thì số lần đọc của bản chậm tăng khoảng bốn lần, bản nhanh khoảng hai lần. Riêng gộp khoảng kiểu chậm tăng khoảng tám lần. Cách hai con trỏ tra redirect nhiều hơn cách dùng set nhưng chỉ nhớ hai trang.">
+```text
+items read from the input, slow -> fast
+N =                                      100                     200                     400
+banner                          9,900 -> 198           39,800 -> 398          159,600 -> 798
+shortest run                    3,775 -> 151           15,050 -> 301           60,100 -> 601
+count stretches                 5,050 -> 100           20,100 -> 200           80,200 -> 400
+days until higher               9,900 -> 198           39,800 -> 398          159,600 -> 798
+
+overlap checks, slow -> fast (the sort is not counted)
+merge windows                  125,049 -> 99        1,000,099 -> 199        8,000,199 -> 399
+
+redirect lookups and pages remembered, set -> two pointers
+redirect loop           100 / 100 -> 400 / 2    200 / 200 -> 800 / 2  400 / 400 -> 1,600 / 2
+```
+</TerminalOutput>
+
+> **Điểm cần nhớ khi phỏng vấn:** I move one pointer by one and another by two. They meet if and only if there is a loop, and it needs only O(1) extra space.
+
+## Cần nhớ
+
+1. Hỏi xem cách chậm đọc lại cái gì.
+2. Two pointers phải có lý do để bỏ một bên.
+3. Cửa sổ trượt tính tổng cần dữ liệu không âm.
+4. Tổng một khoảng là hiệu của hai tổng cộng dồn.
+5. Gộp khoảng thì sắp theo điểm bắt đầu.
+6. Monotonic stack giữ những phần tử còn đang chờ.
+
+| Dạng bài | Khung làm | Thời gian, bộ nhớ thêm |
+|---|---|---|
+| two pointers | đi từ hai đầu, dời bên đang chặn đáp án | O(N), O(1) |
+| sliding window | cộng bên phải, `while` còn đạt thì bỏ bên trái | O(N), O(1) nếu là tổng |
+| prefix sum | đếm `total - k` trong dictionary | O(N), O(N) |
+| gộp khoảng | sắp xếp, nối dài khối cuối | O(N log N), O(N) |
+| monotonic stack | pop những gì phần tử mới vượt qua, rồi push nó | O(N), O(N) |
+| nhanh và chậm | một bước và hai bước | O(N), O(1) |
+
+Cả sáu dạng chỉ nhớ một ít về phần đã đi qua và không bao giờ quay lại đổi lựa chọn. Cách đó bó tay khi đề đòi mọi tổ hợp lựa chọn, ví dụ mọi nhóm lệnh vừa đủ trong ngân sách. [Bài sau](/dsa-backtracking/) xử lý chuyện đó. Muốn luyện two pointers có tính giờ thì vào [buổi phỏng vấn thử 1](/dsa-interview-arrays-hashing/).
+
+## Câu hỏi phỏng vấn
+
+<InterviewQ q="Khi nào dùng được two pointers?" label="Gợi ý trả lời">
+- Khi một phép so sánh cho thấy một vị trí không còn giúp được gì nữa.
+- Hay gặp: mảng đã sắp xếp, hoặc đáp án bị một trong hai đầu chặn.
+</InterviewQ>
+
+<InterviewQ q="Sliding window có vòng lặp lồng nhau, sao vẫn là O(N)?" label="Gợi ý trả lời">
+- Mép trái chỉ đi tới, tổng cộng tối đa N lần.
+- Nên hai mép cộng lại dời tối đa 2N lần.
+</InterviewQ>
+
+<InterviewQ q="Khi nào cửa sổ trượt tính tổng cho kết quả sai?" label="Gợi ý trả lời">
+- Khi có số âm: nới cửa sổ mà tổng lại giảm.
+- Lúc đó dùng prefix sum.
+</InterviewQ>
+
+<InterviewQ q="Đếm số đoạn con có tổng bằng k thế nào?" label="Gợi ý trả lời">
+- Giữ tổng cộng dồn và một dictionary đếm các tổng đã gặp.
+- Mỗi vị trí cộng thêm số lần gặp `total - k`; khởi đầu với `{0: 1}`.
+</InterviewQ>
+
+<InterviewQ q="Gộp các khoảng chồng nhau thế nào?" label="Gợi ý trả lời">
+- Sắp theo điểm bắt đầu, khoảng sau còn chồng thì nối dài khối cuối.
+- O(N log N); nhớ nói rõ hai khoảng chạm nhau có gộp không.
+</InterviewQ>
+
+<InterviewQ q="Monotonic stack dùng làm gì?" label="Gợi ý trả lời">
+- Tìm phần tử lớn hơn hoặc nhỏ hơn gần nhất ở phía sau hay phía trước.
+- O(N), vì mỗi phần tử được push và pop nhiều nhất một lần.
+</InterviewQ>
+
+<InterviewQ q="Làm sao phát hiện vòng trong linked list mà không tốn thêm bộ nhớ?" label="Gợi ý trả lời">
+- Một con trỏ đi một node, con kia đi hai.
+- Có vòng thì chúng gặp nhau, không có thì con nhanh chạm cuối.
+</InterviewQ>
+
+<InterviewQ q="Gặp bài mảng thì chọn dạng bằng cách nào?" label="Gợi ý trả lời">
+- Nói cách chậm trước và chỉ ra nó lặp việc gì.
+- Rồi đối chiếu: cặp, đoạn liên tiếp, tổng khoảng, các khoảng, phần tử lớn hơn, hay link.
+</InterviewQ>
+
+</Vi>

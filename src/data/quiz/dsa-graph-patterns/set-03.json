@@ -1,0 +1,423 @@
+{
+  "id": "set-03",
+  "title": {
+    "en": "Food delivery zones",
+    "vi": "Khu vực giao đồ ăn"
+  },
+  "context": {
+    "text": {
+      "en": "A delivery app divides a city into a grid of blocks.\n• A courier moves between side-by-side blocks, each move takes the same time\n• River blocks cannot be entered, bridge blocks can\n• Three kitchens cook the same menu\n• Every block needs its distance to the nearest kitchen",
+      "vi": "Một app giao đồ ăn chia thành phố thành lưới các ô.\n• Shipper đi giữa hai ô kề cạnh, bước nào cũng tốn thời gian như nhau\n• Ô sông không đi vào được, ô cầu thì được\n• Ba bếp nấu cùng một thực đơn\n• Mỗi ô cần biết khoảng cách tới bếp gần nhất"
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "FeQ17Set3",
+        "alt": {
+          "en": "Map of the delivery system: three kitchens and the city grid feed a distance service, which the app reads.",
+          "vi": "Sơ đồ hệ thống giao hàng: ba bếp và lưới thành phố đưa vào dịch vụ tính khoảng cách, app đọc kết quả."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s03q1",
+      "level": "understand",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "BFS from many starts",
+      "stem": {
+        "en": "Why start one search from all three kitchens instead of one search per kitchen?",
+        "vi": "Vì sao chạy một lượt tìm từ cả ba bếp thay vì mỗi bếp một lượt?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Separate searches give wrong distances",
+            "vi": "Tìm riêng từng bếp ra khoảng cách sai"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A map can be searched only one time",
+            "vi": "Một bản đồ chỉ tìm được một lần"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Each block is handled only once",
+            "vi": "Mỗi ô chỉ phải xử lý một lần"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The seen set is then no longer needed",
+            "vi": "Khi đó không cần set seen nữa"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The first wave to reach a block comes from its nearest kitchen, so no second visit is needed.",
+          "vi": "Đợt sóng tới ô trước tiên xuất phát từ bếp gần nhất, nên không cần thăm lần hai."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Keeping the smallest of them is correct, only slower.",
+            "vi": "Lấy số nhỏ nhất vẫn đúng, chỉ là chậm hơn."
+          },
+          "b": {
+            "en": "A new seen set allows any number of searches.",
+            "vi": "Tạo set seen mới thì tìm bao nhiêu lần cũng được."
+          },
+          "d": {
+            "en": "It is still what stops a block from being queued again.",
+            "vi": "Vẫn cần nó để một ô không vào queue lần nữa."
+          }
+        },
+        "reread": {
+          "anchor": "2-bfs-from-many-starts",
+          "label": {
+            "en": "BFS from many starts",
+            "vi": "BFS nhiều nguồn"
+          }
+        },
+        "say": {
+          "en": "One multi-source search replaces one search per source.",
+          "vi": "Một lượt tìm nhiều nguồn thay cho mỗi nguồn một lượt."
+        }
+      },
+      "ref": "BFS from many starts"
+    },
+    {
+      "id": "s03q2",
+      "level": "understand",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "whatif",
+      "topic": "BFS from many starts",
+      "stem": {
+        "en": "A fourth kitchen opens. What happens to the work of the single search?",
+        "vi": "Mở thêm bếp thứ tư. Khối lượng việc của lượt tìm chung thay đổi thế nào?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It stays about one visit per block",
+            "vi": "Vẫn cỡ một lần thăm mỗi ô"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It grows by about one third",
+            "vi": "Tăng thêm khoảng một phần ba"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It grows by one visit per block",
+            "vi": "Mỗi ô tốn thêm một lần thăm"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It falls to about one quarter",
+            "vi": "Giảm còn khoảng một phần tư"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The new kitchen is one more entry in the starting queue. Each block is still claimed once.",
+          "vi": "Bếp mới chỉ là thêm một phần tử trong queue ban đầu. Mỗi ô vẫn được nhận đúng một lần."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "Work follows the number of blocks, not of kitchens.",
+            "vi": "Việc tăng theo số ô, không theo số bếp."
+          },
+          "c": {
+            "en": "That is what a separate search for it would cost.",
+            "vi": "Đó là giá của việc chạy riêng một lượt cho nó."
+          },
+          "d": {
+            "en": "Every reachable block still has to be visited.",
+            "vi": "Ô nào tới được vẫn phải thăm."
+          }
+        },
+        "reread": {
+          "anchor": "2-bfs-from-many-starts",
+          "label": {
+            "en": "BFS from many starts",
+            "vi": "BFS nhiều nguồn"
+          }
+        },
+        "say": {
+          "en": "Multi-source BFS costs the size of the graph, whatever the number of sources.",
+          "vi": "BFS nhiều nguồn tốn theo cỡ graph, bao nhiêu nguồn cũng vậy."
+        }
+      },
+      "ref": "BFS from many starts"
+    },
+    {
+      "id": "s03q3",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "why",
+      "topic": "BFS from many starts",
+      "stem": {
+        "en": "The app must also show which kitchen serves each block. What is the simplest change?",
+        "vi": "App cần hiện thêm ô nào do bếp nào phục vụ. Sửa thế nào là gọn nhất?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Group all the open blocks with union-find",
+            "vi": "Dùng union-find gom tất cả các ô đi được"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Run one more search from every block",
+            "vi": "Chạy thêm một lượt tìm từ từng ô"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Give each block the kitchen in its row",
+            "vi": "Gán cho ô bếp nằm cùng hàng"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Pass the kitchen’s name to each new block",
+            "vi": "Truyền tên bếp sang mỗi ô mới được thêm"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A block reached from a neighbour is served by the same kitchen as that neighbour.",
+          "vi": "Ô được tới từ ô bên cạnh thì cùng bếp với ô đó."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Joined blocks form one group that may hold several kitchens.",
+            "vi": "Ô nối nhau gom thành một nhóm, trong đó có thể có nhiều bếp."
+          },
+          "b": {
+            "en": "It works and repeats the whole map for each block.",
+            "vi": "Vẫn ra, nhưng quét lại cả bản đồ cho từng ô."
+          },
+          "c": {
+            "en": "The nearest kitchen depends on the moves, not on the row.",
+            "vi": "Bếp gần nhất tính theo số bước, không theo hàng."
+          }
+        },
+        "reread": {
+          "anchor": "2-bfs-from-many-starts",
+          "label": {
+            "en": "BFS from many starts",
+            "vi": "BFS nhiều nguồn"
+          }
+        },
+        "say": {
+          "en": "Carry the source along with the distance.",
+          "vi": "Mang theo nguồn cùng với khoảng cách."
+        }
+      },
+      "ref": "BFS from many starts"
+    },
+    {
+      "id": "s03q4",
+      "level": "analyze",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "BFS from many starts",
+      "stem": {
+        "en": "Some blocks across the river get no distance at all. Which two causes would explain it?",
+        "vi": "Vài ô bên kia sông không có khoảng cách nào. Hai nguyên nhân nào giải thích được?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The kitchens entered the queue together",
+            "vi": "Các bếp vào queue cùng lúc"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "No bridge links them to any kitchen",
+            "vi": "Không có cầu nào nối chúng tới bếp"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Those blocks are far from every kitchen",
+            "vi": "Các ô đó xa mọi bếp"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Two waves met before reaching the river",
+            "vi": "Hai đợt sóng gặp nhau trước khi tới sông"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "The bridge block is marked as river",
+            "vi": "Ô cầu bị ghi nhầm là sông"
+          }
+        }
+      ],
+      "answer": [
+        "b",
+        "e"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A block gets no number only when no route of free blocks leads to it, because the river really cuts it off or the data says so.",
+          "vi": "Ô không có số chỉ khi không đường nào đi tới, do sông chia cắt thật hoặc do dữ liệu ghi vậy."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "That is how the search is meant to start.",
+            "vi": "Lượt tìm vốn phải bắt đầu như vậy."
+          },
+          "c": {
+            "en": "A far block gets a large number, not none.",
+            "vi": "Ô xa thì số lớn, chứ không phải không có số."
+          },
+          "d": {
+            "en": "Where waves meet, blocks are already numbered and the rest spread on.",
+            "vi": "Chỗ sóng gặp nhau đã có số, phần còn lại vẫn lan tiếp."
+          }
+        },
+        "reread": {
+          "anchor": "2-bfs-from-many-starts",
+          "label": {
+            "en": "BFS from many starts",
+            "vi": "BFS nhiều nguồn"
+          }
+        },
+        "say": {
+          "en": "Unreached vertices have no path from any source.",
+          "vi": "Đỉnh không được thăm là đỉnh không có đường từ nguồn nào."
+        }
+      },
+      "ref": "BFS from many starts"
+    },
+    {
+      "id": "s03q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "whatif",
+      "topic": "Which one to choose",
+      "stem": {
+        "en": "Congested blocks now take 3 minutes to cross and the others 1. What should the team use?",
+        "vi": "Giờ ô kẹt xe đi mất 3 phút, ô thường 1 phút. Nhóm nên dùng gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "BFS unchanged, counting each block once",
+            "vi": "Giữ nguyên BFS, mỗi ô đếm một lần"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Dijkstra, with all kitchens in the heap",
+            "vi": "Dijkstra, cho mọi bếp vào heap"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Topological sort over the city blocks",
+            "vi": "Topological sort trên các ô"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Union-find to group the uncongested blocks",
+            "vi": "Union-find gom các ô không kẹt"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Moves now have different positive costs, which is Dijkstra’s case. Starting every kitchen at 0 keeps it a single run.",
+          "vi": "Mỗi bước giờ có giá dương khác nhau, đúng việc của Dijkstra. Cho mọi bếp xuất phát ở 0 thì vẫn chỉ chạy một lượt."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "BFS finds the fewest moves, which may no longer be the fastest.",
+            "vi": "BFS tìm ít bước nhất, chưa chắc còn là nhanh nhất."
+          },
+          "c": {
+            "en": "Moves go both ways, so the blocks are full of cycles.",
+            "vi": "Đi được hai chiều nên các ô đầy cycle."
+          },
+          "d": {
+            "en": "Groups say what connects, not how long a trip takes.",
+            "vi": "Nhóm cho biết cái gì thông nhau, không cho biết đi mất bao lâu."
+          }
+        },
+        "reread": {
+          "anchor": "5-which-one-to-choose",
+          "label": {
+            "en": "Which one to choose",
+            "vi": "Chọn cách nào"
+          }
+        },
+        "say": {
+          "en": "Different costs call for Dijkstra, and it too can start from many sources.",
+          "vi": "Giá khác nhau thì dùng Dijkstra, và nó cũng xuất phát từ nhiều nguồn được."
+        }
+      },
+      "ref": "Which one to choose"
+    }
+  ]
+}

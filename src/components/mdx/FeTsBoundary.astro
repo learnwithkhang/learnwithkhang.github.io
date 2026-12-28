@@ -1,0 +1,32 @@
+---
+import '../../styles/fe-figures.css';
+import FeArrow from './FeArrow.astro';
+---
+<figure class="fef">
+  <div class="fef-scroll">
+    <svg viewBox="0 0 760 230" role="img" aria-label="Data from the server has no checked type. With a type assertion it walks straight into the typed code; with a run time check it is let in only if the shape is right.">
+      <rect x="20" y="80" width="170" height="70" rx="8" class="box" />
+      <text x="105" y="110" text-anchor="middle" class="strong"><tspan data-lang-en>Server</tspan><tspan data-lang-vi>Server</tspan></text>
+      <text x="105" y="134" text-anchor="middle" class="muted"><tspan data-lang-en>sends any JSON</tspan><tspan data-lang-vi>gửi JSON gì cũng được</tspan></text>
+      <rect x="570" y="80" width="170" height="70" rx="8" class="box gold" />
+      <text x="655" y="110" text-anchor="middle" class="strong"><tspan data-lang-en>Your code</tspan><tspan data-lang-vi>Code của bạn</tspan></text>
+      <text x="655" y="134" text-anchor="middle" class="mono">Product</text>
+      <path d="M 105 76 C 105 8, 655 8, 655 66" class="arrow red" />
+      <polygon points="655,76 650,64 660,64" class="tip red" />
+      <text x="380" y="50" text-anchor="middle" class="t-red"><tspan data-lang-en>as Product: no check, just a promise</tspan><tspan data-lang-vi>as Product: không kiểm tra, chỉ hứa suông</tspan></text>
+      <FeArrow x1={196} y1={115} x2={296} y2={115} />
+      <rect x="302" y="80" width="170" height="70" rx="8" class="box" />
+      <text x="387" y="110" text-anchor="middle" class="mono">isProduct</text>
+      <text x="387" y="134" text-anchor="middle" class="muted"><tspan data-lang-en>looks at the value</tspan><tspan data-lang-vi>xem tận giá trị</tspan></text>
+      <FeArrow x1={478} y1={115} x2={564} y2={115} />
+      <text x="521" y="104" text-anchor="middle" class="muted"><tspan data-lang-en>yes</tspan><tspan data-lang-vi>đúng</tspan></text>
+      <FeArrow x1={387} y1={154} x2={387} y2={188} />
+      <rect x="302" y="192" width="170" height="34" rx="8" class="box red" />
+      <text x="387" y="214" text-anchor="middle" class=""><tspan data-lang-en>no: show an error</tspan><tspan data-lang-vi>sai: báo lỗi</tspan></text>
+    </svg>
+  </div>
+  <figcaption>
+    <span data-lang-en>The type inside your code is only as true as the check at the door.</span>
+    <span data-lang-vi>Kiểu trong code chỉ đúng tới mức mà bước kiểm tra ở cửa đảm bảo.</span>
+  </figcaption>
+</figure>

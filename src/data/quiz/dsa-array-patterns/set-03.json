@@ -1,0 +1,423 @@
+{
+  "id": "set-03",
+  "title": {
+    "en": "A wallet service",
+    "vi": "Dịch vụ ví điện tử"
+  },
+  "context": {
+    "text": {
+      "en": "A wallet keeps each account’s net change per day for three years.\n• Deposits make a day positive, withdrawals negative\n• Support asks for the change between two dates, all day long\n• Compliance counts spans of days whose net change is exactly zero",
+      "vi": "Một ví điện tử lưu biến động ròng mỗi ngày của từng tài khoản trong ba năm.\n• Nạp tiền làm ngày đó dương, rút tiền làm âm\n• Bộ phận hỗ trợ liên tục hỏi biến động giữa hai ngày\n• Bộ phận tuân thủ đếm các khoảng ngày có biến động ròng đúng bằng 0"
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "Dsp15QSet3",
+        "alt": {
+          "en": "Map of the wallet service: daily net changes, support asking about date ranges and compliance counting zero spans.",
+          "vi": "Sơ đồ dịch vụ ví: biến động ròng mỗi ngày, hỗ trợ hỏi theo khoảng ngày, tuân thủ đếm khoảng bằng 0."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s03q1",
+      "level": "understand",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "Prefix sums",
+      "stem": {
+        "en": "Support waits while each request adds up the days one by one. Why would a stored list of running totals help?",
+        "vi": "Hỗ trợ phải chờ vì mỗi yêu cầu lại cộng từng ngày một. Vì sao lưu sẵn list tổng cộng dồn thì đỡ?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The list takes less memory than the daily figures",
+            "vi": "List này tốn ít bộ nhớ hơn số liệu từng ngày"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The days can then be searched by binary search",
+            "vi": "Sau đó tìm được các ngày bằng binary search"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Any range becomes one subtraction",
+            "vi": "Khoảng nào cũng chỉ còn một phép trừ"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Withdrawals no longer affect the result",
+            "vi": "Các khoản rút không còn ảnh hưởng tới kết quả"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The change from day i to day j is the total after j minus the total before i, whatever the length of the range.",
+          "vi": "Biến động từ ngày i tới ngày j là tổng sau ngày j trừ tổng trước ngày i, khoảng dài mấy cũng vậy."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It adds N more numbers; memory goes up.",
+            "vi": "Nó thêm N con số nữa; bộ nhớ tăng lên."
+          },
+          "b": {
+            "en": "With withdrawals the totals go up and down, so they are not sorted.",
+            "vi": "Có rút tiền thì tổng lên xuống, nên không được sắp xếp."
+          },
+          "d": {
+            "en": "Withdrawals are still part of every total.",
+            "vi": "Khoản rút vẫn nằm trong mọi tổng."
+          }
+        },
+        "reread": {
+          "anchor": "3-prefix-sums",
+          "label": {
+            "en": "Prefix sums",
+            "vi": "Prefix sum: tổng cộng dồn"
+          }
+        },
+        "say": {
+          "en": "For many range sums on fixed data, I precompute prefix sums once.",
+          "vi": "Dữ liệu cố định mà hỏi tổng khoảng nhiều lần thì tôi tính sẵn prefix sum một lần."
+        }
+      },
+      "ref": "Prefix sums"
+    },
+    {
+      "id": "s03q2",
+      "level": "understand",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "whatif",
+      "topic": "Prefix sums",
+      "stem": {
+        "en": "A bank correction changes the figure of a day two years ago. What happens to the stored running totals?",
+        "vi": "Ngân hàng đính chính số liệu của một ngày cách đây hai năm. Các tổng cộng dồn đã lưu sẽ ra sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "All totals from that day onward must be updated",
+            "vi": "Mọi tổng từ ngày đó trở đi phải cập nhật"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Only the total stored for that one day must change",
+            "vi": "Chỉ tổng lưu cho đúng ngày đó cần đổi"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "All totals before that day must be updated",
+            "vi": "Mọi tổng trước ngày đó phải cập nhật"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Nothing changes, since ranges are subtractions",
+            "vi": "Không cần đổi gì, vì khoảng chỉ là phép trừ"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Each running total is a sum of all days up to it, so one change spreads to every later one: O(N).",
+          "vi": "Mỗi tổng cộng dồn gồm mọi ngày tính tới đó, nên một thay đổi lan sang mọi tổng phía sau: O(N)."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "Every later total includes that day too.",
+            "vi": "Mọi tổng phía sau cũng chứa ngày đó."
+          },
+          "c": {
+            "en": "Earlier totals never included that day.",
+            "vi": "Các tổng trước đó chưa từng chứa ngày này."
+          },
+          "d": {
+            "en": "A range covering that day would still give the old figure.",
+            "vi": "Khoảng có chứa ngày đó sẽ vẫn ra số cũ."
+          }
+        },
+        "reread": {
+          "anchor": "3-prefix-sums",
+          "label": {
+            "en": "Prefix sums",
+            "vi": "Prefix sum: tổng cộng dồn"
+          }
+        },
+        "say": {
+          "en": "Prefix sums make reads cheap and updates expensive.",
+          "vi": "Prefix sum làm cho đọc rẻ còn sửa thì đắt."
+        }
+      },
+      "ref": "Prefix sums"
+    },
+    {
+      "id": "s03q3",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "why",
+      "topic": "Sliding window",
+      "stem": {
+        "en": "A developer wants to find the zero spans with a sliding window that shrinks when the total goes above zero. Why will it miss spans?",
+        "vi": "Một developer muốn tìm các khoảng bằng 0 bằng cửa sổ trượt, tổng vượt 0 thì co lại. Vì sao sẽ sót khoảng?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A window can only be used to find the shortest span",
+            "vi": "Cửa sổ trượt chỉ dùng để tìm được khoảng ngắn nhất"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Three years of days are too many for a window",
+            "vi": "Ba năm dữ liệu là quá nhiều đối với cửa sổ trượt"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A window needs the days to be sorted by value",
+            "vi": "Cửa sổ trượt cần sắp các ngày theo giá trị"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "With negative days, growing can lower the total",
+            "vi": "Có ngày âm thì nới ra có thể làm tổng giảm"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The window assumes that too large means shrink. A later withdrawal can bring the total back to zero.",
+          "vi": "Cửa sổ giả định tổng lớn quá thì co. Nhưng một lần rút về sau có thể kéo tổng về 0."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Windows also find longest runs and counts when values are never negative.",
+            "vi": "Khi giá trị không âm, cửa sổ còn tìm đoạn dài nhất và đếm được."
+          },
+          "b": {
+            "en": "A window is O(N) and handles about a thousand days easily.",
+            "vi": "Cửa sổ là O(N), cỡ nghìn ngày quá nhẹ."
+          },
+          "c": {
+            "en": "Sorting would destroy the date order the question is about.",
+            "vi": "Sắp xếp sẽ phá mất thứ tự ngày, thứ mà câu hỏi đang nói tới."
+          }
+        },
+        "reread": {
+          "anchor": "2-sliding-window",
+          "label": {
+            "en": "Sliding window",
+            "vi": "Sliding window: cửa sổ trượt"
+          }
+        },
+        "say": {
+          "en": "With negative values I use prefix sums and a hash map, not a window.",
+          "vi": "Có số âm thì tôi dùng prefix sum với hash map, không dùng cửa sổ."
+        }
+      },
+      "ref": "Sliding window"
+    },
+    {
+      "id": "s03q4",
+      "level": "analyze",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Prefix sums",
+      "stem": {
+        "en": "The compliance count uses running totals but gives wrong numbers. Which two mistakes would cause that? (Pick two.)",
+        "vi": "Phần đếm của tuân thủ có dùng tổng cộng dồn mà ra số sai. Hai lỗi nào gây ra chuyện đó? (Chọn hai.)"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Using a dictionary instead of a sorted list",
+            "vi": "Dùng dictionary thay vì list đã sắp xếp"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Remembering totals in a set, without their counts",
+            "vi": "Nhớ các tổng bằng set, không đếm số lần"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Counting total 0 once before the first day",
+            "vi": "Ghi nhận tổng 0 một lần trước ngày đầu"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Reading the days from the oldest to the newest",
+            "vi": "Đọc các ngày từ cũ nhất tới mới nhất"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "Adding today’s total before looking it up",
+            "vi": "Ghi tổng hôm nay vào rồi mới tra"
+          }
+        }
+      ],
+      "answer": [
+        "b",
+        "e"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A set counts a repeated total once. Recording first lets today match itself, counting an empty span when the target is zero.",
+          "vi": "Set chỉ tính tổng lặp một lần. Ghi trước thì hôm nay tự khớp với mình, đếm thêm khoảng rỗng khi target bằng 0."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A dictionary is the right structure for exact matches.",
+            "vi": "Tra khớp chính xác thì dictionary là đúng."
+          },
+          "c": {
+            "en": "That is needed for spans that start on day 1.",
+            "vi": "Cần thế cho các khoảng bắt đầu từ ngày 1."
+          },
+          "d": {
+            "en": "That is the normal order of the pass.",
+            "vi": "Đó là thứ tự bình thường của lượt quét."
+          }
+        },
+        "reread": {
+          "anchor": "3-prefix-sums",
+          "label": {
+            "en": "Prefix sums",
+            "vi": "Prefix sum: tổng cộng dồn"
+          }
+        },
+        "say": {
+          "en": "I look up first, then record, and I keep counts.",
+          "vi": "Tôi tra trước, ghi sau, và lưu số lần."
+        }
+      },
+      "ref": "Prefix sums"
+    },
+    {
+      "id": "s03q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "whatif",
+      "topic": "Prefix sums",
+      "stem": {
+        "en": "A new screen needs one range total, once a day, on figures that change every minute. What is the sensible design?",
+        "vi": "Một màn hình mới mỗi ngày chỉ cần một tổng khoảng, trên số liệu thay đổi từng phút. Thiết kế nào hợp lý?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Rebuild the running totals after every change",
+            "vi": "Dựng lại tổng cộng dồn sau mỗi lần số liệu đổi"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Keep a sliding window as wide as the whole history",
+            "vi": "Giữ một cửa sổ trượt rộng bằng cả lịch sử"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Add the days of the range when asked",
+            "vi": "Lúc được hỏi thì cộng các ngày trong khoảng"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Sort the days by amount and then add them",
+            "vi": "Sắp các ngày theo số tiền rồi mới cộng"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Precomputing pays off when many questions reuse it. Here there is one question and constant change.",
+          "vi": "Tính sẵn chỉ đáng khi nhiều câu hỏi dùng lại. Ở đây một câu hỏi mà dữ liệu đổi liên tục."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "That is O(N) every minute to save one O(N) sum a day.",
+            "vi": "Mỗi phút tốn O(N) để tiết kiệm một lần cộng O(N) mỗi ngày."
+          },
+          "b": {
+            "en": "A window of everything answers only one fixed range.",
+            "vi": "Cửa sổ trùm hết chỉ trả lời được một khoảng cố định."
+          },
+          "d": {
+            "en": "A date range needs date order.",
+            "vi": "Khoảng ngày thì phải theo thứ tự ngày."
+          }
+        },
+        "reread": {
+          "anchor": "3-prefix-sums",
+          "label": {
+            "en": "Prefix sums",
+            "vi": "Prefix sum: tổng cộng dồn"
+          }
+        },
+        "say": {
+          "en": "I precompute only when reads far outnumber writes.",
+          "vi": "Tôi chỉ tính sẵn khi đọc nhiều hơn ghi rất nhiều."
+        }
+      },
+      "ref": "Prefix sums"
+    }
+  ]
+}

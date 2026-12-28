@@ -1,0 +1,33 @@
+---
+import '../../styles/fe-figures.css';
+import FeArrow from './FeArrow.astro';
+---
+<figure class="fef">
+  <div class="fef-scroll">
+    <svg viewBox="0 0 760 250" role="img" aria-label="A TypeScript file goes two ways: the checker reads the types and reports errors, and another step removes the types and leaves the JavaScript that the browser runs.">
+      <rect x="20" y="92" width="170" height="66" rx="8" class="box gold" />
+      <text x="105" y="120" text-anchor="middle" class="mono">cart.ts</text>
+      <text x="105" y="142" text-anchor="middle" class="muted"><tspan data-lang-en>code with types</tspan><tspan data-lang-vi>code có kiểu</tspan></text>
+      <FeArrow x1={196} y1={110} x2={286} y2={56} />
+      <FeArrow x1={196} y1={140} x2={286} y2={194} />
+      <rect x="292" y="22" width="200" height="68" rx="8" class="box" />
+      <text x="392" y="50" text-anchor="middle" class="strong"><tspan data-lang-en>Check the types</tspan><tspan data-lang-vi>Kiểm tra kiểu</tspan></text>
+      <text x="392" y="72" text-anchor="middle" class="mono">tsc, editor</text>
+      <FeArrow x1={498} y1={56} x2={554} y2={56} />
+      <rect x="560" y="22" width="180" height="68" rx="8" class="box red" />
+      <text x="650" y="50" text-anchor="middle" class="strong"><tspan data-lang-en>Errors</tspan><tspan data-lang-vi>Lỗi</tspan></text>
+      <text x="650" y="72" text-anchor="middle" class="muted"><tspan data-lang-en>before anything runs</tspan><tspan data-lang-vi>trước khi chạy gì cả</tspan></text>
+      <rect x="292" y="160" width="200" height="68" rx="8" class="box" />
+      <text x="392" y="188" text-anchor="middle" class="strong"><tspan data-lang-en>Remove the types</tspan><tspan data-lang-vi>Gỡ bỏ kiểu</tspan></text>
+      <text x="392" y="210" text-anchor="middle" class="mono"><tspan data-lang-en>tsc, bundler</tspan><tspan data-lang-vi>tsc, bundler</tspan></text>
+      <FeArrow x1={498} y1={194} x2={554} y2={194} />
+      <rect x="560" y="160" width="180" height="68" rx="8" class="box gold" />
+      <text x="650" y="188" text-anchor="middle" class="mono">cart.js</text>
+      <text x="650" y="210" text-anchor="middle" class="muted"><tspan data-lang-en>what the browser runs</tspan><tspan data-lang-vi>thứ trình duyệt chạy</tspan></text>
+    </svg>
+  </div>
+  <figcaption>
+    <span data-lang-en>Checking and removing are separate jobs. The types stay on the left of the browser.</span>
+    <span data-lang-vi>Kiểm tra và gỡ kiểu là hai việc riêng. Kiểu không bao giờ tới được trình duyệt.</span>
+  </figcaption>
+</figure>

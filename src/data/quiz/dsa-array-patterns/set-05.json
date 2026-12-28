@@ -1,0 +1,423 @@
+{
+  "id": "set-05",
+  "title": {
+    "en": "A ping monitor",
+    "vi": "Công cụ theo dõi ping"
+  },
+  "context": {
+    "text": {
+      "en": "A monitor stores one ping per second for each game server.\n• An alert page asks how long each slow second lasted\n• Some servers forward players to another server\n• The team reviews several shortcuts proposed for the code",
+      "vi": "Công cụ theo dõi lưu ping mỗi giây của từng game server.\n• Trang cảnh báo hỏi mỗi giây chậm kéo dài bao lâu\n• Một số server chuyển người chơi sang server khác\n• Nhóm đang xét vài cách làm tắt được đề xuất cho code"
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "Dsp15QSet5",
+        "alt": {
+          "en": "Map of the ping monitor: servers send pings, the monitor stores them and an alert page reads them.",
+          "vi": "Sơ đồ công cụ theo dõi ping: server gửi ping, công cụ lưu lại, trang cảnh báo đọc."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s05q1",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "predict",
+      "topic": "Monotonic stack",
+      "stem": {
+        "en": "To find the next strictly lower ping, a stack pops higher ones. After reading [50, 60, 70, 40], which pings are still on it?",
+        "vi": "Để tìm ping thấp hơn hẳn kế tiếp, stack pop các ping cao hơn. Đọc xong [50, 60, 70, 40] thì trên stack còn ping nào?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "50, 60, 70 and 40",
+            "vi": "50, 60, 70 và 40"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "50 and 40",
+            "vi": "50 và 40"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "None",
+            "vi": "Không còn gì"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Only 40",
+            "vi": "Chỉ còn 40"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "50, 60 and 70 pile up, then 40 releases all three and is pushed itself.",
+          "vi": "50, 60, 70 xếp chồng lên, rồi 40 giải phóng cả ba và tự mình được push."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "40 is lower than the other three, so they are popped.",
+            "vi": "40 thấp hơn ba số kia nên cả ba bị pop."
+          },
+          "b": {
+            "en": "50 is higher than 40, so it is answered too.",
+            "vi": "50 cao hơn 40 nên cũng đã có đáp án."
+          },
+          "c": {
+            "en": "Each new item is pushed after the popping.",
+            "vi": "Pop xong thì phần tử mới luôn được push vào."
+          }
+        },
+        "reread": {
+          "anchor": "5-monotonic-stack",
+          "label": {
+            "en": "Monotonic stack",
+            "vi": "Monotonic stack: stack đơn điệu"
+          }
+        },
+        "say": {
+          "en": "Turning the comparison round finds the next smaller item.",
+          "vi": "Đảo chiều phép so sánh là tìm được phần tử nhỏ hơn kế tiếp."
+        }
+      },
+      "ref": "Monotonic stack"
+    },
+    {
+      "id": "s05q2",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "diagnose",
+      "topic": "Sliding window",
+      "stem": {
+        "en": "A tool finds the longest run of seconds whose total delay stays within a budget. It sometimes reports runs that exceed it. The shrink step is an if. Why is that wrong?",
+        "vi": "Công cụ tìm chuỗi giây dài nhất có tổng độ trễ không vượt ngân sách. Đôi lúc nó báo chuỗi vượt ngân sách. Bước co viết bằng if. Sai ở đâu?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "One large value may need several removals",
+            "vi": "Một giá trị lớn có thể phải bỏ nhiều phần tử"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The left edge should move back after each removal",
+            "vi": "Sau mỗi lần bỏ, mép trái nên lùi lại"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The total should be added up again for every window",
+            "vi": "Mỗi cửa sổ nên cộng lại tổng từ đầu"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A sliding window cannot look for a longest run",
+            "vi": "Sliding window không tìm được chuỗi dài nhất"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "After one big delay, removing a single second may leave the total over budget. A while keeps removing until it fits.",
+          "vi": "Sau một giây trễ rất lớn, bỏ một giây có khi tổng vẫn vượt. while thì bỏ tiếp tới khi vừa."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "The left edge never moves back in a window.",
+            "vi": "Trong cửa sổ trượt, mép trái không bao giờ lùi."
+          },
+          "c": {
+            "en": "Adding again is slower and does not remove more items.",
+            "vi": "Cộng lại chỉ chậm hơn, không bỏ thêm được phần tử nào."
+          },
+          "d": {
+            "en": "It can: grow, and shrink until the run is valid again.",
+            "vi": "Được chứ: nới ra, rồi co tới khi đoạn hợp lệ lại."
+          }
+        },
+        "reread": {
+          "anchor": "2-sliding-window",
+          "label": {
+            "en": "Sliding window",
+            "vi": "Sliding window: cửa sổ trượt"
+          }
+        },
+        "say": {
+          "en": "Shrinking is a while, because one step may not restore the condition.",
+          "vi": "Bước co phải là while, vì một lần bỏ chưa chắc đã thỏa lại điều kiện."
+        }
+      },
+      "ref": "Sliding window"
+    },
+    {
+      "id": "s05q3",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "why",
+      "topic": "Fast and slow pointers",
+      "stem": {
+        "en": "Server forwarding may loop. One pointer moves one hop and one moves two. Once both are in the loop, why must they meet?",
+        "vi": "Chuỗi chuyển tiếp server có thể bị vòng. Một con trỏ đi một bước, con kia đi hai. Khi cả hai đã vào vòng, sao chắc chắn gặp nhau?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The fast pointer visits every server twice as often",
+            "vi": "Con nhanh ghé mỗi server nhiều gấp đôi"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The gap between them shrinks by one each turn",
+            "vi": "Khoảng cách giữa hai con giảm đúng một mỗi lượt"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The slow pointer stops and waits at the start of the loop",
+            "vi": "Con chậm dừng lại chờ ở đầu vòng"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A loop always has an even number of servers in it",
+            "vi": "Vòng lúc nào cũng có số server chẵn"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Measured along the loop, the fast pointer closes one server per turn, so the gap passes through every value down to zero.",
+          "vi": "Tính dọc theo vòng, mỗi lượt con nhanh rút ngắn một server, nên khoảng cách đi qua từng giá trị cho tới 0."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Visiting often does not mean being there at the same turn.",
+            "vi": "Ghé thường hơn chưa chắc đã có mặt cùng lượt."
+          },
+          "c": {
+            "en": "The slow pointer never stops.",
+            "vi": "Con chậm không hề dừng."
+          },
+          "d": {
+            "en": "Loops of any length work, including odd ones.",
+            "vi": "Vòng dài bao nhiêu cũng được, kể cả số lẻ."
+          }
+        },
+        "reread": {
+          "anchor": "6-fast-and-slow-pointers",
+          "label": {
+            "en": "Fast and slow pointers",
+            "vi": "Con trỏ nhanh và chậm"
+          }
+        },
+        "say": {
+          "en": "The relative speed is one, so the fast pointer cannot skip over the slow one.",
+          "vi": "Vận tốc tương đối là một, nên con nhanh không thể nhảy qua con chậm."
+        }
+      },
+      "ref": "Fast and slow pointers"
+    },
+    {
+      "id": "s05q4",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "whatif",
+      "topic": "Fast and slow pointers",
+      "stem": {
+        "en": "The team now wants the first server where forwarding starts to loop. There are 50 servers and memory is no concern. What is the simplest choice?",
+        "vi": "Nhóm giờ muốn biết server đầu tiên mà từ đó việc chuyển tiếp bị lặp. Có 50 server, bộ nhớ thoải mái. Cách nào đơn giản nhất?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Report the server where the fast and slow pointers meet",
+            "vi": "Báo server nơi con nhanh và con chậm gặp nhau"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Report the server the fast pointer visited last",
+            "vi": "Báo server mà con nhanh ghé sau cùng"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Keep a set and report the first repeated server",
+            "vi": "Giữ một set và báo server đầu tiên bị lặp lại"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Sort the servers by name and report the first one",
+            "vi": "Sắp server theo tên rồi báo cái đầu tiên"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The first server seen a second time is where the chain re-enters itself. With 50 items the set costs nothing that matters.",
+          "vi": "Server đầu tiên bị gặp lần hai chính là chỗ chuỗi quay vào chính nó. 50 phần tử thì set tốn không đáng kể."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The meeting place can be further round the loop.",
+            "vi": "Chỗ gặp nhau có thể nằm sâu hơn trong vòng."
+          },
+          "b": {
+            "en": "That is just the meeting place, or the end of a chain.",
+            "vi": "Đó chỉ là chỗ gặp nhau, hoặc cuối chuỗi."
+          },
+          "d": {
+            "en": "Names say nothing about the forwarding order.",
+            "vi": "Tên không nói gì về thứ tự chuyển tiếp."
+          }
+        },
+        "reread": {
+          "anchor": "6-fast-and-slow-pointers",
+          "label": {
+            "en": "Fast and slow pointers",
+            "vi": "Con trỏ nhanh và chậm"
+          }
+        },
+        "say": {
+          "en": "If memory is cheap, a visited set gives the loop’s start directly.",
+          "vi": "Bộ nhớ rẻ thì set các nút đã qua cho ra luôn điểm bắt đầu vòng."
+        }
+      },
+      "ref": "Fast and slow pointers"
+    },
+    {
+      "id": "s05q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 5,
+      "kind": "why",
+      "topic": "Two pointers",
+      "stem": {
+        "en": "To find two seconds whose pings add up to 200, someone puts a pointer at each end of the time-ordered list and moves them inward. Why is this unsound? (Pick two.)",
+        "vi": "Để tìm hai giây có tổng ping bằng 200, có người đặt hai con trỏ ở hai đầu list theo thời gian rồi dời vào. Vì sao làm vậy không đúng? (Chọn hai.)"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A total that is too low says nothing about which end",
+            "vi": "Tổng thiếu cũng không cho biết nên dời đầu nào"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Two pointers can only be used on text",
+            "vi": "Two pointers chỉ dùng được trên chuỗi ký tự"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The method needs more memory than a nested loop",
+            "vi": "Cách này tốn bộ nhớ hơn hai vòng lặp lồng nhau"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The list is too long to be read from both ends",
+            "vi": "List quá dài nên không đọc từ hai đầu được"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "A skipped position may belong to the only pair",
+            "vi": "Vị trí bị bỏ có thể thuộc cặp duy nhất"
+          }
+        }
+      ],
+      "answer": [
+        "a",
+        "e"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "In time order a larger value can sit anywhere, so no move is justified, and a dropped position may be needed. Sort first, or use a hash table.",
+          "vi": "Theo thứ tự thời gian thì giá trị lớn hơn nằm đâu cũng được, nên bước dời nào cũng vô căn cứ và có thể bỏ mất vị trí cần. Hãy sắp xếp trước, hoặc dùng hash table."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "It works on many kinds of arrays.",
+            "vi": "Nó dùng được trên nhiều loại mảng."
+          },
+          "c": {
+            "en": "It needs two positions, like the nested loop.",
+            "vi": "Nó chỉ cần hai vị trí, như hai vòng lặp lồng nhau."
+          },
+          "d": {
+            "en": "Python can index either end in constant time.",
+            "vi": "Python truy cập đầu nào cũng trong thời gian hằng."
+          }
+        },
+        "reread": {
+          "anchor": "1-two-pointers",
+          "label": {
+            "en": "Two pointers",
+            "vi": "Two pointers: hai con trỏ"
+          }
+        },
+        "say": {
+          "en": "Two pointers from both ends needs an order that justifies each move.",
+          "vi": "Two pointers đi từ hai đầu cần một thứ tự để mỗi bước dời có lý do."
+        }
+      },
+      "ref": "Two pointers"
+    }
+  ]
+}

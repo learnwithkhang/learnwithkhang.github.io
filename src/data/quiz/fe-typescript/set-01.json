@@ -1,0 +1,405 @@
+{
+  "id": "set-01",
+  "title": {
+    "en": "Must-know: checks and types",
+    "vi": "Bắt buộc nắm: kiểm tra và kiểu"
+  },
+  "context": {
+    "text": {
+      "en": "Direct questions on what is checked, the basic types, shapes and generics.",
+      "vi": "Câu hỏi thẳng về việc kiểm tra, kiểu cơ bản, hình dạng object và generic."
+    }
+  },
+  "questions": [
+    {
+      "id": "s01q1",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "What TypeScript does and does not do",
+      "stem": {
+        "en": "When does TypeScript report a type error?",
+        "vi": "TypeScript báo lỗi kiểu vào lúc nào?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "When the wrong line runs in the browser",
+            "vi": "Lúc dòng sai chạy trong trình duyệt"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "While the code is edited or compiled",
+            "vi": "Lúc đang viết hoặc biên dịch code"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "When the server sends its first answer",
+            "vi": "Lúc server gửi câu trả lời đầu tiên"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Only when the tests of the project run",
+            "vi": "Chỉ khi chạy bộ test của dự án"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The compiler reads the code before it runs and compares it with the types.",
+          "vi": "Compiler đọc code trước khi chạy và đối chiếu với các kiểu."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "That is when plain JavaScript finds out. The types are gone by then.",
+            "vi": "Đó là lúc JavaScript thuần mới phát hiện. Tới khi đó kiểu đã không còn."
+          },
+          "c": {
+            "en": "The compiler never sees what a server sends.",
+            "vi": "Compiler không hề thấy dữ liệu server gửi về."
+          },
+          "d": {
+            "en": "Checking is done by the compiler and the editor, with or without tests.",
+            "vi": "Việc kiểm tra do compiler và editor làm, có test hay không cũng vậy."
+          }
+        },
+        "reread": {
+          "anchor": "1-what-typescript-does-and-does-not-do",
+          "label": {
+            "en": "What TypeScript does and does not do",
+            "vi": "TypeScript làm gì và không làm gì"
+          }
+        },
+        "say": {
+          "en": "Types are checked before the program runs, not while it runs.",
+          "vi": "Kiểu được kiểm tra trước khi chương trình chạy, không phải trong lúc chạy."
+        }
+      },
+      "ref": "What TypeScript does and does not do"
+    },
+    {
+      "id": "s01q2",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "Basic types, inference, any, unknown, never",
+      "stem": {
+        "en": "Which type accepts any value but allows no property access until you check it?",
+        "vi": "Kiểu nào nhận mọi giá trị nhưng chưa kiểm tra thì không cho đọc property?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "any",
+            "vi": "any"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "never",
+            "vi": "never"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "undefined",
+            "vi": "undefined"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "unknown",
+            "vi": "unknown"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "unknown is the safe top type: everything goes in, and nothing is allowed until it is narrowed.",
+          "vi": "unknown là kiểu rộng nhất mà an toàn: gì cũng nhận, nhưng chưa thu hẹp thì chưa được làm gì."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "any accepts every value and also allows every operation.",
+            "vi": "any nhận mọi giá trị và cũng cho làm mọi thao tác."
+          },
+          "b": {
+            "en": "never is the opposite: no value at all has this type.",
+            "vi": "never thì ngược lại: không giá trị nào có kiểu này."
+          },
+          "c": {
+            "en": "Only the value undefined has this type.",
+            "vi": "Chỉ giá trị undefined mới có kiểu này."
+          }
+        },
+        "reread": {
+          "anchor": "2-basic-types-inference-any-unknown-never",
+          "label": {
+            "en": "Basic types, inference, any, unknown, never",
+            "vi": "Kiểu cơ bản, inference, any, unknown, never"
+          }
+        },
+        "say": {
+          "en": "For data of an unknown shape I use unknown and narrow it.",
+          "vi": "Dữ liệu chưa rõ hình dạng thì tôi để unknown rồi thu hẹp."
+        }
+      },
+      "ref": "Basic types, inference, any, unknown, never"
+    },
+    {
+      "id": "s01q3",
+      "level": "understand",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "Objects: interface and type, structural typing",
+      "stem": {
+        "en": "Classes UserId and OrderId each have one property, value: string. Why can an OrderId be passed where a UserId is expected?",
+        "vi": "Class UserId và OrderId đều chỉ có một property value: string. Vì sao truyền OrderId vào chỗ đòi UserId vẫn được?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Types are compared by their members",
+            "vi": "Kiểu được so theo các thành phần"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Every class is treated as type any",
+            "vi": "Class nào cũng bị coi là kiểu any"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "One class silently extends the other",
+            "vi": "Một class ngầm extends class kia"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Class names are checked only at run time",
+            "vi": "Tên class chỉ kiểm tra lúc chạy"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "TypeScript is structurally typed: two types with the same members are compatible whatever their names.",
+          "vi": "TypeScript dùng structural typing: hai kiểu có thành phần giống nhau thì khớp, tên gì không quan trọng."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "Class instances are fully typed. Reading a missing property is an error.",
+            "vi": "Instance của class vẫn có kiểu đầy đủ. Đọc property không có là lỗi."
+          },
+          "c": {
+            "en": "No inheritance is involved, and none is needed.",
+            "vi": "Ở đây không có kế thừa nào, mà cũng không cần."
+          },
+          "d": {
+            "en": "Nothing checks types at run time.",
+            "vi": "Lúc chạy không có gì kiểm tra kiểu cả."
+          }
+        },
+        "reread": {
+          "anchor": "3-objects-interface-and-type-structural-typing",
+          "label": {
+            "en": "Objects: interface and type, structural typing",
+            "vi": "Object: interface và type, structural typing"
+          }
+        },
+        "say": {
+          "en": "Compatibility in TypeScript depends on shape, not on names.",
+          "vi": "Khớp hay không trong TypeScript là do hình dạng, không do tên."
+        }
+      },
+      "ref": "Objects: interface and type, structural typing"
+    },
+    {
+      "id": "s01q4",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Unions, literal types and narrowing",
+      "stem": {
+        "en": "v is string | number | null. After the line if (typeof v === \"number\") return; what type does v have?",
+        "vi": "v có kiểu string | number | null. Sau dòng if (typeof v === \"number\") return; thì v có kiểu gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "string",
+            "vi": "string"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "number",
+            "vi": "number"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "string | null",
+            "vi": "string | null"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "string | number | null",
+            "vi": "string | number | null"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A return inside the check means the code below runs only when v is not a number.",
+          "vi": "Đã return trong nhánh kiểm tra thì code phía dưới chỉ chạy khi v không phải number."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Nothing has removed null yet.",
+            "vi": "Chưa có gì loại null ra cả."
+          },
+          "b": {
+            "en": "That is the type inside the branch, which has already returned.",
+            "vi": "Đó là kiểu bên trong nhánh if, mà nhánh đó đã return rồi."
+          },
+          "d": {
+            "en": "The compiler follows the return and removes number.",
+            "vi": "Compiler thấy lệnh return nên đã loại number."
+          }
+        },
+        "reread": {
+          "anchor": "4-unions-literal-types-and-narrowing",
+          "label": {
+            "en": "Unions, literal types and narrowing",
+            "vi": "Union, literal type và narrowing"
+          }
+        },
+        "say": {
+          "en": "Narrowing follows control flow, so an early return removes members from what follows.",
+          "vi": "Narrowing đi theo luồng chạy, nên return sớm là loại bớt thành viên cho phần sau."
+        }
+      },
+      "ref": "Unions, literal types and narrowing"
+    },
+    {
+      "id": "s01q5",
+      "level": "analyze",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Generics",
+      "stem": {
+        "en": "function first(list: any[]): any returns list[0]. Then first([10, 20]).toUpperCase() compiles and crashes. What is the cause?",
+        "vi": "function first(list: any[]): any trả về list[0]. Sau đó first([10, 20]).toUpperCase() biên dịch được nhưng chạy thì crash. Do đâu?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "any drops the link from list to result",
+            "vi": "any làm mất liên hệ giữa list và kết quả"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Arrays of numbers cannot be typed",
+            "vi": "Không ghi kiểu được cho mảng số"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "toUpperCase is not declared anywhere",
+            "vi": "toUpperCase không được khai báo ở đâu cả"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The compiler never checks chained method calls",
+            "vi": "Compiler bỏ qua các lời gọi nối tiếp"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "With any the caller learns nothing about the element. first<T>(list: T[]): T | undefined keeps it, and the call would be rejected.",
+          "vi": "Dùng any thì bên gọi không biết gì về phần tử. first<T>(list: T[]): T | undefined giữ được kiểu, và lời gọi kia sẽ bị báo lỗi."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "number[] is an ordinary type.",
+            "vi": "number[] là kiểu bình thường."
+          },
+          "c": {
+            "en": "It is declared on strings. On any, nothing is looked up.",
+            "vi": "Nó được khai báo cho string. Với any thì compiler chẳng tra gì."
+          },
+          "d": {
+            "en": "Chains are checked normally when the types are known.",
+            "vi": "Biết kiểu thì lời gọi nối tiếp vẫn được kiểm tra bình thường."
+          }
+        },
+        "reread": {
+          "anchor": "7-generics",
+          "label": {
+            "en": "Generics",
+            "vi": "Generic"
+          }
+        },
+        "say": {
+          "en": "A generic carries the element type through, where any throws it away.",
+          "vi": "Generic mang theo kiểu phần tử, còn any thì vứt đi."
+        }
+      },
+      "ref": "Generics"
+    }
+  ]
+}

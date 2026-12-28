@@ -1,0 +1,423 @@
+{
+  "id": "set-03",
+  "title": {
+    "en": "Situation: planning a courier route",
+    "vi": "Tình huống: xếp tuyến giao hàng"
+  },
+  "context": {
+    "text": {
+      "en": "• A courier starts at a depot and must visit a list of stops.\n• A tool builds routes with backtracking, one stop at a time.\n• A used flag marks the stops already on the route.",
+      "vi": "• Shipper xuất phát từ kho, phải ghé hết một danh sách điểm giao.\n• Công cụ dựng tuyến bằng backtracking, thêm từng điểm một.\n• Cờ used đánh dấu điểm đã có trên tuyến."
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "Dsp16QSet3",
+        "alt": {
+          "en": "A courier starts at the depot and visits stops; a tool builds routes.",
+          "vi": "Shipper xuất phát từ kho và ghé các điểm giao; một công cụ dựng tuyến."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s03q1",
+      "level": "understand",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "Subsets, permutations and combinations",
+      "stem": {
+        "en": "The tool prints every possible route for 12 stops and takes very long. Why can no rewrite of the loop make it fast?",
+        "vi": "Công cụ in mọi tuyến có thể cho 12 điểm và chạy rất lâu. Vì sao viết lại vòng lặp kiểu nào cũng không làm nó nhanh được?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A recursive call is always slower than a loop",
+            "vi": "Lời gọi đệ quy luôn chậm hơn vòng lặp"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "There are 12! routes, and each one must be written",
+            "vi": "Có 12! tuyến, và tuyến nào cũng phải ghi ra"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The used flags are all checked again in every single call",
+            "vi": "Cờ used bị kiểm tra lại ở mỗi lời gọi"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The depot is visited again for each new route",
+            "vi": "Kho bị ghé lại thêm một lần mỗi khi dựng tuyến mới"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "12! is about 479 million results. The time cannot be less than the size of the output.",
+          "vi": "12! là khoảng 479 triệu kết quả. Thời gian không thể ít hơn kích thước output."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Calls add a constant cost; they are not why the work is huge.",
+            "vi": "Lời gọi chỉ thêm chi phí cố định, không phải lý do khối việc khổng lồ."
+          },
+          "c": {
+            "en": "Those checks add a factor of 12, far less than the output.",
+            "vi": "Phần kiểm tra chỉ thêm thừa số 12, nhỏ hơn output rất nhiều."
+          },
+          "d": {
+            "en": "The depot is a fixed start and adds almost nothing.",
+            "vi": "Kho là điểm xuất phát cố định, gần như không tốn gì."
+          }
+        },
+        "reread": {
+          "anchor": "3-subsets-permutations-and-combinations",
+          "label": {
+            "en": "Subsets, permutations and combinations",
+            "vi": "Subset, permutation và combination"
+          }
+        },
+        "say": {
+          "en": "When the output is factorial, the run time is at least factorial.",
+          "vi": "Output cỡ giai thừa thì thời gian ít nhất cũng cỡ giai thừa."
+        }
+      },
+      "ref": "Subsets, permutations and combinations"
+    },
+    {
+      "id": "s03q2",
+      "level": "understand",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "whatif",
+      "topic": "The template: choose, go on, undo",
+      "stem": {
+        "en": "A developer deletes the path.pop() line but keeps the reset of the used flag. A route is saved when its length equals the number of stops. What is saved?",
+        "vi": "Một developer xóa dòng path.pop() nhưng vẫn giữ việc đặt lại cờ used. Tuyến được lưu khi độ dài bằng số điểm. Cái gì được lưu?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Every route, each one twice",
+            "vi": "Mọi tuyến, mỗi tuyến hai lần"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Nothing, as the search never ends",
+            "vi": "Không gì cả, vì tìm mãi không dừng"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Every route, in reverse order",
+            "vi": "Mọi tuyến, theo thứ tự đảo ngược"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Only the first full route",
+            "vi": "Chỉ tuyến đầy đủ đầu tiên"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "After the first route the path only grows past the number of stops, so the length test never matches again.",
+          "vi": "Sau tuyến đầu, path cứ dài quá số điểm, nên điều kiện độ dài không bao giờ đúng nữa."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Nothing is visited twice; the path only grows.",
+            "vi": "Không gì bị đi hai lần, chỉ có path dài ra."
+          },
+          "b": {
+            "en": "The used flags still stop each branch, so it ends.",
+            "vi": "Cờ used vẫn chặn mỗi nhánh, nên nó có dừng."
+          },
+          "c": {
+            "en": "Deleting a pop does not reverse anything.",
+            "vi": "Xóa pop không đảo ngược thứ gì."
+          }
+        },
+        "reread": {
+          "anchor": "2-the-template-choose-go-on-undo",
+          "label": {
+            "en": "The template: choose, go on, undo",
+            "vi": "Khuôn: chọn, đi tiếp, bỏ chọn"
+          }
+        },
+        "say": {
+          "en": "Without the undo, later branches build on leftovers.",
+          "vi": "Thiếu bước bỏ chọn thì các nhánh sau dựng trên đồ thừa còn lại."
+        }
+      },
+      "ref": "The template: choose, go on, undo"
+    },
+    {
+      "id": "s03q3",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "why",
+      "topic": "Pruning: cut a branch early",
+      "stem": {
+        "en": "Medicine must reach the clinic before the pharmacy is visited. Why test this while adding a stop, not on finished routes?",
+        "vi": "Thuốc phải tới phòng khám trước khi ghé nhà thuốc. Vì sao nên kiểm tra lúc thêm điểm, thay vì kiểm tra trên tuyến đã xong?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "One failed test removes every route that starts that way",
+            "vi": "Một lần trượt là bỏ được mọi tuyến bắt đầu như vậy"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A finished route no longer keeps the order of its stops",
+            "vi": "Tuyến đã xong không còn giữ thứ tự các điểm"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It changes the worst case from factorial down to linear",
+            "vi": "Nó đổi trường hợp xấu nhất từ giai thừa thành tuyến tính"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It lets the used flags be left out of the function",
+            "vi": "Nhờ vậy bỏ được cờ used trong hàm"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The order between two stops is already fixed in a partial route, so all its completions break the rule too.",
+          "vi": "Thứ tự giữa hai điểm đã chốt ngay trên tuyến dở, nên mọi cách đi tiếp đều phạm luật."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "The path keeps the order, so the test would be possible there too.",
+            "vi": "Path vẫn giữ thứ tự, nên kiểm tra ở cuối vẫn làm được."
+          },
+          "c": {
+            "en": "Many routes still satisfy the rule, so the growth stays factorial.",
+            "vi": "Vẫn còn rất nhiều tuyến thỏa luật, nên vẫn tăng theo giai thừa."
+          },
+          "d": {
+            "en": "The flags still stop a stop from being visited twice.",
+            "vi": "Vẫn cần cờ để một điểm không bị ghé hai lần."
+          }
+        },
+        "reread": {
+          "anchor": "4-pruning-cut-a-branch-early",
+          "label": {
+            "en": "Pruning: cut a branch early",
+            "vi": "Pruning: cắt nhánh sớm"
+          }
+        },
+        "say": {
+          "en": "Prune at the first moment a rule is broken.",
+          "vi": "Vừa phạm luật là cắt ngay."
+        }
+      },
+      "ref": "Pruning: cut a branch early"
+    },
+    {
+      "id": "s03q4",
+      "level": "analyze",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Subsets, permutations and combinations",
+      "stem": {
+        "en": "The bike holds 3 of 8 parcels. The tool returns 336 results, but the team expects 56 groups. Which two statements are true?",
+        "vi": "Xe chở được 3 trong 8 kiện hàng. Công cụ trả 336 kết quả, trong khi nhóm chờ 56 nhóm kiện. Hai nhận định nào đúng?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Each group comes back once per order, 6 times",
+            "vi": "Mỗi nhóm trả về theo từng thứ tự, tức 6 lần"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The path was saved without being copied",
+            "vi": "Path được lưu mà không chép ra"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Looping only over later parcels fixes it",
+            "vi": "Chỉ lặp qua các kiện đứng sau là sửa được"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The used flags are never being reset",
+            "vi": "Cờ used không bao giờ được đặt lại"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "A memo would drop the extra results",
+            "vi": "Thêm memo sẽ bỏ được kết quả thừa"
+          }
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "336 is 8 × 7 × 6, the ordered picks. Dividing by 3! gives 56, which a start index produces directly.",
+          "vi": "336 là 8 × 7 × 6, số cách lấy có thứ tự. Chia cho 3! ra 56, dùng index start là ra thẳng."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "Then the results would be empty lists, not six orders.",
+            "vi": "Nếu vậy kết quả là list rỗng, không phải sáu thứ tự."
+          },
+          "d": {
+            "en": "That gives too few results, not too many.",
+            "vi": "Lỗi đó cho ra quá ít kết quả, không phải quá nhiều."
+          },
+          "e": {
+            "en": "A memo reuses answers; it does not decide which lists differ.",
+            "vi": "Memo dùng lại đáp án, không quyết định list nào là khác nhau."
+          }
+        },
+        "reread": {
+          "anchor": "3-subsets-permutations-and-combinations",
+          "label": {
+            "en": "Subsets, permutations and combinations",
+            "vi": "Subset, permutation và combination"
+          }
+        },
+        "say": {
+          "en": "For groups, loop from start; used flags give orderings.",
+          "vi": "Lấy nhóm thì lặp từ start; dùng cờ used là ra thứ tự."
+        }
+      },
+      "ref": "Subsets, permutations and combinations"
+    },
+    {
+      "id": "s03q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "whatif",
+      "topic": "When dynamic programming fits better",
+      "stem": {
+        "en": "Now only the shortest total driving time over all stops is wanted. What is the best change?",
+        "vi": "Giờ chỉ cần tổng thời gian chạy ngắn nhất qua tất cả điểm giao. Đổi thế nào là hợp lý nhất?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Memoize on the whole route driven up to now",
+            "vi": "Memo theo toàn bộ tuyến đã chạy tới lúc này"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Sort the stops and break at the first one that is far",
+            "vi": "Sắp các điểm rồi break ở điểm xa đầu tiên"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Memoize on the stops visited and the current stop",
+            "vi": "Memo theo tập điểm đã ghé và điểm hiện tại"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Memoize on how many stops have been visited",
+            "vi": "Memo theo số lượng điểm đã ghé"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "What remains depends only on which stops are done and where the courier is, and many orders reach the same pair.",
+          "vi": "Phần còn lại chỉ phụ thuộc đã ghé điểm nào và đang ở đâu, mà nhiều thứ tự dẫn tới cùng cặp đó."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Two different routes are two different keys, so nothing is reused.",
+            "vi": "Hai tuyến khác nhau là hai key khác nhau, nên không dùng lại được gì."
+          },
+          "b": {
+            "en": "A far stop must still be visited, so answers would be lost.",
+            "vi": "Điểm xa vẫn phải ghé, cắt như vậy là mất đáp án."
+          },
+          "d": {
+            "en": "Equal counts with different stops leave different work to do.",
+            "vi": "Cùng số lượng mà khác điểm thì phần việc còn lại khác nhau."
+          }
+        },
+        "reread": {
+          "anchor": "6-when-dynamic-programming-fits-better",
+          "label": {
+            "en": "When dynamic programming fits better",
+            "vi": "Khi nào quy hoạch động hợp hơn"
+          }
+        },
+        "say": {
+          "en": "For a best value, find the small state that decides the rest and memoize it.",
+          "vi": "Chỉ cần giá trị tốt nhất thì tìm state nhỏ quyết định phần còn lại rồi memo."
+        }
+      },
+      "ref": "When dynamic programming fits better"
+    }
+  ]
+}

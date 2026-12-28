@@ -1,0 +1,12 @@
+---
+import '../../styles/fe-figures.css';
+import '../../styles/dsp17.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Dsp17OrderDemo.tsx';
+---
+<DemoFrame title="Take jobs as they become ready" titleVi="Job nào sẵn sàng thì lấy">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>A job is taken when it waits for 0 others. If jobs remain and none is ready, there is a cycle.</span><span data-lang-vi>Job được lấy khi không còn đợi job nào. Còn job mà không cái nào sẵn sàng thì có cycle.</span></p>
+  </noscript>
+</DemoFrame>

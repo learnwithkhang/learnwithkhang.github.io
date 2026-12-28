@@ -1,0 +1,40 @@
+---
+import '../../styles/fe-figures.css';
+import FeArrow from './FeArrow.astro';
+---
+<figure class="fef">
+  <div class="fef-scroll">
+    <svg viewBox="0 0 760 250" role="img" aria-label="Three shapes for A, B, C. Subsets: 8, every node is kept, the next item comes after i. Permutations: 6, kept at full length, next is any unused item. Combinations of 2: 3, kept at length 2, next comes after i.">
+      <rect x="20" y="12" width="220" height="226" rx="8" class="box" />
+      <text x="130" y="38" text-anchor="middle" class="mono">subsets</text>
+      <text x="130" y="62" text-anchor="middle" class="muted"><tspan data-lang-en>Each item in or out</tspan><tspan data-lang-vi>Mỗi phần tử: lấy hoặc bỏ</tspan></text>
+      <rect x="34" y="76" width="192" height="62" rx="8" class="box gold" />
+      <text x="130" y="102" text-anchor="middle" class="mono">- A AB ABC</text>
+      <text x="130" y="124" text-anchor="middle" class="mono">AC B BC C</text>
+      <text x="130" y="164" text-anchor="middle" class="strong">8 = 2^3</text>
+      <text x="130" y="194" text-anchor="middle" class=""><tspan data-lang-en>Keep: every node</tspan><tspan data-lang-vi>Lưu: mọi node</tspan></text>
+      <text x="130" y="218" text-anchor="middle" class=""><tspan data-lang-en>Next: after i</tspan><tspan data-lang-vi>Chọn tiếp: sau i</tspan></text>
+      <rect x="270" y="12" width="220" height="226" rx="8" class="box" />
+      <text x="380" y="38" text-anchor="middle" class="mono">permutations</text>
+      <text x="380" y="62" text-anchor="middle" class="muted"><tspan data-lang-en>Order matters</tspan><tspan data-lang-vi>Thứ tự có ý nghĩa</tspan></text>
+      <rect x="284" y="76" width="192" height="62" rx="8" class="box gold" />
+      <text x="380" y="102" text-anchor="middle" class="mono">ABC ACB BAC</text>
+      <text x="380" y="124" text-anchor="middle" class="mono">BCA CAB CBA</text>
+      <text x="380" y="164" text-anchor="middle" class="strong">6 = 3!</text>
+      <text x="380" y="194" text-anchor="middle" class=""><tspan data-lang-en>Keep: full length</tspan><tspan data-lang-vi>Lưu: khi đủ dài</tspan></text>
+      <text x="380" y="218" text-anchor="middle" class=""><tspan data-lang-en>Next: any unused</tspan><tspan data-lang-vi>Chọn tiếp: cái chưa dùng</tspan></text>
+      <rect x="520" y="12" width="220" height="226" rx="8" class="box" />
+      <text x="630" y="38" text-anchor="middle" class="mono">combinations</text>
+      <text x="630" y="62" text-anchor="middle" class="muted"><tspan data-lang-en>Size k, order ignored</tspan><tspan data-lang-vi>Lấy k, không kể thứ tự</tspan></text>
+      <rect x="534" y="76" width="192" height="62" rx="8" class="box gold" />
+      <text x="630" y="112" text-anchor="middle" class="mono">AB AC BC</text>
+      <text x="630" y="164" text-anchor="middle" class="strong">3 = C(3, 2)</text>
+      <text x="630" y="194" text-anchor="middle" class=""><tspan data-lang-en>Keep: length k</tspan><tspan data-lang-vi>Lưu: khi dài k</tspan></text>
+      <text x="630" y="218" text-anchor="middle" class=""><tspan data-lang-en>Next: after i</tspan><tspan data-lang-vi>Chọn tiếp: sau i</tspan></text>
+    </svg>
+  </div>
+  <figcaption>
+    <span data-lang-en>The same template; only what is kept and what may come next differ.</span>
+    <span data-lang-vi>Cùng một khuôn; chỉ khác lúc nào lưu và được chọn tiếp cái gì.</span>
+  </figcaption>
+</figure>

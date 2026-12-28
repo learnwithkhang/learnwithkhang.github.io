@@ -1,0 +1,405 @@
+{
+  "id": "set-01",
+  "title": {
+    "en": "Must-know: the six shapes",
+    "vi": "Bắt buộc nắm: sáu dạng bài"
+  },
+  "context": {
+    "text": {
+      "en": "Direct questions on when each pattern works.",
+      "vi": "Câu hỏi thẳng: mỗi dạng bài dùng được khi nào."
+    }
+  },
+  "questions": [
+    {
+      "id": "s01q1",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "Two pointers",
+      "stem": {
+        "en": "What must be true before two pointers may move one end inward?",
+        "vi": "Muốn two pointers được dời một đầu vào trong thì phải có điều gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The array is shorter than a few thousand items",
+            "vi": "Mảng ngắn, chỉ cỡ vài nghìn phần tử trở xuống"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "That end can no longer give a better answer",
+            "vi": "Đầu đó không thể cho đáp án tốt hơn nữa"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "All the values in the array are different",
+            "vi": "Mọi giá trị trong mảng đều khác nhau"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A hash table of earlier values has been built",
+            "vi": "Đã dựng sẵn hash table cho các giá trị trước đó"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Moving a pointer throws away every pair that uses that position, so there must be a reason none of them can win.",
+          "vi": "Dời con trỏ là vứt mọi cặp dùng vị trí đó, nên phải có lý do để không cặp nào trong đó thắng được."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Length decides how slow the slow way is, not whether a move is safe.",
+            "vi": "Độ dài chỉ quyết định cách chậm chậm tới đâu, không nói bước dời có an toàn không."
+          },
+          "c": {
+            "en": "Equal values are fine; the banner code handles two equal poles.",
+            "vi": "Giá trị trùng không sao; code banner xử lý được hai cột bằng nhau."
+          },
+          "d": {
+            "en": "Two pointers needs only two positions, no table.",
+            "vi": "Two pointers chỉ cần hai vị trí, không cần bảng nào."
+          }
+        },
+        "reread": {
+          "anchor": "1-two-pointers",
+          "label": {
+            "en": "Two pointers",
+            "vi": "Two pointers: hai con trỏ"
+          }
+        },
+        "say": {
+          "en": "I move a pointer only when I can show that position is finished.",
+          "vi": "Tôi chỉ dời con trỏ khi chứng minh được vị trí đó đã hết vai trò."
+        }
+      },
+      "ref": "Two pointers"
+    },
+    {
+      "id": "s01q2",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "Sliding window",
+      "stem": {
+        "en": "What does a sliding window cover?",
+        "vi": "Sliding window bao lấy những gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The largest items found anywhere so far",
+            "vi": "Các phần tử lớn nhất đã gặp ở bất cứ đâu"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Any chosen subset of items",
+            "vi": "Một tập con tùy chọn bất kỳ"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A run of neighbouring items",
+            "vi": "Một đoạn phần tử nằm liền nhau"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "One item from each end of the array",
+            "vi": "Mỗi đầu mảng một phần tử"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The window is everything between its left and right pointers, with nothing left out.",
+          "vi": "Cửa sổ là toàn bộ phần nằm giữa con trỏ trái và phải, không bỏ phần tử nào."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Keeping the largest items is a job for a heap.",
+            "vi": "Giữ các phần tử lớn nhất là việc của heap."
+          },
+          "b": {
+            "en": "A window cannot skip an item in the middle.",
+            "vi": "Cửa sổ không bỏ cách được phần tử ở giữa."
+          },
+          "d": {
+            "en": "That is the starting position of two pointers from both ends.",
+            "vi": "Đó là vị trí xuất phát của two pointers đi từ hai đầu."
+          }
+        },
+        "reread": {
+          "anchor": "2-sliding-window",
+          "label": {
+            "en": "Sliding window",
+            "vi": "Sliding window: cửa sổ trượt"
+          }
+        },
+        "say": {
+          "en": "A sliding window is a contiguous run that I update as its edges move.",
+          "vi": "Sliding window là một đoạn liên tiếp, mép dời tới đâu tôi cập nhật tới đó."
+        }
+      },
+      "ref": "Sliding window"
+    },
+    {
+      "id": "s01q3",
+      "level": "understand",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "Merging intervals",
+      "stem": {
+        "en": "Why does merging intervals sort them by start first?",
+        "vi": "Vì sao gộp khoảng phải sắp theo điểm bắt đầu trước?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Later ones then cannot reach back past a finished block",
+            "vi": "Khoảng đứng sau không thể với lại qua một khối đã chốt"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Sorting removes the intervals that are exact duplicates",
+            "vi": "Sắp xếp sẽ loại bỏ luôn những khoảng trùng nhau hoàn toàn"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It brings the total time down from O(N²) to O(N)",
+            "vi": "Nó kéo tổng thời gian từ O(N²) xuống còn O(N)"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It puts the longest intervals at the front of the list",
+            "vi": "Nó đưa những khoảng dài nhất lên đầu danh sách"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Every later interval starts no earlier. Once one starts after the last block ends, that block is final.",
+          "vi": "Khoảng nào đứng sau cũng bắt đầu không sớm hơn. Đã có khoảng bắt đầu sau khi khối cuối kết thúc thì khối đó chốt."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "Sorting keeps every item; only the merge step absorbs a copy.",
+            "vi": "Sắp xếp giữ nguyên mọi phần tử; bản trùng chỉ biến mất ở bước gộp."
+          },
+          "c": {
+            "en": "The sort itself costs O(N log N), so the total cannot be O(N).",
+            "vi": "Riêng sắp xếp đã tốn O(N log N), tổng không thể là O(N)."
+          },
+          "d": {
+            "en": "The order is by start, whatever the length is.",
+            "vi": "Thứ tự là theo điểm bắt đầu, dài ngắn không liên quan."
+          }
+        },
+        "reread": {
+          "anchor": "4-merging-intervals",
+          "label": {
+            "en": "Merging intervals",
+            "vi": "Gộp các khoảng chồng nhau"
+          }
+        },
+        "say": {
+          "en": "After sorting by start I only compare with the last block.",
+          "vi": "Sắp theo điểm bắt đầu xong thì chỉ cần so với khối cuối."
+        }
+      },
+      "ref": "Merging intervals"
+    },
+    {
+      "id": "s01q4",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Sliding window",
+      "stem": {
+        "en": "What does shortest_run([1, 2, 5, 1], 6) return, using the sliding window that shrinks while the total is at least the target?",
+        "vi": "shortest_run([1, 2, 5, 1], 6) trả về gì, với cửa sổ trượt co lại chừng nào tổng còn từ target trở lên?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "1",
+            "vi": "1"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "3",
+            "vi": "3"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "0",
+            "vi": "0"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "2",
+            "vi": "2"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "At 5 the total is 8, so length 3 is recorded; dropping 1 leaves 7, length 2; dropping 2 leaves 5.",
+          "vi": "Tới số 5 thì tổng là 8, ghi độ dài 3; bỏ 1 còn 7, độ dài 2; bỏ 2 còn 5."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "No single number here reaches 6; the largest is 5.",
+            "vi": "Không số nào đứng một mình đạt 6; lớn nhất là 5."
+          },
+          "b": {
+            "en": "The run 1, 2, 5 has length 3, but shrinking finds 2, 5.",
+            "vi": "Đoạn 1, 2, 5 dài 3, nhưng co lại thì còn 2, 5."
+          },
+          "c": {
+            "en": "0 means no run reaches the target, and 2 + 5 does.",
+            "vi": "0 nghĩa là không đoạn nào đạt target, mà 2 + 5 đạt."
+          }
+        },
+        "reread": {
+          "anchor": "2-sliding-window",
+          "label": {
+            "en": "Sliding window",
+            "vi": "Sliding window: cửa sổ trượt"
+          }
+        },
+        "say": {
+          "en": "I shrink while the window still qualifies, recording each length.",
+          "vi": "Cửa sổ còn đạt thì tôi còn co, mỗi lần ghi lại độ dài."
+        }
+      },
+      "ref": "Sliding window"
+    },
+    {
+      "id": "s01q5",
+      "level": "analyze",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Fast and slow pointers",
+      "stem": {
+        "en": "A cycle check with slow and fast reports a loop on every chain, even one that simply ends after ten links. What is the likely bug?",
+        "vi": "Đoạn kiểm tra vòng bằng slow và fast báo có vòng với mọi chuỗi, kể cả chuỗi đi mười link rồi hết. Lỗi nhiều khả năng ở đâu?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It moves fast two links for each link of slow",
+            "vi": "Nó cho fast đi hai link trong khi slow đi một"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It compares them before either has moved",
+            "vi": "Nó so hai con trỏ khi chưa con nào di chuyển"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It checks both links ahead of fast before moving it",
+            "vi": "Nó kiểm tra cả hai link phía trước fast rồi mới đi"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It keeps no set of the pages already visited",
+            "vi": "Nó không giữ set các trang đã đi qua"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Both start on the same page, so a comparison made before moving is always true.",
+          "vi": "Hai con trỏ xuất phát cùng một trang, nên so trước khi đi thì lúc nào cũng bằng nhau."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "That is the correct behaviour of the method.",
+            "vi": "Đó chính là cách làm đúng."
+          },
+          "c": {
+            "en": "That check is needed and cannot create a false loop.",
+            "vi": "Phần kiểm tra đó là cần thiết, không tạo ra vòng giả."
+          },
+          "d": {
+            "en": "Working without a set is the point of the two pointers.",
+            "vi": "Không cần set chính là lý do dùng hai con trỏ."
+          }
+        },
+        "reread": {
+          "anchor": "6-fast-and-slow-pointers",
+          "label": {
+            "en": "Fast and slow pointers",
+            "vi": "Con trỏ nhanh và chậm"
+          }
+        },
+        "say": {
+          "en": "Move first, then compare: the start itself is not a meeting.",
+          "vi": "Đi trước rồi mới so: đứng chung ở vạch xuất phát chưa phải là gặp nhau."
+        }
+      },
+      "ref": "Fast and slow pointers"
+    }
+  ]
+}

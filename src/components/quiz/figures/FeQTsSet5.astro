@@ -1,0 +1,18 @@
+---
+// Set map for the quiz of fe-typescript.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={230}
+  labelEn="The browser shows stock from two warehouses, keeps drafts in storage and saves items to the server."
+  labelVi="Trình duyệt hiện hàng tồn của hai kho, giữ bản nháp trong storage và lưu hàng lên server."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Warehouse stock</tspan><tspan data-lang-vi>Hàng tồn kho</tspan></text>
+  <Node x={10} y={90} w={190} icon="laptop" en="Stock app" vi="App kho" />
+  <Node x={390} y={48} w={240} icon="disk" en="localStorage drafts" vi="Nháp localStorage" />
+  <Node x={390} y={132} w={240} icon="server" en="Items on server" vi="Hàng trên server" />
+  <Edge pts={[[204,108],[386,74]]} />
+  <Edge pts={[[204,124],[386,158]]} />
+  <text x={16} y={216} class="t-note"><tspan data-lang-en>Two warehouses · one table helper sorts every list</tspan><tspan data-lang-vi>Hai kho · một hàm bảng sắp xếp mọi danh sách</tspan></text>
+</Frame>

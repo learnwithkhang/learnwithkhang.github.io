@@ -1,0 +1,405 @@
+{
+  "id": "set-02",
+  "title": {
+    "en": "Must-know: order and groups",
+    "vi": "Bắt buộc nắm: thứ tự và nhóm"
+  },
+  "context": {
+    "text": {
+      "en": "Direct questions on topological sort and union-find.",
+      "vi": "Câu hỏi thẳng về topological sort và union-find."
+    }
+  },
+  "questions": [
+    {
+      "id": "s02q1",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "Topological sort and finding a cycle",
+      "stem": {
+        "en": "Which graph has a topological order?",
+        "vi": "Graph nào xếp được topological order?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "An undirected graph with no cycle",
+            "vi": "Graph vô hướng và không có cycle"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A graph whose edges all cost 1",
+            "vi": "Graph mà cạnh nào cũng giá 1"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A directed graph with no cycle",
+            "vi": "Graph có hướng và không có cycle"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A graph with only one start vertex",
+            "vi": "Graph chỉ có một đỉnh bắt đầu"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Every edge must point forward, which a directed cycle makes impossible.",
+          "vi": "Cạnh nào cũng phải chỉ về phía sau, có cycle thì không làm được."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Without direction there is no \"before\" to respect.",
+            "vi": "Không có hướng thì không có chuyện cái nào đứng trước."
+          },
+          "b": {
+            "en": "Costs play no part in the order.",
+            "vi": "Giá cạnh không liên quan tới thứ tự."
+          },
+          "d": {
+            "en": "Several vertices may wait for nothing.",
+            "vi": "Có nhiều đỉnh không đợi gì cũng được."
+          }
+        },
+        "reread": {
+          "anchor": "3-topological-sort-and-finding-a-cycle",
+          "label": {
+            "en": "Topological sort and finding a cycle",
+            "vi": "Topological sort và tìm cycle"
+          }
+        },
+        "say": {
+          "en": "A topological order exists exactly when the directed graph is acyclic.",
+          "vi": "Có topological order khi và chỉ khi graph có hướng không có cycle."
+        }
+      },
+      "ref": "Topological sort and finding a cycle"
+    },
+    {
+      "id": "s02q2",
+      "level": "understand",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "basic",
+      "topic": "Union-find",
+      "stem": {
+        "en": "What does find(x) return in union-find?",
+        "vi": "Trong union-find, find(x) trả về gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The root that stands for x’s group",
+            "vi": "Root đại diện cho nhóm của x"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The item that x points to directly",
+            "vi": "Phần tử mà x đang trỏ tới"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A list of all items in x’s group",
+            "vi": "Danh sách mọi phần tử cùng nhóm x"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The number of items in x’s group",
+            "vi": "Số phần tử trong nhóm của x"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "find follows parents to the top. Two items share a group exactly when they get the same root.",
+          "vi": "find đi theo parent lên tới đỉnh. Hai phần tử cùng nhóm khi và chỉ khi ra cùng root."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "That is only the parent, which may not be the root.",
+            "vi": "Đó mới là parent, chưa chắc là root."
+          },
+          "c": {
+            "en": "The structure keeps no member lists.",
+            "vi": "Cấu trúc này không giữ danh sách thành viên."
+          },
+          "d": {
+            "en": "The size is stored separately, at the root.",
+            "vi": "Kích thước được lưu riêng, ở root."
+          }
+        },
+        "reread": {
+          "anchor": "4-union-find",
+          "label": {
+            "en": "Union-find",
+            "vi": "Union-find"
+          }
+        },
+        "say": {
+          "en": "find gives the representative of a group.",
+          "vi": "find trả về đại diện của nhóm."
+        }
+      },
+      "ref": "Union-find"
+    },
+    {
+      "id": "s02q3",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Topological sort and finding a cycle",
+      "stem": {
+        "en": "B and C each need A. D needs B and C. Right after A is taken, which jobs are ready?",
+        "vi": "B và C đều cần A. D cần B và C. Ngay sau khi lấy A, job nào sẵn sàng?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Only B",
+            "vi": "Chỉ B"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "B, C and D",
+            "vi": "B, C và D"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Only D",
+            "vi": "Chỉ D"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "B and C",
+            "vi": "B và C"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Taking A lowers the counts of B and C from 1 to 0. D stays at 2.",
+          "vi": "Lấy A thì số đợi của B và C từ 1 về 0. D vẫn là 2."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "C also needed only A, so it is ready too.",
+            "vi": "C cũng chỉ cần A nên cũng sẵn sàng."
+          },
+          "b": {
+            "en": "D still waits for two jobs.",
+            "vi": "D vẫn còn đợi hai job."
+          },
+          "c": {
+            "en": "D comes after both B and C.",
+            "vi": "D đứng sau cả B lẫn C."
+          }
+        },
+        "reread": {
+          "anchor": "3-topological-sort-and-finding-a-cycle",
+          "label": {
+            "en": "Topological sort and finding a cycle",
+            "vi": "Topological sort và tìm cycle"
+          }
+        },
+        "say": {
+          "en": "A job is ready when its count of unmet needs is 0.",
+          "vi": "Job sẵn sàng khi số phụ thuộc chưa xong bằng 0."
+        }
+      },
+      "ref": "Topological sort and finding a cycle"
+    },
+    {
+      "id": "s02q4",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "diagnose",
+      "topic": "Topological sort and finding a cycle",
+      "stem": {
+        "en": "A sort by counting returns 4 of 10 jobs and raises nothing. What happened?",
+        "vi": "Xếp thứ tự bằng cách đếm chỉ trả về 4 trong 10 job và không báo lỗi. Chuyện gì xảy ra?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The graph falls into separate parts",
+            "vi": "Graph tách thành nhiều phần rời"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A cycle, and no check of the length",
+            "vi": "Có cycle mà không kiểm độ dài"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The ready queue is used as a stack",
+            "vi": "Queue ready bị dùng như stack"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The jobs were listed in reverse order",
+            "vi": "Các job được liệt kê ngược thứ tự"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Jobs in or behind a cycle never reach a count of 0, so they are silently left out.",
+          "vi": "Job nằm trên cycle hoặc kẹt sau nó không bao giờ về 0, nên bị bỏ lại mà không ai báo."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Each part has its own jobs that wait for nothing, so all are sorted.",
+            "vi": "Phần nào cũng có job không đợi gì, nên vẫn xếp đủ."
+          },
+          "c": {
+            "en": "The order changes but stays valid and complete.",
+            "vi": "Thứ tự khác đi nhưng vẫn đúng và đủ."
+          },
+          "d": {
+            "en": "Counting does not depend on the order of the list.",
+            "vi": "Cách đếm không phụ thuộc thứ tự liệt kê."
+          }
+        },
+        "reread": {
+          "anchor": "3-topological-sort-and-finding-a-cycle",
+          "label": {
+            "en": "Topological sort and finding a cycle",
+            "vi": "Topological sort và tìm cycle"
+          }
+        },
+        "say": {
+          "en": "Compare the length of the order with the number of jobs.",
+          "vi": "So độ dài thứ tự thu được với tổng số job."
+        }
+      },
+      "ref": "Topological sort and finding a cycle"
+    },
+    {
+      "id": "s02q5",
+      "level": "analyze",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 4,
+      "kind": "why",
+      "topic": "Union-find",
+      "stem": {
+        "en": "Why does union by size keep every tree shallow?",
+        "vi": "Vì sao union by size giữ cho cây nào cũng thấp?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Each union points all nodes at the root",
+            "vi": "Mỗi lần union trỏ mọi node vào root"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The larger tree goes under the smaller one",
+            "vi": "Cây lớn được treo dưới cây nhỏ"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A node sinks only when its group doubles",
+            "vi": "Node chỉ sâu thêm khi nhóm lớn gấp đôi"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "find rebuilds each tree before a union",
+            "vi": "find dựng lại cây trước mỗi union"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A node gets one level deeper only when its tree is the smaller one, so its group at least doubles. That can happen about log n times.",
+          "vi": "Node chỉ sâu thêm một tầng khi cây của nó là cây nhỏ hơn, tức nhóm ít nhất gấp đôi. Chuyện đó chỉ xảy ra cỡ log n lần."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A union changes only one parent, that of the smaller root.",
+            "vi": "union chỉ đổi đúng một parent, của root nhỏ hơn."
+          },
+          "b": {
+            "en": "It is the other way round.",
+            "vi": "Ngược lại mới đúng."
+          },
+          "d": {
+            "en": "find may shorten a path, which is path compression.",
+            "vi": "find có thể rút ngắn đường đi, đó là path compression."
+          }
+        },
+        "reread": {
+          "anchor": "4-union-find",
+          "label": {
+            "en": "Union-find",
+            "vi": "Union-find"
+          }
+        },
+        "say": {
+          "en": "Small under large bounds the depth by log n.",
+          "vi": "Cây nhỏ treo dưới cây lớn thì độ sâu không quá log n."
+        }
+      },
+      "ref": "Union-find"
+    }
+  ]
+}

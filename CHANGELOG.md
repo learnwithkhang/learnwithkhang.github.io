@@ -3,6 +3,15 @@
 Running context cho AI agent, mới nhất trên đầu. Mỗi entry: **đã làm** / **ai quyết** / **chưa chốt**.
 Không cần đọc lại toàn bộ chat history — file này là nguồn sự thật cho trạng thái repo.
 
+## 2026-12-28 — Bài TypeScript và ba bài dạng bài thuật toán (nhánh `feat/typescript-dsa-patterns`)
+
+- **Đã làm:** thêm bốn bài còn thiếu cho phỏng vấn, mỗi bài song ngữ, có hình, demo và 25 câu quiz:
+  - `fe-typescript`: bài 6 của series Frontend (giờ 9 bài), đứng giữa JavaScript và React.
+  - `dsa-array-patterns`, `dsa-backtracking`, `dsa-graph-patterns`: bài 15 tới 17 của series DSA (giờ 23 bài). Các buổi phỏng vấn thử lùi thành bài 18 tới 23.
+- Bài kề bên (`fe-javascript-browser`, `fe-react-rendering`, `fe-react-state-performance`, `dsa-space-and-optimization`) đã sửa số thứ tự và link nối.
+- **Ai quyết:** Khang (làm hai mảng này trước, duyệt dàn ý). AI: ví dụ trong bài; các bài dạng bài không dùng lại đề của buổi phỏng vấn thử.
+- **Chưa làm:** phỏng vấn hành vi và OOP/SOLID/design pattern, Khang hẹn làm sau.
+
 ## 2026-12-28 — Series mới: AI cho software engineer (nhánh `feat/ai-interview-series`)
 
 - **Đã làm:** 11 bài `ai-swe-*` song ngữ có demo và hình, mỗi bài 25 câu quiz. Ba phần: LLM và agent hoạt động thế nào (1–2), dùng Claude Code trong công việc và kể lại khi phỏng vấn (3–8), gọi API, RAG, tool và đưa lên production (9–11). Ví dụ xuyên suốt: phần kiểm tra sức mua của một app chứng khoán.

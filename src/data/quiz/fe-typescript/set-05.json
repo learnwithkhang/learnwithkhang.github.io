@@ -1,0 +1,423 @@
+{
+  "id": "set-05",
+  "title": {
+    "en": "Warehouse stock app",
+    "vi": "Ứng dụng quản lý kho"
+  },
+  "context": {
+    "text": {
+      "en": "A team tracks stock in two warehouses.\n\n- Item has sku, name, qty and location.\n- A lookup object holds the warehouses.\n- Unsaved drafts stay in localStorage.\n- One table helper sorts any list by a column.",
+      "vi": "Một nhóm theo dõi hàng tồn ở hai kho.\n\n- Item gồm sku, name, qty, location.\n- Một object tra cứu chứa thông tin các kho.\n- Bản nháp chưa gửi nằm trong localStorage.\n- Một hàm bảng dùng chung sắp xếp danh sách bất kỳ theo cột."
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "FeQTsSet5",
+        "alt": {
+          "en": "The browser shows stock from two warehouses, keeps drafts in storage and saves items to the server.",
+          "vi": "Trình duyệt hiện hàng tồn của hai kho, giữ bản nháp trong storage và lưu hàng lên server."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s05q1",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "keyof, typeof, Partial, Pick, Omit, Record",
+      "stem": {
+        "en": "const depots = {north, south} satisfies Record<string, Depot>. Someone writes depots.nort. What happens?",
+        "vi": "const depots = {north, south} satisfies Record<string, Depot>. Ai đó viết depots.nort. Chuyện gì xảy ra?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It compiles and is typed as Depot",
+            "vi": "Biên dịch được, kiểu là Depot"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It compiles and is typed as undefined",
+            "vi": "Biên dịch được, kiểu là undefined"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A compile error: nort does not exist",
+            "vi": "Lỗi biên dịch: không có nort"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "satisfies throws an error while running",
+            "vi": "satisfies ném lỗi lúc đang chạy"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "satisfies checks the value but keeps the inferred type, which knows the two keys.",
+          "vi": "satisfies kiểm tra giá trị nhưng giữ kiểu suy ra, mà kiểu đó biết rõ hai key."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "That happens with an annotation, const depots: Record<string, Depot>.",
+            "vi": "Đó là khi ghi kiểu const depots: Record<string, Depot>."
+          },
+          "b": {
+            "en": "The inferred type has only north and south.",
+            "vi": "Kiểu suy ra chỉ có north và south."
+          },
+          "d": {
+            "en": "satisfies is erased and runs nothing.",
+            "vi": "satisfies bị xóa đi, không chạy gì cả."
+          }
+        },
+        "reread": {
+          "anchor": "8-keyof-typeof-partial-pick-omit-record",
+          "label": {
+            "en": "keyof, typeof, Partial, Pick, Omit, Record",
+            "vi": "keyof, typeof, Partial, Pick, Omit, Record"
+          }
+        },
+        "say": {
+          "en": "satisfies validates without widening the keys to string.",
+          "vi": "satisfies kiểm tra mà không nới key thành string."
+        }
+      },
+      "ref": "keyof, typeof, Partial, Pick, Omit, Record"
+    },
+    {
+      "id": "s05q2",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "diagnose",
+      "topic": "Data from an API",
+      "stem": {
+        "en": "Drafts are read with JSON.parse(text) as Draft. After a release renames a field, some users see a crash. Why only they?",
+        "vi": "Bản nháp được đọc bằng JSON.parse(text) as Draft. Sau bản phát hành đổi tên một field, vài người bị crash. Vì sao chỉ họ?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Their stored drafts still have the old shape",
+            "vi": "Nháp họ lưu vẫn mang hình dạng cũ"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Their browsers still check the old types",
+            "vi": "Trình duyệt của họ còn kiểm tra kiểu cũ"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "JSON.parse gives unknown in some browsers",
+            "vi": "JSON.parse trả unknown ở vài trình duyệt"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "localStorage cuts off long object names",
+            "vi": "localStorage cắt bớt tên field quá dài"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The code changed but the saved text did not. The assertion hides that, and a check would catch it.",
+          "vi": "Code đổi nhưng chuỗi đã lưu thì không. as che mất chuyện đó, còn bước kiểm tra sẽ bắt được."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "Browsers check no TypeScript types.",
+            "vi": "Trình duyệt không kiểm tra kiểu TypeScript."
+          },
+          "c": {
+            "en": "Its type is a compile-time matter and the same everywhere.",
+            "vi": "Kiểu của nó là chuyện lúc biên dịch, đâu cũng như nhau."
+          },
+          "d": {
+            "en": "It stores strings unchanged.",
+            "vi": "Nó lưu chuỗi nguyên vẹn."
+          }
+        },
+        "reread": {
+          "anchor": "10-data-from-an-api",
+          "label": {
+            "en": "Data from an API",
+            "vi": "Dữ liệu từ API"
+          }
+        },
+        "say": {
+          "en": "Stored data is outside data: validate it, because old versions live on.",
+          "vi": "Dữ liệu đã lưu cũng là dữ liệu ngoài: phải validate, vì bản cũ còn nằm đó."
+        }
+      },
+      "ref": "Data from an API"
+    },
+    {
+      "id": "s05q3",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "why",
+      "topic": "Generics",
+      "stem": {
+        "en": "sortBy<T, K extends keyof T>(items: T[], key: K). Why is sortBy(items, \"colour\") rejected for items of type Item[]?",
+        "vi": "sortBy<T, K extends keyof T>(items: T[], key: K). Vì sao sortBy(items, \"colour\") bị lỗi khi items là Item[]?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Generic functions cannot take strings",
+            "vi": "Hàm generic không nhận được chuỗi"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "K may only be a property name of T",
+            "vi": "K chỉ được là tên property của T"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "T is fixed before any call is made",
+            "vi": "T đã cố định từ trước mọi lời gọi"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The function reads items at compile time",
+            "vi": "Hàm đọc items ngay lúc biên dịch"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "T is Item, so K is limited to sku, name, qty or location.",
+          "vi": "T là Item, nên K chỉ có thể là sku, name, qty hoặc location."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "\"qty\" would be accepted.",
+            "vi": "Truyền \"qty\" thì vẫn được."
+          },
+          "c": {
+            "en": "T is filled in at each call, here with Item.",
+            "vi": "T được điền ở từng lời gọi, ở đây là Item."
+          },
+          "d": {
+            "en": "The compiler reads types and runs no functions.",
+            "vi": "Compiler đọc kiểu, không chạy hàm nào."
+          }
+        },
+        "reread": {
+          "anchor": "7-generics",
+          "label": {
+            "en": "Generics",
+            "vi": "Generic"
+          }
+        },
+        "say": {
+          "en": "keyof in a constraint ties the key argument to the object type.",
+          "vi": "keyof trong constraint buộc tham số key theo đúng kiểu object."
+        }
+      },
+      "ref": "Generics"
+    },
+    {
+      "id": "s05q4",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "whatif",
+      "topic": "Mapped and conditional types",
+      "stem": {
+        "en": "Edited is { [K in keyof Item]: boolean }. A supplier field is added to Item. What follows for Edited?",
+        "vi": "Edited là { [K in keyof Item]: boolean }. Item được thêm field supplier. Edited sẽ ra sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It stays the same until someone edits it",
+            "vi": "Giữ nguyên cho tới khi có người sửa nó"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It gains supplier as an optional string field",
+            "vi": "Có thêm supplier là chuỗi optional"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It fails because mapped types are frozen",
+            "vi": "Bị lỗi vì mapped type là cố định"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It gains supplier, which full objects must set",
+            "vi": "Có thêm supplier, object đầy đủ phải gán nó"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The keys come from Item, so supplier: boolean appears and incomplete objects stop compiling.",
+          "vi": "Key lấy từ Item, nên supplier: boolean tự xuất hiện và object thiếu nó sẽ không biên dịch được."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A mapped type is computed from Item every time.",
+            "vi": "Mapped type luôn được tính lại từ Item."
+          },
+          "b": {
+            "en": "The mapping gives boolean and adds no ?.",
+            "vi": "Phép map cho ra boolean và không thêm ?."
+          },
+          "c": {
+            "en": "Following the source type is their purpose.",
+            "vi": "Đi theo kiểu gốc chính là mục đích của nó."
+          }
+        },
+        "reread": {
+          "anchor": "9-mapped-and-conditional-types",
+          "label": {
+            "en": "Mapped and conditional types",
+            "vi": "Mapped type và conditional type"
+          }
+        },
+        "say": {
+          "en": "A mapped type follows its source, so there is one list of fields to keep.",
+          "vi": "Mapped type đi theo kiểu gốc, nên chỉ phải giữ một danh sách field."
+        }
+      },
+      "ref": "Mapped and conditional types"
+    },
+    {
+      "id": "s05q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 5,
+      "kind": "why",
+      "topic": "Unions, literal types and narrowing",
+      "stem": {
+        "en": "Stock states are const S = [\"in\", \"out\", \"hold\"] as const, with type State = (typeof S)[number]. Pick two reasons this suits stored data.",
+        "vi": "Trạng thái hàng khai là const S = [\"in\", \"out\", \"hold\"] as const, kèm type State = (typeof S)[number]. Chọn hai lý do nó hợp với dữ liệu lưu trữ."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "One list gives both the type and the values",
+            "vi": "Một danh sách cho cả kiểu lẫn giá trị"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It checks loaded strings while the app runs",
+            "vi": "Nó kiểm tra chuỗi đọc ra khi app đang chạy"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It freezes the array against changes at run time",
+            "vi": "Nó đóng băng mảng lúc chạy"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It converts other strings into one of the three",
+            "vi": "Nó tự đổi chuỗi lạ thành một trong ba"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "Stored plain strings match the type as written",
+            "vi": "Chuỗi lưu sẵn khớp đúng với kiểu"
+          }
+        }
+      ],
+      "answer": [
+        "a",
+        "e"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The array exists at run time and the union is derived from it, using the same strings that are stored.",
+          "vi": "Mảng có thật lúc chạy, union suy ra từ nó, và dùng đúng các chuỗi đang được lưu."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "A check has to be written; S can serve as its list.",
+            "vi": "Vẫn phải tự viết bước kiểm tra, S chỉ làm danh sách để so."
+          },
+          "c": {
+            "en": "as const is erased; nothing is frozen.",
+            "vi": "as const bị xóa đi, không đóng băng gì."
+          },
+          "d": {
+            "en": "Types never change a value.",
+            "vi": "Kiểu không bao giờ đổi giá trị."
+          }
+        },
+        "reread": {
+          "anchor": "4-unions-literal-types-and-narrowing",
+          "label": {
+            "en": "Unions, literal types and narrowing",
+            "vi": "Union, literal type và narrowing"
+          }
+        },
+        "say": {
+          "en": "I often use an as const list to get the values and the union from one place.",
+          "vi": "Tôi hay dùng danh sách as const để có cả giá trị lẫn union từ một chỗ."
+        }
+      },
+      "ref": "Unions, literal types and narrowing"
+    }
+  ]
+}

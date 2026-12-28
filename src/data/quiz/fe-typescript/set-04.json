@@ -1,0 +1,423 @@
+{
+  "id": "set-04",
+  "title": {
+    "en": "Gym membership dashboard",
+    "vi": "Trang quản lý phòng gym"
+  },
+  "context": {
+    "text": {
+      "en": "Staff use a dashboard for members.\n\n- A plan is \"monthly\" | \"yearly\" | \"trial\".\n- A switch prices each plan and assigns the leftover to never in default.\n- The member form is a React component.\n- The project has strict on.",
+      "vi": "Nhân viên dùng trang quản lý hội viên.\n\n- Plan có kiểu \"monthly\" | \"yearly\" | \"trial\".\n- Một switch tính giá từng plan, ở default gán phần còn lại vào never.\n- Form hội viên là một component React.\n- Dự án đang bật strict."
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "FeQTsSet4",
+        "alt": {
+          "en": "Staff edit a member in a form; the price function switches on the plan and the result is saved by the server.",
+          "vi": "Nhân viên sửa hội viên trong form; hàm tính giá rẽ nhánh theo plan rồi server lưu lại."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s04q1",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Discriminated unions: states that cannot happen",
+      "stem": {
+        "en": "A developer adds \"student\" to the plan union and changes nothing else. What happens?",
+        "vi": "Một lập trình viên thêm \"student\" vào union của plan và không sửa gì khác. Chuyện gì xảy ra?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A student is priced like a trial",
+            "vi": "Hội viên student bị tính giá như trial"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The price is 0 at run time",
+            "vi": "Lúc chạy giá thành 0"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It compiles until a student joins",
+            "vi": "Biên dịch được tới khi có student"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The build fails at the never line",
+            "vi": "Build lỗi ngay ở dòng gán never"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "In default the type is now \"student\", which cannot be assigned to never.",
+          "vi": "Lúc này ở default kiểu là \"student\", không gán được vào never."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The trial case matches only \"trial\".",
+            "vi": "Case trial chỉ khớp đúng \"trial\"."
+          },
+          "b": {
+            "en": "Nothing produces 0, and the build fails first.",
+            "vi": "Không có gì sinh ra số 0, mà build đã lỗi trước."
+          },
+          "c": {
+            "en": "The compiler reads the union, not the data.",
+            "vi": "Compiler đọc union, không đợi dữ liệu."
+          }
+        },
+        "reread": {
+          "anchor": "5-discriminated-unions-states-that-cannot-happen",
+          "label": {
+            "en": "Discriminated unions: states that cannot happen",
+            "vi": "Discriminated union: state vô lý thì không viết ra được"
+          }
+        },
+        "say": {
+          "en": "An exhaustiveness check turns a new case into a compile error.",
+          "vi": "Exhaustiveness check biến case mới thành lỗi biên dịch."
+        }
+      },
+      "ref": "Discriminated unions: states that cannot happen"
+    },
+    {
+      "id": "s04q2",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "diagnose",
+      "topic": "TypeScript with React",
+      "stem": {
+        "en": "The form starts with useState(null). Later setMember(data) is rejected although data is a valid Member. Why?",
+        "vi": "Form khởi tạo bằng useState(null). Sau đó setMember(data) bị báo lỗi dù data đúng là Member. Vì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The state type was inferred as only null",
+            "vi": "Kiểu của state bị suy ra chỉ là null"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "State setters accept only primitives",
+            "vi": "Setter của state chỉ nhận primitive"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "strict forbids storing objects in state",
+            "vi": "strict cấm cất object vào state"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "data must be asserted with as null first",
+            "vi": "Phải ép data bằng as null trước"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The initial value is all the compiler has. useState<Member | null>(null) states the rest.",
+          "vi": "Compiler chỉ có giá trị ban đầu để suy ra. Viết useState<Member | null>(null) là đủ ý."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "Objects are ordinary state values.",
+            "vi": "Object vẫn làm state bình thường."
+          },
+          "c": {
+            "en": "No setting forbids that.",
+            "vi": "Không thiết lập nào cấm chuyện đó."
+          },
+          "d": {
+            "en": "That would be a false claim and fixes nothing.",
+            "vi": "Đó là khai sai, mà cũng chẳng sửa được gì."
+          }
+        },
+        "reread": {
+          "anchor": "11-typescript-with-react",
+          "label": {
+            "en": "TypeScript with React",
+            "vi": "TypeScript với React"
+          }
+        },
+        "say": {
+          "en": "When the initial value is null, I pass the type argument.",
+          "vi": "Giá trị đầu là null thì tôi truyền type argument."
+        }
+      },
+      "ref": "TypeScript with React"
+    },
+    {
+      "id": "s04q3",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Function types",
+      "stem": {
+        "en": "onPick has type (id: string | number) => void. Passing (id: string) => id.toUpperCase() is rejected. What is the compiler protecting?",
+        "vi": "onPick có kiểu (id: string | number) => void. Truyền (id: string) => id.toUpperCase() vào thì bị lỗi. Compiler đang chặn điều gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A callback may not declare its parameter type",
+            "vi": "Callback không được ghi kiểu cho tham số"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A void callback may not return a string",
+            "vi": "Callback void không được trả về chuỗi"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A number could reach code made for strings",
+            "vi": "Số có thể lọt vào code viết cho chuỗi"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "An arrow function cannot be used as handler",
+            "vi": "Arrow function không làm handler được"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The caller may pass a number, and numbers have no toUpperCase.",
+          "vi": "Bên gọi có quyền truyền số, mà số thì không có toUpperCase."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It may, as long as the type is wide enough.",
+            "vi": "Được ghi, miễn là kiểu đủ rộng."
+          },
+          "b": {
+            "en": "Returned values are ignored for void function types.",
+            "vi": "Với kiểu hàm void, giá trị trả về bị bỏ qua."
+          },
+          "d": {
+            "en": "Arrows are the usual way to write one.",
+            "vi": "Arrow là cách viết handler phổ biến."
+          }
+        },
+        "reread": {
+          "anchor": "6-function-types",
+          "label": {
+            "en": "Function types",
+            "vi": "Kiểu của hàm"
+          }
+        },
+        "say": {
+          "en": "A handler must accept everything the caller may pass.",
+          "vi": "Handler phải nhận được mọi thứ bên gọi có thể truyền."
+        }
+      },
+      "ref": "Function types"
+    },
+    {
+      "id": "s04q4",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "whatif",
+      "topic": "Objects: interface and type, structural typing",
+      "stem": {
+        "en": "save takes {name: string; phone?: string}. Passing {name: \"An\", phon: \"09\"} directly is an error. A dev puts it in a variable and passes that. What then?",
+        "vi": "save nhận {name: string; phone?: string}. Truyền thẳng {name: \"An\", phon: \"09\"} thì lỗi. Một bạn bỏ vào biến rồi truyền biến. Kết quả ra sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It still fails with the same typo message",
+            "vi": "Vẫn lỗi y như cũ, vẫn báo gõ sai"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It compiles, and the phone is silently lost",
+            "vi": "Biên dịch được, số điện thoại mất âm thầm"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It compiles, and phon is renamed to phone for you",
+            "vi": "Biên dịch được, và phon tự đổi thành phone"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It fails because variables need a type first",
+            "vi": "Lỗi vì biến phải ghi kiểu trước"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "From a variable only the required shape is checked. name fits and phone is optional, so the typo goes through.",
+          "vi": "Đi qua biến thì chỉ kiểm tra hình dạng bắt buộc. name khớp, phone là optional, nên lỗi gõ lọt qua."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The excess check applies to a fresh literal only.",
+            "vi": "Kiểm tra property thừa chỉ áp cho literal viết tại chỗ."
+          },
+          "c": {
+            "en": "Nothing renames properties.",
+            "vi": "Không có gì tự đổi tên property."
+          },
+          "d": {
+            "en": "The variable gets an inferred type, which is enough.",
+            "vi": "Biến đã được suy ra kiểu, vậy là đủ."
+          }
+        },
+        "reread": {
+          "anchor": "3-objects-interface-and-type-structural-typing",
+          "label": {
+            "en": "Objects: interface and type, structural typing",
+            "vi": "Object: interface và type, structural typing"
+          }
+        },
+        "say": {
+          "en": "Moving a literal into a variable hides the error, it does not fix it.",
+          "vi": "Chuyển literal vào biến chỉ giấu lỗi, không sửa được lỗi."
+        }
+      },
+      "ref": "Objects: interface and type, structural typing"
+    },
+    {
+      "id": "s04q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 5,
+      "kind": "whatif",
+      "topic": "strict and common mistakes",
+      "stem": {
+        "en": "Someone proposes \"strict\": false to clear many errors. Pick two mistakes that would then go unreported.",
+        "vi": "Có người đề xuất đặt \"strict\": false cho hết một đống lỗi. Chọn hai lỗi sẽ không còn được báo."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Reading a property of a possible null",
+            "vi": "Đọc property của thứ có thể là null"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Passing text where a number is typed",
+            "vi": "Truyền chuỗi vào chỗ ghi kiểu number"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A typo in a fresh object literal",
+            "vi": "Gõ sai tên trong object literal viết tại chỗ"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A parameter silently typed any",
+            "vi": "Tham số âm thầm mang kiểu any"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "Reading a property that no type declares",
+            "vi": "Đọc property không kiểu nào khai báo"
+          }
+        }
+      ],
+      "answer": [
+        "a",
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "strict includes strictNullChecks and noImplicitAny. The other three are checked regardless.",
+          "vi": "strict gồm strictNullChecks và noImplicitAny. Ba lỗi còn lại lúc nào cũng được kiểm tra."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "That check stays on without strict.",
+            "vi": "Tắt strict thì kiểm tra này vẫn còn."
+          },
+          "c": {
+            "en": "Excess property checks do not depend on strict.",
+            "vi": "Excess property check không phụ thuộc strict."
+          },
+          "e": {
+            "en": "This is still an error without strict.",
+            "vi": "Tắt strict thì đây vẫn là lỗi."
+          }
+        },
+        "reread": {
+          "anchor": "12-strict-and-common-mistakes",
+          "label": {
+            "en": "strict and common mistakes",
+            "vi": "strict và các lỗi hay mắc"
+          }
+        },
+        "say": {
+          "en": "Turning strict off hides null bugs and implicit any, so I fix errors file by file instead.",
+          "vi": "Tắt strict là giấu lỗi null và any ngầm, nên tôi sửa dần từng file."
+        }
+      },
+      "ref": "strict and common mistakes"
+    }
+  ]
+}

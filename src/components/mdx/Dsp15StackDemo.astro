@@ -1,0 +1,12 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Dsp15StackDemo.tsx';
+---
+<DemoFrame title="Which days are still waiting" titleVi="Những ngày nào còn đang chờ">
+  <p><span data-lang-en>Press Next: a higher price pops every lower day off the stack. Try falling and rising prices.</span><span data-lang-vi>Bấm Bước tiếp: một giá cao hơn sẽ pop mọi ngày thấp hơn khỏi stack. Thử giá giảm và giá tăng.</span></p>
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>The stack keeps the days with no answer yet, prices never rising from bottom to top.</span><span data-lang-vi>Stack giữ các ngày chưa có đáp án, giá từ đáy lên đỉnh không bao giờ tăng.</span></p>
+  </noscript>
+</DemoFrame>

@@ -1,0 +1,12 @@
+/* Backtracking post (dsa-backtracking). Layout classes come from fe-figures.css. */
+.prose .dsp16-input { margin: 0; font-size: 14px; }
+.dsp16-count { font-size: 13px; color: var(--text-muted); }
+.prose .dsp16-tree ul { margin: 0 0 0 8px; padding: 0 0 0 14px; list-style: none; border-left: 1px solid var(--border); }
+.prose .dsp16-tree li { margin: 5px 0 0; }
+.dsp16-node { display: inline-block; min-width: 30px; padding: 1px 8px; border: 1px solid var(--border); border-radius: 6px; font: 13px var(--font-mono, monospace); color: var(--text); text-align: center; }
+.dsp16-node small { font-size: 12px; }
+.dsp16-node.is-kept { border-color: var(--gold); background: var(--gold-tint-bg); }
+.dsp16-node.is-path { border-color: var(--text); }
+.dsp16-node.is-now { border: 2px solid var(--red); font-weight: 700; }
+.dsp16-node.is-cut, .dsp16-node.is-skip { border-style: dashed; border-color: var(--red); color: var(--text-muted); }
+.prose .dsp16-list { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 10px; }

@@ -1,0 +1,15 @@
+/* Demos of the post dsa-graph-patterns. */
+.dsp17-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 40px)); gap: 3px; justify-content: center; }
+.dsp17-cell { display: grid; place-items: center; aspect-ratio: 1; min-width: 0; border: 1px solid var(--border); border-radius: 5px; background: var(--card-bg); font: 14px var(--font-mono, monospace); color: var(--text); }
+.dsp17-cell.wall { background: var(--text-muted); border-color: var(--text-muted); }
+.dsp17-cell.exit { border: 2px solid var(--text); font-weight: 700; }
+.dsp17-cell.now { background: var(--gold-tint-bg); border-color: var(--gold); font-weight: 700; }
+.prose .dsp17-jobs { display: table; width: 100%; margin: 0; border-collapse: collapse; font-size: 13px; }
+.prose .dsp17-jobs th, .prose .dsp17-jobs td { padding: 5px 8px; border: 1px solid var(--border); text-align: left; background: none; color: var(--text); }
+.prose .dsp17-jobs tr.now > * { background: var(--gold-tint-bg); }
+.prose .dsp17-jobs tr.done > * { color: var(--text-muted); }
+.dsp17-forest { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
+.dsp17-forest > div { padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--card-bg); }
+.prose .dsp17-forest ul { margin: 0; padding: 0; list-style: none; }
+.prose .dsp17-forest ul ul { margin-left: 8px; padding-left: 10px; border-left: 2px solid var(--border); }
+.prose .dsp17-forest li { margin: 3px 0; font: 14px var(--font-mono, monospace); color: var(--text); }

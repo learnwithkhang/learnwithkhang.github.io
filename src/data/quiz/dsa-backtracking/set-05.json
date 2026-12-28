@@ -1,0 +1,423 @@
+{
+  "id": "set-05",
+  "title": {
+    "en": "Situation: assigning teachers to exam rooms",
+    "vi": "Tình huống: xếp giám thị vào phòng thi"
+  },
+  "context": {
+    "text": {
+      "en": "• Each exam room needs one teacher, each teacher takes one room.\n• Some rules forbid a teacher in a room.\n• A program fills the rooms one by one with backtracking.",
+      "vi": "• Mỗi phòng thi cần một giám thị, mỗi người nhận một phòng.\n• Một số quy định cấm người này coi phòng kia.\n• Chương trình xếp lần lượt từng phòng bằng backtracking."
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "Dsp16QSet5",
+        "alt": {
+          "en": "Teachers are assigned to exam rooms under rules.",
+          "vi": "Giám thị được xếp vào phòng thi theo các quy định."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s05q1",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Subsets, permutations and combinations",
+      "stem": {
+        "en": "There are 4 rooms and 4 teachers. The only rule: Lan cannot take room 1. How many complete timetables are there?",
+        "vi": "Có 4 phòng và 4 giám thị. Quy định duy nhất: Lan không được coi phòng 1. Có bao nhiêu lịch xếp hoàn chỉnh?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "24",
+            "vi": "24"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "23",
+            "vi": "23"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "18",
+            "vi": "18"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "6",
+            "vi": "6"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "4! is 24. With Lan fixed in room 1 the other three give 3! = 6, so 18 remain.",
+          "vi": "4! là 24. Cố định Lan ở phòng 1 thì ba người còn lại cho 3! = 6, nên còn 18."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "That is 4!, which ignores the rule.",
+            "vi": "Đó là 4!, chưa tính tới quy định."
+          },
+          "b": {
+            "en": "The rule removes every timetable with Lan in room 1, not one.",
+            "vi": "Quy định loại mọi lịch có Lan ở phòng 1, không chỉ một lịch."
+          },
+          "d": {
+            "en": "6 is the number removed, not the number left.",
+            "vi": "6 là số lịch bị loại, không phải số còn lại."
+          }
+        },
+        "reread": {
+          "anchor": "3-subsets-permutations-and-combinations",
+          "label": {
+            "en": "Subsets, permutations and combinations",
+            "vi": "Subset, permutation và combination"
+          }
+        },
+        "say": {
+          "en": "Cutting one choice near the root removes a whole subtree of results.",
+          "vi": "Cắt một lựa chọn gần gốc là bỏ cả một nhánh kết quả."
+        }
+      },
+      "ref": "Subsets, permutations and combinations"
+    },
+    {
+      "id": "s05q2",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "diagnose",
+      "topic": "The template: choose, go on, undo",
+      "stem": {
+        "en": "The program stops at the first solution. It reports success, but the timetable it returns is empty. What happened?",
+        "vi": "Chương trình dừng ở lời giải đầu tiên. Nó báo thành công nhưng lịch trả về lại rỗng. Chuyện gì đã xảy ra?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The rules were only tested after the recursive call",
+            "vi": "Quy định được kiểm tra sau lời gọi đệ quy"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The search started from the last room first",
+            "vi": "Lượt tìm bắt đầu từ phòng cuối"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Too many rules made every branch be pruned",
+            "vi": "Quá nhiều quy định làm nhánh nào cũng bị cắt"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The undo still ran while returning from success",
+            "vi": "Bước bỏ chọn vẫn chạy khi quay về từ thành công"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The same shared board is returned. If each level removes its choice on the way out, nothing is left.",
+          "vi": "Cái được trả về là chính bảng dùng chung. Tầng nào cũng gỡ lựa chọn khi quay ra thì không còn gì."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "That would accept bad rows, not empty the table.",
+            "vi": "Lỗi đó nhận cả lịch sai, chứ không làm lịch rỗng."
+          },
+          "b": {
+            "en": "Any starting room gives a full timetable on success.",
+            "vi": "Bắt đầu từ phòng nào thì thành công cũng có lịch đầy đủ."
+          },
+          "c": {
+            "en": "Then it would report failure, not success.",
+            "vi": "Nếu vậy nó đã báo thất bại, không phải thành công."
+          }
+        },
+        "reread": {
+          "anchor": "2-the-template-choose-go-on-undo",
+          "label": {
+            "en": "The template: choose, go on, undo",
+            "vi": "Khuôn: chọn, đi tiếp, bỏ chọn"
+          }
+        },
+        "say": {
+          "en": "On success, copy the answer or return before undoing.",
+          "vi": "Thành công thì chép đáp án ra, hoặc return trước khi bỏ chọn."
+        }
+      },
+      "ref": "The template: choose, go on, undo"
+    },
+    {
+      "id": "s05q3",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "why",
+      "topic": "When dynamic programming fits better",
+      "stem": {
+        "en": "To speed up counting, someone memoizes on the room number alone. Why are the counts wrong?",
+        "vi": "Để đếm nhanh hơn, có người memo chỉ theo số thứ tự phòng. Vì sao số đếm bị sai?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "What can follow also depends on who is already taken",
+            "vi": "Phần sau còn phụ thuộc ai đã được xếp rồi"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A memo works only for yes or no, never for counts",
+            "vi": "Memo chỉ dùng cho có/không, không dùng để đếm"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Room numbers cannot be used as the keys of a dictionary",
+            "vi": "Số phòng không làm key của dictionary được"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The rules make each room number appear only once",
+            "vi": "Quy định làm cho mỗi số phòng chỉ xuất hiện đúng một lần"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Two paths at the same room may have used different teachers, so their remaining counts differ. The key must include them.",
+          "vi": "Hai đường cùng tới một phòng có thể đã dùng người khác nhau, nên số cách còn lại khác nhau. Key phải gồm cả điều đó."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "Counting is a common use of a memo.",
+            "vi": "Đếm là việc rất hay dùng memo."
+          },
+          "c": {
+            "en": "A number is a valid key.",
+            "vi": "Số làm key hoàn toàn được."
+          },
+          "d": {
+            "en": "Each room is reached from many partial timetables.",
+            "vi": "Mỗi phòng được đi tới từ nhiều lịch dở khác nhau."
+          }
+        },
+        "reread": {
+          "anchor": "6-when-dynamic-programming-fits-better",
+          "label": {
+            "en": "When dynamic programming fits better",
+            "vi": "Khi nào quy hoạch động hợp hơn"
+          }
+        },
+        "say": {
+          "en": "A memo key must hold everything the rest of the search depends on.",
+          "vi": "Key của memo phải chứa mọi thứ mà phần tìm còn lại phụ thuộc vào."
+        }
+      },
+      "ref": "When dynamic programming fits better"
+    },
+    {
+      "id": "s05q4",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "whatif",
+      "topic": "The tree of choices",
+      "stem": {
+        "en": "The school grows to 16 rooms and 16 teachers with few rules, and asks for every timetable. What should you say?",
+        "vi": "Trường lên 16 phòng, 16 giám thị, ít quy định, và muốn lấy mọi lịch xếp. Bạn nên trả lời thế nào?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It takes about twice as long as with 8 rooms",
+            "vi": "Sẽ tốn khoảng gấp đôi so với 8 phòng"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The list is too big; ask what it will be used for",
+            "vi": "Danh sách quá lớn; hỏi lại xem cần để làm gì"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A memo will make printing all of them very cheap",
+            "vi": "Thêm memo thì in hết sẽ rất rẻ"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A few rules will prune it down to a small size",
+            "vi": "Vài quy định sẽ cắt nó xuống còn rất nhỏ"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "16! is about 21 trillion. Usually one good timetable, or a few, is what is needed.",
+          "vi": "16! là khoảng 21 nghìn tỷ. Thường thứ thật sự cần chỉ là một hoặc vài lịch tốt."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The count grows as a factorial, not in a straight line.",
+            "vi": "Số lượng tăng theo giai thừa, không theo đường thẳng."
+          },
+          "c": {
+            "en": "A memo cannot shrink what has to be printed.",
+            "vi": "Memo không làm nhỏ được thứ phải in ra."
+          },
+          "d": {
+            "en": "Few rules leave most of the tree in place.",
+            "vi": "Ít quy định thì phần lớn cây vẫn còn nguyên."
+          }
+        },
+        "reread": {
+          "anchor": "1-the-tree-of-choices",
+          "label": {
+            "en": "The tree of choices",
+            "vi": "Cây lựa chọn"
+          }
+        },
+        "say": {
+          "en": "I estimate the size of the output before promising to list it.",
+          "vi": "Tôi ước lượng độ lớn output trước khi hứa liệt kê."
+        }
+      },
+      "ref": "The tree of choices"
+    },
+    {
+      "id": "s05q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 5,
+      "kind": "why",
+      "topic": "Pruning: cut a branch early",
+      "stem": {
+        "en": "Only one valid timetable is needed. Which two reasons make backtracking with rules a good fit?",
+        "vi": "Chỉ cần một lịch hợp lệ. Hai lý do nào khiến backtracking kèm quy định là lựa chọn hợp?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It visits each room only once over the whole run",
+            "vi": "Cả lượt chạy chỉ ghé mỗi phòng một lần"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It stores all partial timetables for later reuse",
+            "vi": "Nó lưu mọi lịch dở để dùng lại về sau"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A broken rule drops all timetables below it",
+            "vi": "Phạm luật là bỏ mọi lịch bên dưới"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Its worst case grows in line with the room count",
+            "vi": "Trường hợp xấu nhất tăng tuyến tính theo số phòng"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "It can stop at the first complete timetable",
+            "vi": "Gặp lịch đầy đủ đầu tiên là dừng được"
+          }
+        }
+      ],
+      "answer": [
+        "c",
+        "e"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Early cuts remove large parts of the tree, and one answer ends the search.",
+          "vi": "Cắt sớm bỏ được những phần lớn của cây, và chỉ một đáp án là kết thúc tìm kiếm."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Rooms are refilled many times after each undo.",
+            "vi": "Phòng được xếp lại nhiều lần sau mỗi lần bỏ chọn."
+          },
+          "b": {
+            "en": "It keeps only the current one.",
+            "vi": "Nó chỉ giữ lịch đang xét."
+          },
+          "d": {
+            "en": "The worst case is still factorial.",
+            "vi": "Trường hợp xấu nhất vẫn là giai thừa."
+          }
+        },
+        "reread": {
+          "anchor": "4-pruning-cut-a-branch-early",
+          "label": {
+            "en": "Pruning: cut a branch early",
+            "vi": "Pruning: cắt nhánh sớm"
+          }
+        },
+        "say": {
+          "en": "For one valid arrangement, backtrack, prune hard and stop at the first.",
+          "vi": "Cần một cách xếp hợp lệ thì backtrack, cắt mạnh tay và dừng ở cái đầu tiên."
+        }
+      },
+      "ref": "Pruning: cut a branch early"
+    }
+  ]
+}

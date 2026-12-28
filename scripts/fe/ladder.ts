@@ -1,5 +1,5 @@
 // Ladder check for the Frontend series (fe-*): no post may lean on a concept a later post teaches.
-// LADDER lists the 8 posts in reading order with the terms each one owns (spec: docs/superpowers/specs/2026-12-28-frontend-foundations-react-design.md).
+// LADDER lists the 9 posts in reading order with the terms each one owns (spec: docs/superpowers/specs/2026-12-28-frontend-foundations-react-design.md).
 // ladderHits counts, in the prose of a post
 // (inside <En>/<Vi>, fenced code and <TerminalOutput> removed, inline code kept), every term owned by a later post.
 // One plain gloss per half is allowed, so the CLI fails only when a later term is used more than once in a half.
@@ -17,6 +17,7 @@ export const LADDER: LadderPost[] = [
   { slug: 'fe-css', terms: t('specificity', 'box model', 'margin collaps\\w*', 'stacking contexts?', 'flexbox', 'media quer(?:y|ies)', 'z-index') },
   { slug: 'fe-javascript-language', terms: t('closures?', 'hoisting', 'TDZ', 'prototypes?', 'arrow functions?', 'shallow cop(?:y|ies)') },
   { slug: 'fe-javascript-browser', terms: t('event loop', 'microtasks?', 'promises?', 'async/await', 'debounc\\w*', 'throttl\\w*', 'bubbling', 'event delegation') },
+  { slug: 'fe-typescript', terms: t('TypeScript', 'generics?', 'structural typing', 'type guards?', 'discriminated unions?', 'tsconfig') },
   { slug: 'fe-react-rendering', terms: t('JSX', 'virtual DOM', 're-?renders?', 'batching', 'controlled inputs?') },
   { slug: 'fe-react-hooks', terms: t('hooks?', 'useEffect', 'useRef', 'stale closures?', 'StrictMode', 'React Strict Mode') },
   { slug: 'fe-react-state-performance', terms: t('useReducer', 'useMemo', 'useCallback', 'React\\.memo', 'Suspense', 'error boundar(?:y|ies)') },

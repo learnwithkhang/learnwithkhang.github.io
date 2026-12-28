@@ -1,0 +1,12 @@
+---
+import '../../styles/fe-figures.css';
+import '../../styles/dsp17.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Dsp17WaveDemo.tsx';
+---
+<DemoFrame title="Let the search spread ring by ring" titleVi="Cho lượt tìm lan ra từng vòng">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Starting from both exits at once gives every square its distance to the nearest exit, and each square is visited once.</span><span data-lang-vi>Xuất phát từ cả hai cửa cùng lúc thì mỗi ô nhận luôn khoảng cách tới cửa gần nhất, và mỗi ô chỉ thăm một lần.</span></p>
+  </noscript>
+</DemoFrame>

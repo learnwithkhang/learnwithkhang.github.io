@@ -1,0 +1,405 @@
+{
+  "id": "set-01",
+  "title": {
+    "en": "Must-know: the tree and the template",
+    "vi": "Bắt buộc nắm: cây lựa chọn và khuôn code"
+  },
+  "context": {
+    "text": {
+      "en": "Direct questions on the search tree, the template and pruning.",
+      "vi": "Câu hỏi thẳng về cây tìm kiếm, khuôn code và pruning."
+    }
+  },
+  "questions": [
+    {
+      "id": "s01q1",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "The tree of choices",
+      "stem": {
+        "en": "In a tree of choices, what does the path from the root to a node stand for?",
+        "vi": "Trong cây lựa chọn, đường đi từ gốc tới một node đại diện cho điều gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "All the answers found so far",
+            "vi": "Mọi đáp án đã tìm được"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The choices made so far",
+            "vi": "Những lựa chọn đã làm tới lúc này"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The calls that have already ended",
+            "vi": "Các lời gọi đã chạy xong"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The items that may be chosen next",
+            "vi": "Những phần tử còn được chọn tiếp theo nữa"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Each edge is one choice, so the path lists the choices that led to the node.",
+          "vi": "Mỗi cạnh là một lựa chọn, nên path liệt kê các lựa chọn dẫn tới node đó."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Found answers are kept in a separate list, not in the path.",
+            "vi": "Đáp án đã tìm được nằm ở một list riêng, không nằm trên path."
+          },
+          "c": {
+            "en": "The path holds the calls still waiting, not the ended ones.",
+            "vi": "Path ứng với các lời gọi đang chờ, không phải lời gọi đã xong."
+          },
+          "d": {
+            "en": "Those are the edges going down from the node.",
+            "vi": "Đó là các cạnh đi xuống từ node đó."
+          }
+        },
+        "reread": {
+          "anchor": "1-the-tree-of-choices",
+          "label": {
+            "en": "The tree of choices",
+            "vi": "Cây lựa chọn"
+          }
+        },
+        "say": {
+          "en": "A node is a partial answer: the choices on the way from the root.",
+          "vi": "Mỗi node là một đáp án dở dang: các lựa chọn trên đường từ gốc."
+        }
+      },
+      "ref": "The tree of choices"
+    },
+    {
+      "id": "s01q2",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "The template: choose, go on, undo",
+      "stem": {
+        "en": "What are the three steps inside the loop of a backtracking function, in order?",
+        "vi": "Ba bước trong vòng lặp của một hàm backtracking, theo đúng thứ tự, là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Recurse, choose, undo",
+            "vi": "Đệ quy, chọn, bỏ chọn"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Choose, undo, recurse",
+            "vi": "Chọn, bỏ chọn, đệ quy"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Choose, recurse, undo",
+            "vi": "Chọn, đệ quy, bỏ chọn"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Sort, recurse, merge",
+            "vi": "Sắp xếp, đệ quy, trộn"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Make the choice, let the recursive call explore what follows, then remove the choice.",
+          "vi": "Chọn, để lời gọi đệ quy đi tiếp, rồi gỡ lựa chọn đó ra."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Recursing before choosing would repeat the same state.",
+            "vi": "Đệ quy trước khi chọn thì chỉ lặp lại đúng trạng thái cũ."
+          },
+          "b": {
+            "en": "Undoing before the call means the call never sees the choice.",
+            "vi": "Bỏ chọn trước khi gọi thì lời gọi không thấy lựa chọn đó."
+          },
+          "d": {
+            "en": "That is the shape of merge sort, not of a search over choices.",
+            "vi": "Đó là dáng của merge sort, không phải tìm trên cây lựa chọn."
+          }
+        },
+        "reread": {
+          "anchor": "2-the-template-choose-go-on-undo",
+          "label": {
+            "en": "The template: choose, go on, undo",
+            "vi": "Khuôn: chọn, đi tiếp, bỏ chọn"
+          }
+        },
+        "say": {
+          "en": "The template is choose, recurse, undo.",
+          "vi": "Khuôn là chọn, đệ quy, bỏ chọn."
+        }
+      },
+      "ref": "The template: choose, go on, undo"
+    },
+    {
+      "id": "s01q3",
+      "level": "understand",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "The template: choose, go on, undo",
+      "stem": {
+        "en": "Why does the template save path.copy() and not path itself?",
+        "vi": "Vì sao khuôn code lưu path.copy() mà không lưu thẳng path?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The same list keeps changing after it is saved",
+            "vi": "List đó còn bị sửa tiếp sau khi lưu"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A copy takes less memory than the original list",
+            "vi": "Bản sao tốn ít bộ nhớ hơn list gốc"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Python cannot put a list inside another list",
+            "vi": "Python không cho bỏ list vào trong list"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The copy keeps the saved items in sorted order",
+            "vi": "Bản sao giữ các phần tử đúng thứ tự sắp xếp"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Every call shares one path. Saving the reference shows whatever the list holds later, which is nothing at the end.",
+          "vi": "Mọi lời gọi dùng chung một path. Lưu tham chiếu thì thấy nội dung về sau của list, mà cuối cùng là rỗng."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "A copy takes extra memory. It is the price of keeping the answer.",
+            "vi": "Bản sao tốn thêm bộ nhớ. Đó là giá phải trả để giữ đáp án."
+          },
+          "c": {
+            "en": "Python allows it, but it stores a reference.",
+            "vi": "Python cho phép, nhưng nó chỉ lưu tham chiếu."
+          },
+          "d": {
+            "en": "copy() keeps the order as it is and sorts nothing.",
+            "vi": "copy() giữ nguyên thứ tự, không sắp xếp gì cả."
+          }
+        },
+        "reread": {
+          "anchor": "2-the-template-choose-go-on-undo",
+          "label": {
+            "en": "The template: choose, go on, undo",
+            "vi": "Khuôn: chọn, đi tiếp, bỏ chọn"
+          }
+        },
+        "say": {
+          "en": "I copy the path at the moment it becomes an answer.",
+          "vi": "Lúc path thành đáp án thì tôi chép nó ra."
+        }
+      },
+      "ref": "The template: choose, go on, undo"
+    },
+    {
+      "id": "s01q4",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Subsets, permutations and combinations",
+      "stem": {
+        "en": "A subsets function saves the path on entry, then loops from index start. In what order does it save the subsets of AB?",
+        "vi": "Hàm subsets lưu path ngay khi vào, rồi lặp từ index start. Nó lưu các subset của AB theo thứ tự nào?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "[], A, B, AB",
+            "vi": "[], A, B, AB"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A, AB, B",
+            "vi": "A, AB, B"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "AB, A, B, []",
+            "vi": "AB, A, B, []"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "[], A, AB, B",
+            "vi": "[], A, AB, B"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The first call saves [], chooses A, saves A, goes down to AB, then returns and chooses B.",
+          "vi": "Lời gọi đầu lưu [], chọn A, lưu A, xuống AB, rồi quay về và chọn B."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "That is ordering by size. The search finishes everything under A first.",
+            "vi": "Đó là thứ tự theo độ dài. Lượt tìm đi hết mọi thứ dưới A trước."
+          },
+          "b": {
+            "en": "The empty path is saved by the first call, before the loop.",
+            "vi": "Path rỗng được lời gọi đầu tiên lưu trước khi vào vòng lặp."
+          },
+          "c": {
+            "en": "That would need saving after the loop, on the way back.",
+            "vi": "Muốn vậy phải lưu sau vòng lặp, lúc đi ngược về."
+          }
+        },
+        "reread": {
+          "anchor": "3-subsets-permutations-and-combinations",
+          "label": {
+            "en": "Subsets, permutations and combinations",
+            "vi": "Subset, permutation và combination"
+          }
+        },
+        "say": {
+          "en": "Depth first: everything that starts with A comes before B.",
+          "vi": "Đi theo chiều sâu: mọi thứ bắt đầu bằng A ra trước B."
+        }
+      },
+      "ref": "Subsets, permutations and combinations"
+    },
+    {
+      "id": "s01q5",
+      "level": "analyze",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Pruning: cut a branch early",
+      "stem": {
+        "en": "A search for prices adding to 10 runs on [12, 3, 7] and returns nothing. It breaks when a price exceeds the amount left. Why?",
+        "vi": "Hàm tìm các giá cộng lại bằng 10 chạy trên [12, 3, 7] mà không ra gì. Nó break khi giá lớn hơn số còn thiếu. Vì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The break should have been a return",
+            "vi": "Đáng ra phải là return thay vì break"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The amount left is never reduced",
+            "vi": "Số còn thiếu không được trừ đi"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The list was not sorted before the loop",
+            "vi": "List chưa được sắp xếp trước vòng lặp"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Pruning only works on more than three prices",
+            "vi": "Pruning chỉ chạy khi có hơn ba giá trở lên"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "12 is first and larger than 10, so the loop ends at once. Sorted, 3 and 7 come first and are found.",
+          "vi": "12 đứng đầu và lớn hơn 10 nên vòng lặp dừng ngay. Sắp xếp rồi thì 3 và 7 đứng trước và được tìm ra."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Both leave the loop here, so 3 and 7 are still never tried.",
+            "vi": "Ở đây cả hai đều thoát vòng lặp, 3 và 7 vẫn không được thử."
+          },
+          "b": {
+            "en": "Nothing was chosen at all: the loop ended on the first price.",
+            "vi": "Chưa chọn được gì cả: vòng lặp dừng ngay ở giá đầu tiên."
+          },
+          "d": {
+            "en": "Pruning works on a list of any length.",
+            "vi": "Pruning chạy với list dài bao nhiêu cũng được."
+          }
+        },
+        "reread": {
+          "anchor": "4-pruning-cut-a-branch-early",
+          "label": {
+            "en": "Pruning: cut a branch early",
+            "vi": "Pruning: cắt nhánh sớm"
+          }
+        },
+        "say": {
+          "en": "break is only safe when the later values cannot be smaller.",
+          "vi": "break chỉ an toàn khi các giá trị phía sau không thể nhỏ hơn."
+        }
+      },
+      "ref": "Pruning: cut a branch early"
+    }
+  ]
+}

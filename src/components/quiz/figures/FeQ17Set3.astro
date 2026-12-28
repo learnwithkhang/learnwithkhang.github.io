@@ -1,0 +1,20 @@
+---
+// Set map for the quiz of dsa-graph-patterns.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={200}
+  labelEn="Three kitchens and a city grid feed a distance service, which the delivery app reads."
+  labelVi="Ba bếp và lưới thành phố đưa vào dịch vụ tính khoảng cách, app giao hàng đọc kết quả."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Delivery zones</tspan><tspan data-lang-vi>Khu vực giao đồ ăn</tspan></text>
+  <Node x={10} y={44} w={190} icon="server" en="3 kitchens" vi="3 bếp" />
+  <Node x={10} y={112} w={190} icon="db" en="City grid" vi="Lưới ô" />
+  <Node x={250} y={78} w={190} icon="code" en="Distances" vi="Khoảng cách" />
+  <Node x={490} y={78} w={140} icon="phone" en="App" vi="App" />
+  <Edge pts={[[204,70],[246,98]]} />
+  <Edge pts={[[204,138],[246,112]]} />
+  <Edge pts={[[444,104],[486,104]]} />
+  <text x={16} y={186} class="t-note"><tspan data-lang-en>River blocks are closed · bridge blocks are open</tspan><tspan data-lang-vi>Ô sông không đi được · ô cầu đi được</tspan></text>
+</Frame>

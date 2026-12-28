@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/FeTsUtilityDemo.tsx';
+---
+<DemoFrame title="Build a type from another type" titleVi="Dựng kiểu mới từ kiểu có sẵn">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Pick keeps the keys you name, Omit drops them, Partial makes every property optional and Record builds an object with the keys you give. Pick rejects a misspelled key; Omit silently accepts it.</span><span data-lang-vi>Pick giữ các key bạn nêu, Omit bỏ chúng đi, Partial biến mọi property thành tùy chọn, còn Record dựng object theo các key bạn đưa. Gõ sai key thì Pick báo lỗi, còn Omit im lặng cho qua.</span></p>
+  </noscript>
+</DemoFrame>

@@ -46,7 +46,7 @@ import Vi from '../../components/mdx/Vi.astro';
 
 <En>
 
-The [previous post](/fe-javascript-browser/) ended with a cart whose item count appears in the header, in the cart panel and on the pay button. We kept the number in a variable and updated each place by hand, and sooner or later one of them was forgotten. **React** is a JavaScript library that takes that job away.
+The post on [JavaScript in the browser](/fe-javascript-browser/) left a cart whose item count appears in the header, in the cart panel and on the pay button. We kept the number in a variable and updated each place by hand, and sooner or later one of them was forgotten. **React** is a JavaScript library that takes that job away.
 
 Its idea fits in one line: **UI = f(state)**. You write a function that says what the screen looks like for the current data, and React works out what has to change in the page. Whenever something in this post looks strange, ask one question: **when did this function run, and what did it see?**
 
@@ -200,9 +200,9 @@ Every call after the first is a **re-render**. This is the question behind most 
 |---|---|
 | Its own state is set to a new value | That component |
 | Its parent re-renders | The child too, even with identical props |
-| A context it reads changes (post 8) | The component that reads it |
+| A context it reads changes (post 9) | The component that reads it |
 
-So a state change re-renders that component and everything it renders below, down the tree. Parents and siblings are not called. Changing an ordinary variable or a ref (a box that React does not watch, post 7) renders nothing.
+So a state change re-renders that component and everything it renders below, down the tree. Parents and siblings are not called. Changing an ordinary variable or a ref (a box that React does not watch, post 8) renders nothing.
 
 <Fe06TreeDemo />
 
@@ -210,7 +210,7 @@ One case in the demo surprises people. A component that receives `children` can 
 
 If you set state to the value it already has, compared with `Object.is`, React skips re-rendering the component and its children. In some cases it may still call that one component once before stopping, so do not count on the body not running.
 
-A re-render is not a DOM update. A child may be called, return the same description, and leave the page untouched. Most re-renders are cheap. Measure before you optimise; the tools for that, such as `React.memo` (skip a child whose props are unchanged), are in post 8.
+A re-render is not a DOM update. A child may be called, return the same description, and leave the page untouched. Most re-renders are cheap. Measure before you optimise; the tools for that, such as `React.memo` (skip a child whose props are unchanged), are in post 9.
 
 > **Say it in an interview:** A component re-renders when its state changes or its parent re-renders, and also when a context it reads changes. New props are not a separate trigger. Re-rendering means calling the function; the DOM changes only where the output differs.
 
@@ -421,7 +421,7 @@ The cart now stays in step everywhere, because every place is drawn from the sam
 
 <Vi>
 
-[Bài trước](/fe-javascript-browser/) dừng ở cái giỏ hàng: số món hiện ở header, ở khung giỏ hàng và trên nút thanh toán. Ta giữ con số trong một biến rồi tự tay cập nhật từng chỗ, kiểu gì cũng có lúc quên một chỗ. **React** là thư viện JavaScript làm thay đúng phần việc đó.
+Bài [JavaScript trong trình duyệt](/fe-javascript-browser/) để lại một cái giỏ hàng: số món hiện ở header, ở khung giỏ hàng và trên nút thanh toán. Ta giữ con số trong một biến rồi tự tay cập nhật từng chỗ, kiểu gì cũng có lúc quên một chỗ. **React** là thư viện JavaScript làm thay đúng phần việc đó.
 
 Ý tưởng của nó gói trong một dòng: **UI = f(state)**. Bạn viết một function nói rằng với dữ liệu hiện tại thì màn hình trông thế nào, còn trang cần sửa chỗ nào thì React tự tính. Đọc bài mà thấy chỗ nào lạ, cứ hỏi một câu: **function này chạy lúc nào, và lúc đó nó nhìn thấy gì?**
 
@@ -575,9 +575,9 @@ Mọi lần gọi sau lần đầu đều là **re-render**. Đằng sau phần 
 |---|---|
 | State của chính nó được set giá trị mới | Component đó |
 | Cha nó re-render | Con cũng re-render, dù props y như cũ |
-| Context mà nó đọc thay đổi (bài 8) | Component đọc context đó |
+| Context mà nó đọc thay đổi (bài 9) | Component đọc context đó |
 
-Tức là đổi state ở đâu thì component đó và mọi thứ nó render bên dưới đều chạy lại, lan dần xuống. Cha và anh em không bị gọi. Đổi một biến thường hay một ref (cái hộp React không theo dõi, bài 7) thì không render gì cả.
+Tức là đổi state ở đâu thì component đó và mọi thứ nó render bên dưới đều chạy lại, lan dần xuống. Cha và anh em không bị gọi. Đổi một biến thường hay một ref (cái hộp React không theo dõi, bài 8) thì không render gì cả.
 
 <Fe06TreeDemo />
 
@@ -585,7 +585,7 @@ Trong demo có một trường hợp nhiều người bất ngờ. Component nh�
 
 Set state đúng bằng giá trị đang có, so bằng `Object.is`, thì React bỏ qua việc re-render component và các con. Có trường hợp nó vẫn gọi riêng component đó thêm một lần rồi mới dừng, nên đừng viết code trông chờ rằng thân function sẽ không chạy.
 
-Re-render chưa phải là cập nhật DOM. Con có thể bị gọi lại, trả về đúng bản mô tả cũ, và trang không đổi gì. Phần lớn re-render rất rẻ. Đo trước rồi mới tối ưu; công cụ cho việc đó, như `React.memo` (bỏ qua component con khi props không đổi), để ở bài 8.
+Re-render chưa phải là cập nhật DOM. Con có thể bị gọi lại, trả về đúng bản mô tả cũ, và trang không đổi gì. Phần lớn re-render rất rẻ. Đo trước rồi mới tối ưu; công cụ cho việc đó, như `React.memo` (bỏ qua component con khi props không đổi), để ở bài 9.
 
 > **Nói khi phỏng vấn:** Component re-render khi state của nó đổi hoặc cha nó re-render, ngoài ra còn khi context nó đọc thay đổi. Props mới không phải một nguyên nhân riêng. Re-render là gọi lại function, DOM chỉ đổi ở chỗ kết quả khác đi.
 

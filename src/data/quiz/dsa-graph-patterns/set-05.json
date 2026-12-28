@@ -1,0 +1,423 @@
+{
+  "id": "set-05",
+  "title": {
+    "en": "Cabling a server room",
+    "vi": "Đi dây phòng server"
+  },
+  "context": {
+    "text": {
+      "en": "Engineers cable a new server room.\n• 500 servers, cables plugged in one by one\n• A cable carries traffic both ways\n• No cable is removed during setup\n• A dashboard keeps asking whether two servers are connected, and how many separate networks there are",
+      "vi": "Kỹ sư đang đi dây một phòng server mới.\n• 500 server, cắm từng sợi cáp một\n• Cáp truyền được cả hai chiều\n• Trong lúc lắp không rút sợi nào ra\n• Dashboard liên tục hỏi hai server đã thông nhau chưa, và đang có mấy mạng tách rời"
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "FeQ17Set5",
+        "alt": {
+          "en": "Map of the server room: engineers plug cables into servers, a tracker records each cable, and a dashboard asks it questions.",
+          "vi": "Sơ đồ phòng server: kỹ sư cắm cáp vào server, bộ theo dõi ghi từng sợi, dashboard hỏi nó."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s05q1",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "predict",
+      "topic": "Union-find",
+      "stem": {
+        "en": "Six of the servers get cables 1-2, then 3-4, then 2-3. How many separate networks do the six form?",
+        "vi": "Sáu server được cắm cáp 1-2, rồi 3-4, rồi 2-3. Sáu máy này tạo thành mấy mạng tách rời?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "2 networks",
+            "vi": "2 mạng"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "4 networks",
+            "vi": "4 mạng"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "6 networks",
+            "vi": "6 mạng"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "3 networks",
+            "vi": "3 mạng"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Six singles, minus one for each cable that joins two networks, leaves 3: {1,2,3,4}, {5}, {6}.",
+          "vi": "Sáu máy lẻ, mỗi sợi nối hai mạng trừ đi một, còn 3: {1,2,3,4}, {5}, {6}."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Servers 5 and 6 are each on their own.",
+            "vi": "Máy 5 và máy 6 mỗi máy đứng riêng."
+          },
+          "b": {
+            "en": "That was the count before cable 2-3.",
+            "vi": "Đó là số trước khi cắm sợi 2-3."
+          },
+          "c": {
+            "en": "Each useful cable lowers the count by one.",
+            "vi": "Mỗi sợi nối hai nhóm làm số mạng giảm một."
+          }
+        },
+        "reread": {
+          "anchor": "4-union-find",
+          "label": {
+            "en": "Union-find",
+            "vi": "Union-find"
+          }
+        },
+        "say": {
+          "en": "Keep a group counter and lower it on every successful union.",
+          "vi": "Giữ một biến đếm nhóm, union thành công thì trừ một."
+        }
+      },
+      "ref": "Union-find"
+    },
+    {
+      "id": "s05q2",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "diagnose",
+      "topic": "Union-find",
+      "stem": {
+        "en": "The tracker says two cabled servers are not connected. It tests parent[a] == parent[b]. What is wrong?",
+        "vi": "Bộ theo dõi báo hai server đã nối là chưa thông. Nó kiểm tra bằng parent[a] == parent[b]. Sai ở đâu?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It compares parents, not roots",
+            "vi": "Nó so parent chứ không so root"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Union by size was left out",
+            "vi": "Thiếu union by size"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Cables came in random order",
+            "vi": "Cáp được cắm không theo thứ tự"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Path compression split a group",
+            "vi": "Path compression làm tách nhóm"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Two members of one group can have different parents on the way to the same root.",
+          "vi": "Hai máy cùng nhóm có thể có parent khác nhau trên đường lên cùng một root."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "That affects speed only, not the answers.",
+            "vi": "Thiếu nó chỉ chậm hơn, câu trả lời không đổi."
+          },
+          "c": {
+            "en": "Groups come out the same in any order.",
+            "vi": "Cắm theo thứ tự nào nhóm cũng như nhau."
+          },
+          "d": {
+            "en": "It changes the shape of a tree, never its members.",
+            "vi": "Nó chỉ đổi hình dạng cây, không đổi thành viên."
+          }
+        },
+        "reread": {
+          "anchor": "4-union-find",
+          "label": {
+            "en": "Union-find",
+            "vi": "Union-find"
+          }
+        },
+        "say": {
+          "en": "Always compare the two roots that find returns.",
+          "vi": "Luôn so hai root mà find trả về."
+        }
+      },
+      "ref": "Union-find"
+    },
+    {
+      "id": "s05q3",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "why",
+      "topic": "Union-find",
+      "stem": {
+        "en": "A cable is added and union returns False. What does that tell the engineers?",
+        "vi": "Cắm thêm một sợi và union trả về False. Điều đó cho kỹ sư biết gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The cable is broken and carries nothing",
+            "vi": "Cáp bị hỏng, không truyền được gì"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "One of the two servers is unknown to it",
+            "vi": "Một trong hai server chưa được khai"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It closes a loop: both ends already met",
+            "vi": "Sợi này khép vòng: hai đầu vốn đã thông"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The two networks are now split apart",
+            "vi": "Hai mạng giờ bị tách ra"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "False means both ends had the same root, so there was a route before this cable.",
+          "vi": "False nghĩa là hai đầu cùng root, tức đã có đường đi trước khi cắm sợi này."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The structure knows which ends it joins, not whether it works.",
+            "vi": "Cấu trúc chỉ biết sợi nối hai đầu nào, không biết nó có chạy không."
+          },
+          "b": {
+            "en": "An unknown server raises an error instead.",
+            "vi": "Server chưa khai thì gây lỗi, không trả về False."
+          },
+          "d": {
+            "en": "union never splits anything.",
+            "vi": "union không bao giờ tách."
+          }
+        },
+        "reread": {
+          "anchor": "4-union-find",
+          "label": {
+            "en": "Union-find",
+            "vi": "Union-find"
+          }
+        },
+        "say": {
+          "en": "A union inside one group is a cycle in an undirected graph.",
+          "vi": "union trong cùng một nhóm nghĩa là graph vô hướng có cycle."
+        }
+      },
+      "ref": "Union-find"
+    },
+    {
+      "id": "s05q4",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "whatif",
+      "topic": "Union-find",
+      "stem": {
+        "en": "In daily operation cables are also unplugged, and answers must stay right. What should change?",
+        "vi": "Khi vận hành còn có rút cáp, và câu trả lời vẫn phải đúng. Cần đổi gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Call union again on the two ends",
+            "vi": "Gọi union lại cho hai đầu cáp"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Search the cables that exist now",
+            "vi": "Tìm trên những sợi đang cắm"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Make one end its own parent",
+            "vi": "Cho một đầu làm parent của chính nó"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Turn path compression off",
+            "vi": "Tắt path compression đi"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Plain union-find cannot split a group. A search over the current cables, or a rebuild after a removal, stays correct.",
+          "vi": "Union-find cơ bản không tách nhóm được. Tìm trên cáp hiện có, hoặc dựng lại sau khi rút, thì vẫn đúng."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "They are already in one group, so nothing changes.",
+            "vi": "Hai đầu vốn cùng nhóm nên chẳng đổi gì."
+          },
+          "c": {
+            "en": "Other servers hang from it in ways unrelated to that cable.",
+            "vi": "Các máy khác treo vào nó theo kiểu không liên quan tới sợi cáp đó."
+          },
+          "d": {
+            "en": "The trees still record merges, and none can be undone safely.",
+            "vi": "Cây vẫn chỉ ghi lại các lần gộp, không gỡ ra an toàn được."
+          }
+        },
+        "reread": {
+          "anchor": "4-union-find",
+          "label": {
+            "en": "Union-find",
+            "vi": "Union-find"
+          }
+        },
+        "say": {
+          "en": "Union-find is for links that are only added.",
+          "vi": "Union-find dành cho trường hợp liên kết chỉ thêm, không bớt."
+        }
+      },
+      "ref": "Union-find"
+    },
+    {
+      "id": "s05q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 5,
+      "kind": "why",
+      "topic": "Which one to choose",
+      "stem": {
+        "en": "Which two facts about the setup phase make union-find better than a BFS per question?",
+        "vi": "Hai đặc điểm nào của giai đoạn lắp đặt khiến union-find hơn BFS cho từng câu hỏi?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Cables are only added, never removed",
+            "vi": "Cáp chỉ cắm thêm, không rút ra"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The route between two servers is shown",
+            "vi": "Cần hiện đường đi giữa hai server"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Some cables are slower than others",
+            "vi": "Có sợi chậm hơn sợi khác"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A cable may carry traffic one way only",
+            "vi": "Có sợi chỉ truyền một chiều"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "Questions keep arriving between cables",
+            "vi": "Câu hỏi tới liên tục giữa các lần cắm"
+          }
+        }
+      ],
+      "answer": [
+        "a",
+        "e"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Groups that only merge can be kept up to date cheaply, and frequent questions would make BFS walk the same cables again and again.",
+          "vi": "Nhóm chỉ gộp thì cập nhật rất rẻ, còn hỏi nhiều thì BFS phải đi lại những sợi cáp đó hết lần này tới lần khác."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "That speaks for BFS, since union-find keeps no routes.",
+            "vi": "Cái đó nghiêng về BFS, vì union-find không giữ đường đi."
+          },
+          "c": {
+            "en": "Neither method here uses cable speeds.",
+            "vi": "Cả hai cách ở đây đều không dùng tốc độ cáp."
+          },
+          "d": {
+            "en": "Union-find ignores direction, so this would count against it.",
+            "vi": "Union-find không hiểu hướng, nên điều này là điểm trừ."
+          }
+        },
+        "reread": {
+          "anchor": "5-which-one-to-choose",
+          "label": {
+            "en": "Which one to choose",
+            "vi": "Chọn cách nào"
+          }
+        },
+        "say": {
+          "en": "Merging only plus many connectivity questions is the union-find signal.",
+          "vi": "Chỉ gộp, lại hỏi liên tục có thông không: đó là dấu hiệu của union-find."
+        }
+      },
+      "ref": "Which one to choose"
+    }
+  ]
+}

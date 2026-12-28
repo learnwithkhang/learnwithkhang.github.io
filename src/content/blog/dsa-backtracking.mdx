@@ -1,0 +1,839 @@
+---
+title: "Backtracking: try every choice, then undo it"
+title_vi: "Backtracking: thử mọi lựa chọn rồi bỏ chọn"
+description: "Backtracking: the tree of choices, one template, subsets, permutations, combinations, pruning, duplicates, and when dynamic programming fits better."
+description_vi: "Backtracking: cây lựa chọn, một khuôn code, subset, permutation, combination, pruning, trùng lặp, và khi nào quy hoạch động hợp hơn."
+date: 2026-12-28
+category: "system-design"
+tags: ["dsa", "algorithms", "backtracking", "recursion", "python", "interview"]
+cover: "../../assets/series/cover-data-hard-drive.jpg"
+cover_alt: "An IDE hard drive with its cover removed, showing the silver platter, the actuator arm and the read/write head."
+sources:
+  - { title: "Algorithms, chapter 2: Backtracking", author: "Jeff Erickson (University of Illinois)", url: "https://jeffe.cs.illinois.edu/teaching/algorithms/book/02-backtracking.pdf" }
+  - { title: "itertools: product, permutations, combinations", author: "Python docs", url: "https://docs.python.org/3/library/itertools.html" }
+  - { title: "functools.lru_cache: memoizing decorator", author: "Python docs", url: "https://docs.python.org/3/library/functools.html#functools.lru_cache" }
+---
+
+import Dsp16Overlap from '../../components/mdx/Dsp16Overlap.astro';
+import Dsp16PruneDemo from '../../components/mdx/Dsp16PruneDemo.astro';
+import Dsp16SkipDemo from '../../components/mdx/Dsp16SkipDemo.astro';
+import Dsp16Three from '../../components/mdx/Dsp16Three.astro';
+import Dsp16Tree from '../../components/mdx/Dsp16Tree.astro';
+import Dsp16Undo from '../../components/mdx/Dsp16Undo.astro';
+import Dsp16WalkDemo from '../../components/mdx/Dsp16WalkDemo.astro';
+import En from '../../components/mdx/En.astro';
+import InterviewQ from '../../components/mdx/InterviewQ.astro';
+import TerminalOutput from '../../components/mdx/TerminalOutput.astro';
+import Vi from '../../components/mdx/Vi.astro';
+
+<En>
+
+The [previous post](/dsa-array-patterns/) left open the problems where every combination of choices must be tried: which stocks go in a basket, in what order to send orders, which orders add up to a budget. No pointer or window can jump over the candidates, because the answer is the candidates themselves. One question runs through this post: **what can I choose here, and what must I take back afterwards?**
+
+| What the question says | Pattern | Section |
+|---|---|---|
+| "All subsets", "all orderings", "all groups of k" | Backtracking template | [3](#3-subsets-permutations-and-combinations) |
+| "All sets that add up to a target" | Pruning | [4](#4-pruning-cut-a-branch-early) |
+| "The input has repeats, list each set once" | Skip equal values | [5](#5-skipping-duplicates) |
+| "How many ways", "is it possible" | Dynamic programming | [6](#6-when-dynamic-programming-fits-better) |
+
+## 1. The tree of choices
+
+> A tree of choices draws a search as a tree: the root has nothing chosen, each edge makes one choice, and the path to a node is the list of choices made so far.
+
+Suppose you want every basket you can build from stocks A, B and C. Writing them by hand, you soon need a system, or you repeat one and miss another. A good system is to decide one thing at a time: which stock do I add next? To avoid getting both `AB` and `BA`, only allow stocks that come after the last one added.
+
+<Dsp16Tree />
+
+The drawing is a tree in the sense of [post 10](/dsa-binary-search-trees/): a root, children, and leaves at the bottom. It exists only in our head and in the order of the function calls. The program never stores it.
+
+There are 8 nodes, and every node is one basket, the empty one included. The count is 8 because each of the 3 stocks is either in or out: 2 × 2 × 2. With N items there are 2^N baskets, so 20 items give about a million and 30 give about a billion. No method can list them in less time than it takes to write them.
+
+So the aim is modest: visit each node exactly once, and never build one that cannot lead to an answer. **Backtracking** does that by walking the tree depth first ([post 13](/dsa-graphs/)): go down one branch to its end, step back, take the next.
+
+> **Say it in an interview:** I model the search as a tree of choices: each path from the root is a partial answer, and the number of nodes tells me the cost.
+
+**Left open →** how does a function walk a tree that is never built?
+
+## 2. The template: choose, go on, undo
+
+> Backtracking builds an answer one choice at a time: make a choice, call the same function to go on from there, then undo the choice before trying the next one.
+
+A [recursive](/dsa-recursion/) function already walks a tree: each call is a node, each call it makes is a child, and returning is going back up. We only need to remember the choices on the way. One list, `path`, holds them.
+
+```python
+def backtrack(path, choices, is_complete, found):
+    if is_complete(path):
+        found.append(path.copy())
+        return
+    for choice in choices(path):
+        path.append(choice)
+        backtrack(path, choices, is_complete, found)
+        path.pop()
+```
+
+Read the loop as three steps. `append` chooses. The call goes on. `pop` undoes, so that the next choice starts from the same `path` as the one before. You pass in two things that change from problem to problem: what may be chosen now, and when the path is an answer. For all rows of 0s and 1s of a given length, the choices are always `(0, 1)` and the path is complete at that length.
+
+<Dsp16Undo />
+
+`path` is one list, shared by every call, and that is what keeps the memory small: at most N items, plus N calls waiting on the stack. The price is that you must save a **copy**. `found.append(path)` stores a reference to the shared list, which is empty again when the search ends.
+
+There is one rule to hold on to: when a call returns, `path` is exactly as it was when the call began. If every `append` has its `pop` in the same loop turn, the rule holds at every depth.
+
+> **Say it in an interview:** The template is choose, recurse, undo, with one shared path; I copy it only when it becomes an answer.
+
+**Left open →** what changes between subsets, orderings and groups of a fixed size?
+
+## 3. Subsets, permutations and combinations
+
+> A subset takes any number of items, a permutation arranges all of them in an order, and a combination takes exactly k of them where order does not matter.
+
+**How to spot it.** The question asks for every result, not the best one. Then ask two things. Does order matter: is `AB` different from `BA`? And how long is a result: any length, all items, or exactly k?
+
+<Dsp16Three />
+
+**The slow way.** Build every row of N items, repeats allowed, and keep the rows without a repeat. That is N^N rows to get N! orderings:
+
+```python
+def permutations_slow(items, tried):
+    found = []
+    for row in product(items, repeat=len(items)):
+        tried[0] += 1
+        if len(set(row)) == len(items):
+            found.append(list(row))
+    return found
+```
+
+Most of that work finishes rows that were already wrong at their second item. For 8 items the run builds 16,777,216 rows to keep 40,320.
+
+**The fast way.** Never make the wrong choice in the first place. Each call offers only choices that can still give a new result, so nothing has to be filtered later, and nothing is missed, because every valid next item is offered.
+
+**Code.** Subsets keep every node, and the loop starts after the last item taken:
+
+```python
+def subsets(items):
+    found, path = [], []
+
+    def walk(start):
+        found.append(path.copy())
+        for i in range(start, len(items)):
+            path.append(items[i])
+            walk(i + 1)
+            path.pop()
+
+    walk(0)
+    return found
+```
+
+Permutations keep a path only at full length. The loop looks at all items each time, and `used` marks those already on the path:
+
+```python
+def permutations(items):
+    found, path, used = [], [], [False] * len(items)
+
+    def walk():
+        if len(path) == len(items):
+            found.append(path.copy())
+            return
+        for i, item in enumerate(items):
+            if not used[i]:
+                used[i] = True
+                path.append(item)
+                walk()
+                path.pop()
+                used[i] = False
+
+    walk()
+    return found
+```
+
+Combinations are the subsets code with a different moment to keep:
+
+```python
+def combinations(items, size):
+    found, path = [], []
+
+    def walk(start):
+        if len(path) == size:
+            found.append(path.copy())
+            return
+        for i in range(start, len(items)):
+            path.append(items[i])
+            walk(i + 1)
+            path.pop()
+
+    walk(0)
+    return found
+```
+
+<Dsp16WalkDemo />
+
+| Shape | How many results | Time | Extra memory, without the results |
+|---|---|---|---|
+| Subsets | 2^N | O(N × 2^N) | O(N) |
+| Permutations | N! | O(N × N!) | O(N) |
+| Combinations of k | C(N, k) | calls on every subset of size up to k | O(N) |
+
+The factor N is the copy of each result. In real code, `itertools.combinations` and `itertools.permutations` do this for you. Write the template when the interviewer asks for it, or when you need to cut branches.
+
+**Common mistakes.** Calling `walk(start + 1)` instead of `walk(i + 1)` in the subsets loop, which takes some items twice. Forgetting to reset `used[i]` after the `pop`, so later branches find nothing free. Using `used` for combinations, which returns `AB` and `BA` as two results.
+
+> **Say it in an interview:** For subsets and combinations the loop starts after the last index taken; for permutations it covers all items and skips the used ones.
+
+**Left open →** what if most of the tree cannot possibly lead to an answer?
+
+## 4. Pruning: cut a branch early
+
+> Pruning is stopping a branch of the search as soon as it can no longer lead to a valid answer, so that none of the nodes under it is visited.
+
+**How to spot it.** The answers must satisfy a limit: orders that add up to exactly a budget, queens that do not attack each other. You can often tell from a half-built path that the limit is already broken.
+
+**The slow way.** Visit every subset and check its sum at each node:
+
+```python
+def sets_that_sum_slow(prices, target, calls):
+    found, path = [], []
+
+    def walk(start):
+        calls[0] += 1
+        if sum(path) == target:
+            found.append(path.copy())
+        for i in range(start, len(prices)):
+            path.append(prices[i])
+            walk(i + 1)
+            path.pop()
+
+    walk(0)
+    return found
+```
+
+With 20 orders that is 1,048,576 calls, and most of them extend a path that is already over the target.
+
+**The fast way.** Sort the prices and carry `left`, the amount still needed. If the next price is larger than `left`, stop the whole loop.
+
+The reason has two halves. All prices are positive, so adding more can never bring the sum back down. The list is sorted, so every later price is at least as large. Nothing under the cut branches could reach the target, and therefore no answer is lost.
+
+**Code.**
+
+```python
+def sets_that_sum(prices, target, calls):
+    if min(prices, default=1) <= 0:
+        raise ValueError("pruning needs positive prices")
+    prices = sorted(prices)
+    found, path = [], []
+
+    def walk(start, left):
+        calls[0] += 1
+        if left == 0:
+            found.append(path.copy())
+            return
+        for i in range(start, len(prices)):
+            if prices[i] > left:
+                break
+            path.append(prices[i])
+            walk(i + 1, left - prices[i])
+            path.pop()
+
+    walk(0, target)
+    return found
+```
+
+<Dsp16PruneDemo />
+
+Both versions were run on the same random prices up to 20, looking for a sum of 30:
+
+<TerminalOutput command="python3 p22_backtracking.py" label="Python 3.15.2 · darwin/arm64" caption="Real output of the demo, first two tables. Filtering builds N^N rows for N! orderings. For sets that add up to 30, pruning needs 2,121 calls at 20 prices where the full search needs 2^20.">
+```text
+all orders of N items, N =               4             6             8
+slow: rows built (N^N)                 256        46,656    16,777,216
+fast: orders found (N!)                 24           720        40,320
+
+sets that sum to 30, N =                10            15            20
+no pruning: calls                    1,024        32,768     1,048,576
+pruning: calls                          87           512         2,121
+sets found                               8            51           301
+```
+</TerminalOutput>
+
+Pruning changes how much of the tree you visit, not the worst case. With a huge target nothing is cut, and the time is still O(N × 2^N).
+
+**Common mistakes.** `break` on a list that is not sorted, which drops smaller prices further on. Using `continue` where `break` works, which is correct but keeps looking at prices that cannot fit. Pruning when some values are negative: a sum over the target can still come back down.
+
+> **Say it in an interview:** I prune when a partial answer can never become valid; with sorted positive numbers, the first one that is too big ends the loop.
+
+**Left open →** what if the same price appears twice?
+
+## 5. Skipping duplicates
+
+> Skipping duplicates means that at one position of the answer each distinct value is tried once, so that equal values in the input do not produce the same answer again.
+
+**How to spot it.** The input may contain equal values, and the answer must not list the same set twice. Prices `[20, 20, 30, 50]` with a target of 70 give `20 + 50` twice: once with the first 20 and once with the second.
+
+**The slow way.** Run the search as before and remove repeats at the end:
+
+```python
+def unique_sets_slow(prices, target, calls):
+    every = sets_that_sum(prices, target, calls)
+    return [list(one) for one in sorted({tuple(one) for one in every})]
+```
+
+The result is right, but the search has already walked every twin branch. With ten orders of 10 and ten of 20 and a target of 100, it finds 44,803 sets that reduce to 6.
+
+**The fast way.** After sorting, equal prices sit next to each other. Inside one loop, if `prices[i]` equals `prices[i - 1]` and `i > start`, skip it.
+
+Why is nothing lost? Both turns of the loop fill the same position of the answer. The branch of the first 20 may still use any price after it, the second 20 included. So whatever the second branch could build, the first has built already.
+
+**Code.** Only one test is added to the loop:
+
+```python
+    def walk(start, left):
+        calls[0] += 1
+        if left == 0:
+            found.append(path.copy())
+            return
+        for i in range(start, len(prices)):
+            if i > start and prices[i] == prices[i - 1]:
+                continue
+            if prices[i] > left:
+                break
+            path.append(prices[i])
+            walk(i + 1, left - prices[i])
+            path.pop()
+```
+
+<Dsp16SkipDemo />
+
+The condition is `i > start`, not `i > 0`. When `i == start`, this is the first try for this position, even if the value equals the one taken a level above. That is how `20 + 20 + 30` survives.
+
+<TerminalOutput command="python3 p22_backtracking.py" label="Python 3.15.2 · darwin/arm64" caption="Real output of the demo. The skip rule removes the repeated 20 + 50. With twenty orders of only two sizes, it cuts 107,646 calls to 36.">
+```text
+prices [20, 20, 30, 50] sum 70
+plain:      [[20, 20, 30], [20, 50], [20, 50]]
+skip equal: [[20, 20, 30], [20, 50]]
+
+ten orders of 10 + ten of 20
+plain: calls, sets                 107,646        44,803
+skip equal: calls, sets                 36             6
+```
+</TerminalOutput>
+
+The extra test costs one comparison per loop turn. Without repeats in the input, the time and memory are those of section 4.
+
+**Common mistakes.** Forgetting to sort, so equal values are not neighbours and the test misses them. Writing `i > 0`, which drops every answer that uses a value twice.
+
+> **Say it in an interview:** I sort, then skip a value equal to the previous one at the same depth, which is the test i greater than start.
+
+**Left open →** what if nobody needs the list, only the number of sets?
+
+## 6. When dynamic programming fits better
+
+> Backtracking visits every path to list the answers. Dynamic programming fits when only a count, a best value or yes and no is wanted, and different paths reach the same subproblem.
+
+Change the question to "how many sets of orders add up to the target?" The backtracking code still works: count instead of copying. But look at what it repeats. With prices `[10, 20, 30, 40]` and a target of 60, taking 10 and 20 leads to "items from the fourth on, 30 to pay". Taking 30 alone leads to exactly the same question.
+
+<Dsp16Overlap />
+
+These are the overlapping subproblems of [post 7](/dsa-dynamic-programming/). The answer depends only on two numbers, the position `i` and the amount `left`, so it can be stored under those two and reused:
+
+```python
+def count_sets(prices, target, calls):
+    @lru_cache(maxsize=None)
+    def count(i, left):
+        calls[0] += 1
+        if left == 0:
+            return 1
+        if i == len(prices) or left < 0:
+            return 0
+        return count(i + 1, left - prices[i]) + count(i + 1, left)
+
+    return count(0, target)
+```
+
+Like the pruned search, this needs positive prices: it stops as soon as nothing is left to pay, or too much was taken.
+
+There are at most (N + 1) × (target + 1) different questions that can matter, so the time is O(N × target) instead of O(2^N).
+
+<TerminalOutput command="python3 p22_backtracking.py" label="Python 3.15.2 · darwin/arm64" caption="Real output of the demo. Both versions give the same counts. At 25 prices, trying every path takes 19 million calls and the memo takes 2,009.">
+```text
+count sets with sum 100, N =            10            20            25
+answer: number of sets                   3        16,382       362,655
+try every path: calls                2,043     1,258,177    19,339,703
+with memo: calls                       424         1,469         2,009
+```
+</TerminalOutput>
+
+Stored answers do not help when the question is to list the sets, since writing 362,655 sets takes that long however you find them. They also do not help when what happens next depends on the whole path, because then two paths rarely ask the same question.
+
+| The question asks | What differs between paths | Use |
+|---|---|---|
+| Every result | each result is different | backtracking |
+| A count, a best value, yes or no | only a few numbers, such as `i` and `left` | dynamic programming |
+| One valid arrangement, such as a solved sudoku | the whole board | backtracking with pruning |
+
+> **Say it in an interview:** If I only need a count or a best value and the state is small, I memoize it; if I must output every answer, I backtrack.
+
+Some searches look like this one and are far cheaper. On a grid, or on tasks that depend on each other, the question is often only what can be reached, or in what order things can run. There, a place once visited never has to be visited again, so nothing is undone. That is the next post, [graph patterns](/dsa-graph-patterns/).
+
+## Remember this
+
+| Pattern | Template | Big O |
+|---|---|---|
+| Base | choose, recurse, undo; copy the path to keep it | number of nodes |
+| Subsets | keep every node, loop from `i + 1` | O(N × 2^N) |
+| Permutations | keep at length N, `used` flags | O(N × N!) |
+| Combinations | keep at length k, loop from `i + 1` | calls up to size k |
+| Pruning | sort, `break` when the value exceeds `left` | O(N × 2^N) worst case |
+| Duplicates | sort, skip if `i > start` and equal to previous | no repeated answers |
+| Count or best only | memo on `(i, left)` | O(N × target) |
+
+## Asked in interviews
+
+<InterviewQ q="What is backtracking?">
+- A depth-first walk of a tree of choices: choose, recurse, undo.
+- It can stop a branch early, which plain "generate then filter" cannot.
+</InterviewQ>
+
+<InterviewQ q="Why do you copy the path before saving it?">
+- One list is shared and changed by every call.
+- Saving the reference leaves you with empty lists at the end.
+</InterviewQ>
+
+<InterviewQ q="How do subsets, permutations and combinations differ in code?">
+- Subsets keep every node; combinations keep length k; both loop from the next index.
+- Permutations loop over all items with `used` flags and keep full length.
+</InterviewQ>
+
+<InterviewQ q="What is the time complexity of listing all permutations?">
+- O(N × N!): N! results, each of length N to copy.
+- The output size makes this unavoidable.
+</InterviewQ>
+
+<InterviewQ q="What is pruning, and when is break safe?">
+- Cutting a branch that can no longer give a valid answer.
+- `break` needs sorted values and, for sums, no negative numbers.
+</InterviewQ>
+
+<InterviewQ q="Does pruning improve the Big O?">
+- Usually not the worst case: some inputs cut nothing.
+- It can remove most of the work on real inputs.
+</InterviewQ>
+
+<InterviewQ q="How do you avoid duplicate results when the input repeats a value?">
+- Sort, then skip when `i > start` and the value equals the previous one.
+- `i > 0` would wrongly forbid using two equal items.
+</InterviewQ>
+
+<InterviewQ q="When is dynamic programming better than backtracking?">
+- When only a count, best value or yes and no is wanted and states repeat.
+- Listing every answer still needs backtracking.
+</InterviewQ>
+
+The interview that practises the step from trying every choice to storing answers is [interview round 5](/dsa-interview-dynamic-programming/).
+
+</En>
+
+<Vi>
+
+[Bài trước](/dsa-array-patterns/) còn bỏ ngỏ loại bài phải thử mọi cách kết hợp lựa chọn: rổ gồm những mã nào, gửi lệnh theo thứ tự nào, những lệnh nào cộng lại vừa đủ ngân sách. Không con trỏ hay window nào nhảy cóc qua được các phương án, vì đáp án chính là các phương án đó. Cả bài xoay quanh một câu hỏi: **ở đây tôi được chọn gì, và sau đó phải trả lại cái gì?**
+
+| Đề bài nói | Pattern | Mục |
+|---|---|---|
+| "Mọi subset", "mọi thứ tự", "mọi nhóm k phần tử" | Khuôn backtracking | [3](#3-subset-permutation-và-combination) |
+| "Mọi tập cộng lại bằng target" | Pruning | [4](#4-pruning-cắt-nhánh-sớm) |
+| "Input có giá trị lặp, mỗi tập chỉ liệt kê một lần" | Bỏ qua giá trị bằng nhau | [5](#5-bỏ-qua-trùng-lặp) |
+| "Có bao nhiêu cách", "có làm được không" | Quy hoạch động | [6](#6-khi-nào-quy-hoạch-động-hợp-hơn) |
+
+## 1. Cây lựa chọn
+
+> Cây lựa chọn là cách vẽ một lượt tìm thành cây: gốc là lúc chưa chọn gì, mỗi cạnh là một lựa chọn, và đường đi tới một node là danh sách những gì đã chọn.
+
+Giả sử bạn cần mọi rổ cổ phiếu ghép được từ A, B, C. Ngồi viết tay thì sớm muộn cũng phải có quy tắc, không thì viết trùng cái này, sót cái kia. Quy tắc dễ nhất là mỗi lần chỉ quyết một việc: thêm mã nào tiếp theo? Để khỏi ra cả `AB` lẫn `BA`, chỉ cho thêm mã đứng sau mã vừa thêm.
+
+<Dsp16Tree />
+
+Hình này là một cái cây đúng nghĩa ở [bài 10](/dsa-binary-search-trees/): có gốc, có node con, có lá. Có điều nó chỉ nằm trong đầu mình và trong thứ tự các lời gọi hàm, chương trình không lưu cây nào cả.
+
+Cây có 8 node, node nào cũng là một rổ, kể cả rổ rỗng. Ra 8 vì mỗi mã trong 3 mã chỉ có lấy hoặc bỏ: 2 × 2 × 2. N phần tử thì có 2^N rổ: 20 phần tử là khoảng một triệu, 30 là khoảng một tỷ. Muốn liệt kê hết thì không cách nào nhanh hơn thời gian viết chúng ra.
+
+Nên mục tiêu rất khiêm tốn: ghé mỗi node đúng một lần, và không dựng những node chắc chắn chẳng dẫn tới đáp án. **Backtracking** làm việc đó bằng cách đi cây theo chiều sâu ([bài 13](/dsa-graphs/)): đi hết một nhánh, lùi lại, rồi sang nhánh kế.
+
+> **Điểm cần nhớ khi phỏng vấn:** I model the search as a tree of choices: each path from the root is a partial answer, and the number of nodes tells me the cost.
+
+**Còn bỏ ngỏ →** cây không hề được dựng ra thì hàm đi trên nó kiểu gì?
+
+## 2. Khuôn: chọn, đi tiếp, bỏ chọn
+
+> Backtracking dựng đáp án từng lựa chọn một: chọn, gọi lại chính hàm đó để đi tiếp, rồi bỏ lựa chọn vừa rồi trước khi thử cái kế tiếp.
+
+Hàm [đệ quy](/dsa-recursion/) vốn đã đi trên cây: mỗi lời gọi là một node, mỗi lời gọi nó tạo ra là một node con, return là đi ngược lên. Việc còn lại là nhớ các lựa chọn dọc đường, và một list `path` lo chuyện đó.
+
+```python
+def backtrack(path, choices, is_complete, found):
+    if is_complete(path):
+        found.append(path.copy())
+        return
+    for choice in choices(path):
+        path.append(choice)
+        backtrack(path, choices, is_complete, found)
+        path.pop()
+```
+
+Vòng lặp có đúng ba bước. `append` là chọn. Lời gọi đệ quy là đi tiếp. `pop` là bỏ chọn, để lựa chọn kế tiếp xuất phát từ đúng cái `path` mà lựa chọn trước đã xuất phát. Thứ đổi theo từng bài là hai tham số: lúc này được chọn gì, và khi nào path là một đáp án. Ví dụ liệt kê mọi dãy 0/1 dài n: lựa chọn luôn là `(0, 1)`, path đủ dài n là xong.
+
+<Dsp16Undo />
+
+`path` là một list duy nhất, mọi lời gọi dùng chung, nhờ vậy tốn rất ít bộ nhớ: tối đa N phần tử, cộng N lời gọi đang chờ trên stack. Đổi lại, lúc lưu phải lưu **bản sao**. Viết `found.append(path)` là chỉ lưu tham chiếu tới list chung, mà chạy xong thì list đó rỗng.
+
+Chỉ cần giữ một quy tắc: lời gọi return thì `path` phải y như lúc nó bắt đầu. `append` nào cũng có `pop` ngay trong cùng lượt lặp thì quy tắc đúng ở mọi độ sâu.
+
+> **Điểm cần nhớ khi phỏng vấn:** The template is choose, recurse, undo, with one shared path; I copy it only when it becomes an answer.
+
+**Còn bỏ ngỏ →** subset, thứ tự và nhóm cỡ cố định khác nhau ở chỗ nào?
+
+## 3. Subset, permutation và combination
+
+> Subset lấy bao nhiêu phần tử cũng được, permutation xếp tất cả theo một thứ tự, còn combination lấy đúng k phần tử và không kể thứ tự.
+
+**Dấu hiệu nhận ra.** Đề đòi mọi kết quả chứ không phải kết quả tốt nhất. Lúc đó hỏi hai câu. Thứ tự có quan trọng không, tức `AB` có khác `BA` không? Và một kết quả dài bao nhiêu: tùy ý, đủ mọi phần tử, hay đúng k?
+
+<Dsp16Three />
+
+**Cách chậm.** Dựng mọi dãy dài N, cho lặp thoải mái, rồi giữ lại dãy không lặp. Tức là dựng N^N dãy để lấy N! thứ tự:
+
+```python
+def permutations_slow(items, tried):
+    found = []
+    for row in product(items, repeat=len(items)):
+        tried[0] += 1
+        if len(set(row)) == len(items):
+            found.append(list(row))
+    return found
+```
+
+Phần lớn công sức là viết nốt những dãy đã hỏng ngay từ phần tử thứ hai. Với 8 phần tử, lần chạy dựng 16.777.216 dãy để giữ 40.320.
+
+**Cách nhanh.** Đừng chọn sai ngay từ đầu. Mỗi lời gọi chỉ đưa ra những lựa chọn còn cho ra kết quả mới, nên không phải lọc lại, và cũng không sót, vì phần tử hợp lệ nào cũng được đưa ra.
+
+**Code.** Subset lưu ở mọi node, vòng lặp bắt đầu từ sau phần tử vừa lấy:
+
+```python
+def subsets(items):
+    found, path = [], []
+
+    def walk(start):
+        found.append(path.copy())
+        for i in range(start, len(items)):
+            path.append(items[i])
+            walk(i + 1)
+            path.pop()
+
+    walk(0)
+    return found
+```
+
+Permutation chỉ lưu khi path đủ dài. Lần nào vòng lặp cũng xét tất cả phần tử, còn `used` đánh dấu cái nào đang nằm trên path:
+
+```python
+def permutations(items):
+    found, path, used = [], [], [False] * len(items)
+
+    def walk():
+        if len(path) == len(items):
+            found.append(path.copy())
+            return
+        for i, item in enumerate(items):
+            if not used[i]:
+                used[i] = True
+                path.append(item)
+                walk()
+                path.pop()
+                used[i] = False
+
+    walk()
+    return found
+```
+
+Combination là code subset, chỉ đổi thời điểm lưu:
+
+```python
+def combinations(items, size):
+    found, path = [], []
+
+    def walk(start):
+        if len(path) == size:
+            found.append(path.copy())
+            return
+        for i in range(start, len(items)):
+            path.append(items[i])
+            walk(i + 1)
+            path.pop()
+
+    walk(0)
+    return found
+```
+
+<Dsp16WalkDemo />
+
+| Dạng | Số kết quả | Thời gian | Bộ nhớ thêm, không tính kết quả |
+|---|---|---|---|
+| Subset | 2^N | O(N × 2^N) | O(N) |
+| Permutation | N! | O(N × N!) | O(N) |
+| Combination k phần tử | C(N, k) | gọi qua mọi subset cỡ tới k | O(N) |
+
+Thừa số N là tiền chép từng kết quả. Code thật thì đã có `itertools.combinations` và `itertools.permutations`. Tự viết khuôn khi người phỏng vấn yêu cầu, hoặc khi cần cắt nhánh.
+
+**Lỗi hay gặp.** Trong vòng lặp của subset viết `walk(start + 1)` thay vì `walk(i + 1)`, thế là có phần tử bị lấy hai lần. Quên đặt lại `used[i]` sau `pop`, các nhánh sau không còn gì để chọn. Dùng `used` cho combination, ra cả `AB` lẫn `BA` thành hai kết quả.
+
+> **Điểm cần nhớ khi phỏng vấn:** For subsets and combinations the loop starts after the last index taken; for permutations it covers all items and skips the used ones.
+
+**Còn bỏ ngỏ →** nếu phần lớn cây chẳng bao giờ ra đáp án thì sao?
+
+## 4. Pruning: cắt nhánh sớm
+
+> Pruning là dừng một nhánh ngay khi nó không còn khả năng ra đáp án hợp lệ, nhờ vậy không phải ghé node nào bên dưới nó.
+
+**Dấu hiệu nhận ra.** Đáp án phải thỏa một giới hạn: các lệnh cộng lại đúng bằng ngân sách, các quân hậu không ăn nhau. Thường mới dựng được nửa path đã biết là vỡ giới hạn.
+
+**Cách chậm.** Đi qua mọi subset và tính tổng ở từng node:
+
+```python
+def sets_that_sum_slow(prices, target, calls):
+    found, path = [], []
+
+    def walk(start):
+        calls[0] += 1
+        if sum(path) == target:
+            found.append(path.copy())
+        for i in range(start, len(prices)):
+            path.append(prices[i])
+            walk(i + 1)
+            path.pop()
+
+    walk(0)
+    return found
+```
+
+20 lệnh là 1.048.576 lời gọi, mà đa số chỉ nối dài một path đã vượt target từ lâu.
+
+**Cách nhanh.** Sắp xếp giá, mang theo `left` là số còn thiếu. Giá kế tiếp lớn hơn `left` thì dừng luôn vòng lặp.
+
+Lý do gồm hai nửa. Giá nào cũng dương, nên cộng thêm không bao giờ kéo tổng xuống lại. List đã sắp xếp, nên giá phía sau chỉ bằng hoặc lớn hơn. Dưới các nhánh bị cắt không node nào chạm được target, vậy không mất đáp án nào.
+
+**Code.**
+
+```python
+def sets_that_sum(prices, target, calls):
+    if min(prices, default=1) <= 0:
+        raise ValueError("pruning needs positive prices")
+    prices = sorted(prices)
+    found, path = [], []
+
+    def walk(start, left):
+        calls[0] += 1
+        if left == 0:
+            found.append(path.copy())
+            return
+        for i in range(start, len(prices)):
+            if prices[i] > left:
+                break
+            path.append(prices[i])
+            walk(i + 1, left - prices[i])
+            path.pop()
+
+    walk(0, target)
+    return found
+```
+
+<Dsp16PruneDemo />
+
+Hai bản chạy trên cùng bộ giá ngẫu nhiên từ 1 tới 20, tìm tổng 30:
+
+<TerminalOutput command="python3 p22_backtracking.py" label="Python 3.15.2 · darwin/arm64" caption="Output thật của demo, hai bảng đầu. Cách lọc dựng N^N dãy để lấy N! thứ tự. Tìm các tập cộng lại bằng 30, ở 20 giá thì pruning cần 2.121 lời gọi, còn tìm hết cần 2^20.">
+```text
+all orders of N items, N =               4             6             8
+slow: rows built (N^N)                 256        46,656    16,777,216
+fast: orders found (N!)                 24           720        40,320
+
+sets that sum to 30, N =                10            15            20
+no pruning: calls                    1,024        32,768     1,048,576
+pruning: calls                          87           512         2,121
+sets found                               8            51           301
+```
+</TerminalOutput>
+
+Pruning giảm phần cây phải đi, không đổi trường hợp xấu nhất. Target thật lớn thì không cắt được gì, thời gian vẫn là O(N × 2^N).
+
+**Lỗi hay gặp.** `break` trên list chưa sắp xếp, bỏ mất các giá nhỏ nằm phía sau. Dùng `continue` ở chỗ `break` được: vẫn đúng nhưng cứ xét tiếp những giá không thể vừa. Pruning khi có số âm: tổng vượt target rồi vẫn có thể giảm về.
+
+> **Điểm cần nhớ khi phỏng vấn:** I prune when a partial answer can never become valid; with sorted positive numbers, the first one that is too big ends the loop.
+
+**Còn bỏ ngỏ →** nếu một giá xuất hiện hai lần thì sao?
+
+## 5. Bỏ qua trùng lặp
+
+> Bỏ qua trùng lặp là tại một vị trí của đáp án, mỗi giá trị khác nhau chỉ thử một lần, để các giá trị bằng nhau trong input không sinh ra cùng một đáp án nữa.
+
+**Dấu hiệu nhận ra.** Input có thể có giá trị bằng nhau, mà đáp án không được liệt kê một tập hai lần. Giá `[20, 20, 30, 50]` với target 70 cho ra `20 + 50` hai lần: một lần dùng số 20 đầu, một lần dùng số 20 sau.
+
+**Cách chậm.** Tìm như cũ rồi lọc trùng ở cuối:
+
+```python
+def unique_sets_slow(prices, target, calls):
+    every = sets_that_sum(prices, target, calls)
+    return [list(one) for one in sorted({tuple(one) for one in every})]
+```
+
+Kết quả đúng, nhưng các nhánh sinh đôi đã bị đi hết rồi. Mười lệnh 10, mười lệnh 20, target 100: tìm ra 44.803 tập, lọc xong còn 6.
+
+**Cách nhanh.** Sắp xếp xong thì các giá bằng nhau nằm sát nhau. Trong cùng một vòng lặp, nếu `prices[i]` bằng `prices[i - 1]` và `i > start` thì bỏ qua.
+
+Sao không mất đáp án? Hai lượt lặp đó cùng điền một vị trí của đáp án. Nhánh của số 20 đầu vẫn được dùng mọi giá đứng sau nó, gồm cả số 20 thứ hai. Nên nhánh sau dựng được gì thì nhánh đầu đã dựng rồi.
+
+**Code.** Vòng lặp chỉ thêm đúng một điều kiện:
+
+```python
+    def walk(start, left):
+        calls[0] += 1
+        if left == 0:
+            found.append(path.copy())
+            return
+        for i in range(start, len(prices)):
+            if i > start and prices[i] == prices[i - 1]:
+                continue
+            if prices[i] > left:
+                break
+            path.append(prices[i])
+            walk(i + 1, left - prices[i])
+            path.pop()
+```
+
+<Dsp16SkipDemo />
+
+Điều kiện là `i > start`, không phải `i > 0`. Khi `i == start` thì đây là lần thử đầu tiên cho vị trí này, kể cả khi nó bằng giá đã lấy ở tầng trên. Nhờ vậy `20 + 20 + 30` mới còn.
+
+<TerminalOutput command="python3 p22_backtracking.py" label="Python 3.15.2 · darwin/arm64" caption="Output thật của demo. Luật bỏ qua loại được 20 + 50 bị lặp. Hai mươi lệnh chỉ có hai mức giá thì số lời gọi giảm từ 107.646 còn 36.">
+```text
+prices [20, 20, 30, 50] sum 70
+plain:      [[20, 20, 30], [20, 50], [20, 50]]
+skip equal: [[20, 20, 30], [20, 50]]
+
+ten orders of 10 + ten of 20
+plain: calls, sets                 107,646        44,803
+skip equal: calls, sets                 36             6
+```
+</TerminalOutput>
+
+Điều kiện thêm vào chỉ tốn một phép so sánh mỗi lượt lặp. Input không có giá trị lặp thì thời gian và bộ nhớ y như mục 4.
+
+**Lỗi hay gặp.** Quên sắp xếp, giá bằng nhau không nằm cạnh nhau nên điều kiện bắt không được. Viết `i > 0`, mất sạch các đáp án dùng một giá trị hai lần.
+
+> **Điểm cần nhớ khi phỏng vấn:** I sort, then skip a value equal to the previous one at the same depth, which is the test i greater than start.
+
+**Còn bỏ ngỏ →** nếu chẳng ai cần danh sách, chỉ cần số lượng thì sao?
+
+## 6. Khi nào quy hoạch động hợp hơn
+
+> Backtracking đi mọi đường để liệt kê đáp án. Quy hoạch động hợp khi chỉ cần số lượng, giá trị tốt nhất hoặc có/không, và nhiều đường khác nhau cùng dẫn tới một subproblem.
+
+Đổi đề thành "có bao nhiêu tập lệnh cộng lại bằng target?" Code backtracking vẫn chạy được: thay vì chép thì đếm. Nhưng để ý xem nó lặp lại cái gì. Với giá `[10, 20, 30, 40]` và target 60, lấy 10 và 20 sẽ dẫn tới câu hỏi "từ phần tử thứ tư trở đi, còn thiếu 30". Lấy riêng 30 cũng dẫn tới đúng câu hỏi đó.
+
+<Dsp16Overlap />
+
+Đây là overlapping subproblem ở [bài 7](/dsa-dynamic-programming/). Đáp án chỉ phụ thuộc hai con số, vị trí `i` và số còn thiếu `left`, nên lưu theo cặp đó rồi dùng lại:
+
+```python
+def count_sets(prices, target, calls):
+    @lru_cache(maxsize=None)
+    def count(i, left):
+        calls[0] += 1
+        if left == 0:
+            return 1
+        if i == len(prices) or left < 0:
+            return 0
+        return count(i + 1, left - prices[i]) + count(i + 1, left)
+
+    return count(0, target)
+```
+
+Giống bản có pruning, cách này cần giá dương: nó dừng ngay khi đã đủ tiền hoặc lấy quá tay.
+
+Số câu hỏi khác nhau đáng kể tối đa là (N + 1) × (target + 1), nên thời gian là O(N × target) thay vì O(2^N).
+
+<TerminalOutput command="python3 p22_backtracking.py" label="Python 3.15.2 · darwin/arm64" caption="Output thật của demo. Hai bản đếm ra cùng số. Ở 25 giá, đi mọi đường tốn 19 triệu lời gọi, có memo tốn 2.009.">
+```text
+count sets with sum 100, N =            10            20            25
+answer: number of sets                   3        16,382       362,655
+try every path: calls                2,043     1,258,177    19,339,703
+with memo: calls                       424         1,469         2,009
+```
+</TerminalOutput>
+
+Đề đòi liệt kê các tập thì lưu đáp án không giúp được gì, vì riêng việc viết ra 362.655 tập đã tốn chừng đó, tìm kiểu nào cũng vậy. Nó cũng không giúp khi bước tiếp theo phụ thuộc cả path, vì lúc đó hiếm khi hai đường hỏi cùng một câu.
+
+| Đề hỏi | Các đường khác nhau ở đâu | Dùng |
+|---|---|---|
+| Mọi kết quả | kết quả nào cũng khác nhau | backtracking |
+| Số lượng, giá trị tốt nhất, có/không | chỉ vài con số, như `i` và `left` | quy hoạch động |
+| Một cách xếp hợp lệ, ví dụ giải sudoku | cả bàn cờ | backtracking kèm pruning |
+
+> **Điểm cần nhớ khi phỏng vấn:** If I only need a count or a best value and the state is small, I memoize it; if I must output every answer, I backtrack.
+
+Có những lượt tìm trông giống thế này mà rẻ hơn nhiều. Trên grid, hay trên các task phụ thuộc nhau, câu hỏi thường chỉ là tới được những đâu, hoặc chạy theo thứ tự nào. Lúc đó chỗ nào đã ghé thì không cần ghé lại, nên chẳng phải bỏ chọn gì cả. Đó là bài kế tiếp, [các dạng bài đồ thị](/dsa-graph-patterns/).
+
+## Cần nhớ
+
+| Pattern | Khuôn | Big O |
+|---|---|---|
+| Gốc | chọn, đệ quy, bỏ chọn; chép path khi lưu | số node |
+| Subset | lưu mọi node, lặp từ `i + 1` | O(N × 2^N) |
+| Permutation | lưu khi dài N, cờ `used` | O(N × N!) |
+| Combination | lưu khi dài k, lặp từ `i + 1` | gọi qua các cỡ tới k |
+| Pruning | sắp xếp, `break` khi giá trị lớn hơn `left` | xấu nhất O(N × 2^N) |
+| Trùng lặp | sắp xếp, bỏ qua nếu `i > start` và bằng cái trước | không đáp án lặp |
+| Chỉ cần đếm hoặc tốt nhất | memo theo `(i, left)` | O(N × target) |
+
+## Câu hỏi phỏng vấn
+
+<InterviewQ label="Gợi ý trả lời" q="Backtracking là gì?">
+- Đi theo chiều sâu trên cây lựa chọn: chọn, đệ quy, bỏ chọn.
+- Nó dừng được một nhánh từ sớm, còn kiểu "sinh ra hết rồi lọc" thì không.
+</InterviewQ>
+
+<InterviewQ label="Gợi ý trả lời" q="Vì sao phải copy path trước khi lưu?">
+- Cả lượt tìm dùng chung một list và sửa nó liên tục.
+- Lưu tham chiếu thì cuối cùng chỉ còn toàn list rỗng.
+</InterviewQ>
+
+<InterviewQ label="Gợi ý trả lời" q="Code của subset, permutation và combination khác nhau chỗ nào?">
+- Subset lưu mọi node, combination lưu khi dài k; cả hai lặp từ index kế tiếp.
+- Permutation lặp qua mọi phần tử kèm cờ `used`, lưu khi đủ dài.
+</InterviewQ>
+
+<InterviewQ label="Gợi ý trả lời" q="Liệt kê mọi permutation tốn bao nhiêu thời gian?">
+- O(N × N!): có N! kết quả, mỗi cái dài N phải chép.
+- Output lớn cỡ đó nên không tránh được.
+</InterviewQ>
+
+<InterviewQ label="Gợi ý trả lời" q="Pruning là gì, và khi nào break là an toàn?">
+- Cắt nhánh không còn khả năng ra đáp án hợp lệ.
+- `break` cần giá trị đã sắp xếp, và với bài tính tổng thì không có số âm.
+</InterviewQ>
+
+<InterviewQ label="Gợi ý trả lời" q="Pruning có cải thiện Big O không?">
+- Thường không đổi trường hợp xấu nhất: có input không cắt được gì.
+- Nhưng trên input thật nó có thể bỏ được phần lớn công việc.
+</InterviewQ>
+
+<InterviewQ label="Gợi ý trả lời" q="Input có giá trị lặp thì tránh kết quả trùng thế nào?">
+- Sắp xếp, rồi bỏ qua khi `i > start` và giá trị bằng cái đứng trước.
+- Viết `i > 0` là cấm nhầm việc dùng hai phần tử bằng nhau.
+</InterviewQ>
+
+<InterviewQ label="Gợi ý trả lời" q="Khi nào quy hoạch động tốt hơn backtracking?">
+- Khi chỉ cần số lượng, giá trị tốt nhất hoặc có/không, và state bị lặp lại.
+- Còn phải liệt kê mọi đáp án thì vẫn là backtracking.
+</InterviewQ>
+
+Buổi phỏng vấn luyện bước chuyển từ thử mọi lựa chọn sang lưu đáp án là [vòng phỏng vấn số 5](/dsa-interview-dynamic-programming/).
+
+</Vi>

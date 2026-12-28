@@ -1,0 +1,12 @@
+---
+import '../../styles/fe-figures.css';
+import '../../styles/dsp16.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Dsp16SkipDemo.tsx';
+---
+<DemoFrame title="Choose the skip rule" titleVi="Chọn luật bỏ qua">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>With prices 20, 20, 30, 50 and target 70: no rule finds 20 + 50 twice, i > start is right, i > 0 loses 20 + 20 + 30.</span><span data-lang-vi>Với giá 20, 20, 30, 50 và target 70: không có luật thì ra 20 + 50 hai lần, i > start là đúng, i > 0 làm mất 20 + 20 + 30.</span></p>
+  </noscript>
+</DemoFrame>

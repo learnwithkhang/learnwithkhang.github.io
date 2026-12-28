@@ -1,0 +1,405 @@
+{
+  "id": "set-01",
+  "title": {
+    "en": "Must-know: grids and search",
+    "vi": "Bắt buộc nắm: grid và tìm kiếm"
+  },
+  "context": {
+    "text": {
+      "en": "Direct questions on grids and breadth-first search.",
+      "vi": "Câu hỏi thẳng về grid và BFS."
+    }
+  },
+  "questions": [
+    {
+      "id": "s01q1",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "A grid is a graph",
+      "stem": {
+        "en": "A maze is solved as a graph. What are its edges?",
+        "vi": "Giải mê cung như một graph thì cạnh là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Free squares that share a row or column",
+            "vi": "Hai ô trống cùng hàng hoặc cùng cột"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Free squares that sit side by side",
+            "vi": "Hai ô trống nằm kề cạnh nhau"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Free squares and the walls beside them",
+            "vi": "Ô trống và bức tường ngay cạnh nó"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The row and column numbers of a square",
+            "vi": "Số hàng và số cột của một ô"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A move is possible only between two free squares that touch, and each possible move is one edge.",
+          "vi": "Chỉ đi được giữa hai ô trống chạm cạnh nhau, và mỗi bước đi được là một cạnh."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "You cannot jump along a row. A move goes one square.",
+            "vi": "Đâu có nhảy dọc cả hàng được. Mỗi bước chỉ đi một ô."
+          },
+          "c": {
+            "en": "A wall is not a vertex, so no edge reaches it.",
+            "vi": "Tường không phải đỉnh, nên không cạnh nào tới nó."
+          },
+          "d": {
+            "en": "Those two numbers name a vertex.",
+            "vi": "Hai số đó là tên của một đỉnh."
+          }
+        },
+        "reread": {
+          "anchor": "1-a-grid-is-a-graph",
+          "label": {
+            "en": "A grid is a graph",
+            "vi": "Grid cũng là graph"
+          }
+        },
+        "say": {
+          "en": "In a grid, squares are vertices and single moves are edges.",
+          "vi": "Trên grid, ô là đỉnh còn mỗi bước đi là một cạnh."
+        }
+      },
+      "ref": "A grid is a graph"
+    },
+    {
+      "id": "s01q2",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "BFS from many starts",
+      "stem": {
+        "en": "In a BFS with several starting points, where do they go?",
+        "vi": "BFS có nhiều điểm xuất phát thì đặt chúng ở đâu?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "One in the queue, the others added later",
+            "vi": "Một điểm vào trước, còn lại thêm sau"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Each one in a separate queue of its own",
+            "vi": "Mỗi điểm một queue riêng"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "All in the one queue at distance 0",
+            "vi": "Tất cả vào chung một queue, khoảng cách 0"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "In the seen set, but not in the queue",
+            "vi": "Chỉ vào set seen, không vào queue"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "With every start at distance 0, the search grows from all of them together.",
+          "vi": "Mọi điểm xuất phát đều ở khoảng cách 0 nên lượt tìm lan ra từ tất cả cùng lúc."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A late start gets distances measured from the wrong time.",
+            "vi": "Điểm vào trễ làm khoảng cách bị tính lệch."
+          },
+          "b": {
+            "en": "That is several searches, and squares are visited again.",
+            "vi": "Thế là chạy nhiều lượt tìm, ô bị thăm lại."
+          },
+          "d": {
+            "en": "A square that never enters the queue is never expanded.",
+            "vi": "Ô không vào queue thì không bao giờ được mở rộng."
+          }
+        },
+        "reread": {
+          "anchor": "2-bfs-from-many-starts",
+          "label": {
+            "en": "BFS from many starts",
+            "vi": "BFS nhiều nguồn"
+          }
+        },
+        "say": {
+          "en": "Put all sources in the queue before the loop starts.",
+          "vi": "Cho mọi nguồn vào queue trước khi vòng lặp chạy."
+        }
+      },
+      "ref": "BFS from many starts"
+    },
+    {
+      "id": "s01q3",
+      "level": "understand",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "A grid is a graph",
+      "stem": {
+        "en": "Why is the first route by which BFS reaches a square a shortest one?",
+        "vi": "Vì sao đường đầu tiên BFS chạm tới một ô đã là đường ngắn nhất?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Squares leave the queue in distance order",
+            "vi": "Ô rời queue theo thứ tự khoảng cách"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "BFS builds every route and compares them",
+            "vi": "BFS dựng mọi đường rồi đem so"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The queue sorts squares by row and column",
+            "vi": "Queue sắp các ô theo hàng và cột"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The seen set keeps the shortest route found",
+            "vi": "Set seen lưu đường ngắn nhất tìm được"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "All squares 1 move away are taken before any square 2 moves away, and so on.",
+          "vi": "Mọi ô cách 1 bước được lấy ra trước ô cách 2 bước, cứ thế tiếp tục."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "It builds one route to each square and ignores later ones.",
+            "vi": "Nó chỉ giữ một đường tới mỗi ô và bỏ qua đường tới sau."
+          },
+          "c": {
+            "en": "A queue keeps arrival order and sorts nothing.",
+            "vi": "Queue giữ nguyên thứ tự vào, không sắp xếp gì."
+          },
+          "d": {
+            "en": "It only records which squares were reached.",
+            "vi": "Nó chỉ ghi ô nào đã tới."
+          }
+        },
+        "reread": {
+          "anchor": "1-a-grid-is-a-graph",
+          "label": {
+            "en": "A grid is a graph",
+            "vi": "Grid cũng là graph"
+          }
+        },
+        "say": {
+          "en": "BFS works outward by distance, so the first arrival is a shortest one.",
+          "vi": "BFS lan theo khoảng cách nên lần tới đầu tiên là ngắn nhất."
+        }
+      },
+      "ref": "A grid is a graph"
+    },
+    {
+      "id": "s01q4",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "A grid is a graph",
+      "stem": {
+        "en": "A 4×4 grid has no walls. BFS starts in one corner. What distance does the opposite corner get?",
+        "vi": "Grid 4×4 không có tường. BFS xuất phát từ một góc. Góc đối diện nhận khoảng cách bao nhiêu?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "3 moves",
+            "vi": "3 bước"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "15 moves",
+            "vi": "15 bước"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "16 moves",
+            "vi": "16 bước"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "6 moves",
+            "vi": "6 bước"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The shortest way needs 3 moves down and 3 moves across.",
+          "vi": "Đường ngắn nhất cần 3 bước xuống và 3 bước ngang."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "That needs diagonal moves, which are not allowed here.",
+            "vi": "Muốn vậy phải đi chéo, mà ở đây không được."
+          },
+          "b": {
+            "en": "That is a walk through every square, not the shortest way.",
+            "vi": "Đó là đi qua hết các ô, không phải đường ngắn nhất."
+          },
+          "c": {
+            "en": "16 is the number of squares.",
+            "vi": "16 là số ô."
+          }
+        },
+        "reread": {
+          "anchor": "1-a-grid-is-a-graph",
+          "label": {
+            "en": "A grid is a graph",
+            "vi": "Grid cũng là graph"
+          }
+        },
+        "say": {
+          "en": "With four directions, the distance in an open grid is rows apart plus columns apart.",
+          "vi": "Đi 4 hướng trên grid trống thì khoảng cách là số hàng lệch cộng số cột lệch."
+        }
+      },
+      "ref": "A grid is a graph"
+    },
+    {
+      "id": "s01q5",
+      "level": "analyze",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "A grid is a graph",
+      "stem": {
+        "en": "A Python grid search raises no error, yet a route leaves the top edge and reappears at the bottom. Why?",
+        "vi": "Code Python tìm đường trên grid không báo lỗi, nhưng đường đi ra khỏi mép trên rồi hiện ở đáy. Vì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The queue is used as a stack",
+            "vi": "Queue bị dùng như stack"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "No check for an index below zero",
+            "vi": "Không chặn chỉ số nhỏ hơn 0"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Squares are marked seen too early",
+            "vi": "Ô bị đánh dấu seen quá sớm"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The walls are not in the seen set",
+            "vi": "Tường không nằm trong set seen"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Row -1 is a valid index in Python and means the last row, so the search wraps silently.",
+          "vi": "Trong Python hàng -1 là chỉ số hợp lệ, nghĩa là hàng cuối, nên lượt tìm lặng lẽ vòng xuống đáy."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "That makes routes longer, but they stay inside the grid.",
+            "vi": "Vậy thì đường dài ra, nhưng vẫn nằm trong grid."
+          },
+          "c": {
+            "en": "Marking on entry to the queue is right.",
+            "vi": "Đánh dấu lúc vào queue là đúng."
+          },
+          "d": {
+            "en": "Walls are skipped by testing the square, and cause no wrapping.",
+            "vi": "Tường được bỏ qua bằng cách xét ô, không gây vòng mép."
+          }
+        },
+        "reread": {
+          "anchor": "1-a-grid-is-a-graph",
+          "label": {
+            "en": "A grid is a graph",
+            "vi": "Grid cũng là graph"
+          }
+        },
+        "say": {
+          "en": "Check both bounds before reading a neighbour.",
+          "vi": "Kiểm tra cả hai phía của mép trước khi đọc ô bên cạnh."
+        }
+      },
+      "ref": "A grid is a graph"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+---
+// Set map for the quiz of dsa-array-patterns.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={230}
+  labelEn="Daily net changes of a wallet are read by support and by compliance."
+  labelVi="Biến động ròng mỗi ngày của ví được bộ phận hỗ trợ và tuân thủ đọc."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Wallet service</tspan><tspan data-lang-vi>Dịch vụ ví</tspan></text>
+  <Node x={10} y={88} w={240} icon="db" en="Net change per day" vi="Biến động mỗi ngày" />
+  <Node x={410} y={52} w={220} icon="user" en="Support: two dates" vi="Hỗ trợ: hai ngày" />
+  <Node x={410} y={124} w={220} icon="user" en="Count zero spans" vi="Đếm khoảng bằng 0" />
+  <Edge pts={[[254,108],[406,78]]} />
+  <Edge pts={[[254,124],[406,150]]} />
+  <text x={16} y={216} class="t-note"><tspan data-lang-en>Days can be positive or negative</tspan><tspan data-lang-vi>Một ngày có thể dương hoặc âm</tspan></text>
+</Frame>

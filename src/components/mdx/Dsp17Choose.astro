@@ -1,0 +1,62 @@
+---
+import '../../styles/fe-figures.css';
+import FeArrow from './FeArrow.astro';
+---
+<figure class="fef">
+  <div class="fef-scroll">
+  <svg viewBox="0 0 760 376" role="img" aria-label="Decision chart: topological sort, union-find, Dijkstra, multi-source BFS, BFS, and otherwise DFS or BFS. Sơ đồ chọn: topological sort, union-find, Dijkstra, BFS nhiều nguồn, BFS, còn lại thì DFS hay BFS.">
+    <text x="20" y="24" text-anchor="start" class="h"><tspan data-lang-en>Ask from the top and stop at the first yes</tspan><tspan data-lang-vi>Hỏi từ trên xuống, gặp câu "có" đầu tiên thì dừng</tspan></text>
+    <rect x="20" y="44" width="380" height="38" rx="6" class="box" />
+    <text x="34" y="68" text-anchor="start"><tspan data-lang-en>Order jobs that depend on each other?</tspan><tspan data-lang-vi>Xếp thứ tự các việc phụ thuộc nhau?</tspan></text>
+    <FeArrow x1={400} y1={63} x2={470} y2={63} />
+    <text x="435" y="57" text-anchor="middle" class="muted"><tspan data-lang-en>yes</tspan><tspan data-lang-vi>có</tspan></text>
+    <rect x="470" y="44" width="270" height="38" rx="6" class="box gold" />
+    <text x="484" y="68" text-anchor="start" class="strong">Topological sort</text>
+    <text x="726" y="68" text-anchor="end" class="muted"><tspan data-lang-en>section 3</tspan><tspan data-lang-vi>mục 3</tspan></text>
+    <FeArrow x1={210} y1={82} x2={210} y2={98} />
+    <text x="222" y="95" text-anchor="start" class="muted"><tspan data-lang-en>no</tspan><tspan data-lang-vi>không</tspan></text>
+    <rect x="20" y="100" width="380" height="38" rx="6" class="box" />
+    <text x="34" y="124" text-anchor="start"><tspan data-lang-en>Groups that keep merging, asked in between?</tspan><tspan data-lang-vi>Nhóm gộp dần, vừa gộp vừa hỏi?</tspan></text>
+    <FeArrow x1={400} y1={119} x2={470} y2={119} />
+    <text x="435" y="113" text-anchor="middle" class="muted"><tspan data-lang-en>yes</tspan><tspan data-lang-vi>có</tspan></text>
+    <rect x="470" y="100" width="270" height="38" rx="6" class="box gold" />
+    <text x="484" y="124" text-anchor="start" class="strong">Union-find</text>
+    <text x="726" y="124" text-anchor="end" class="muted"><tspan data-lang-en>section 4</tspan><tspan data-lang-vi>mục 4</tspan></text>
+    <FeArrow x1={210} y1={138} x2={210} y2={154} />
+    <text x="222" y="151" text-anchor="start" class="muted"><tspan data-lang-en>no</tspan><tspan data-lang-vi>không</tspan></text>
+    <rect x="20" y="156" width="380" height="38" rx="6" class="box" />
+    <text x="34" y="180" text-anchor="start"><tspan data-lang-en>Cheapest route, edges cost different amounts?</tspan><tspan data-lang-vi>Đường rẻ nhất, mỗi cạnh một giá?</tspan></text>
+    <FeArrow x1={400} y1={175} x2={470} y2={175} />
+    <text x="435" y="169" text-anchor="middle" class="muted"><tspan data-lang-en>yes</tspan><tspan data-lang-vi>có</tspan></text>
+    <rect x="470" y="156" width="270" height="38" rx="6" class="box gold" />
+    <text x="484" y="180" text-anchor="start" class="strong">Dijkstra</text>
+    <text x="726" y="180" text-anchor="end" class="muted"><tspan data-lang-en>post 13</tspan><tspan data-lang-vi>bài 13</tspan></text>
+    <FeArrow x1={210} y1={194} x2={210} y2={210} />
+    <text x="222" y="207" text-anchor="start" class="muted"><tspan data-lang-en>no</tspan><tspan data-lang-vi>không</tspan></text>
+    <rect x="20" y="212" width="380" height="38" rx="6" class="box" />
+    <text x="34" y="236" text-anchor="start"><tspan data-lang-en>Fewest moves from any of several places?</tspan><tspan data-lang-vi>Ít bước nhất từ một trong nhiều chỗ?</tspan></text>
+    <FeArrow x1={400} y1={231} x2={470} y2={231} />
+    <text x="435" y="225" text-anchor="middle" class="muted"><tspan data-lang-en>yes</tspan><tspan data-lang-vi>có</tspan></text>
+    <rect x="470" y="212" width="270" height="38" rx="6" class="box gold" />
+    <text x="484" y="236" text-anchor="start" class="strong">Multi-source BFS</text>
+    <text x="726" y="236" text-anchor="end" class="muted"><tspan data-lang-en>section 2</tspan><tspan data-lang-vi>mục 2</tspan></text>
+    <FeArrow x1={210} y1={250} x2={210} y2={266} />
+    <text x="222" y="263" text-anchor="start" class="muted"><tspan data-lang-en>no</tspan><tspan data-lang-vi>không</tspan></text>
+    <rect x="20" y="268" width="380" height="38" rx="6" class="box" />
+    <text x="34" y="292" text-anchor="start"><tspan data-lang-en>Fewest moves from one place?</tspan><tspan data-lang-vi>Ít bước nhất từ một chỗ?</tspan></text>
+    <FeArrow x1={400} y1={287} x2={470} y2={287} />
+    <text x="435" y="281" text-anchor="middle" class="muted"><tspan data-lang-en>yes</tspan><tspan data-lang-vi>có</tspan></text>
+    <rect x="470" y="268" width="270" height="38" rx="6" class="box gold" />
+    <text x="484" y="292" text-anchor="start" class="strong">BFS</text>
+    <text x="726" y="292" text-anchor="end" class="muted"><tspan data-lang-en>section 1</tspan><tspan data-lang-vi>mục 1</tspan></text>
+    <FeArrow x1={210} y1={306} x2={210} y2={322} />
+    <text x="222" y="319" text-anchor="start" class="muted"><tspan data-lang-en>no</tspan><tspan data-lang-vi>không</tspan></text>
+    <rect x="20" y="324" width="720" height="38" rx="6" class="box" />
+    <text x="34" y="348" text-anchor="start"><tspan data-lang-en>Only reach everything or test a connection: DFS or BFS, both O(V + E) (post 13)</tspan><tspan data-lang-vi>Chỉ cần đi hết hoặc xem có nối nhau không: DFS hay BFS đều được, O(V + E) (bài 13)</tspan></text>
+  </svg>
+  </div>
+  <figcaption>
+    <span data-lang-en>The question in the problem decides, not the look of the data.</span>
+    <span data-lang-vi>Cái quyết định là câu hỏi của đề, không phải hình dáng dữ liệu.</span>
+  </figcaption>
+</figure>

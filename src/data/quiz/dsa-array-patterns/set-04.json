@@ -1,0 +1,423 @@
+{
+  "id": "set-04",
+  "title": {
+    "en": "A car park",
+    "vi": "Một bãi đỗ xe"
+  },
+  "context": {
+    "text": {
+      "en": "A car park records every visit as an entry time and an exit time.\n• Records arrive when cars leave, so not in entry order\n• The manager wants to know when at least one car is inside\n• Empty periods are used for cleaning",
+      "vi": "Một bãi đỗ xe ghi mỗi lượt gửi gồm giờ vào và giờ ra.\n• Bản ghi về khi xe rời bãi, nên không theo thứ tự giờ vào\n• Quản lý muốn biết lúc nào trong bãi có ít nhất một xe\n• Khoảng trống được dùng để dọn vệ sinh"
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "Dsp15QSet4",
+        "alt": {
+          "en": "Map of the car park: the gate records visits, a report turns them into occupied periods and cleaning times.",
+          "vi": "Sơ đồ bãi đỗ xe: cổng ghi lượt gửi, báo cáo chuyển thành giờ có xe và giờ dọn."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s04q1",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "predict",
+      "topic": "Merging intervals",
+      "stem": {
+        "en": "Visits (14, 15), (8, 12), (9, 10) and (12, 13) are merged, with touching visits joined. What is the result?",
+        "vi": "Gộp các lượt (14, 15), (8, 12), (9, 10) và (12, 13), lượt chạm nhau cũng nối lại. Kết quả là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "(8, 12), (12, 13), (14, 15)",
+            "vi": "(8, 12), (12, 13), (14, 15)"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "(8, 13), (14, 15)",
+            "vi": "(8, 13), (14, 15)"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "(8, 10), (12, 13), (14, 15)",
+            "vi": "(8, 10), (12, 13), (14, 15)"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "(8, 15)",
+            "vi": "(8, 15)"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Sorted by start: (8, 12) absorbs (9, 10), then (12, 13) extends it to 13; (14, 15) stands alone.",
+          "vi": "Sắp theo giờ vào: (8, 12) nuốt (9, 10), rồi (12, 13) kéo tới 13; (14, 15) đứng riêng."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Touching visits are joined here, so 12 links the two.",
+            "vi": "Ở đây lượt chạm nhau được nối, nên mốc 12 nối hai khoảng lại."
+          },
+          "c": {
+            "en": "(9, 10) lies inside (8, 12) and must not shorten it.",
+            "vi": "(9, 10) nằm trong (8, 12), không được làm khoảng đó ngắn lại."
+          },
+          "d": {
+            "en": "Nobody is inside between 13 and 14.",
+            "vi": "Từ 13 tới 14 bãi không có xe nào."
+          }
+        },
+        "reread": {
+          "anchor": "4-merging-intervals",
+          "label": {
+            "en": "Merging intervals",
+            "vi": "Gộp các khoảng chồng nhau"
+          }
+        },
+        "say": {
+          "en": "I sort by start and extend the last block while the next one overlaps or touches.",
+          "vi": "Tôi sắp theo điểm bắt đầu, khoảng sau chồng hoặc chạm thì nối dài khối cuối."
+        }
+      },
+      "ref": "Merging intervals"
+    },
+    {
+      "id": "s04q2",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "diagnose",
+      "topic": "Merging intervals",
+      "stem": {
+        "en": "The report shows the car park empty from 11:00, although one car stayed from 9:00 to 17:00 and another from 10:00 to 11:00. What is wrong?",
+        "vi": "Báo cáo ghi bãi trống từ 11:00, dù có một xe đỗ từ 9:00 tới 17:00 và một xe từ 10:00 tới 11:00. Sai ở đâu?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The visits are sorted by entry time before merging",
+            "vi": "Các lượt được sắp theo giờ vào trước khi gộp"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The two visits do not touch, so they stay apart",
+            "vi": "Hai lượt không chạm nhau nên bị tách riêng"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The longer visit has to be read after the short one",
+            "vi": "Lượt dài phải được đọc sau lượt ngắn"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The block end is overwritten, not the maximum",
+            "vi": "Giờ kết thúc bị ghi đè, không lấy max"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A visit inside another must not move the end back. The new end is the larger of the two ends.",
+          "vi": "Lượt nằm lọt bên trong không được kéo giờ kết thúc lùi lại. Giờ kết thúc mới là số lớn hơn."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Sorting by entry time is what the method needs.",
+            "vi": "Sắp theo giờ vào đúng là thứ cách làm cần."
+          },
+          "b": {
+            "en": "10:00 to 11:00 lies inside 9:00 to 17:00.",
+            "vi": "Khoảng 10:00 tới 11:00 nằm trọn trong 9:00 tới 17:00."
+          },
+          "c": {
+            "en": "A correct merge works with either length first.",
+            "vi": "Gộp đúng thì dài trước hay ngắn trước đều được."
+          }
+        },
+        "reread": {
+          "anchor": "4-merging-intervals",
+          "label": {
+            "en": "Merging intervals",
+            "vi": "Gộp các khoảng chồng nhau"
+          }
+        },
+        "say": {
+          "en": "When merging I take the max of both ends.",
+          "vi": "Khi gộp tôi lấy max của hai điểm kết thúc."
+        }
+      },
+      "ref": "Merging intervals"
+    },
+    {
+      "id": "s04q3",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "diagnose",
+      "topic": "Merging intervals",
+      "stem": {
+        "en": "The cleaning plan offers 10:00 to 11:00, but a car was inside then. It was built from the gaps between visits sorted by entry. What is the cause?",
+        "vi": "Lịch dọn xếp 10:00 tới 11:00, mà lúc đó vẫn có xe. Lịch lấy từ khe giữa các lượt đã sắp theo giờ vào. Nguyên nhân là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Gaps must be taken between merged blocks",
+            "vi": "Phải lấy khe giữa các khối đã gộp"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Gaps must be taken after sorting by exit time",
+            "vi": "Phải sắp theo giờ ra rồi mới lấy khe"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Gaps must be measured from entry to entry",
+            "vi": "Khe phải đo từ giờ vào này tới giờ vào kia"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Records that arrive late must be thrown away",
+            "vi": "Bản ghi về trễ phải bỏ đi"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "An earlier long visit can still be running after a short one ends. Only merged blocks show when nobody is inside.",
+          "vi": "Một lượt đỗ lâu vào trước có thể vẫn còn đó khi lượt ngắn đã ra. Chỉ các khối đã gộp mới cho biết lúc bãi trống."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "Another order of raw visits still ignores a long stay that covers others.",
+            "vi": "Đổi thứ tự các lượt thô vẫn bỏ qua lượt đỗ lâu trùm lên lượt khác."
+          },
+          "c": {
+            "en": "Entry to entry says nothing about whether the car has left.",
+            "vi": "Từ giờ vào tới giờ vào không cho biết xe đã rời chưa."
+          },
+          "d": {
+            "en": "Late records are real visits and must be counted.",
+            "vi": "Bản ghi về trễ vẫn là lượt gửi thật, phải tính."
+          }
+        },
+        "reread": {
+          "anchor": "4-merging-intervals",
+          "label": {
+            "en": "Merging intervals",
+            "vi": "Gộp các khoảng chồng nhau"
+          }
+        },
+        "say": {
+          "en": "Free time is the space between merged blocks.",
+          "vi": "Thời gian trống là khoảng giữa các khối đã gộp."
+        }
+      },
+      "ref": "Merging intervals"
+    },
+    {
+      "id": "s04q4",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "whatif",
+      "topic": "Merging intervals",
+      "stem": {
+        "en": "A new gate system delivers the day’s visits already in entry order. How should the merge change?",
+        "vi": "Hệ thống cổng mới trả các lượt trong ngày đã theo đúng thứ tự giờ vào. Phần gộp nên đổi thế nào?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Compare every pair, since sorting is no longer needed",
+            "vi": "So mọi cặp, vì không cần sắp xếp nữa"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Merge from the last visit backwards without any change",
+            "vi": "Gộp từ lượt cuối ngược về đầu mà không đổi gì"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Skip the sort and keep the single pass, O(N)",
+            "vi": "Bỏ bước sắp xếp, giữ một lượt quét, O(N)"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Replace the pass with a monotonic stack of exit times",
+            "vi": "Thay lượt quét bằng monotonic stack giữ giờ ra"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The sort was the only O(N log N) part. If the input is guaranteed to be ordered, the pass alone is enough.",
+          "vi": "Sắp xếp là phần O(N log N) duy nhất. Đầu vào đảm bảo đã có thứ tự thì chỉ cần lượt quét."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "That goes back to the slow way and wastes the order.",
+            "vi": "Thế là quay về cách chậm và phí luôn thứ tự có sẵn."
+          },
+          "b": {
+            "en": "The overlap test and the use of the last block assume increasing starts.",
+            "vi": "Phép thử chồng nhau và khối cuối dựa trên giờ vào tăng dần."
+          },
+          "d": {
+            "en": "Only the last block matters; no older one can change.",
+            "vi": "Chỉ khối cuối là còn đổi được; không cần cả stack."
+          }
+        },
+        "reread": {
+          "anchor": "4-merging-intervals",
+          "label": {
+            "en": "Merging intervals",
+            "vi": "Gộp các khoảng chồng nhau"
+          }
+        },
+        "say": {
+          "en": "With input already sorted by start, merging is linear.",
+          "vi": "Đầu vào đã sắp theo điểm bắt đầu thì gộp là tuyến tính."
+        }
+      },
+      "ref": "Merging intervals"
+    },
+    {
+      "id": "s04q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 5,
+      "kind": "whatif",
+      "topic": "Merging intervals",
+      "stem": {
+        "en": "The manager now asks for the largest number of cars inside at once. What is true? (Pick two.)",
+        "vi": "Giờ quản lý hỏi lúc đông nhất có bao nhiêu xe trong bãi. Điều nào đúng? (Chọn hai.)"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Merged blocks have lost how many cars overlap",
+            "vi": "Khối đã gộp không còn biết có mấy xe chồng nhau"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The longest merged block has the most cars",
+            "vi": "Khối gộp dài nhất là khối đông xe nhất"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The number of merged blocks is the answer",
+            "vi": "Số khối gộp được chính là đáp án"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Walk sorted entries and exits, keeping a count",
+            "vi": "Duyệt giờ vào, giờ ra theo thứ tự và đếm số xe"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "Comparing only neighbouring visits is enough",
+            "vi": "Chỉ cần so các lượt đứng cạnh nhau là đủ"
+          }
+        }
+      ],
+      "answer": [
+        "a",
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Merging answers when, not how many. Add one at each entry and subtract one at each exit, in time order, and keep the maximum.",
+          "vi": "Gộp khoảng trả lời khi nào, không trả lời bao nhiêu. Theo thứ tự thời gian, xe vào cộng một, xe ra trừ một, giữ giá trị lớn nhất."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "A long block can be one car all day.",
+            "vi": "Khối dài có khi chỉ là một xe đỗ cả ngày."
+          },
+          "c": {
+            "en": "Blocks are separate periods, not cars present together.",
+            "vi": "Mỗi khối là một quãng thời gian riêng, không phải số xe cùng lúc."
+          },
+          "e": {
+            "en": "Three or more visits can be open together.",
+            "vi": "Có thể ba lượt trở lên cùng đang mở."
+          }
+        },
+        "reread": {
+          "anchor": "4-merging-intervals",
+          "label": {
+            "en": "Merging intervals",
+            "vi": "Gộp các khoảng chồng nhau"
+          }
+        },
+        "say": {
+          "en": "For peak overlap I sweep the start and end events with a counter.",
+          "vi": "Muốn tìm đỉnh chồng nhau thì tôi quét các mốc vào ra với một biến đếm."
+        }
+      },
+      "ref": "Merging intervals"
+    }
+  ]
+}

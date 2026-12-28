@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/FeTsNarrowDemo.tsx';
+---
+<DemoFrame title="Watch the type shrink line by line" titleVi="Xem kiểu hẹp dần qua từng dòng">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Each check removes members from the type on the lines below it. A test such as !v cannot remove string or number, because an empty string and 0 are falsy too.</span><span data-lang-vi>Mỗi phép kiểm tra bỏ bớt thành viên khỏi kiểu ở các dòng phía dưới. Kiểm tra kiểu !v thì không bỏ được string hay number, vì chuỗi rỗng và số 0 cũng là falsy.</span></p>
+  </noscript>
+</DemoFrame>
