@@ -1,0 +1,18 @@
+---
+// Set map for the quiz of ai-swe-using-claude-code.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={180}
+  labelEn="The app sends orders to the order service, which saves them."
+  labelVi="Ứng dụng gửi đơn tới dịch vụ đặt hàng, dịch vụ lưu lại."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Bakery orders</tspan><tspan data-lang-vi>Đơn đặt bánh</tspan></text>
+  <Node x={10} y={56} w={170} icon="phone" en="Customer app" vi="Ứng dụng" />
+  <Node x={212} y={56} w={190} icon="doc" en="Order service" vi="Dịch vụ đặt" />
+  <Node x={434} y={56} w={156} icon="doc" en="Database" vi="Database" />
+  <Edge pts={[[184,82],[208,82]]} />
+  <Edge pts={[[406,82],[430,82]]} />
+  <text x={16} y={140} class="t-note"><tspan data-lang-en>Limit: 40 birthday cakes a day. Accepted on Saturday: 43</tspan><tspan data-lang-vi>Giới hạn: 40 bánh mỗi ngày. Thứ bảy đã nhận: 43</tspan></text>
+</Frame>

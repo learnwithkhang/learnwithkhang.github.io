@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais09HistoryDemo.tsx';
+---
+<DemoFrame title="The API does not remember" titleVi="API không nhớ gì">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Each request carries all earlier messages, so later requests are larger.</span><span data-lang-vi>Mỗi request mang theo mọi tin nhắn trước đó, nên request càng về sau càng lớn.</span></p>
+  </noscript>
+</DemoFrame>

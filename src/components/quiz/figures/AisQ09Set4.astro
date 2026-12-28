@@ -1,0 +1,18 @@
+---
+// Set map for the quiz of ai-swe-calling-the-api.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={180}
+  labelEn="The LLM turns a free text into fields for a clerk."
+  labelVi="LLM chuyển đoạn chữ tự do thành các trường cho nhân viên."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Insurance claims</tspan><tspan data-lang-vi>Đơn bồi thường bảo hiểm</tspan></text>
+  <Node x={10} y={56} w={166} icon="doc" en="Free text" vi="Chữ tự do" />
+  <Node x={208} y={56} w={190} icon="doc" en="LLM" vi="LLM" />
+  <Node x={430} y={56} w={160} icon="phone" en="Clerk" vi="Nhân viên" />
+  <Edge pts={[[180,82],[204,82]]} />
+  <Edge pts={[[402,82],[426,82]]} />
+  <text x={16} y={140} class="t-note"><tspan data-lang-en>Fields: type of damage, date, amount</tspan><tspan data-lang-vi>Các trường: loại thiệt hại, ngày, số tiền</tspan></text>
+</Frame>

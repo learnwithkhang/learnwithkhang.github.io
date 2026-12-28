@@ -1,0 +1,18 @@
+---
+// Set map for the quiz of ai-swe-checking-code.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={180}
+  labelEn="A swap goes to the shift planner, which writes the schedule."
+  labelVi="Yêu cầu đổi ca đi vào phần xếp ca, phần này ghi lịch trực."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Hospital shifts</tspan><tspan data-lang-vi>Ca trực bệnh viện</tspan></text>
+  <Node x={10} y={56} w={166} icon="phone" en="Shift swap" vi="Đổi ca" />
+  <Node x={208} y={56} w={190} icon="doc" en="Shift planner" vi="Phần xếp ca" />
+  <Node x={430} y={56} w={160} icon="doc" en="Schedule" vi="Lịch trực" />
+  <Edge pts={[[180,82],[204,82]]} />
+  <Edge pts={[[402,82],[426,82]]} />
+  <text x={16} y={140} class="t-note"><tspan data-lang-en>Nobody works two shifts in a row</tspan><tspan data-lang-vi>Không ai trực hai ca liên tiếp</tspan></text>
+</Frame>

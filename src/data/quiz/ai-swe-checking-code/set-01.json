@@ -1,0 +1,405 @@
+{
+  "id": "set-01",
+  "title": {
+    "en": "Must-know: responsibility and almost right code",
+    "vi": "Bắt buộc nắm: trách nhiệm và code gần đúng"
+  },
+  "context": {
+    "text": {
+      "en": "Direct questions on who answers for AI code and how it tends to fail.",
+      "vi": "Câu hỏi thẳng về ai chịu trách nhiệm với code của AI và nó hay sai kiểu gì."
+    }
+  },
+  "questions": [
+    {
+      "id": "s01q1",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "You are responsible for what you submit",
+      "stem": {
+        "en": "Who is responsible for code that an AI wrote and a developer submitted?",
+        "vi": "Code do AI viết rồi lập trình viên nộp thì ai chịu trách nhiệm?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The company behind the AI",
+            "vi": "Công ty làm ra AI đó"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The developer who submitted it",
+            "vi": "Lập trình viên đã nộp nó"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The reviewer who approved the change",
+            "vi": "Người review đã duyệt thay đổi đó"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Nobody, as long as all tests are green",
+            "vi": "Không ai cả, miễn là mọi test đều xanh"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Putting code into the project is the decision that counts, no matter what typed it.",
+          "vi": "Quyết định đưa code vào dự án mới là điều được tính, bất kể cái gì đã gõ ra nó."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "They do not know your rules and never saw your change.",
+            "vi": "Họ không biết quy tắc của bạn và chưa từng thấy thay đổi này."
+          },
+          "c": {
+            "en": "A reviewer helps. The author still answers for the content.",
+            "vi": "Người review chỉ hỗ trợ. Tác giả vẫn là người chịu trách nhiệm về nội dung."
+          },
+          "d": {
+            "en": "Green tests can miss a rule. Someone still has to answer for it.",
+            "vi": "Test xanh vẫn có thể sót quy tắc. Vẫn phải có người chịu trách nhiệm."
+          }
+        },
+        "reread": {
+          "anchor": "1-you-are-responsible-for-what-you-submit",
+          "label": {
+            "en": "You are responsible for what you submit",
+            "vi": "Bạn chịu trách nhiệm về những gì mình nộp"
+          }
+        },
+        "say": {
+          "en": "I am responsible for every line I submit.",
+          "vi": "Mình chịu trách nhiệm từng dòng mình nộp."
+        }
+      },
+      "ref": "You are responsible for what you submit"
+    },
+    {
+      "id": "s01q2",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "Almost right",
+      "stem": {
+        "en": "What does \"almost right\" code usually look like?",
+        "vi": "Code \"gần đúng\" thường trông như thế nào?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It does not compile and shows a clear error",
+            "vi": "Nó không biên dịch được và báo lỗi rất rõ ràng"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It gives the right result, only too slowly",
+            "vi": "Nó cho kết quả đúng, chỉ là chạy quá chậm"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It is correct but has no comments in it at all",
+            "vi": "Nó đúng nhưng hoàn toàn không có chú thích nào"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It works normally and fails in a rare case",
+            "vi": "Bình thường thì chạy, gặp ca hiếm thì sai"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "It compiles, reads well and handles the common case. A limit, a rounding or a forgotten rule is wrong.",
+          "vi": "Nó biên dịch được, đọc xuôi tai và xử lý được ca thường gặp. Chỗ sai là ranh giới, làm tròn hoặc một quy tắc bị quên."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "That is easy to notice. Almost right code compiles.",
+            "vi": "Như vậy thì dễ thấy. Code gần đúng vẫn biên dịch được."
+          },
+          "b": {
+            "en": "Speed is another subject. Here the result itself is wrong.",
+            "vi": "Tốc độ là chuyện khác. Ở đây chính kết quả bị sai."
+          },
+          "c": {
+            "en": "Missing comments do not make a result wrong.",
+            "vi": "Thiếu chú thích không làm kết quả sai."
+          }
+        },
+        "reread": {
+          "anchor": "2-almost-right",
+          "label": {
+            "en": "Almost right",
+            "vi": "Gần đúng"
+          }
+        },
+        "say": {
+          "en": "The danger is not broken code but code that is almost right.",
+          "vi": "Đáng ngại nhất là code gần đúng, không phải code hỏng hẳn."
+        }
+      },
+      "ref": "Almost right"
+    },
+    {
+      "id": "s01q3",
+      "level": "understand",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "List the edge cases yourself, then make them tests",
+      "stem": {
+        "en": "Why should you write your list of edge cases before you read the solution?",
+        "vi": "Vì sao nên viết danh sách trường hợp biên trước khi đọc lời giải?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The solution narrows what you think of",
+            "vi": "Lời giải làm bạn nghĩ hẹp lại"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The AI refuses to add cases after that point",
+            "vi": "Sau lúc đó AI sẽ từ chối bổ sung trường hợp"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Tests written later cannot be run automatically",
+            "vi": "Test viết sau thì không thể chạy tự động được"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A list must be longer than the code",
+            "vi": "Danh sách phải dài hơn code"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "After reading, you tend to consider only the cases the code already handles.",
+          "vi": "Đọc xong rồi thì bạn dễ chỉ nghĩ tới những trường hợp code đã xử lý."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "It adds cases at any time. Your own view is what changes.",
+            "vi": "Lúc nào nó cũng bổ sung được. Cái thay đổi là góc nhìn của bạn."
+          },
+          "c": {
+            "en": "They run in the same way whenever they were written.",
+            "vi": "Viết lúc nào thì test cũng chạy như nhau."
+          },
+          "d": {
+            "en": "Length is not the point. Independence is.",
+            "vi": "Độ dài không quan trọng, quan trọng là nghĩ độc lập."
+          }
+        },
+        "reread": {
+          "anchor": "3-list-the-edge-cases-yourself-then-make-them-tests",
+          "label": {
+            "en": "List the edge cases yourself, then make them tests",
+            "vi": "Tự liệt kê trường hợp biên, rồi biến thành test"
+          }
+        },
+        "say": {
+          "en": "My list first, then the AI's list, then tests.",
+          "vi": "Danh sách của mình trước, của AI sau, rồi thành test."
+        }
+      },
+      "ref": "List the edge cases yourself, then make them tests"
+    },
+    {
+      "id": "s01q4",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "whatif",
+      "topic": "Almost right",
+      "stem": {
+        "en": "A rule says \"orders of 50 or more get a discount\". The code uses quantity > 50. What if the tests only try 10 and 100?",
+        "vi": "Quy tắc ghi \"đơn từ 50 món trở lên được giảm giá\". Code lại dùng quantity > 50. Nếu test chỉ thử 10 và 100 thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The test with 100 fails",
+            "vi": "Test với số 100 bị lỗi"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The test with 10 fails",
+            "vi": "Test với số 10 bị lỗi"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "They pass, and the bug stays hidden",
+            "vi": "Test vẫn qua, còn bug thì nằm im"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The compiler warns about the wrong sign",
+            "vi": "Trình biên dịch cảnh báo dấu so sánh bị sai"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Only a quantity of exactly 50 separates > from >=. Test the limit and one step on each side.",
+          "vi": "Chỉ có đúng số 50 mới phân biệt được > với >=. Hãy test ngay ranh giới và mỗi bên một bước."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "100 is above 50 either way, so the result is correct.",
+            "vi": "100 lớn hơn 50 trong cả hai cách viết nên kết quả vẫn đúng."
+          },
+          "b": {
+            "en": "10 gets no discount in both versions.",
+            "vi": "10 thì cả hai cách viết đều không được giảm."
+          },
+          "d": {
+            "en": "Both signs are valid code. Only the rule says which is right.",
+            "vi": "Cả hai dấu đều hợp lệ. Chỉ có quy tắc mới cho biết dấu nào đúng."
+          }
+        },
+        "reread": {
+          "anchor": "2-almost-right",
+          "label": {
+            "en": "Almost right",
+            "vi": "Gần đúng"
+          }
+        },
+        "say": {
+          "en": "Bugs sit at the limit, so I test the exact value.",
+          "vi": "Bug hay nằm ở ranh giới, nên mình test đúng giá trị đó."
+        }
+      },
+      "ref": "Almost right"
+    },
+    {
+      "id": "s01q5",
+      "level": "analyze",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Almost right",
+      "stem": {
+        "en": "A counter is correct in every single test. In production, two clicks at the same moment sometimes count as one. What is missing in the tests?",
+        "vi": "Một bộ đếm chạy đúng trong mọi test đơn lẻ. Khi chạy thật, hai cú bấm cùng lúc đôi khi chỉ được tính một. Bộ test thiếu gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A test with a much larger start value",
+            "vi": "Test với giá trị ban đầu lớn hơn rất nhiều"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A second run of the same single tests",
+            "vi": "Chạy lại lần nữa chính các test đơn lẻ đó"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A test for the button text",
+            "vi": "Test cho chữ trên nút bấm"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A test with simultaneous requests",
+            "vi": "Test có nhiều request cùng lúc"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Each request reads the old value and writes its own result. This shows only when they overlap.",
+          "vi": "Mỗi request đọc giá trị cũ rồi ghi kết quả của riêng nó. Lỗi chỉ hiện ra khi chúng chồng lên nhau."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A large value does not make two requests meet.",
+            "vi": "Giá trị lớn không khiến hai request chạm nhau."
+          },
+          "b": {
+            "en": "One request at a time can never show this problem.",
+            "vi": "Mỗi lần một request thì không bao giờ lộ ra lỗi này."
+          },
+          "c": {
+            "en": "The label has no influence on counting.",
+            "vi": "Dòng chữ không ảnh hưởng gì tới việc đếm."
+          }
+        },
+        "reread": {
+          "anchor": "2-almost-right",
+          "label": {
+            "en": "Almost right",
+            "vi": "Gần đúng"
+          }
+        },
+        "say": {
+          "en": "Correct alone does not mean correct together.",
+          "vi": "Chạy riêng đúng chưa chắc chạy cùng lúc đã đúng."
+        }
+      },
+      "ref": "Almost right"
+    }
+  ]
+}

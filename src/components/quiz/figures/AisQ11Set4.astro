@@ -1,0 +1,15 @@
+---
+// Set map for the quiz of ai-swe-production.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+---
+<Frame h={180}
+  labelEn="A request consists of instructions, passages and the question."
+  labelVi="Một request gồm chỉ dẫn, các đoạn tài liệu và câu hỏi."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>One request to the model</tspan><tspan data-lang-vi>Một request gửi tới model</tspan></text>
+  <Node x={10} y={56} w={166} icon="doc" en="Instructions" vi="Chỉ dẫn" />
+  <Node x={208} y={56} w={190} icon="doc" en="Passages" vi="Đoạn tài liệu" />
+  <Node x={430} y={56} w={160} icon="doc" en="Question" vi="Câu hỏi" />
+  <text x={16} y={140} class="t-note"><tspan data-lang-en>The instructions are the same for everybody: 6,000 tokens</tspan><tspan data-lang-vi>Phần chỉ dẫn giống nhau với mọi người: 6.000 token</tspan></text>
+</Frame>

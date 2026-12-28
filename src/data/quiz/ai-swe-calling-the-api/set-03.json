@@ -1,0 +1,423 @@
+{
+  "id": "set-03",
+  "title": {
+    "en": "Case: a cook asks the recipe app",
+    "vi": "Tình huống: hỏi app nấu ăn"
+  },
+  "context": {
+    "text": {
+      "en": "A recipe app has a chat. The phone sends each message to the app's server, and the server calls an LLM.",
+      "vi": "Một app nấu ăn có khung chat. Điện thoại gửi tin nhắn tới server của app, rồi server gọi LLM."
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ09Set3",
+        "alt": {
+          "en": "The phone sends a message to the app server, which calls the LLM.",
+          "vi": "Điện thoại gửi tin nhắn tới server của app, server gọi LLM."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s03q1",
+      "level": "understand",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "Streaming: show text as it is written",
+      "stem": {
+        "en": "The team turns on streaming for the chat, but not for the shopping list that the server builds from the recipe. Why is that sensible?",
+        "vi": "Nhóm bật streaming cho khung chat, nhưng không bật cho danh sách đi chợ do server tạo từ công thức. Vì sao như vậy là hợp lý?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Lists cannot be sent in several pieces over the network",
+            "vi": "Danh sách thì không thể gửi thành nhiều mẩu qua mạng"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Lists are always short",
+            "vi": "Danh sách luôn ngắn"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Streaming would double the price of each shopping list",
+            "vi": "Streaming sẽ làm giá mỗi danh sách tăng gấp đôi"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The server needs the whole list first",
+            "vi": "Server cần có đủ danh sách trước"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Half a list cannot be checked or saved. Streaming helps where a person reads along.",
+          "vi": "Nửa danh sách thì không kiểm tra hay lưu được. Streaming có ích khi có người ngồi đọc."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Any text can be sent in pieces.",
+            "vi": "Chữ nào cũng gửi thành từng mẩu được."
+          },
+          "b": {
+            "en": "Length is not the point here.",
+            "vi": "Ở đây độ dài không phải vấn đề."
+          },
+          "c": {
+            "en": "The number of tokens stays the same.",
+            "vi": "Số token vẫn như cũ."
+          }
+        },
+        "reread": {
+          "anchor": "3-streaming-show-text-as-it-is-written",
+          "label": {
+            "en": "Streaming: show text as it is written",
+            "vi": "Streaming: viết tới đâu hiện tới đó"
+          }
+        },
+        "say": {
+          "en": "I stream for readers, not for code.",
+          "vi": "Mình dùng streaming cho người đọc, không phải cho code."
+        }
+      },
+      "ref": "Streaming: show text as it is written"
+    },
+    {
+      "id": "s03q2",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "The API does not remember",
+      "stem": {
+        "en": "The instructions have 1,000 tokens, each question 50 and each answer 150. The whole history is sent every time. How many input tokens does the third request have?",
+        "vi": "Chỉ dẫn có 1.000 token, mỗi câu hỏi 50 và mỗi câu trả lời 150. Lần nào cũng gửi cả lịch sử. Request thứ ba có bao nhiêu token đầu vào?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "1,050 tokens",
+            "vi": "1.050 token"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "1,450 tokens",
+            "vi": "1.450 token"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "1,600 tokens",
+            "vi": "1.600 token"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "3,150 tokens",
+            "vi": "3.150 token"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "1,000 for the instructions, two earlier rounds of 200 each, and 50 for the new question.",
+          "vi": "1.000 cho chỉ dẫn, hai lượt trước mỗi lượt 200, và 50 cho câu hỏi mới."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "This is the first request, without any history.",
+            "vi": "Đây là request đầu tiên, chưa có lịch sử."
+          },
+          "c": {
+            "en": "The third answer is output and does not exist yet.",
+            "vi": "Câu trả lời thứ ba là đầu ra và lúc đó chưa có."
+          },
+          "d": {
+            "en": "Each request contains the instructions once, not three times.",
+            "vi": "Mỗi request chỉ chứa chỉ dẫn một lần, không phải ba lần."
+          }
+        },
+        "reread": {
+          "anchor": "2-the-api-does-not-remember",
+          "label": {
+            "en": "The API does not remember",
+            "vi": "API không nhớ gì"
+          }
+        },
+        "say": {
+          "en": "Each request pays for the whole history again.",
+          "vi": "Mỗi request lại trả tiền cho toàn bộ lịch sử."
+        }
+      },
+      "ref": "The API does not remember"
+    },
+    {
+      "id": "s03q3",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "whatif",
+      "topic": "The API does not remember",
+      "stem": {
+        "en": "To save money, the server now sends only the last two messages. Early in the chat, the cook wrote \"I am allergic to nuts\". What can happen ten messages later?",
+        "vi": "Để tiết kiệm, server giờ chỉ gửi hai tin nhắn cuối. Đầu cuộc trò chuyện, người dùng viết \"Tôi dị ứng các loại hạt\". Mười tin nhắn sau thì có thể xảy ra chuyện gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The API reports an error, because messages are missing",
+            "vi": "API báo lỗi vì thiếu mất một số tin nhắn"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Nothing at all",
+            "vi": "Không có gì"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The app suggests a recipe with nuts",
+            "vi": "App gợi ý một món có hạt"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The model looks up the allergy in its own memory",
+            "vi": "Model tự tra lại chuyện dị ứng trong trí nhớ của nó"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Shortening is fine, but facts like this must be kept, for example in the profile that goes into each request.",
+          "vi": "Rút ngắn thì được, nhưng thông tin như vậy phải được giữ lại, ví dụ trong hồ sơ gửi kèm mỗi request."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A shorter history is a valid request.",
+            "vi": "Lịch sử ngắn hơn vẫn là request hợp lệ."
+          },
+          "b": {
+            "en": "The allergy is no longer in the request.",
+            "vi": "Thông tin dị ứng không còn trong request nữa."
+          },
+          "d": {
+            "en": "It has no memory between requests.",
+            "vi": "Giữa các request nó không nhớ gì cả."
+          }
+        },
+        "reread": {
+          "anchor": "2-the-api-does-not-remember",
+          "label": {
+            "en": "The API does not remember",
+            "vi": "API không nhớ gì"
+          }
+        },
+        "say": {
+          "en": "When I shorten the history, I keep the facts that matter.",
+          "vi": "Khi rút ngắn lịch sử, mình giữ lại những thông tin quan trọng."
+        }
+      },
+      "ref": "The API does not remember"
+    },
+    {
+      "id": "s03q4",
+      "level": "analyze",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "The API does not remember",
+      "stem": {
+        "en": "Binh opens the chat and reads: \"As you are allergic to nuts…\". Binh has never written that; another user has. Which TWO causes are plausible?",
+        "vi": "Bình mở chat và đọc thấy: \"Vì bạn dị ứng các loại hạt…\". Bình chưa từng viết vậy; một người dùng khác đã viết. HAI nguyên nhân nào có khả năng?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The history was loaded without checking its owner",
+            "vi": "Lịch sử được tải lên mà không kiểm tra là của ai"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The LLM remembered the message of the other user from an earlier request",
+            "vi": "LLM nhớ được tin nhắn của người dùng kia từ một request trước đó"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "All users share one list of messages in the server",
+            "vi": "Mọi người dùng chung một danh sách tin nhắn ở server"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The token limit was reached",
+            "vi": "Đã chạm giới hạn token"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "The answer was streamed",
+            "vi": "Câu trả lời dùng streaming"
+          }
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Your service puts the history together. If foreign text is in the answer, your service sent it.",
+          "vi": "Service của bạn ghép lịch sử lại. Câu trả lời có thông tin của người khác thì chính service đã gửi nó đi."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "Requests know nothing of each other.",
+            "vi": "Các request không biết gì về nhau."
+          },
+          "d": {
+            "en": "A limit cuts text off. It does not add foreign facts.",
+            "vi": "Giới hạn chỉ cắt bớt chữ, không thêm thông tin của người khác."
+          },
+          "e": {
+            "en": "Streaming only changes when the text is shown.",
+            "vi": "Streaming chỉ thay đổi thời điểm hiện chữ."
+          }
+        },
+        "reread": {
+          "anchor": "2-the-api-does-not-remember",
+          "label": {
+            "en": "The API does not remember",
+            "vi": "API không nhớ gì"
+          }
+        },
+        "say": {
+          "en": "Each conversation belongs to exactly one user, and I check that when loading.",
+          "vi": "Mỗi cuộc trò chuyện thuộc về đúng một người, và mình kiểm tra điều đó khi tải."
+        }
+      },
+      "ref": "The API does not remember"
+    },
+    {
+      "id": "s03q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "why",
+      "topic": "When a call fails",
+      "stem": {
+        "en": "Some answers take 40 seconds. One proposal: raise the server's time limit to 5 minutes, so that no answer is lost. Another: stop after 20 seconds and offer the normal recipe search. Which is better for a cook at the stove?",
+        "vi": "Có câu trả lời mất 40 giây. Đề xuất một: tăng giới hạn thời gian của server lên 5 phút để không mất câu trả lời nào. Đề xuất hai: dừng sau 20 giây và mời dùng ô tìm công thức bình thường. Với người đang đứng bếp thì cách nào tốt hơn?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Five minutes: a late answer is always better than no answer",
+            "vi": "Năm phút: trả lời trễ lúc nào cũng tốt hơn không trả lời"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Stop and search: it gives a way to continue",
+            "vi": "Dừng rồi tìm kiếm: người dùng có lối đi tiếp"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Neither: remove the limit",
+            "vi": "Không cách nào: bỏ giới hạn"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Five minutes: most answers would then arrive much faster than before",
+            "vi": "Năm phút: khi đó phần lớn câu trả lời sẽ tới nhanh hơn trước"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The limit follows from how long people wait, and a second way keeps the app useful.",
+          "vi": "Giới hạn được đặt theo mức người ta chịu chờ, và có lối thứ hai thì app vẫn có ích."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "By then the cook has left the page or burnt the onions.",
+            "vi": "Tới lúc đó người ta đã thoát ra hoặc cháy hành rồi."
+          },
+          "c": {
+            "en": "Then a hanging call blocks the chat without end.",
+            "vi": "Khi đó một lần gọi bị treo sẽ chặn khung chat mãi."
+          },
+          "d": {
+            "en": "A longer limit makes nothing faster.",
+            "vi": "Giới hạn dài hơn không làm gì nhanh lên cả."
+          }
+        },
+        "reread": {
+          "anchor": "6-when-a-call-fails",
+          "label": {
+            "en": "When a call fails",
+            "vi": "Khi gọi bị lỗi"
+          }
+        },
+        "say": {
+          "en": "A time limit and a plan B beat endless waiting.",
+          "vi": "Có giới hạn thời gian và phương án B thì hơn chờ mãi."
+        }
+      },
+      "ref": "When a call fails"
+    }
+  ]
+}

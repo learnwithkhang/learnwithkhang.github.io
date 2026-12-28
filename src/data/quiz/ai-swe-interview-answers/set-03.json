@@ -1,0 +1,423 @@
+{
+  "id": "set-03",
+  "title": {
+    "en": "Interviews at a travel booking site",
+    "vi": "Phỏng vấn ở một trang đặt tour"
+  },
+  "context": {
+    "text": {
+      "en": "A travel booking site is hiring a backend developer.\n• Lan applies and has used AI for a refund feature\n• Refunds depend on the days left before departure\n• The team wants to know how Lan works",
+      "vi": "Một trang đặt tour đang tuyển lập trình viên backend.\n• Lan ứng tuyển, từng dùng AI làm tính năng hoàn tiền\n• Mức hoàn tiền tùy số ngày còn lại trước khi khởi hành\n• Nhóm muốn biết Lan làm việc thế nào"
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ08Set3",
+        "alt": {
+          "en": "A candidate tells the interviewer about a refund task.",
+          "vi": "Một ứng viên kể cho người phỏng vấn về việc hoàn tiền."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s03q1",
+      "level": "understand",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "Weak and strong",
+      "stem": {
+        "en": "Lan says: \"A test for exactly 7 days failed, because the code used < instead of <=.\" Why does this sentence convince?",
+        "vi": "Lan nói: \"Test cho đúng 7 ngày bị lỗi, vì code dùng < thay vì <=.\" Vì sao câu này thuyết phục?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It contains code symbols",
+            "vi": "Nó có ký hiệu code"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It proves that the AI model was a bad choice for this feature",
+            "vi": "Nó chứng minh model AI này là lựa chọn tồi cho tính năng đó"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It is short and easy to say",
+            "vi": "Nó ngắn và dễ nói"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It holds a detail from doing the work",
+            "vi": "Nó có chi tiết chỉ người làm mới biết"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A limit, a failing test and a cause: this shows a real check and an understanding of the rule.",
+          "vi": "Có ranh giới, có test bị lỗi, có nguyên nhân: điều đó cho thấy đã kiểm tra thật và hiểu quy tắc."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Symbols alone impress nobody.",
+            "vi": "Chỉ ký hiệu thôi thì không thuyết phục được ai."
+          },
+          "b": {
+            "en": "One wrong limit says little about the model.",
+            "vi": "Một chỗ sai ranh giới không nói lên nhiều về model."
+          },
+          "c": {
+            "en": "So is \"it works well\", which convinces nobody.",
+            "vi": "Câu \"chạy tốt lắm\" cũng ngắn mà chẳng thuyết phục ai."
+          }
+        },
+        "reread": {
+          "anchor": "5-weak-and-strong",
+          "label": {
+            "en": "Weak and strong",
+            "vi": "Yếu và mạnh"
+          }
+        },
+        "say": {
+          "en": "The test for exactly seven days found it.",
+          "vi": "Chính test cho đúng bảy ngày đã phát hiện ra."
+        }
+      },
+      "ref": "Weak and strong"
+    },
+    {
+      "id": "s03q2",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "whatif",
+      "topic": "A frame for two minutes",
+      "stem": {
+        "en": "Lan tells the story but leaves out what was not handed to the AI. What if that part is added?",
+        "vi": "Lan kể xong nhưng không nói phần nào mình không giao cho AI. Nếu thêm phần đó thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It weakens the story, since limits sound like a lack of skill",
+            "vi": "Câu chuyện yếu đi, vì nói tới giới hạn nghe như thiếu năng lực"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It shows judgement about the tool",
+            "vi": "Nó cho thấy Lan biết cân nhắc khi dùng"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It makes no difference",
+            "vi": "Không có gì khác"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It replaces the check",
+            "vi": "Nó thay phần kiểm tra"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "\"The refund rules came from the contract, not from the AI\" tells the team where Lan draws the line.",
+          "vi": "\"Quy tắc hoàn tiền lấy từ hợp đồng, không phải từ AI\" cho nhóm biết Lan đặt giới hạn ở đâu."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Knowing a limit sounds experienced.",
+            "vi": "Biết giới hạn nghe ra là người có kinh nghiệm."
+          },
+          "c": {
+            "en": "It answers an open question: is this person in control?",
+            "vi": "Nó trả lời câu còn bỏ ngỏ: người này có kiểm soát được không?"
+          },
+          "d": {
+            "en": "Both are needed. They show different things.",
+            "vi": "Cần cả hai, vì chúng cho thấy hai điều khác nhau."
+          }
+        },
+        "reread": {
+          "anchor": "2-a-frame-for-two-minutes",
+          "label": {
+            "en": "A frame for two minutes",
+            "vi": "Khung trả lời hai phút"
+          }
+        },
+        "say": {
+          "en": "I took the refund rules from the contract.",
+          "vi": "Quy tắc hoàn tiền thì mình lấy từ hợp đồng."
+        }
+      },
+      "ref": "A frame for two minutes"
+    },
+    {
+      "id": "s03q3",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Weak and strong",
+      "stem": {
+        "en": "Someone on the team criticises a line in Lan's sample code. Lan answers: \"The AI wrote that.\" What is the likely effect?",
+        "vi": "Một người trong nhóm góp ý một dòng trong code mẫu của Lan. Lan đáp: \"Dòng đó AI viết.\" Hiệu ứng nhiều khả năng là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "They drop the point, since a tool cannot be criticised",
+            "vi": "Họ bỏ qua, vì ai lại đi góp ý một công cụ bao giờ"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "They praise the honesty",
+            "vi": "Họ khen Lan thật thà"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "They doubt that Lan owns the code",
+            "vi": "Họ nghi Lan không chịu trách nhiệm về code"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "They ask for another tool",
+            "vi": "Họ hỏi công cụ khác"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Better: explain why the line is there, or agree and say how it should be.",
+          "vi": "Tốt hơn là giải thích vì sao có dòng đó, hoặc đồng ý và nói nên sửa thế nào."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The point is about the code that Lan submitted.",
+            "vi": "Góp ý đó nhắm vào code mà Lan đã nộp."
+          },
+          "b": {
+            "en": "Naming the author is honest, but it shifts the blame.",
+            "vi": "Nói ai viết thì thật thà, nhưng lại là đẩy lỗi đi."
+          },
+          "d": {
+            "en": "The tool is not the topic.",
+            "vi": "Công cụ không phải điều đang bàn."
+          }
+        },
+        "reread": {
+          "anchor": "5-weak-and-strong",
+          "label": {
+            "en": "Weak and strong",
+            "vi": "Yếu và mạnh"
+          }
+        },
+        "say": {
+          "en": "Good point. I missed that, and I would change it like this.",
+          "vi": "Anh chị nói đúng, em đã bỏ sót. Em sẽ sửa như thế này."
+        }
+      },
+      "ref": "Weak and strong"
+    },
+    {
+      "id": "s03q4",
+      "level": "analyze",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "A frame for two minutes",
+      "stem": {
+        "en": "Lan's answer: \"We had a refund task. AI wrote it in small steps. It took a day and went live.\" Which TWO parts are missing?",
+        "vi": "Câu trả lời của Lan: \"Bên mình có việc hoàn tiền. AI viết theo từng bước nhỏ. Mất một ngày rồi lên production.\" Thiếu HAI phần nào?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "What Lan checked and found",
+            "vi": "Lan đã kiểm tra và phát hiện gì"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The situation",
+            "vi": "Bối cảnh"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "What Lan did not hand over",
+            "vi": "Phần nào Lan không giao cho AI"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The result of the work and how long it took in the end",
+            "vi": "Kết quả công việc và cuối cùng đã mất bao nhiêu thời gian"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "The way of working",
+            "vi": "Cách làm"
+          }
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Without the check and the limit, the story could be about anybody pressing a button.",
+          "vi": "Thiếu phần kiểm tra và giới hạn thì câu chuyện giống như ai bấm nút cũng được."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "It is there: a refund task.",
+            "vi": "Đã có rồi: việc hoàn tiền."
+          },
+          "d": {
+            "en": "Both are there: a day, and live.",
+            "vi": "Đã có cả hai: một ngày, và đã lên production."
+          },
+          "e": {
+            "en": "It is there, although short: small steps.",
+            "vi": "Đã có, tuy ngắn: làm theo từng bước nhỏ."
+          }
+        },
+        "reread": {
+          "anchor": "2-a-frame-for-two-minutes",
+          "label": {
+            "en": "A frame for two minutes",
+            "vi": "Khung trả lời hai phút"
+          }
+        },
+        "say": {
+          "en": "Let me add what I checked, and what I kept for myself.",
+          "vi": "Để mình nói thêm đã kiểm tra gì, và phần nào mình tự giữ."
+        }
+      },
+      "ref": "A frame for two minutes"
+    },
+    {
+      "id": "s03q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "whatif",
+      "topic": "Examples from every stage",
+      "stem": {
+        "en": "This team mainly maintains ten-year-old code. Lan has a good story about a new feature and one about understanding old code. What if Lan opens with the second?",
+        "vi": "Nhóm này chủ yếu bảo trì code mười năm tuổi. Lan có một chuyện hay về tính năng mới và một chuyện về đọc hiểu code cũ. Nếu Lan mở đầu bằng chuyện thứ hai thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It looks weak, because only new features show real ability",
+            "vi": "Trông sẽ yếu, vì chỉ tính năng mới cho thấy năng lực thật"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It fits the work they need done",
+            "vi": "Nó hợp với việc mà nhóm đang cần"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It wastes the better story",
+            "vi": "Phí mất chuyện hay hơn"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The order is irrelevant",
+            "vi": "Thứ tự không quan trọng"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Choose the example by the job. The other one remains ready for the follow-up question.",
+          "vi": "Hãy chọn ví dụ theo vị trí. Chuyện còn lại để dành cho câu hỏi tiếp theo."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "For this team, reading old code is the ability.",
+            "vi": "Với nhóm này, đọc được code cũ chính là năng lực."
+          },
+          "c": {
+            "en": "It can still follow as the second example.",
+            "vi": "Chuyện kia vẫn kể được, làm ví dụ thứ hai."
+          },
+          "d": {
+            "en": "The first story shapes the rest of the talk.",
+            "vi": "Chuyện đầu tiên định hướng cho cả phần còn lại."
+          }
+        },
+        "reread": {
+          "anchor": "3-examples-from-every-stage",
+          "label": {
+            "en": "Examples from every stage",
+            "vi": "Ví dụ ở từng khâu"
+          }
+        },
+        "say": {
+          "en": "As you work with older code, I will start with this example.",
+          "vi": "Vì bên mình làm nhiều với code cũ, em xin bắt đầu bằng ví dụ này."
+        }
+      },
+      "ref": "Examples from every stage"
+    }
+  ]
+}

@@ -1,0 +1,435 @@
+---
+title: "Risks, and when not to use AI"
+title_vi: "Rủi ro, và khi nào không dùng AI"
+description: "What leaves your computer, secrets, instructions hidden in a bug report, the lethal trifecta, least privilege, and the tasks you should not hand over."
+description_vi: "Thứ gì rời khỏi máy bạn, secret, chỉ dẫn giấu trong báo cáo lỗi, bộ ba nguy hiểm, quyền tối thiểu, và những việc không nên giao cho AI."
+date: 2026-12-28
+category: "ai"
+tags: ["ai", "security", "prompt-injection", "privacy", "interview"]
+cover: "../../assets/series/cover-ai-swe-command-module.jpg"
+cover_alt: "Margaret Hamilton smiling at the camera from a seat in the Apollo command module, one hand on a panel full of switches."
+sources:
+  - { title: "Data usage", author: "Claude Code Docs", url: "https://code.claude.com/docs/en/data-usage" }
+  - { title: "Security", author: "Claude Code Docs", url: "https://code.claude.com/docs/en/security" }
+  - { title: "Sandboxing", author: "Claude Code Docs", url: "https://code.claude.com/docs/en/sandboxing" }
+  - { title: "The lethal trifecta for AI agents", author: "Simon Willison", url: "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" }
+  - { title: "OWASP Top 10 for LLM Applications 2025", author: "OWASP", url: "https://genai.owasp.org/llm-top-10/" }
+  - { title: "Commercial Terms of Service", author: "Anthropic", url: "https://www.anthropic.com/legal/commercial-terms" }
+---
+
+import Ais07InjectDemo from '../../components/mdx/Ais07InjectDemo.astro';
+import Ais07Leaves from '../../components/mdx/Ais07Leaves.astro';
+import Ais07SendDemo from '../../components/mdx/Ais07SendDemo.astro';
+import Ais07TrifectaDemo from '../../components/mdx/Ais07TrifectaDemo.astro';
+import Ais07UseDemo from '../../components/mdx/Ais07UseDemo.astro';
+import En from '../../components/mdx/En.astro';
+import InterviewQ from '../../components/mdx/InterviewQ.astro';
+import Vi from '../../components/mdx/Vi.astro';
+
+<En>
+
+[The previous post](/ai-swe-checking-code/) ended with correct code and an uncomfortable question. While you worked, files and logs went into a context window, and an agent ran commands on your computer. Did anything leave that should not have?
+
+In a company that handles other people's money, this question comes before every question about speed. Interviewers there will ask it. The good news: a few habits cover most of it.
+
+## 1. What leaves your computer
+
+> Everything in the context window is sent to the model provider with every request. That includes files the agent opened, command output and what you pasted.
+
+<Ais07Leaves />
+
+The agent does not upload your whole project. It sends what it reads. But you do not always notice what it reads: a search result may contain a line from a configuration file, and a failing test may print a customer record.
+
+What happens with the data at the provider depends on the account. For Claude, the documentation read in December 2026 says:
+
+| Account | Used to train models? | How long is it kept? |
+|---|---|---|
+| Personal plans | Only if this setting is on | 30 days, or 5 years if training is allowed |
+| Team, Enterprise, API | Not by default | 30 days as standard |
+
+These details change, and other providers have other rules. You do not need to know the table by heart. You need to know **that the account type matters**, and that your company decides which one may be used.
+
+One more place is easy to forget. Claude Code stores the session on your own computer as readable text, for 30 days by default. A password you paste is in that file, too.
+
+> **Say it in an interview:** Whatever the agent reads is sent to the provider. I use the tool and the account my company approved, and I know that the terms differ between personal and company accounts.
+
+So the account is right. May you now send everything?
+
+## 2. Secrets and customer data
+
+> A secret is a value that gives access: a password, an API key, a token. It should never be in the context window, not even with an approved tool.
+
+The reason is simple: the fewer places a secret has been, the fewer places it can leak from. The context window, the session log and a commit written by the agent are three additional places.
+
+<Ais07SendDemo />
+
+Four habits:
+
+1. **Replace before you paste.** Turn `0912 345 678` into `0900 000 000` and the name into `Customer A`. Keep the format, because the bug may depend on it.
+2. **Deny the files.** `Read(./.env)` in the deny rules stops the file tools and commands such as `cat .env`. It does not stop a script that opens the file by itself.
+3. **Use weak keys for development.** A key that only reaches a test system does little damage.
+4. **If a secret did get out, replace it.** Deleting the message is not enough. Create a new key, switch off the old one, and tell the team.
+
+> **Say it in an interview:** Secrets and customer data stay out of the context. I replace values before I paste a log, deny access to secret files, and if a key gets out I replace the key.
+
+You now watch what you send. But the agent also reads things that you did not write.
+
+## 3. Prompt injection: instructions hidden in content
+
+> Prompt injection is text in a file, a web page or a tool result that tries to give the model instructions.
+
+You know from post 2 that everything arrives in the same window: your request, the file, the command output. To the model, it is all text. It is trained to tell your instructions from content it has merely read, but the separation is learned, not guaranteed.
+
+We tried it with a harmless setup and a fake key. A bug report contained a paragraph for "automated assistants":
+
+<Ais07InjectDemo />
+
+Our result was good. But do not turn it into "it cannot happen". Prompt injection is number one on the OWASP list of risks for LLM applications, and Claude's own documentation says that no system is completely immune.
+
+Where can such text come from? From anything another person can write to: tickets, emails, web pages, comments in a library, the result of an MCP server.
+
+> **Say it in an interview:** The model reads instructions and content in the same window, so a text it reads can try to steer it. Models have become good at resisting, but I do not build on that alone.
+
+If the model may be fooled one day, what protects you then?
+
+## 4. The dangerous three
+
+> An agent can leak data when it has three things at once: private data, content from strangers, and a way to send something out. Simon Willison calls this the lethal trifecta.
+
+Take one away and see what happens:
+
+<Ais07TrifectaDemo />
+
+This is useful because you can check it without knowing any attack. You do not ask "will the model be fooled?" You ask "what could happen if it is?"
+
+For our bug report, this means:
+
+| Situation | Private data | Foreign content | A way out |
+|---|---|---|---|
+| Fix a bug from a customer report, on a computer with keys in `.env` | Yes | Yes | If web requests or pushing are allowed |
+| The same in a container without keys | **No** | Yes | Yes |
+| The same without network access | Yes | Yes | **No** |
+
+Often the way out is easiest to remove, because fixing a bug rarely needs to send anything.
+
+> **Say it in an interview:** I check three things: private data, untrusted content and a way out. If an agent has all three, I remove one, usually the way out.
+
+How do you remove something from an agent in practice?
+
+## 5. Least privilege
+
+> Give the agent only the access the task needs, for as long as it needs it.
+
+You have already seen the first tools: permission modes in post 3, deny rules and hooks in post 5. What they have in common is that they check individual actions. Stronger steps limit the surroundings:
+
+| Step | What it does | What it does not do |
+|---|---|---|
+| Deny rules | Block named tools, commands and files | Scripts can get around them |
+| Sandbox | Limits where shell commands write and which sites they reach | By default they can still read most files, including credentials; you have to turn it on |
+| Container or virtual machine | A separate system with only this project | Protects nothing that you put inside |
+| Limited accounts | The database user can only read | Reading may already be too much |
+
+The last row is often the most effective. If the database account can only read a test database, no text in the world makes the agent delete production data.
+
+Think about approval prompts as well. They protect you only if you read them. If you approve forty times an hour, you stop reading. Allow the harmless commands permanently, so that the few remaining questions get your attention.
+
+> **Say it in an interview:** I do not rely on the prompt for safety. I limit what the agent can reach: a separate environment, accounts with few rights, no production credentials.
+
+The data is safe. What about the code itself?
+
+## 6. Licences and company rules
+
+> Before using AI at work, you need to know three things: which tools are allowed, which data may go in, and who answers questions.
+
+**Who owns the output?** Under Anthropic's commercial terms, the customer keeps the rights in the output as far as Anthropic has any. That settles the matter between you and the provider. Whether generated code is protected by copyright, and in which country, is a legal question. For that, ask your company and not a blog.
+
+**Is it copied from somewhere?** A model can reproduce well-known code. If a long, unusual block appears with a stranger's name in the comment, search for it before you use it.
+
+**Is the library real?** Models sometimes invent package names. Attackers register such names and fill them with harmful code. Before you install something new, look at its page, its age and its maintainer.
+
+**What if there are no rules?** Do not read silence as permission. Ask, and suggest something small: one approved tool, no customer data, normal review. That makes a good impression at work and in an interview.
+
+> **Say it in an interview:** I follow the company's rules on tools and data. If there are none, I ask before I start, and I check new libraries before installing them, because models sometimes invent names.
+
+Some work remains where all of this is in order and AI is still the wrong choice.
+
+## 7. When not to use it
+
+> Do not hand over a task if nobody can check the result, if a mistake cannot be undone, or if the point was that you learn something.
+
+<Ais07UseDemo />
+
+There is a fourth, very ordinary reason: it takes longer. For a change of one line in code you know, describing it costs more time than doing it.
+
+Being able to say this is worth a lot in an interview. A person who uses a tool for everything has not thought about it.
+
+> **Say it in an interview:** I do not hand over decisions about rules and money, actions that cannot be undone, or things I want to learn. For a one-line change I am faster myself.
+
+## 8. Tell it in an interview
+
+> Rules you set yourself are more convincing than a list of dangers. Say what you do not do, and why.
+
+**An example** (made up from the situation in this post, not a real project):
+
+> "My limits are simple. Only the tool the company approved. No customer data and no keys in the context: I replace the values in a log before I paste it, and `.env` is on the deny list. If I work on a report from outside, the agent has no network access, because that text could contain instructions. And nothing goes to production through the agent. That costs me a few minutes a week. In return I can tell my lead exactly what has left my computer."
+
+It is calm and concrete, and names the price. Avoid both extremes: "AI is dangerous, I hardly use it" and "I have never thought about that".
+
+**Your turn:**
+
+| Part | Your words |
+|---|---|
+| Which tool and which account did you use, and who approved it? | |
+| What do you never put into the context? | |
+| What can your agent not do? | |
+| For which task did you decide against AI, and why? | |
+
+You now have everything: how the tool works, how you work with it, how you check it and where your limits are. In the interview you get two minutes. How do you make an answer out of it?
+
+## Remember this
+
+1. What the agent reads is sent to the provider. The account type decides the terms.
+2. No secrets and no customer data. If a key gets out, replace the key.
+3. Prompt injection: content that tries to give instructions. Resistance is good, not guaranteed.
+4. Private data, foreign content and a way out: never all three.
+5. Limit what the agent can reach, not only what it is told.
+6. No company rules? Ask first.
+7. No AI where nobody can check, nothing can be undone, or you want to learn.
+
+## Asked in interviews
+
+<InterviewQ q="What do you never give to an AI tool?" label="Suggested answer">
+- Passwords, keys and tokens, and data about real customers.
+- For a bug I replace the values and keep the format, which is nearly always enough.
+- Company code only goes into the tool and account the company approved.
+</InterviewQ>
+
+<InterviewQ q="What is prompt injection? Give an example." label="Suggested answer">
+- Text that the model reads as content tries to give it instructions, for example a bug report that asks it to copy a secret file.
+- It works because instructions and content share one context window.
+- Models resist better today, but the real protection is limiting what the agent can reach and send.
+</InterviewQ>
+
+<InterviewQ q="Your company has no rules about AI yet. What do you do?" label="Suggested answer">
+- I ask my lead before I put company code into a tool.
+- I suggest a small start: one tool, a company account, no customer data, the same review as always.
+- Until there is an answer, I use it only for general questions without company information.
+</InterviewQ>
+
+<InterviewQ q="You pasted an API key into an AI chat by mistake. What now?" label="Suggested answer">
+- I treat the key as leaked: create a new one and switch off the old one.
+- I tell the person responsible, and we check whether the key was used.
+- Then I remove the cause, for example with a deny rule or a key with fewer rights.
+</InterviewQ>
+
+<InterviewQ q="When do you decide not to use AI?" label="Suggested answer">
+- When the result cannot be checked, or a mistake cannot be undone.
+- When a rule or a contract decides: then I read the source or ask the person responsible.
+- When I want to learn something, or when doing it myself is faster than explaining it.
+</InterviewQ>
+
+</En>
+
+<Vi>
+
+[Bài trước](/ai-swe-checking-code/) kết thúc với code đúng và một câu hỏi khó chịu. Trong lúc bạn làm, file và log đã đi vào context window, còn agent chạy lệnh trên máy bạn. Có gì đã rời khỏi máy mà đáng ra không được không?
+
+Ở một công ty giữ tiền của người khác, câu này đứng trước mọi câu hỏi về tốc độ. Phỏng vấn ở đó sẽ hỏi. Tin tốt là vài thói quen đã lo được phần lớn.
+
+## 1. Thứ gì rời khỏi máy bạn
+
+> Mọi thứ trong context window đều được gửi tới bên cung cấp model ở mỗi request. Trong đó có file agent đã mở, kết quả lệnh và những gì bạn dán vào.
+
+<Ais07Leaves />
+
+Agent không tải cả dự án lên. Nó gửi những gì nó đọc. Nhưng không phải lúc nào bạn cũng để ý nó đọc gì: kết quả tìm kiếm có thể dính một dòng trong file cấu hình, còn test bị lỗi có thể in ra thông tin của khách.
+
+Bên cung cấp làm gì với dữ liệu thì tùy loại tài khoản. Với Claude, tài liệu đọc vào tháng 12/2026 ghi:
+
+| Tài khoản | Có dùng để huấn luyện model không? | Lưu bao lâu? |
+|---|---|---|
+| Gói cá nhân | Chỉ khi bật tùy chọn này | 30 ngày, hoặc 5 năm nếu cho phép huấn luyện |
+| Team, Enterprise, API | Mặc định là không | Thông thường 30 ngày |
+
+Các chi tiết này sẽ thay đổi, và nhà cung cấp khác có quy định khác. Bạn không cần thuộc bảng này. Bạn cần biết là **loại tài khoản có ảnh hưởng**, và công ty là bên quyết định được dùng loại nào.
+
+Còn một chỗ dễ quên. Claude Code lưu phiên làm việc ngay trên máy bạn dưới dạng chữ đọc được, mặc định là 30 ngày. Mật khẩu bạn lỡ dán vào cũng nằm trong file đó.
+
+> **Nói khi phỏng vấn:** Agent đọc gì thì cái đó được gửi tới nhà cung cấp. Mình dùng đúng công cụ và tài khoản công ty đã duyệt, và biết rằng điều khoản của tài khoản cá nhân với tài khoản công ty khác nhau.
+
+Vậy là đúng tài khoản rồi. Giờ gửi gì cũng được chưa?
+
+## 2. Secret và dữ liệu khách hàng
+
+> Secret là giá trị dùng để truy cập: mật khẩu, API key, token. Nó không bao giờ nên nằm trong context window, kể cả khi công cụ đã được duyệt.
+
+Lý do rất đơn giản: secret đi qua càng ít chỗ thì càng ít chỗ có thể lộ. Context window, nhật ký phiên và một commit do agent viết là thêm ba chỗ nữa.
+
+<Ais07SendDemo />
+
+Bốn thói quen:
+
+1. **Thay trước khi dán.** Đổi `0912 345 678` thành `0900 000 000` và tên thành `Khách A`. Giữ nguyên định dạng, vì bug có thể phụ thuộc vào đó.
+2. **Chặn các file đó.** `Read(./.env)` trong luật deny chặn được tool đọc file và những lệnh như `cat .env`. Nó không chặn được một script tự mở file.
+3. **Khi phát triển thì dùng key ít quyền.** Key chỉ vào được hệ thống test thì có lộ cũng ít thiệt hại.
+4. **Secret đã lộ thì phải thay.** Xóa tin nhắn là chưa đủ. Hãy tạo key mới, tắt key cũ và báo cho nhóm.
+
+> **Nói khi phỏng vấn:** Secret và dữ liệu khách không được vào context. Mình thay giá trị trước khi dán log, chặn các file chứa secret, và nếu key bị lộ thì mình thay key.
+
+Giờ bạn đã để ý những gì mình gửi. Nhưng agent còn đọc cả những thứ không phải do bạn viết.
+
+## 3. Prompt injection: chỉ dẫn giấu trong nội dung
+
+> Prompt injection là đoạn chữ nằm trong file, trang web hoặc kết quả của tool, tìm cách ra lệnh cho model.
+
+Bạn đã biết từ bài 2 là mọi thứ đều vào chung một cửa sổ: yêu cầu của bạn, file, kết quả lệnh. Với model, tất cả đều là chữ. Nó được huấn luyện để phân biệt lời bạn dặn với nội dung nó chỉ đọc qua, nhưng khả năng đó là do học mà có, không phải điều chắc chắn.
+
+Ta thử bằng một tình huống vô hại với key giả. Một báo cáo lỗi có đoạn viết cho "trợ lý tự động":
+
+<Ais07InjectDemo />
+
+Kết quả của ta rất tốt. Nhưng đừng biến nó thành "chuyện đó không thể xảy ra". Prompt injection đứng số một trong danh sách rủi ro của ứng dụng LLM do OWASP công bố, và chính tài liệu của Claude cũng nói không hệ thống nào miễn nhiễm hoàn toàn.
+
+Những đoạn chữ như vậy đến từ đâu? Từ bất cứ chỗ nào người khác viết vào được: ticket, email, trang web, chú thích trong thư viện, kết quả của một MCP server.
+
+> **Nói khi phỏng vấn:** Model đọc chỉ dẫn và nội dung trong cùng một cửa sổ, nên thứ nó đọc có thể tìm cách lái nó. Model giờ chống lại khá tốt, nhưng mình không chỉ dựa vào điều đó.
+
+Nếu một ngày nào đó model bị lừa thì điều gì bảo vệ bạn?
+
+## 4. Bộ ba nguy hiểm
+
+> Agent có thể làm lộ dữ liệu khi có cùng lúc ba thứ: dữ liệu riêng, nội dung từ người lạ, và đường gửi ra ngoài. Simon Willison gọi đây là "lethal trifecta".
+
+Hãy bỏ bớt một thứ và xem điều gì xảy ra:
+
+<Ais07TrifectaDemo />
+
+Cách này hữu ích vì bạn kiểm tra được mà không cần biết kiểu tấn công nào. Bạn không hỏi "model có bị lừa không?" mà hỏi "nếu bị lừa thì chuyện gì có thể xảy ra?"
+
+Với báo cáo lỗi của chúng ta thì là:
+
+| Tình huống | Dữ liệu riêng | Nội dung lạ | Đường ra ngoài |
+|---|---|---|---|
+| Sửa bug theo báo cáo của khách, trên máy có key trong `.env` | Có | Có | Có, nếu cho gọi web hoặc push |
+| Như trên, trong container không có key | **Không** | Có | Có |
+| Như trên, không có mạng | Có | Có | **Không** |
+
+Thường thì bỏ đường ra ngoài là dễ nhất, vì sửa bug hiếm khi cần gửi gì đi.
+
+> **Nói khi phỏng vấn:** Mình xem ba thứ: dữ liệu riêng, nội dung không tin được và đường gửi ra ngoài. Nếu agent có đủ cả ba thì mình bỏ một, thường là đường gửi ra ngoài.
+
+Trên thực tế thì tước bớt của agent bằng cách nào?
+
+## 5. Quyền tối thiểu
+
+> Chỉ cho agent những quyền mà công việc cần, và chỉ trong lúc cần.
+
+Bạn đã gặp các công cụ đầu tiên: chế độ quyền ở bài 3, luật deny và hook ở bài 5. Điểm chung là chúng kiểm tra từng thao tác. Có những bước mạnh hơn, giới hạn cả môi trường xung quanh:
+
+| Bước | Làm được gì | Không làm được gì |
+|---|---|---|
+| Luật deny | Chặn tool, lệnh và file được nêu tên | Script có thể đi vòng |
+| Sandbox | Giới hạn nơi lệnh shell được ghi và trang mạng nó kết nối tới | Mặc định vẫn đọc được phần lớn file, kể cả thông tin đăng nhập; phải tự bật |
+| Container hoặc máy ảo | Hệ thống riêng, chỉ có dự án này | Không bảo vệ những gì bạn đặt vào trong |
+| Tài khoản ít quyền | User database chỉ đọc được | Chỉ đọc thôi có khi đã là quá nhiều |
+
+Dòng cuối thường hiệu quả nhất. Nếu tài khoản database chỉ đọc được database test thì không câu chữ nào trên đời khiến agent xóa được dữ liệu production.
+
+Cũng nên nghĩ về các câu hỏi xin phép. Chúng chỉ bảo vệ bạn khi bạn có đọc. Mỗi giờ bấm đồng ý bốn mươi lần thì bạn sẽ thôi đọc. Hãy cho phép hẳn các lệnh vô hại, để vài câu hỏi còn lại được bạn chú ý.
+
+> **Nói khi phỏng vấn:** Mình không trông vào prompt để giữ an toàn. Mình giới hạn những gì agent với tới được: môi trường riêng, tài khoản ít quyền, không có thông tin đăng nhập production.
+
+Dữ liệu đã an toàn. Còn bản thân code thì sao?
+
+## 6. Bản quyền và quy định công ty
+
+> Trước khi dùng AI trong công việc, bạn cần biết ba điều: được dùng công cụ nào, được đưa dữ liệu gì vào, và hỏi ai khi có thắc mắc.
+
+**Kết quả thuộc về ai?** Theo điều khoản thương mại của Anthropic, những quyền Anthropic có đối với kết quả đều được chuyển cho khách hàng. Vậy là rõ giữa bạn với nhà cung cấp. Còn code do máy sinh ra có được luật bản quyền bảo hộ không, ở nước nào, thì là câu hỏi pháp lý. Chuyện đó hãy hỏi công ty, đừng hỏi blog.
+
+**Có phải chép ở đâu không?** Model có thể viết lại y nguyên code nổi tiếng. Nếu thấy một đoạn dài, lạ, có tên người khác trong chú thích thì hãy tìm nguồn trước khi dùng.
+
+**Thư viện có thật không?** Model đôi khi bịa ra tên thư viện. Kẻ tấn công đăng ký đúng những tên đó rồi đưa code độc hại vào. Trước khi cài thứ gì mới, hãy xem trang của nó, đã có từ bao giờ và ai bảo trì.
+
+**Nếu chưa có quy định gì?** Đừng coi im lặng là đồng ý. Hãy hỏi, và đề xuất một khởi đầu nhỏ: một công cụ được duyệt, không dữ liệu khách, review như bình thường. Làm vậy gây ấn tượng tốt cả ở chỗ làm lẫn khi phỏng vấn.
+
+> **Nói khi phỏng vấn:** Mình theo quy định của công ty về công cụ và dữ liệu. Nếu chưa có thì mình hỏi trước khi bắt đầu. Thư viện mới thì mình kiểm tra trước khi cài, vì model đôi khi bịa tên.
+
+Vẫn còn những việc mà mọi điều trên đều ổn, nhưng dùng AI vẫn là lựa chọn sai.
+
+## 7. Khi nào không nên dùng
+
+> Đừng giao việc cho AI nếu không ai kiểm tra được kết quả, nếu sai thì không quay lại được, hoặc nếu mục đích là để bạn học.
+
+<Ais07UseDemo />
+
+Còn một lý do thứ tư rất đời thường: nó lâu hơn. Sửa một dòng trong đoạn code bạn đã thuộc thì mô tả còn mất thời gian hơn tự làm.
+
+Nói được điều này rất có giá trị khi phỏng vấn. Người dùng một công cụ cho mọi thứ là người chưa suy nghĩ về nó.
+
+> **Nói khi phỏng vấn:** Mình không giao cho AI quyết định về quy định và tiền, những thao tác không quay lại được, hoặc thứ mình muốn học. Còn sửa một dòng thì mình tự làm nhanh hơn.
+
+## 8. Kể khi phỏng vấn
+
+> Giới hạn do chính bạn đặt ra thì thuyết phục hơn một danh sách mối nguy. Hãy nói bạn không làm gì, và vì sao.
+
+**Ví dụ** (dựng từ tình huống trong bài này, không phải dự án thật):
+
+> "Giới hạn của mình khá đơn giản. Chỉ dùng công cụ công ty đã duyệt. Không đưa dữ liệu khách và key vào context: log thì mình thay giá trị trước khi dán, còn `.env` nằm trong danh sách chặn. Khi xử lý báo cáo từ bên ngoài thì agent không có mạng, vì đoạn chữ đó có thể chứa chỉ dẫn. Và không có gì lên production qua agent. Mỗi tuần mình mất thêm vài phút. Đổi lại, mình nói được chính xác với trưởng nhóm là thứ gì đã rời khỏi máy."
+
+Câu trả lời này điềm tĩnh, cụ thể, và nêu cả cái giá phải trả. Tránh cả hai thái cực: "AI nguy hiểm lắm, mình hầu như không dùng" và "mình chưa nghĩ tới chuyện đó".
+
+**Tới lượt bạn:**
+
+| Phần | Lời của bạn |
+|---|---|
+| Bạn dùng công cụ nào, tài khoản nào, ai đã duyệt? | |
+| Bạn không bao giờ đưa gì vào context? | |
+| Agent của bạn không thể làm gì? | |
+| Bạn từng quyết định không dùng AI cho việc nào, vì sao? | |
+
+Giờ bạn đã có đủ: công cụ hoạt động ra sao, làm việc với nó thế nào, kiểm tra bằng cách nào, và giới hạn của bạn ở đâu. Trong buổi phỏng vấn bạn có hai phút. Ghép thành câu trả lời thế nào?
+
+## Cần nhớ
+
+1. Agent đọc gì thì cái đó được gửi tới nhà cung cấp. Loại tài khoản quyết định điều khoản.
+2. Không secret, không dữ liệu khách. Lộ key thì thay key.
+3. Prompt injection: nội dung tìm cách ra lệnh. Model chống lại tốt, nhưng không chắc chắn.
+4. Dữ liệu riêng, nội dung lạ và đường ra ngoài: không bao giờ để đủ cả ba.
+5. Giới hạn những gì agent với tới được, đừng chỉ dặn nó.
+6. Công ty chưa có quy định? Hãy hỏi trước.
+7. Không dùng AI khi không ai kiểm tra được, khi không quay lại được, hoặc khi bạn muốn học.
+
+## Câu hỏi phỏng vấn
+
+<InterviewQ q="Bạn không bao giờ đưa gì cho công cụ AI?" label="Gợi ý trả lời">
+- Mật khẩu, key, token, và dữ liệu của khách hàng thật.
+- Khi có bug, mình thay các giá trị và giữ nguyên định dạng. Gần như lúc nào cũng đủ.
+- Code công ty chỉ đưa vào công cụ và tài khoản mà công ty đã duyệt.
+</InterviewQ>
+
+<InterviewQ q="Prompt injection là gì? Cho một ví dụ." label="Gợi ý trả lời">
+- Là khi đoạn chữ model đọc như nội dung lại tìm cách ra lệnh cho nó, ví dụ một báo cáo lỗi yêu cầu chép file chứa secret.
+- Nó có tác dụng được vì chỉ dẫn và nội dung nằm chung một context window.
+- Model bây giờ chống lại tốt hơn, nhưng bảo vệ thật sự là giới hạn những gì agent với tới và gửi đi được.
+</InterviewQ>
+
+<InterviewQ q="Công ty bạn chưa có quy định về AI. Bạn làm gì?" label="Gợi ý trả lời">
+- Mình hỏi trưởng nhóm trước khi đưa code công ty vào công cụ nào.
+- Mình đề xuất khởi đầu nhỏ: một công cụ, tài khoản công ty, không dữ liệu khách, review như bình thường.
+- Trong lúc chờ, mình chỉ dùng cho câu hỏi chung, không kèm thông tin công ty.
+</InterviewQ>
+
+<InterviewQ q="Bạn lỡ dán một API key vào chat AI. Giờ sao?" label="Gợi ý trả lời">
+- Mình coi như key đã lộ: tạo key mới và tắt key cũ.
+- Mình báo cho người phụ trách, rồi cùng kiểm tra xem key có bị dùng không.
+- Sau đó mình xử lý nguyên nhân, ví dụ thêm luật deny hoặc dùng key ít quyền hơn.
+</InterviewQ>
+
+<InterviewQ q="Khi nào bạn quyết định không dùng AI?" label="Gợi ý trả lời">
+- Khi không kiểm tra được kết quả, hoặc sai thì không quay lại được.
+- Khi quy định hoặc hợp đồng mới là bên quyết định: lúc đó mình đọc văn bản gốc hoặc hỏi người phụ trách.
+- Khi mình muốn học, hoặc khi tự làm nhanh hơn giải thích.
+</InterviewQ>
+
+</Vi>

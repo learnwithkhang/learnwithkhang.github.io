@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais03CashDemo.tsx';
+---
+<DemoFrame title="Can the same money be spent twice?" titleVi="Tiêu một khoản tiền hai lần được không?">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Before the fix two orders of 12,018,000 pass with 20,000,000 in cash. After it, the second is rejected.</span><span data-lang-vi>Trước khi sửa, hai lệnh 12.018.000 đều qua dù chỉ có 20.000.000. Sau khi sửa, lệnh thứ hai bị từ chối.</span></p>
+  </noscript>
+</DemoFrame>

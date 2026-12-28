@@ -171,6 +171,17 @@ export const QUIZ_DOMAIN: Record<string, QuizDomain> = {
   'db-transactions': 'interview',
   'db-concurrency': 'interview',
   'db-recovery': 'interview',
+  'ai-swe-what-is-an-llm': 'interview',
+  'ai-swe-from-llm-to-agent': 'interview',
+  'ai-swe-using-claude-code': 'interview',
+  'ai-swe-giving-work': 'interview',
+  'ai-swe-customising-claude-code': 'interview',
+  'ai-swe-checking-code': 'interview',
+  'ai-swe-risks': 'interview',
+  'ai-swe-interview-answers': 'interview',
+  'ai-swe-calling-the-api': 'interview',
+  'ai-swe-rag-and-tools': 'interview',
+  'ai-swe-production': 'interview',
 };
 
 // Which target mix a quiz follows. Absent = 'v1' (8 sets, Remember 3 / Understand 7 / Apply 14 / Analyze 9 / Evaluate 7).
@@ -327,6 +338,17 @@ export const QUIZ_MATRIX: Record<string, 'v1' | 'v2'> = {
   'db-transactions': 'v2', // 25 questions
   'db-concurrency': 'v2', // 25 questions
   'db-recovery': 'v2', // 25 questions
+  'ai-swe-what-is-an-llm': 'v2', // 25 questions
+  'ai-swe-from-llm-to-agent': 'v2', // 25 questions
+  'ai-swe-using-claude-code': 'v2', // 25 questions
+  'ai-swe-giving-work': 'v2', // 25 questions
+  'ai-swe-customising-claude-code': 'v2', // 25 questions
+  'ai-swe-checking-code': 'v2', // 25 questions
+  'ai-swe-risks': 'v2', // 25 questions
+  'ai-swe-interview-answers': 'v2', // 25 questions
+  'ai-swe-calling-the-api': 'v2', // 25 questions
+  'ai-swe-rag-and-tools': 'v2', // 25 questions
+  'ai-swe-production': 'v2', // 25 questions
 };
 
 // Quizzes rewritten to test applying the post to situations outside it (content version >= 2).
@@ -447,6 +469,17 @@ export const QUIZ_APPLIED: Record<string, number> = {
   'db-transactions': 2,
   'db-concurrency': 2,
   'db-recovery': 2,
+  'ai-swe-what-is-an-llm': 2,
+  'ai-swe-from-llm-to-agent': 2,
+  'ai-swe-using-claude-code': 2,
+  'ai-swe-giving-work': 2,
+  'ai-swe-customising-claude-code': 2,
+  'ai-swe-checking-code': 2,
+  'ai-swe-risks': 2,
+  'ai-swe-interview-answers': 2,
+  'ai-swe-calling-the-api': 2,
+  'ai-swe-rag-and-tools': 2,
+  'ai-swe-production': 2,
 };
 
 // Human-skill posts whose subject is briefing an AI, so their quiz may mention AI (validateSet allowAiMention).

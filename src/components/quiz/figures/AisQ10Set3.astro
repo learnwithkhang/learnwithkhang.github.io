@@ -1,0 +1,18 @@
+---
+// Set map for the quiz of ai-swe-rag-and-tools.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={180}
+  labelEn="A resident asks the assistant, which can use documents and a database."
+  labelVi="Cư dân hỏi trợ lý, trợ lý dùng được tài liệu và database."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Apartment building app</tspan><tspan data-lang-vi>App quản lý chung cư</tspan></text>
+  <Node x={10} y={56} w={166} icon="phone" en="Resident" vi="Cư dân" />
+  <Node x={208} y={56} w={190} icon="doc" en="Assistant" vi="Trợ lý" />
+  <Node x={430} y={56} w={160} icon="doc" en="Your data" vi="Dữ liệu" />
+  <Edge pts={[[180,82],[204,82]]} />
+  <Edge pts={[[402,82],[426,82]]} />
+  <text x={16} y={140} class="t-note"><tspan data-lang-en>Documents: house rules. Database: fees, repairs</tspan><tspan data-lang-vi>Tài liệu: nội quy. Database: phí, sửa chữa</tspan></text>
+</Frame>

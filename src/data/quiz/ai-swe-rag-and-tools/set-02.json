@@ -1,0 +1,405 @@
+{
+  "id": "set-02",
+  "title": {
+    "en": "Must-know: tools and choosing",
+    "vi": "Bắt buộc nắm: tool và cách chọn"
+  },
+  "context": {
+    "text": {
+      "en": "Direct questions on tool use and on when to use which technique.",
+      "vi": "Câu hỏi thẳng về tool use và khi nào dùng kỹ thuật nào."
+    }
+  },
+  "questions": [
+    {
+      "id": "s02q1",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "Tool use: asking for live data",
+      "stem": {
+        "en": "In tool use, who runs the function?",
+        "vi": "Trong tool use, ai là bên chạy hàm?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The model, which connects to your database by itself",
+            "vi": "Chính model, bằng cách tự kết nối vào database của bạn"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The customer",
+            "vi": "Khách hàng"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Your code, after the model asks for it",
+            "vi": "Code của bạn, sau khi model yêu cầu"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The provider of the model",
+            "vi": "Bên cung cấp model"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The model names the function and the inputs. Your code decides whether to run it and sends the result back.",
+          "vi": "Model nêu tên hàm và đầu vào. Code của bạn quyết định có chạy không rồi gửi kết quả lại."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The model only writes a request for the call.",
+            "vi": "Model chỉ viết ra yêu cầu gọi hàm."
+          },
+          "b": {
+            "en": "The customer only sees the answer.",
+            "vi": "Khách chỉ thấy câu trả lời."
+          },
+          "d": {
+            "en": "For your own function, your service does the work.",
+            "vi": "Với hàm do bạn viết, service của bạn mới làm việc đó."
+          }
+        },
+        "reread": {
+          "anchor": "5-tool-use-asking-for-live-data",
+          "label": {
+            "en": "Tool use: asking for live data",
+            "vi": "Tool use: hỏi dữ liệu hiện tại"
+          }
+        },
+        "say": {
+          "en": "The model asks, my code acts.",
+          "vi": "Model yêu cầu, code của mình thực hiện."
+        }
+      },
+      "ref": "Tool use: asking for live data"
+    },
+    {
+      "id": "s02q2",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "RAG, tool, both or neither?",
+      "stem": {
+        "en": "Which question needs a tool and not a document?",
+        "vi": "Câu hỏi nào cần tool chứ không phải tài liệu?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "\"Has my parcel left the warehouse yet?\"",
+            "vi": "\"Kiện hàng của tôi đã rời kho chưa?\""
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "\"How many days do I have to send back a parcel that I do not like?\"",
+            "vi": "\"Nếu không ưng thì tôi có bao nhiêu ngày để gửi trả kiện hàng?\""
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "\"Who pays for returns?\"",
+            "vi": "\"Ai trả phí trả hàng?\""
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "\"Which countries do you deliver to, and what does each one cost?\"",
+            "vi": "\"Bên bạn giao tới những nước nào, và mỗi nước thì phí bao nhiêu?\""
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The state of one parcel depends on the customer and the moment, so it has to be looked up.",
+          "vi": "Tình trạng một kiện hàng phụ thuộc vào khách và thời điểm, nên phải đi tra."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "The rule is the same for everybody and stands in a document.",
+            "vi": "Quy định này giống nhau cho mọi người và có trong tài liệu."
+          },
+          "c": {
+            "en": "This is also a fixed rule.",
+            "vi": "Đây cũng là quy định cố định."
+          },
+          "d": {
+            "en": "A list in the help pages answers this.",
+            "vi": "Một danh sách ở trang trợ giúp là trả lời được."
+          }
+        },
+        "reread": {
+          "anchor": "6-rag-tool-both-or-neither",
+          "label": {
+            "en": "RAG, tool, both or neither?",
+            "vi": "RAG, tool, cả hai hay không cần?"
+          }
+        },
+        "say": {
+          "en": "Live data of one customer: a tool.",
+          "vi": "Dữ liệu hiện tại của một khách thì dùng tool."
+        }
+      },
+      "ref": "RAG, tool, both or neither?"
+    },
+    {
+      "id": "s02q3",
+      "level": "understand",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "Tool use: asking for live data",
+      "stem": {
+        "en": "A tool cannot find a record. Why should your code send \"no such record\" back to the model and not simply stop?",
+        "vi": "Tool không tìm thấy bản ghi. Vì sao code nên gửi \"không có bản ghi này\" lại cho model, thay vì dừng luôn?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The model searches the database again on its own with other words",
+            "vi": "Để model tự mình vào database tìm lại bằng những từ khác"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It saves tokens, since the model has less to read and write",
+            "vi": "Để đỡ tốn token, vì model phải đọc và viết ít hơn"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Errors are not allowed to appear in the log of the service",
+            "vi": "Vì lỗi không được phép xuất hiện trong log của service"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The model can then react sensibly",
+            "vi": "Để model biết đường mà trả lời"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "With the error as text, it can ask for the right number or refer to support.",
+          "vi": "Có lỗi dưới dạng chữ, nó hỏi lại số đúng hoặc chỉ sang bộ phận hỗ trợ được."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It has no access to the database.",
+            "vi": "Nó không truy cập được database."
+          },
+          "b": {
+            "en": "Another request costs tokens.",
+            "vi": "Thêm một request thì tốn thêm token."
+          },
+          "c": {
+            "en": "Logging the error is useful in any case.",
+            "vi": "Ghi lỗi vào log thì lúc nào cũng có ích."
+          }
+        },
+        "reread": {
+          "anchor": "5-tool-use-asking-for-live-data",
+          "label": {
+            "en": "Tool use: asking for live data",
+            "vi": "Tool use: hỏi dữ liệu hiện tại"
+          }
+        },
+        "say": {
+          "en": "Errors go back to the model as text.",
+          "vi": "Lỗi được gửi lại cho model dưới dạng chữ."
+        }
+      },
+      "ref": "Tool use: asking for live data"
+    },
+    {
+      "id": "s02q4",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Tool use: asking for live data",
+      "stem": {
+        "en": "A question needs one tool call before the answer can be written. How many requests to the LLM API does it take?",
+        "vi": "Một câu hỏi cần gọi tool một lần rồi mới viết được câu trả lời. Cần bao nhiêu request tới API của LLM?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "One, as the model simply waits",
+            "vi": "Một, vì model cứ nằm chờ"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Two: the tool request, then the answer",
+            "vi": "Hai: lần yêu cầu tool, rồi lần trả lời"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "None at all",
+            "vi": "Không cần lần nào"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Three, since the tool result has to be confirmed by the model first",
+            "vi": "Ba, vì model phải xác nhận kết quả của tool trước rồi mới trả lời"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The first response asks for the tool. Your code runs it and sends everything again with the result.",
+          "vi": "Response đầu yêu cầu tool. Code của bạn chạy tool rồi gửi lại tất cả kèm kết quả."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The first response ends with the wish for the tool.",
+            "vi": "Response đầu kết thúc ngay ở yêu cầu dùng tool."
+          },
+          "c": {
+            "en": "The model has to be asked at least once.",
+            "vi": "Ít nhất phải hỏi model một lần."
+          },
+          "d": {
+            "en": "The result and the answer belong to the same second round.",
+            "vi": "Kết quả và câu trả lời nằm chung ở lượt thứ hai."
+          }
+        },
+        "reread": {
+          "anchor": "5-tool-use-asking-for-live-data",
+          "label": {
+            "en": "Tool use: asking for live data",
+            "vi": "Tool use: hỏi dữ liệu hiện tại"
+          }
+        },
+        "say": {
+          "en": "Each round with a tool is one more request.",
+          "vi": "Mỗi lượt dùng tool là thêm một request."
+        }
+      },
+      "ref": "Tool use: asking for live data"
+    },
+    {
+      "id": "s02q5",
+      "level": "analyze",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "When RAG goes wrong",
+      "stem": {
+        "en": "An assistant names an opening time that was changed last month. The log shows the passage it received, and the passage contains the old time. Where is the mistake?",
+        "vi": "Trợ lý nêu giờ mở cửa đã đổi từ tháng trước. Log cho thấy đoạn văn nó nhận được, và trong đó ghi giờ cũ. Lỗi nằm ở đâu?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "In the model, because it should have known about the change",
+            "vi": "Ở model, vì đáng lẽ nó phải tự biết là giờ đã đổi"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "In the prompt",
+            "vi": "Ở prompt"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "In the document, which is out of date",
+            "vi": "Ở tài liệu, vì nó đã cũ"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "In the search, because it found a passage about the wrong topic",
+            "vi": "Ở bước tìm kiếm, vì nó tìm ra đoạn văn thuộc chủ đề khác"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Search and answer both worked. Someone has to maintain the text.",
+          "vi": "Tìm kiếm và trả lời đều đúng. Phải có người cập nhật văn bản."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It can only know what it was given.",
+            "vi": "Nó chỉ biết những gì được đưa cho."
+          },
+          "b": {
+            "en": "The answer followed the passage, as requested.",
+            "vi": "Câu trả lời bám đúng đoạn văn như đã dặn."
+          },
+          "d": {
+            "en": "The topic was right.",
+            "vi": "Chủ đề vẫn đúng."
+          }
+        },
+        "reread": {
+          "anchor": "4-when-rag-goes-wrong",
+          "label": {
+            "en": "When RAG goes wrong",
+            "vi": "Khi RAG sai"
+          }
+        },
+        "say": {
+          "en": "I read the passage first, then I look for the culprit.",
+          "vi": "Mình đọc đoạn văn trước rồi mới tìm thủ phạm."
+        }
+      },
+      "ref": "When RAG goes wrong"
+    }
+  ]
+}

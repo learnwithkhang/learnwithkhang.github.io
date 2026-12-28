@@ -1,0 +1,423 @@
+{
+  "id": "set-04",
+  "title": {
+    "en": "Phone company calls",
+    "vi": "Tổng đài nhà mạng"
+  },
+  "context": {
+    "text": {
+      "en": "A phone company uses an LLM to summarise complaint calls.\n• A transcript has 300 to 12,000 tokens, with a time stamp on every line\n• The service charges by the token\n• Plans change several times a year; the model's knowledge cutoff is last year",
+      "vi": "Một nhà mạng dùng LLM để tóm tắt các cuộc gọi khiếu nại.\n• Mỗi bản ghi dài 300 đến 12.000 token, dòng nào cũng có mốc thời gian\n• Dịch vụ tính tiền theo token\n• Các gói cước đổi vài lần mỗi năm; mốc kiến thức của model là năm ngoái"
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ01Set4",
+        "alt": {
+          "en": "Call transcripts go to the model, which writes a summary for support staff; the billing system holds the current plans.",
+          "vi": "Bản ghi cuộc gọi được đưa cho model, model viết tóm tắt cho nhân viên hỗ trợ; hệ thống cước giữ các gói hiện hành."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s04q1",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Tokens: how it reads text",
+      "stem": {
+        "en": "The team removes the time stamps before sending a transcript. What is certain to change?",
+        "vi": "Nhóm bỏ các mốc thời gian trước khi gửi bản ghi. Điều gì chắc chắn thay đổi?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Fewer input tokens, so each call costs less",
+            "vi": "Ít token đầu vào hơn, nên mỗi lần tốn ít hơn"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Fewer output tokens, so summaries get shorter",
+            "vi": "Ít token đầu ra hơn, nên bản tóm tắt ngắn lại"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A newer cutoff, so current plans are known",
+            "vi": "Mốc kiến thức mới hơn, nên biết gói hiện tại"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "No more variation, so summaries are repeatable",
+            "vi": "Hết khác biệt, nên lần nào cũng tóm tắt giống nhau"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Time stamps are tokens too. Removing them lowers the input count on every call.",
+          "vi": "Mốc thời gian cũng là token. Bỏ đi thì lần nào số token đầu vào cũng giảm."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "The length of the summary depends on the request and the content.",
+            "vi": "Bản tóm tắt dài hay ngắn là do yêu cầu và nội dung."
+          },
+          "c": {
+            "en": "The cutoff is set by training, not by the input.",
+            "vi": "Mốc kiến thức do huấn luyện quyết định, không phải do đầu vào."
+          },
+          "d": {
+            "en": "Sampling still happens, whatever the input looks like.",
+            "vi": "Đầu vào thế nào thì việc lấy mẫu vẫn diễn ra."
+          }
+        },
+        "reread": {
+          "anchor": "2-tokens-how-it-reads-text",
+          "label": {
+            "en": "Tokens: how it reads text",
+            "vi": "Token: cách nó đọc chữ"
+          }
+        },
+        "say": {
+          "en": "I strip noise from logs before sending them: fewer tokens, lower cost.",
+          "vi": "Mình bỏ phần thừa trong log trước khi gửi: ít token hơn, rẻ hơn."
+        }
+      },
+      "ref": "Tokens: how it reads text"
+    },
+    {
+      "id": "s04q2",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "diagnose",
+      "topic": "Why it makes things up",
+      "stem": {
+        "en": "A summary says \"Plan M, 5 GB\". The caller only said \"Plan M\", which has had 8 GB since March. Where does \"5 GB\" most likely come from?",
+        "vi": "Bản tóm tắt ghi \"Gói M, 5 GB\". Khách chỉ nói \"gói M\", và từ tháng 3 gói này là 8 GB. \"5 GB\" nhiều khả năng từ đâu ra?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A token limit that removed part of the number",
+            "vi": "Giới hạn token làm mất một phần con số"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A later call that attention looked ahead to",
+            "vi": "Cuộc gọi sau đó mà attention đã nhìn trước"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Old knowledge that filled a gap in the text",
+            "vi": "Kiến thức cũ được lấp vào chỗ còn thiếu"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A feed-forward step that rounded the number",
+            "vi": "Bước feed-forward đã làm tròn con số này"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The transcript gave no data allowance. The model added one that was right before its cutoff.",
+          "vi": "Bản ghi không nói dung lượng. Model tự thêm con số vốn đúng trước mốc kiến thức của nó."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A limit cuts off the end of a text. It does not turn 8 into 5.",
+            "vi": "Giới hạn chỉ cắt cụt phần cuối, không biến 8 thành 5."
+          },
+          "b": {
+            "en": "Attention only reaches the text it was given, and only backwards.",
+            "vi": "Attention chỉ với tới phần văn bản được đưa vào, và chỉ nhìn về phía trước đó."
+          },
+          "d": {
+            "en": "No step rounds quantities written in the text.",
+            "vi": "Không có bước nào làm tròn con số trong văn bản."
+          }
+        },
+        "reread": {
+          "anchor": "9-why-it-makes-things-up",
+          "label": {
+            "en": "Why it makes things up",
+            "vi": "Vì sao nó bịa"
+          }
+        },
+        "say": {
+          "en": "What the text does not say may be filled in from outdated knowledge.",
+          "vi": "Điều văn bản không nói có thể bị lấp bằng kiến thức cũ."
+        }
+      },
+      "ref": "Why it makes things up"
+    },
+    {
+      "id": "s04q3",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "The transformer: the whole machine",
+      "stem": {
+        "en": "Two transcripts are equally long, but the call that asks for a long summary takes much longer. What explains this best?",
+        "vi": "Hai bản ghi dài bằng nhau, nhưng lần yêu cầu tóm tắt dài lại lâu hơn nhiều. Điều gì giải thích đúng nhất?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Each summary trains the parameters again",
+            "vi": "Mỗi bản tóm tắt lại huấn luyện tham số"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Each line of input waits for its own head",
+            "vi": "Mỗi dòng đầu vào phải đợi head riêng của nó"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Each long summary loads a larger vocabulary",
+            "vi": "Mỗi bản tóm tắt dài phải nạp thêm từ vựng"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Each written token needs a pass of its own",
+            "vi": "Mỗi token viết ra cần một lượt chạy riêng"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The input can be processed together, but output is produced one token after another.",
+          "vi": "Đầu vào có thể xử lý cùng lúc, còn đầu ra phải tạo lần lượt từng token."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Parameters stay fixed while the model is being used.",
+            "vi": "Khi sử dụng, tham số của model được giữ nguyên."
+          },
+          "b": {
+            "en": "Heads run side by side and are not assigned to lines.",
+            "vi": "Các head chạy song song và không được chia theo dòng."
+          },
+          "c": {
+            "en": "The vocabulary is fixed and does not depend on length.",
+            "vi": "Bộ từ vựng cố định, không phụ thuộc độ dài."
+          }
+        },
+        "reread": {
+          "anchor": "6-the-transformer-the-whole-machine",
+          "label": {
+            "en": "The transformer: the whole machine",
+            "vi": "Transformer: toàn bộ cỗ máy"
+          }
+        },
+        "say": {
+          "en": "Reading is parallel, writing is not, so I ask for short output when speed matters.",
+          "vi": "Đọc thì song song, viết thì không, nên cần nhanh thì mình yêu cầu trả lời ngắn."
+        }
+      },
+      "ref": "The transformer: the whole machine"
+    },
+    {
+      "id": "s04q4",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "whatif",
+      "topic": "Training: where the ability comes from",
+      "stem": {
+        "en": "A manager suggests chatting with the model about new plans every Monday so that it knows them all week. What is the best reply?",
+        "vi": "Quản lý đề nghị thứ Hai nào cũng chat với model về gói mới để cả tuần nó nhớ. Nên trả lời thế nào?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Repeat the chat on Friday so it lasts longer",
+            "vi": "Thứ Sáu chat lại lần nữa để nó nhớ lâu hơn"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Put the current plan list into each request",
+            "vi": "Đưa danh sách gói hiện tại vào từng yêu cầu"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Chat once, since the parameters keep the plans",
+            "vi": "Chat một lần, vì tham số sẽ giữ các gói này"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Raise the temperature so it takes in new facts",
+            "vi": "Tăng temperature để nó dễ nhận thông tin mới"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The model works from its parameters and the text in the request. The list has to be in that text.",
+          "vi": "Model làm việc dựa trên tham số và văn bản trong yêu cầu. Danh sách phải nằm trong văn bản đó."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Repeating it changes nothing: chats do not alter the parameters.",
+            "vi": "Lặp lại cũng vậy: chat không làm tham số thay đổi."
+          },
+          "c": {
+            "en": "Parameters are fixed after training, so nothing is kept there.",
+            "vi": "Tham số cố định sau huấn luyện, nên không giữ lại gì ở đó."
+          },
+          "d": {
+            "en": "Temperature controls randomness, not learning.",
+            "vi": "Temperature chỉnh độ ngẫu nhiên, không liên quan tới việc học."
+          }
+        },
+        "reread": {
+          "anchor": "4-training-where-the-ability-comes-from",
+          "label": {
+            "en": "Training: where the ability comes from",
+            "vi": "Huấn luyện: khả năng đó từ đâu ra"
+          }
+        },
+        "say": {
+          "en": "It does not learn from chatting; current facts go into the request.",
+          "vi": "Nó không học qua chat; thông tin hiện tại phải nằm trong yêu cầu."
+        }
+      },
+      "ref": "Training: where the ability comes from"
+    },
+    {
+      "id": "s04q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 5,
+      "kind": "whatif",
+      "topic": "Why it makes things up",
+      "stem": {
+        "en": "The company wants to refund customers automatically from these summaries. Which two safeguards matter most?",
+        "vi": "Công ty muốn tự động hoàn tiền dựa trên các bản tóm tắt này. Hai biện pháp nào đáng giá nhất?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Have the model rate its own summary out of ten",
+            "vi": "Để model tự chấm bản tóm tắt theo thang mười"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Take plan and price from the billing system",
+            "vi": "Lấy gói và giá từ hệ thống tính cước"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Request a more confident tone in each summary",
+            "vi": "Yêu cầu bản tóm tắt có giọng chắc chắn hơn"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Have a person approve refunds above a limit",
+            "vi": "Có người duyệt khoản hoàn vượt một mức"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "Use only summaries that contain a number",
+            "vi": "Chỉ dùng bản tóm tắt có chứa con số"
+          }
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "One replaces guessed facts with real ones. The other limits the damage when something still slips through.",
+          "vi": "Một cách thay thông tin đoán bằng thông tin thật. Cách kia giới hạn thiệt hại khi vẫn còn lỗi lọt qua."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A self-rating comes from the same source as the mistake.",
+            "vi": "Điểm tự chấm đến từ đúng nguồn đã gây ra lỗi."
+          },
+          "c": {
+            "en": "Tone is no evidence, and this only hides doubt.",
+            "vi": "Giọng văn không phải bằng chứng, làm vậy chỉ che đi chỗ chưa chắc."
+          },
+          "e": {
+            "en": "The wrong \"5 GB\" was a number as well.",
+            "vi": "\"5 GB\" bị sai ở trên cũng là một con số đấy thôi."
+          }
+        },
+        "reread": {
+          "anchor": "9-why-it-makes-things-up",
+          "label": {
+            "en": "Why it makes things up",
+            "vi": "Vì sao nó bịa"
+          }
+        },
+        "say": {
+          "en": "Facts come from the system of record, and a person approves what is costly.",
+          "vi": "Thông tin lấy từ hệ thống gốc, việc tốn kém thì có người duyệt."
+        }
+      },
+      "ref": "Why it makes things up"
+    }
+  ]
+}

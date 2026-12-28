@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais10ChooseDemo.tsx';
+---
+<DemoFrame title="RAG, tool, both or neither?" titleVi="RAG, tool, cả hai hay không cần?">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Rules from documents: RAG. Live data of one customer: tool. Some questions need both, some neither.</span><span data-lang-vi>Quy định trong tài liệu: RAG. Dữ liệu hiện tại của một khách: tool. Có câu cần cả hai, có câu không cần gì.</span></p>
+  </noscript>
+</DemoFrame>

@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais11JudgeDemo.tsx';
+---
+<DemoFrame title="A model as judge" titleVi="Dùng model để chấm">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Without an expected answer, the judge prefers the worse version. With it, the judge agrees with grading by hand.</span><span data-lang-vi>Không có đáp án mẫu, model chấm thích bản tệ hơn. Có đáp án thì nó khớp với chấm tay.</span></p>
+  </noscript>
+</DemoFrame>

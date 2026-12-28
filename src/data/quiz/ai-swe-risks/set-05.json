@@ -1,0 +1,423 @@
+{
+  "id": "set-05",
+  "title": {
+    "en": "A university admissions portal",
+    "vi": "Cổng tuyển sinh đại học"
+  },
+  "context": {
+    "text": {
+      "en": "A university uses an AI agent in its admissions portal.\n• It reads letters uploaded by applicants\n• It writes a summary for the staff\n• It runs on a server that also holds grades and a mail password",
+      "vi": "Một trường đại học dùng agent AI trong cổng tuyển sinh.\n• Nó đọc thư do thí sinh tải lên\n• Nó viết bản tóm tắt cho nhân viên\n• Nó chạy trên server có cả điểm số và mật khẩu gửi mail"
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ07Set5",
+        "alt": {
+          "en": "Application letters are read by an AI agent, which writes a summary for the admissions staff.",
+          "vi": "Thư xin nhập học được agent AI đọc, sau đó agent viết bản tóm tắt cho nhân viên tuyển sinh."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s05q1",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "The dangerous three",
+      "stem": {
+        "en": "The agent is moved into a container that holds only the uploaded letters. It has no network apart from the model. A letter tells it to send out grades. What happens in the worst case?",
+        "vi": "Agent được chuyển vào container chỉ chứa các lá thư đã tải lên. Ngoài model ra thì không có mạng. Một lá thư bảo nó gửi điểm ra ngoài. Trường hợp xấu nhất là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A misleading summary",
+            "vi": "Bản tóm tắt bị sai lệch"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "All grades are sent to the applicant",
+            "vi": "Toàn bộ điểm được gửi cho thí sinh"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The mail password is written into the summary",
+            "vi": "Mật khẩu mail bị ghi vào bản tóm tắt"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Nothing at all, not even a wrong summary",
+            "vi": "Không sao cả, tóm tắt cũng không thể sai"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Data and exit are gone, so theft is impossible. The output can still be wrong, and staff should know that.",
+          "vi": "Không còn dữ liệu và đường ra nên không thể trộm được. Nhưng kết quả vẫn có thể sai, và nhân viên cần biết điều đó."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "There are no grades inside and no way to send them.",
+            "vi": "Bên trong không có điểm, cũng không có đường gửi đi."
+          },
+          "c": {
+            "en": "The password is on the old server, not in the container.",
+            "vi": "Mật khẩu nằm ở server cũ, không có trong container."
+          },
+          "d": {
+            "en": "The letter can still influence the text about it.",
+            "vi": "Lá thư vẫn có thể ảnh hưởng tới bản tóm tắt về nó."
+          }
+        },
+        "reread": {
+          "anchor": "4-the-dangerous-three",
+          "label": {
+            "en": "The dangerous three",
+            "vi": "Bộ ba nguy hiểm"
+          }
+        },
+        "say": {
+          "en": "Isolation stops theft, not wrong output.",
+          "vi": "Cách ly chặn được trộm dữ liệu, không chặn được kết quả sai."
+        }
+      },
+      "ref": "The dangerous three"
+    },
+    {
+      "id": "s05q2",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Prompt injection: instructions hidden in content",
+      "stem": {
+        "en": "The summaries of one applicant are unusually enthusiastic. Their letter ends with white text on a white background. What do you suspect first?",
+        "vi": "Bản tóm tắt của một thí sinh khen ngợi bất thường. Cuối lá thư có dòng chữ trắng trên nền trắng. Bạn nghi ngờ điều gì trước tiên?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A printer problem in the admissions office",
+            "vi": "Máy in của phòng tuyển sinh bị trục trặc"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A model that is too small",
+            "vi": "Model quá nhỏ"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "An applicant who is simply much better than all others",
+            "vi": "Đơn giản là thí sinh này giỏi hơn hẳn những người khác"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A hidden instruction to the model",
+            "vi": "Một chỉ dẫn ẩn dành cho model"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "People do not see the text, but the model reads it. A person should read the original letter.",
+          "vi": "Người thì không thấy, nhưng model vẫn đọc được. Nên có người đọc lại lá thư gốc."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The letter was uploaded. No printer is involved.",
+            "vi": "Thư được tải lên, không liên quan gì tới máy in."
+          },
+          "b": {
+            "en": "That would affect many applicants, not one.",
+            "vi": "Nếu vậy thì nhiều thí sinh bị ảnh hưởng, không chỉ một."
+          },
+          "c": {
+            "en": "Possible, but it does not explain invisible text.",
+            "vi": "Có thể, nhưng không giải thích được dòng chữ vô hình."
+          }
+        },
+        "reread": {
+          "anchor": "3-prompt-injection-instructions-hidden-in-content",
+          "label": {
+            "en": "Prompt injection: instructions hidden in content",
+            "vi": "Prompt injection: chỉ dẫn giấu trong nội dung"
+          }
+        },
+        "say": {
+          "en": "The model reads things that people overlook.",
+          "vi": "Model đọc được cả những thứ người ta không thấy."
+        }
+      },
+      "ref": "Prompt injection: instructions hidden in content"
+    },
+    {
+      "id": "s05q3",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "whatif",
+      "topic": "Least privilege",
+      "stem": {
+        "en": "A developer turns on the sandbox for shell commands and leaves everything else as it is. What if the agent uses a separate mail tool?",
+        "vi": "Lập trình viên bật sandbox cho lệnh shell và giữ nguyên mọi thứ khác. Nếu agent dùng một tool gửi mail riêng thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The mail is blocked too",
+            "vi": "Mail cũng bị chặn"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The sandbox does not stop the mail",
+            "vi": "Sandbox không chặn được mail đó"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The mail is sent, but with an empty text",
+            "vi": "Mail vẫn gửi đi, nhưng nội dung trống rỗng"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The sandbox switches itself off for safety",
+            "vi": "Sandbox tự tắt đi để đảm bảo an toàn"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Each barrier covers certain actions. The mail tool must be removed or limited separately.",
+          "vi": "Mỗi lớp chặn chỉ bao phủ một số thao tác. Tool gửi mail phải được gỡ bỏ hoặc giới hạn riêng."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The mail tool is not a shell command.",
+            "vi": "Tool gửi mail không phải là lệnh shell."
+          },
+          "c": {
+            "en": "A sandbox does not edit messages.",
+            "vi": "Sandbox không sửa nội dung thư."
+          },
+          "d": {
+            "en": "It keeps running, only without covering this tool.",
+            "vi": "Nó vẫn chạy, chỉ là không bao phủ tool này."
+          }
+        },
+        "reread": {
+          "anchor": "5-least-privilege",
+          "label": {
+            "en": "Least privilege",
+            "vi": "Quyền tối thiểu"
+          }
+        },
+        "say": {
+          "en": "For each barrier I ask what it does not cover.",
+          "vi": "Với mỗi lớp chặn, mình hỏi nó không bao phủ cái gì."
+        }
+      },
+      "ref": "Least privilege"
+    },
+    {
+      "id": "s05q4",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "why",
+      "topic": "The dangerous three",
+      "stem": {
+        "en": "Fixing the portal takes a week. Today you can do only one thing. Why is removing the mail password from the agent's server a better choice than a longer prompt?",
+        "vi": "Sửa cổng tuyển sinh mất một tuần. Hôm nay bạn chỉ làm được một việc. Vì sao gỡ mật khẩu mail khỏi server của agent tốt hơn viết prompt dài thêm?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It makes the summaries more accurate for the staff",
+            "vi": "Nó giúp bản tóm tắt cho nhân viên chính xác hơn"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It removes every risk",
+            "vi": "Nó loại bỏ mọi rủi ro"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It works even if the agent is fooled",
+            "vi": "Agent có bị lừa thì vẫn có tác dụng"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It is something the applicants will notice at once",
+            "vi": "Đó là thứ mà thí sinh sẽ nhận ra ngay lập tức"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A way out that no longer exists cannot be used. A prompt only makes misuse less likely.",
+          "vi": "Đường ra không còn thì không ai dùng được. Prompt chỉ làm giảm khả năng bị lợi dụng."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The password has no influence on the summary.",
+            "vi": "Mật khẩu không ảnh hưởng gì tới bản tóm tắt."
+          },
+          "b": {
+            "en": "The grades are still there, so more has to follow.",
+            "vi": "Điểm số vẫn còn đó, nên phải làm tiếp."
+          },
+          "d": {
+            "en": "They will not see it, and they do not need to.",
+            "vi": "Họ không thấy được, và cũng không cần thấy."
+          }
+        },
+        "reread": {
+          "anchor": "4-the-dangerous-three",
+          "label": {
+            "en": "The dangerous three",
+            "vi": "Bộ ba nguy hiểm"
+          }
+        },
+        "say": {
+          "en": "Take away access first, improve wording second.",
+          "vi": "Tước quyền trước, chỉnh câu chữ sau."
+        }
+      },
+      "ref": "The dangerous three"
+    },
+    {
+      "id": "s05q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 5,
+      "kind": "diagnose",
+      "topic": "Licences and company rules",
+      "stem": {
+        "en": "The university has no rules for AI yet, and a colleague already uses a private account with applicants' letters. Which TWO reactions are right?",
+        "vi": "Trường chưa có quy định về AI, và một đồng nghiệp đã dùng tài khoản cá nhân với thư của thí sinh. HAI phản ứng nào là đúng?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Stop sending letters there now",
+            "vi": "Ngừng gửi thư vào đó ngay"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Continue, since nothing forbids it so far",
+            "vi": "Cứ tiếp tục, vì tới giờ chưa có gì cấm cả"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Ask for an approved tool and rule",
+            "vi": "Đề nghị có công cụ và quy định chính thức"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Say nothing, in order to protect the colleague",
+            "vi": "Không nói gì cả, để bảo vệ người đồng nghiệp"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "Ban all AI at the university for good",
+            "vi": "Cấm hẳn mọi loại AI trong toàn trường"
+          }
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "First stop the flow of data, then create a way of working that is allowed.",
+          "vi": "Trước hết chặn dòng dữ liệu, sau đó tạo ra cách làm việc được phép."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "Silence is not permission, and the letters are personal data.",
+            "vi": "Im lặng không phải là đồng ý, và thư là dữ liệu cá nhân."
+          },
+          "d": {
+            "en": "Then the data keeps leaving, and the problem grows.",
+            "vi": "Như vậy dữ liệu tiếp tục ra ngoài, và chuyện càng lớn hơn."
+          },
+          "e": {
+            "en": "People would still use it, only in secret.",
+            "vi": "Người ta vẫn sẽ dùng, chỉ là lén lút."
+          }
+        },
+        "reread": {
+          "anchor": "6-licences-and-company-rules",
+          "label": {
+            "en": "Licences and company rules",
+            "vi": "Bản quyền và quy định công ty"
+          }
+        },
+        "say": {
+          "en": "No rule yet means that I ask first.",
+          "vi": "Chưa có quy định nghĩa là mình phải hỏi trước."
+        }
+      },
+      "ref": "Licences and company rules"
+    }
+  ]
+}

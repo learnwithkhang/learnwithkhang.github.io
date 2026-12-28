@@ -1,0 +1,18 @@
+---
+// Set map for the quiz of ai-swe-production.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={180}
+  labelEn="A rider writes to the chat, and some conversations go on to staff."
+  labelVi="Khách thuê xe nhắn vào khung chat, một số cuộc chuyển cho nhân viên."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Support chat for rental bikes</tspan><tspan data-lang-vi>Khung chat hỗ trợ thuê xe đạp</tspan></text>
+  <Node x={10} y={56} w={166} icon="phone" en="Rider" vi="Khách thuê" />
+  <Node x={208} y={56} w={190} icon="doc" en="Chat (LLM)" vi="Chat (LLM)" />
+  <Node x={430} y={56} w={160} icon="phone" en="Staff" vi="Nhân viên" />
+  <Edge pts={[[180,82],[204,82]]} />
+  <Edge pts={[[402,82],[426,82]]} />
+  <text x={16} y={140} class="t-note"><tspan data-lang-en>Assumed: 20,000 chats a day</tspan><tspan data-lang-vi>Giả sử: 20.000 cuộc chat mỗi ngày</tspan></text>
+</Frame>

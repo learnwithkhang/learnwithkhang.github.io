@@ -1,0 +1,447 @@
+---
+title: "Calling the Claude API"
+title_vi: "Gọi Claude API"
+description: "Build a first customer assistant: what is in a request, why the API forgets, streaming, answers as data, what it costs, and what to do when a call fails."
+description_vi: "Xây trợ lý khách hàng đầu tiên: request gồm gì, vì sao API không nhớ, streaming, trả lời dạng dữ liệu, chi phí, và xử lý khi gọi bị lỗi."
+date: 2026-12-28
+category: "ai"
+tags: ["ai", "claude-api", "backend", "go", "interview"]
+cover: "../../assets/series/cover-ai-swe-command-module.jpg"
+cover_alt: "Margaret Hamilton smiling at the camera from a seat in the Apollo command module, one hand on a panel full of switches."
+sources:
+  - { title: "Working with messages", author: "Claude Docs", url: "https://platform.claude.com/docs/en/build-with-claude/working-with-messages" }
+  - { title: "Streaming messages", author: "Claude Docs", url: "https://platform.claude.com/docs/en/build-with-claude/streaming" }
+  - { title: "Structured outputs", author: "Claude Docs", url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs" }
+  - { title: "Errors", author: "Claude Docs", url: "https://platform.claude.com/docs/en/api/errors" }
+  - { title: "Pricing", author: "Claude Docs", url: "https://platform.claude.com/docs/en/about-claude/pricing" }
+---
+
+import Ais09CostDemo from '../../components/mdx/Ais09CostDemo.astro';
+import Ais09DataDemo from '../../components/mdx/Ais09DataDemo.astro';
+import Ais09HistoryDemo from '../../components/mdx/Ais09HistoryDemo.astro';
+import Ais09Request from '../../components/mdx/Ais09Request.astro';
+import Ais09RetryDemo from '../../components/mdx/Ais09RetryDemo.astro';
+import Ais09StreamDemo from '../../components/mdx/Ais09StreamDemo.astro';
+import En from '../../components/mdx/En.astro';
+import InterviewQ from '../../components/mdx/InterviewQ.astro';
+import Vi from '../../components/mdx/Vi.astro';
+
+<En>
+
+[The previous post](/ai-swe-interview-answers/) ended with a question: "Have you ever built something with an LLM?" This post and the next two build something small. Customers of our brokerage ask the same things every day: "When does my cash arrive?", "Was my order matched?" We build an assistant that answers them. It may only read, never trade.
+
+You do not need to become an AI engineer for this. From the outside, an LLM is a web service like many others. You send a request, you get a response, and sometimes you get an error.
+
+The code is in Go, like the order service. It lies in `demo/ai-swe/assistant/` in [the repository of this site](https://github.com/learnwithkhang/learnwithkhang.github.io) and is tested against a fake server. The answers of the assistant shown in the demos of this post are written by hand.
+
+## 1. What is in a request?
+
+> A request contains the model, the instructions, the conversation so far and an upper limit for the answer.
+
+<Ais09Request />
+
+In Go, with the official library:
+
+```go
+msg, err := c.Messages.New(ctx, anthropic.MessageNewParams{
+	Model:     "claude-opus-5-6",
+	MaxTokens: 4000,
+	System:    []anthropic.TextBlockParam{{Text: role}},
+	Messages:  history,
+})
+```
+
+- **`System`** holds what always applies: "You are the customer assistant of a stock brokerage. Answer in at most three short sentences." It comes from you, not from the customer.
+- **`Messages`** alternates between `user` and `assistant`.
+- **`MaxTokens`** cuts the answer off; it does not make the model write briefly. The model's thinking counts as well, so leave some room.
+
+In the response, look at `stop_reason` before you use the text. `end_turn` means the answer is finished. `max_tokens` means it was cut off in the middle. `refusal` means the model declined.
+
+The API key belongs on your server. In a mobile app or a web page, anybody could read it and send requests at your expense.
+
+> **Say it in an interview:** A request has a model, a system prompt, the messages and a token limit. My server makes the call, so the key never reaches the client, and I check why the answer stopped.
+
+The first question works. The customer asks a second one, and the assistant has forgotten the first. Why?
+
+## 2. The API does not remember
+
+> Each request stands alone. Whatever the model should know from earlier must be sent again.
+
+<Ais09HistoryDemo />
+
+You know this from posts 1 and 2: the model only sees the context window. In Claude Code, the harness kept the history for you. Now **you** are the harness:
+
+```go
+history = append(history, msg.ToParam())        // the answer
+history = append(history, nextQuestion)         // the new question
+```
+
+Two consequences:
+
+- **You have to store the conversation,** in your database, belonging to one customer. Mixing up two conversations would show a customer the data of another.
+- **Long conversations cost more with every question,** because everything is sent again. Set a limit: start fresh after a certain length, or replace old parts with a summary.
+
+> **Say it in an interview:** The API is stateless. My service stores the conversation and sends it with each request, so I also decide what to leave out when it grows long.
+
+The answer now fits the conversation. But the customer looks at an empty box for some seconds.
+
+## 3. Streaming: show text as it is written
+
+> With streaming, the server sends the answer in small pieces while the model is still writing it.
+
+<Ais09StreamDemo />
+
+This is possible because of what you learned in post 1: the model writes token by token. Streaming passes the tokens on at once instead of collecting them.
+
+```go
+var stop anthropic.StopReason
+for stream.Next() {
+	switch event := stream.Current().AsAny().(type) {
+	case anthropic.ContentBlockDeltaEvent:
+		if delta, ok := event.Delta.AsAny().(anthropic.TextDelta); ok {
+			show(delta.Text)
+		}
+	case anthropic.MessageDeltaEvent:
+		stop = event.Delta.StopReason
+	}
+}
+if err := stream.Err(); err != nil {
+	return err
+}
+if stop != anthropic.StopReasonEndTurn {
+	return fmt.Errorf("%w: stopped with %q", errNoAnswer, stop)
+}
+return nil
+```
+
+Do not forget the checks at the end. A connection can break in the middle, or the answer reaches the length limit, after half of it is already on the screen. Then you have to say so: "The answer was interrupted. Try again?"
+
+When is streaming not useful? When no person is reading along. A nightly job, or an answer that your code has to check first, is simpler without it.
+
+> **Say it in an interview:** Streaming does not make the answer finish sooner, it makes the wait shorter for the reader. I handle an interruption in the middle, and I leave it out when code processes the answer.
+
+Speaking of code: how does a program read an answer that sounds different every time?
+
+## 4. Answers as data
+
+> With structured output, you give a schema, and the answer is JSON that follows it.
+
+We want to sort messages before answering: is it about an order, about cash, or about the account?
+
+<Ais09DataDemo />
+
+```go
+OutputConfig: anthropic.OutputConfigParam{
+	Format: anthropic.JSONOutputFormatParam{Schema: topicSchema},
+},
+```
+
+In the schema, `kind` allows only `order`, `cash`, `account` and `other`. Give the model a way out such as `other`. Without it, a message that fits nowhere still has to be put somewhere.
+
+**The schema guarantees the form, not the truth.** `{"kind":"order","order_id":"7"}` may be perfectly valid although the customer wrote 17. So check the content as you would check a form filled in by a user: does this order exist, and does it belong to this customer?
+
+There are still cases without a usable result, for example when the answer was cut off. So the code looks at `stop_reason` first here, too.
+
+> **Say it in an interview:** When code uses the answer, I define a schema. That fixes the format. I still validate the values, because a correct format can contain a wrong number.
+
+It works, and somebody asks what it costs.
+
+## 5. What does it cost?
+
+> You pay for tokens: those you send and those the model writes. Written tokens cost about five times as much.
+
+Prices per million tokens, read on 28 December 2026:
+
+| Model | Input | Output |
+|---|---|---|
+| Claude Opus 5.6 | $4 | $20 |
+| Claude Sonnet 5.6 | $2 | $10 |
+| Claude Haiku 5.5 (up to 100,000 tokens per request) | $0.10 | $0.50 |
+
+<Ais09CostDemo />
+
+Move the number of questions from 4 to 8. The cost more than doubles, because of the history from section 2.
+
+The real numbers are in `usage`, in every response. Write them to your log from the first day, together with the feature that caused them. The calculator above is an estimate and leaves out the tokens for thinking.
+
+Which model? Start with a strong one and find out whether the task can be done at all. Then try a cheaper one and compare the results. How to compare them is part of [post 11](/ai-swe-production/).
+
+> **Say it in an interview:** Cost is tokens in and out times the price. I log the usage per feature, keep the history short and choose the cheapest model that passes our test questions.
+
+Until now, every call has worked. In real life, some fail.
+
+## 6. When a call fails
+
+> Set a time limit, try again only when repeating can help, and have an answer ready for when it does not.
+
+<Ais09RetryDemo />
+
+You know the rules from other services. Wait a little longer after each attempt, follow `retry-after`, and stop after a few attempts. The official libraries already do this: by default, two further attempts for overload, rate limits and connection problems. **Do not write a second loop around it.** Three attempts outside times three inside makes nine requests, just when the service is overloaded.
+
+We checked it with a fake server that answers with 529 again and again: three requests, then the error arrives in our code.
+
+What you do have to set is the time limit. The Go library waits up to ten minutes by default. No customer waits that long:
+
+```go
+ctx, cancel := context.WithTimeout(ctx, 20*time.Second)
+defer cancel()
+```
+
+And at the end, there is a person in front of the screen. "I cannot answer at the moment. You find your orders under Orders, and support under this number" is a good answer. The rest of the app has to keep working without the assistant.
+
+> **Say it in an interview:** The SDK retries temporary errors, so I add a time limit and a fallback. A request that is wrong is not repeated, and the app works without the assistant.
+
+Our assistant is polite, quick and robust. Now a customer asks: "Was my order number 7 matched?" It cannot know. It has never seen our orders, and it does not know our rules either. That is the next post.
+
+## Remember this
+
+1. A request: model, system prompt, messages, token limit. The key stays on the server.
+2. The API forgets. Your service keeps the history.
+3. Streaming shortens the wait for the reader, not the total time.
+4. A schema guarantees the form. You check the content.
+5. Costs: tokens in and out. History makes long conversations expensive.
+6. The SDK retries already. You add a time limit and a fallback.
+
+## Asked in interviews
+
+<InterviewQ q="How does a chatbot remember what was said before?" label="Suggested answer">
+- The API itself does not remember. My service stores the conversation and sends it with each request.
+- So each request grows, and with it the cost and the waiting time.
+- For long conversations I limit the history or replace old parts with a summary.
+</InterviewQ>
+
+<InterviewQ q="How do you get reliable JSON from an LLM?" label="Suggested answer">
+- I use structured output with a schema instead of asking for JSON in the prompt.
+- I look at the stop reason, because an answer that was cut off is not usable.
+- I validate the values like user input. The schema only guarantees the format.
+</InterviewQ>
+
+<InterviewQ q="The LLM service is slow or down. What happens in your app?" label="Suggested answer">
+- There is a time limit, and temporary errors are repeated a few times with growing pauses.
+- After that, the user gets a clear message and another way to the information.
+- The core of the app does not depend on the assistant.
+</InterviewQ>
+
+<InterviewQ q="How would you reduce the cost of an LLM feature?" label="Suggested answer">
+- First I measure: tokens per request and per feature, from the usage in the response.
+- Then I send less: shorter history, only the text that is needed, prompt caching for the repeated part.
+- Then I try a cheaper model and compare the quality with fixed test questions.
+</InterviewQ>
+
+<InterviewQ q="Why not call the API directly from the mobile app?" label="Suggested answer">
+- The key would be in the app, and anybody could take it out and use it.
+- On the server I can check the login, limit requests per customer and write logs.
+- I can also change the prompt or the model without publishing a new version of the app.
+</InterviewQ>
+
+</En>
+
+<Vi>
+
+[Bài trước](/ai-swe-interview-answers/) kết thúc bằng câu hỏi: "Bạn đã từng xây gì với LLM chưa?" Bài này và hai bài sau sẽ xây một thứ nhỏ. Khách của công ty chứng khoán ngày nào cũng hỏi những câu giống nhau: "Khi nào tiền về?", "Lệnh của tôi khớp chưa?" Ta xây một trợ lý để trả lời. Nó chỉ được đọc, không bao giờ được đặt lệnh.
+
+Bạn không cần trở thành AI engineer để làm việc này. Nhìn từ bên ngoài, LLM là một dịch vụ web như bao dịch vụ khác. Bạn gửi request, nhận response, và đôi khi nhận lỗi.
+
+Code viết bằng Go, giống hệ thống đặt lệnh. Nó nằm ở `demo/ai-swe/assistant/` trong [repo của trang này](https://github.com/learnwithkhang/learnwithkhang.github.io) và được test với một server giả. Các câu trả lời của trợ lý trong demo của bài này là do người viết soạn.
+
+## 1. Một request gồm những gì?
+
+> Request gồm model, chỉ dẫn, cuộc trò chuyện tới lúc này, và giới hạn cho độ dài câu trả lời.
+
+<Ais09Request />
+
+Viết bằng Go, với thư viện chính thức:
+
+```go
+msg, err := c.Messages.New(ctx, anthropic.MessageNewParams{
+	Model:     "claude-opus-5-6",
+	MaxTokens: 4000,
+	System:    []anthropic.TextBlockParam{{Text: role}},
+	Messages:  history,
+})
+```
+
+- **`System`** chứa những điều luôn áp dụng: "Bạn là trợ lý khách hàng của một công ty chứng khoán. Trả lời tối đa ba câu ngắn." Phần này do bạn viết, không phải khách.
+- **`Messages`** luân phiên giữa `user` và `assistant`.
+- **`MaxTokens`** cắt ngang câu trả lời, chứ không khiến model viết ngắn. Phần suy nghĩ của model cũng bị tính vào, nên hãy để dư.
+
+Khi nhận response, hãy xem `stop_reason` trước khi dùng nội dung. `end_turn` là đã trả lời xong. `max_tokens` là bị cắt giữa chừng. `refusal` là model từ chối.
+
+API key phải nằm trên server của bạn. Nếu để trong app điện thoại hay trang web, ai cũng đọc được và gửi request bằng tiền của bạn.
+
+> **Nói khi phỏng vấn:** Request có model, system prompt, các message và giới hạn token. Server của mình là bên gọi, nên key không bao giờ xuống tới client, và mình kiểm tra vì sao câu trả lời dừng.
+
+Câu hỏi đầu chạy tốt. Khách hỏi câu thứ hai thì trợ lý đã quên câu đầu. Vì sao?
+
+## 2. API không nhớ gì
+
+> Mỗi request đứng một mình. Những gì model cần biết từ trước đều phải gửi lại.
+
+<Ais09HistoryDemo />
+
+Bạn đã biết điều này từ bài 1 và bài 2: model chỉ thấy context window. Khi dùng Claude Code, harness giữ lịch sử giúp bạn. Giờ thì **bạn** chính là harness:
+
+```go
+history = append(history, msg.ToParam())        // câu trả lời
+history = append(history, nextQuestion)         // câu hỏi mới
+```
+
+Có hai hệ quả:
+
+- **Bạn phải lưu cuộc trò chuyện,** trong database của mình, gắn với đúng một khách. Lẫn hai cuộc trò chuyện với nhau là cho khách này thấy dữ liệu của khách kia.
+- **Trò chuyện càng dài thì mỗi câu càng tốn,** vì mọi thứ được gửi lại. Hãy đặt giới hạn: dài tới mức nào đó thì bắt đầu lại, hoặc thay phần cũ bằng bản tóm tắt.
+
+> **Nói khi phỏng vấn:** API không lưu trạng thái. Service của mình lưu cuộc trò chuyện và gửi kèm mỗi request, nên mình cũng là người quyết bỏ bớt gì khi nó dài ra.
+
+Câu trả lời giờ đã khớp với cuộc trò chuyện. Nhưng khách phải nhìn ô trống mất vài giây.
+
+## 3. Streaming: viết tới đâu hiện tới đó
+
+> Với streaming, server gửi câu trả lời thành từng mẩu nhỏ trong lúc model vẫn đang viết.
+
+<Ais09StreamDemo />
+
+Làm được vậy là nhờ điều bạn học ở bài 1: model viết từng token một. Streaming chuyển token đi ngay chứ không gom lại.
+
+```go
+var stop anthropic.StopReason
+for stream.Next() {
+	switch event := stream.Current().AsAny().(type) {
+	case anthropic.ContentBlockDeltaEvent:
+		if delta, ok := event.Delta.AsAny().(anthropic.TextDelta); ok {
+			show(delta.Text)
+		}
+	case anthropic.MessageDeltaEvent:
+		stop = event.Delta.StopReason
+	}
+}
+if err := stream.Err(); err != nil {
+	return err
+}
+if stop != anthropic.StopReasonEndTurn {
+	return fmt.Errorf("%w: stopped with %q", errNoAnswer, stop)
+}
+return nil
+```
+
+Đừng quên phần kiểm tra ở cuối. Kết nối có thể đứt giữa chừng, hoặc câu trả lời chạm giới hạn độ dài, khi nửa câu trả lời đã nằm trên màn hình. Lúc đó phải nói cho khách biết: "Câu trả lời bị gián đoạn. Thử lại nhé?"
+
+Khi nào không cần streaming? Khi không có người ngồi đọc. Một job chạy đêm, hoặc câu trả lời mà code phải kiểm tra trước, thì không dùng sẽ đơn giản hơn.
+
+> **Nói khi phỏng vấn:** Streaming không làm câu trả lời xong sớm hơn, nó làm người đọc thấy đỡ phải chờ. Mình xử lý trường hợp bị đứt giữa chừng, và không dùng khi code là bên xử lý câu trả lời.
+
+Nhắc tới code: làm sao chương trình đọc được một câu trả lời mỗi lần nói một kiểu?
+
+## 4. Trả lời dưới dạng dữ liệu
+
+> Với structured output, bạn đưa ra một schema, và câu trả lời là JSON theo đúng schema đó.
+
+Ta muốn phân loại tin nhắn trước khi trả lời: hỏi về lệnh, về tiền, hay về tài khoản?
+
+<Ais09DataDemo />
+
+```go
+OutputConfig: anthropic.OutputConfigParam{
+	Format: anthropic.JSONOutputFormatParam{Schema: topicSchema},
+},
+```
+
+Trong schema, `kind` chỉ được là `order`, `cash`, `account` hoặc `other`. Hãy cho model một lối thoát như `other`. Nếu không, tin nhắn chẳng thuộc nhóm nào vẫn bị ép vào một nhóm.
+
+**Schema đảm bảo hình thức, không đảm bảo sự thật.** `{"kind":"order","order_id":"7"}` hoàn toàn hợp lệ dù khách viết 17. Vậy hãy kiểm tra nội dung như kiểm tra một form người dùng điền: lệnh này có tồn tại không, có phải của khách này không?
+
+Vẫn có những trường hợp không có kết quả dùng được, ví dụ khi câu trả lời bị cắt. Vì vậy ở đây code cũng xem `stop_reason` trước.
+
+> **Nói khi phỏng vấn:** Khi code là bên dùng câu trả lời, mình định nghĩa schema. Như vậy cố định được định dạng. Mình vẫn kiểm tra giá trị, vì định dạng đúng vẫn có thể chứa con số sai.
+
+Nó chạy rồi, và có người hỏi hết bao nhiêu tiền.
+
+## 5. Tốn bao nhiêu?
+
+> Bạn trả tiền theo token: phần gửi đi và phần model viết ra. Token viết ra đắt gấp khoảng năm lần.
+
+Giá cho một triệu token, đọc ngày 28/12/2026:
+
+| Model | Đầu vào | Đầu ra |
+|---|---|---|
+| Claude Opus 5.6 | $4 | $20 |
+| Claude Sonnet 5.6 | $2 | $10 |
+| Claude Haiku 5.5 (tối đa 100.000 token mỗi request) | $0,10 | $0,50 |
+
+<Ais09CostDemo />
+
+Hãy kéo số câu hỏi từ 4 lên 8. Chi phí tăng hơn gấp đôi, vì phần lịch sử ở mục 2.
+
+Con số thật nằm trong `usage` của mỗi response. Hãy ghi vào log từ ngày đầu tiên, kèm tên tính năng đã dùng tới nó. Bảng tính ở trên chỉ là ước lượng và chưa tính token suy nghĩ.
+
+Chọn model nào? Bắt đầu bằng một model mạnh để biết việc này có làm được hay không. Sau đó thử model rẻ hơn rồi so kết quả. So bằng cách nào thì có trong [bài 11](/ai-swe-production/).
+
+> **Nói khi phỏng vấn:** Chi phí là token vào và ra nhân với giá. Mình ghi log usage theo từng tính năng, giữ lịch sử ngắn, và chọn model rẻ nhất mà vẫn qua được bộ câu hỏi kiểm tra.
+
+Tới giờ lần gọi nào cũng thành công. Ngoài đời thì sẽ có lần lỗi.
+
+## 6. Khi gọi bị lỗi
+
+> Đặt giới hạn thời gian, chỉ thử lại khi việc đó có ích, và chuẩn bị sẵn câu trả lời cho lúc không cứu được.
+
+<Ais09RetryDemo />
+
+Bạn đã biết quy tắc này từ các dịch vụ khác. Sau mỗi lần thử thì chờ lâu hơn một chút, làm theo `retry-after`, và thử vài lần thì dừng. Thư viện chính thức đã làm sẵn: mặc định thử thêm hai lần khi quá tải, vượt giới hạn tần suất hoặc lỗi kết nối. **Đừng viết thêm một vòng lặp bên ngoài.** Ba lần ở ngoài nhân ba lần ở trong thành chín request, đúng vào lúc dịch vụ đang quá tải.
+
+Ta đã thử với một server giả cứ trả về 529: có ba request, rồi lỗi mới về tới code của ta.
+
+Thứ bạn phải tự đặt là giới hạn thời gian. Thư viện Go mặc định chờ tới mười phút. Không khách nào chờ lâu như vậy:
+
+```go
+ctx, cancel := context.WithTimeout(ctx, 20*time.Second)
+defer cancel()
+```
+
+Và cuối cùng, trước màn hình là một con người. "Hiện tôi chưa trả lời được. Bạn xem lệnh ở mục Lệnh, hoặc gọi hỗ trợ theo số này" là một câu trả lời tốt. Phần còn lại của app phải chạy được khi không có trợ lý.
+
+> **Nói khi phỏng vấn:** SDK đã tự thử lại với lỗi tạm thời, nên mình thêm giới hạn thời gian và phương án dự phòng. Request sai thì không gửi lại, và app vẫn chạy khi không có trợ lý.
+
+Trợ lý của ta giờ lịch sự, nhanh và chịu được lỗi. Rồi một khách hỏi: "Lệnh số 7 của tôi khớp chưa?" Nó không thể biết. Nó chưa từng thấy lệnh nào của ta, và cũng không biết quy định của ta. Đó là bài tiếp theo.
+
+## Cần nhớ
+
+1. Request: model, system prompt, message, giới hạn token. Key nằm trên server.
+2. API không nhớ. Service của bạn giữ lịch sử.
+3. Streaming giúp người đọc đỡ phải chờ, không rút ngắn tổng thời gian.
+4. Schema đảm bảo hình thức. Bạn kiểm tra nội dung.
+5. Chi phí: token vào và ra. Lịch sử khiến cuộc trò chuyện dài trở nên đắt.
+6. SDK đã tự thử lại. Bạn thêm giới hạn thời gian và phương án dự phòng.
+
+## Câu hỏi phỏng vấn
+
+<InterviewQ q="Chatbot nhớ những gì đã nói trước đó bằng cách nào?" label="Gợi ý trả lời">
+- Bản thân API không nhớ. Service của mình lưu cuộc trò chuyện và gửi kèm mỗi request.
+- Vì vậy request lớn dần, chi phí và thời gian chờ cũng tăng theo.
+- Khi trò chuyện dài, mình giới hạn lịch sử hoặc thay phần cũ bằng bản tóm tắt.
+</InterviewQ>
+
+<InterviewQ q="Làm sao lấy được JSON đáng tin từ LLM?" label="Gợi ý trả lời">
+- Mình dùng structured output với schema, thay vì chỉ xin JSON trong prompt.
+- Mình xem lý do dừng, vì câu trả lời bị cắt thì không dùng được.
+- Mình kiểm tra giá trị như dữ liệu người dùng nhập. Schema chỉ đảm bảo định dạng.
+</InterviewQ>
+
+<InterviewQ q="Dịch vụ LLM bị chậm hoặc sập. App của bạn sẽ thế nào?" label="Gợi ý trả lời">
+- Có giới hạn thời gian, và lỗi tạm thời được thử lại vài lần, mỗi lần chờ lâu hơn.
+- Sau đó người dùng nhận một thông báo rõ ràng và một lối khác để có thông tin.
+- Phần cốt lõi của app không phụ thuộc vào trợ lý.
+</InterviewQ>
+
+<InterviewQ q="Bạn giảm chi phí cho một tính năng dùng LLM như thế nào?" label="Gợi ý trả lời">
+- Trước hết mình đo: token theo từng request và từng tính năng, lấy từ usage trong response.
+- Sau đó gửi ít đi: lịch sử ngắn hơn, chỉ đoạn văn bản cần thiết, prompt caching cho phần lặp lại.
+- Rồi thử model rẻ hơn và so chất lượng bằng bộ câu hỏi cố định.
+</InterviewQ>
+
+<InterviewQ q="Sao không gọi API thẳng từ app điện thoại?" label="Gợi ý trả lời">
+- Key sẽ nằm trong app, ai cũng lấy ra dùng được.
+- Ở server, mình kiểm tra đăng nhập, giới hạn số request mỗi khách và ghi log được.
+- Mình cũng đổi được prompt hoặc model mà không phải phát hành bản app mới.
+</InterviewQ>
+
+</Vi>

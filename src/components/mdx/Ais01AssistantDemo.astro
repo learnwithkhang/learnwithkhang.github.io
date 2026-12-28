@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais01AssistantDemo.tsx';
+---
+<DemoFrame title="One question, three stages of training" titleVi="Một câu hỏi, ba giai đoạn huấn luyện">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Before the extra training the model continues your question with more questions; afterwards it answers.</span><span data-lang-vi>Trước khi huấn luyện thêm, model viết tiếp bằng các câu hỏi khác; sau đó nó mới trả lời.</span></p>
+  </noscript>
+</DemoFrame>

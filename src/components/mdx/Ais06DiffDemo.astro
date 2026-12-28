@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais06DiffDemo.tsx';
+---
+<DemoFrame title="Read a diff in this order" titleVi="Đọc diff theo thứ tự này">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Files, tests, the risky core, error paths, then the rest.</span><span data-lang-vi>Danh sách file, test, phần lõi rủi ro, nhánh lỗi, rồi phần còn lại.</span></p>
+  </noscript>
+</DemoFrame>

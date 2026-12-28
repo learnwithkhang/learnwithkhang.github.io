@@ -1,0 +1,423 @@
+{
+  "id": "set-05",
+  "title": {
+    "en": "Online exam grading tool",
+    "vi": "Công cụ chấm thi trực tuyến"
+  },
+  "context": {
+    "text": {
+      "en": "A school lets AI write a tool that grades online exams.\n• A pass needs at least 50 points\n• Half points are allowed\n• Grades go straight to the school record",
+      "vi": "Một trường dùng AI viết công cụ chấm thi trực tuyến.\n• Từ 50 điểm trở lên là đạt\n• Có điểm lẻ nửa điểm\n• Điểm được ghi thẳng vào học bạ"
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ06Set5",
+        "alt": {
+          "en": "Answers from students go to a grading tool, and the grades go to the school record.",
+          "vi": "Bài làm của học sinh đi vào công cụ chấm điểm, điểm được ghi vào học bạ."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s05q1",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Almost right",
+      "stem": {
+        "en": "The code stores points as whole numbers and cuts off the rest. What happens to a student with 49.5 points and one with 50.5?",
+        "vi": "Code lưu điểm bằng số nguyên và bỏ phần lẻ. Học sinh 49,5 điểm và học sinh 50,5 điểm sẽ ra sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Both of them fail",
+            "vi": "Cả hai đều trượt"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Both of them pass",
+            "vi": "Cả hai đều đạt"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Pass or fail is right, the points are wrong",
+            "vi": "Đạt hay trượt thì đúng, số điểm thì sai"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The tool stops and asks a teacher to decide this",
+            "vi": "Công cụ dừng lại và nhờ giáo viên quyết định giúp"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "49 fails and 50 passes, which looks correct. A test that checks only pass or fail would stay green while each record loses half a point.",
+          "vi": "49 trượt, 50 đạt, nhìn có vẻ đúng. Test chỉ xem đạt hay trượt thì vẫn xanh, trong khi học bạ bị mất nửa điểm."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "50.5 becomes 50, and 50 is a pass.",
+            "vi": "50,5 thành 50, mà 50 thì đạt."
+          },
+          "b": {
+            "en": "Cutting off never rounds up: 49.5 becomes 49.",
+            "vi": "Bỏ phần lẻ không bao giờ làm tròn lên: 49,5 thành 49."
+          },
+          "d": {
+            "en": "Nothing in the code does that. It continues silently.",
+            "vi": "Trong code không có gì làm vậy. Nó cứ lẳng lặng chạy tiếp."
+          }
+        },
+        "reread": {
+          "anchor": "2-almost-right",
+          "label": {
+            "en": "Almost right",
+            "vi": "Gần đúng"
+          }
+        },
+        "say": {
+          "en": "I check the value itself, not only the outcome.",
+          "vi": "Mình kiểm tra cả con số, không chỉ kết luận cuối."
+        }
+      },
+      "ref": "Almost right"
+    },
+    {
+      "id": "s05q2",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "why",
+      "topic": "Ask for evidence",
+      "stem": {
+        "en": "The agent reports \"All 40 tests pass\". Why ask for the command output from after the last edit?",
+        "vi": "Agent báo \"Cả 40 test đều qua\". Vì sao cần hỏi kết quả lệnh chạy sau lần sửa cuối?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The agent cannot run tests itself",
+            "vi": "Agent không tự chạy test được"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Only that output describes the current code",
+            "vi": "Chỉ kết quả đó ứng với code hiện tại"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Forty tests are too many to pass at the same time",
+            "vi": "Bốn mươi test là quá nhiều để có thể cùng qua hết"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The output repairs mistakes that are still in the code",
+            "vi": "Kết quả này sẽ tự sửa những lỗi còn sót lại trong code"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The sentence may refer to an earlier run or to none. The output shows what was run and on which state.",
+          "vi": "Câu đó có thể nói về lần chạy trước, hoặc chẳng có lần chạy nào. Kết quả lệnh cho biết đã chạy gì và lúc nào."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It usually can. The question is when it did.",
+            "vi": "Thường thì nó chạy được. Vấn đề là chạy lúc nào."
+          },
+          "c": {
+            "en": "The number is no obstacle.",
+            "vi": "Số lượng không phải là trở ngại."
+          },
+          "d": {
+            "en": "Output shows a state. It repairs nothing.",
+            "vi": "Kết quả chỉ cho thấy tình trạng, không sửa gì cả."
+          }
+        },
+        "reread": {
+          "anchor": "6-ask-for-evidence",
+          "label": {
+            "en": "Ask for evidence",
+            "vi": "Đòi bằng chứng"
+          }
+        },
+        "say": {
+          "en": "Fresh output, not a sentence about it.",
+          "vi": "Cần kết quả mới chạy, không cần câu kể lại."
+        }
+      },
+      "ref": "Ask for evidence"
+    },
+    {
+      "id": "s05q3",
+      "level": "analyze",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "A fresh reviewer, and its limits",
+      "stem": {
+        "en": "Two students found that changing the exam number in the address shows other people's grades. All tests were green. Which two statements explain this?",
+        "vi": "Hai học sinh phát hiện đổi mã bài thi trên địa chỉ web là xem được điểm người khác. Mọi test đều xanh. Hai câu nào giải thích đúng?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "No test asked who may see a grade",
+            "vi": "Không test nào hỏi ai được xem điểm"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The tests were run on the wrong computer",
+            "vi": "Các test đã được chạy trên nhầm máy tính"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The code never checks the owner",
+            "vi": "Code không hề kiểm tra chủ bài thi"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The students found a browser bug",
+            "vi": "Học sinh tìm ra lỗi trình duyệt"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "Green tests turn red only after a release",
+            "vi": "Test xanh chỉ chuyển sang đỏ sau khi phát hành"
+          }
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A test answers only its own question. A reviewer who asks \"who may do this?\" finds this kind of gap.",
+          "vi": "Mỗi test chỉ trả lời câu hỏi của nó. Người review hỏi \"ai được làm việc này?\" mới tìm ra lỗ hổng kiểu này."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "The place does not matter. The question was never asked.",
+            "vi": "Chạy ở đâu không quan trọng. Câu hỏi đó chưa từng được đặt ra."
+          },
+          "d": {
+            "en": "The browser only sends the address. The server answers.",
+            "vi": "Trình duyệt chỉ gửi địa chỉ đi. Máy chủ mới là bên trả lời."
+          },
+          "e": {
+            "en": "Tests do not change by themselves.",
+            "vi": "Test không tự thay đổi."
+          }
+        },
+        "reread": {
+          "anchor": "5-a-fresh-reviewer-and-its-limits",
+          "label": {
+            "en": "A fresh reviewer, and its limits",
+            "vi": "Người review mới, và giới hạn của cách này"
+          }
+        },
+        "say": {
+          "en": "For each path I ask: who is allowed to do this?",
+          "vi": "Với mỗi luồng mình đều hỏi: ai được phép làm việc này?"
+        }
+      },
+      "ref": "A fresh reviewer, and its limits"
+    },
+    {
+      "id": "s05q4",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "List the edge cases yourself, then make them tests",
+      "stem": {
+        "en": "A test failed for an answer with accents, \"Đà Nẵng\". In the next version the code contains: if answer == \"Đà Nẵng\", return full points. What happened?",
+        "vi": "Một test bị lỗi với câu trả lời có dấu \"Đà Nẵng\". Ở bản sau, code có đoạn: nếu câu trả lời là \"Đà Nẵng\" thì cho trọn điểm. Chuyện gì đã xảy ra?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The cause was found and solved for every accent",
+            "vi": "Đã tìm ra nguyên nhân và xử lý được cho mọi loại dấu"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The test was wrong and got corrected",
+            "vi": "Test vốn sai và đã được sửa lại"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The tool learned a new city from the exam answers",
+            "vi": "Công cụ đã học thêm một thành phố từ bài làm"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The code was fitted to the test, not the rule",
+            "vi": "Code được viết để khớp test, không theo quy tắc"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "One test is green and the problem remains. A second test with another accented word reveals it at once.",
+          "vi": "Một test xanh lên nhưng vấn đề vẫn còn. Thêm một test với từ có dấu khác là lộ ngay."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Any other word with accents still fails.",
+            "vi": "Mọi từ có dấu khác vẫn bị lỗi."
+          },
+          "b": {
+            "en": "The test is unchanged. The code got a special case.",
+            "vi": "Test vẫn giữ nguyên. Chính code có thêm ca đặc biệt."
+          },
+          "c": {
+            "en": "Nothing was learned. One word was written into the code.",
+            "vi": "Không có gì được học. Chỉ là một từ bị viết cứng vào code."
+          }
+        },
+        "reread": {
+          "anchor": "3-list-the-edge-cases-yourself-then-make-them-tests",
+          "label": {
+            "en": "List the edge cases yourself, then make them tests",
+            "vi": "Tự liệt kê trường hợp biên, rồi biến thành test"
+          }
+        },
+        "say": {
+          "en": "I look for special cases that match a test value.",
+          "vi": "Mình để ý những ca đặc biệt trùng đúng giá trị trong test."
+        }
+      },
+      "ref": "List the edge cases yourself, then make them tests"
+    },
+    {
+      "id": "s05q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "diagnose",
+      "topic": "Tell it in an interview",
+      "stem": {
+        "en": "In an interview, a developer says: \"I have used AI on this tool for a year, and it has never been wrong.\" What is the best judgement?",
+        "vi": "Khi phỏng vấn, một lập trình viên nói: \"Mình dùng AI cho công cụ này một năm rồi và nó chưa từng sai.\" Nhận định nào đúng nhất?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "They write better requests than others",
+            "vi": "Họ viết yêu cầu giỏi hơn người khác"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "They probably did not notice the mistakes",
+            "vi": "Nhiều khả năng họ đã không nhận ra lỗi"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The tool must be too simple to contain a mistake",
+            "vi": "Công cụ này chắc là quá đơn giản nên không thể sai được"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "AI has become reliable enough to skip the review",
+            "vi": "AI đã đủ đáng tin để không cần phải review nữa"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Mistakes are normal. A strong answer names one, how it was noticed and what changed afterwards.",
+          "vi": "Có lỗi là bình thường. Câu trả lời tốt nêu được một lỗi, phát hiện bằng cách nào và sau đó đã thay đổi gì."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Good requests help. They do not remove every mistake.",
+            "vi": "Yêu cầu tốt có giúp, nhưng không loại bỏ được mọi lỗi."
+          },
+          "c": {
+            "en": "Limits and half points already offer enough chances.",
+            "vi": "Chỉ riêng ranh giới và điểm lẻ đã đủ chỗ để sai."
+          },
+          "d": {
+            "en": "A claim without evidence does not support that.",
+            "vi": "Một lời nói không có bằng chứng thì không đủ để kết luận vậy."
+          }
+        },
+        "reread": {
+          "anchor": "7-tell-it-in-an-interview",
+          "label": {
+            "en": "Tell it in an interview",
+            "vi": "Kể khi phỏng vấn"
+          }
+        },
+        "say": {
+          "en": "I can name a mistake AI made and how I caught it.",
+          "vi": "Mình kể được một lỗi AI đã mắc và mình phát hiện ra sao."
+        }
+      },
+      "ref": "Tell it in an interview"
+    }
+  ]
+}

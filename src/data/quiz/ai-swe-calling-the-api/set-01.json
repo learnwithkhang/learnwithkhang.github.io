@@ -1,0 +1,405 @@
+{
+  "id": "set-01",
+  "title": {
+    "en": "Must-know: requests and memory",
+    "vi": "Bắt buộc nắm: request và trí nhớ"
+  },
+  "context": {
+    "text": {
+      "en": "Direct questions on what is in a request and what the API keeps.",
+      "vi": "Câu hỏi thẳng về request gồm gì và API có giữ lại gì không."
+    }
+  },
+  "questions": [
+    {
+      "id": "s01q1",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "What is in a request?",
+      "stem": {
+        "en": "An answer from the API carries stop_reason \"max_tokens\". What does that tell you?",
+        "vi": "Câu trả lời từ API có stop_reason là \"max_tokens\". Điều đó cho biết gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The model declined to answer for safety reasons",
+            "vi": "Model từ chối trả lời vì lý do an toàn"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The answer is complete",
+            "vi": "Câu trả lời đã đầy đủ"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The answer was cut off at the limit",
+            "vi": "Câu trả lời bị cắt khi chạm giới hạn"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The account has no credit left for this month",
+            "vi": "Tài khoản đã hết tiền cho tháng này"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The token limit ends the text wherever it happens to be, even in the middle of a word.",
+          "vi": "Giới hạn token cắt ngang nội dung ở bất cứ đâu, kể cả giữa một chữ."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "That would be the stop reason \"refusal\".",
+            "vi": "Trường hợp đó stop_reason là \"refusal\"."
+          },
+          "b": {
+            "en": "A finished answer stops with \"end_turn\".",
+            "vi": "Trả lời xong thì stop_reason là \"end_turn\"."
+          },
+          "d": {
+            "en": "That is reported as an error, not in a normal answer.",
+            "vi": "Chuyện đó được báo bằng lỗi, không nằm trong câu trả lời bình thường."
+          }
+        },
+        "reread": {
+          "anchor": "1-what-is-in-a-request",
+          "label": {
+            "en": "What is in a request?",
+            "vi": "Một request gồm những gì?"
+          }
+        },
+        "say": {
+          "en": "I check why an answer stopped before I use it.",
+          "vi": "Mình xem vì sao câu trả lời dừng rồi mới dùng."
+        }
+      },
+      "ref": "What is in a request?"
+    },
+    {
+      "id": "s01q2",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "The API does not remember",
+      "stem": {
+        "en": "What does the API know about a request that you sent one minute ago?",
+        "vi": "API biết gì về request bạn vừa gửi một phút trước?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Only what the new request repeats",
+            "vi": "Chỉ những gì request mới nhắc lại"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Everything that was sent with the same API key today",
+            "vi": "Mọi thứ đã gửi bằng cùng API key trong hôm nay"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The last answer",
+            "vi": "Câu trả lời cuối"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A short summary that the model wrote for itself",
+            "vi": "Bản tóm tắt ngắn mà model tự viết cho mình"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Each request stands alone. The model sees what is in it and nothing else.",
+          "vi": "Mỗi request đứng một mình. Model chỉ thấy những gì nằm trong đó."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "A shared key does not connect requests with each other.",
+            "vi": "Dùng chung key không làm các request nối với nhau."
+          },
+          "c": {
+            "en": "That has to be sent again as well.",
+            "vi": "Câu đó cũng phải gửi lại."
+          },
+          "d": {
+            "en": "A plain request leaves nothing behind.",
+            "vi": "Một request bình thường không để lại gì cả."
+          }
+        },
+        "reread": {
+          "anchor": "2-the-api-does-not-remember",
+          "label": {
+            "en": "The API does not remember",
+            "vi": "API không nhớ gì"
+          }
+        },
+        "say": {
+          "en": "The API is stateless, my service keeps the history.",
+          "vi": "API không lưu trạng thái, service của mình giữ lịch sử."
+        }
+      },
+      "ref": "The API does not remember"
+    },
+    {
+      "id": "s01q3",
+      "level": "understand",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "What is in a request?",
+      "stem": {
+        "en": "Why should a mobile app send questions through your own server and not straight to the LLM API?",
+        "vi": "Vì sao app điện thoại nên gửi câu hỏi qua server của bạn thay vì thẳng tới API của LLM?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Phones are not able to open HTTPS connections",
+            "vi": "Điện thoại không mở được kết nối HTTPS"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It makes the answers shorter",
+            "vi": "Để câu trả lời ngắn hơn"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The model only understands requests from servers",
+            "vi": "Model chỉ hiểu các request được gửi từ server"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The key in an app can be taken out",
+            "vi": "Key nằm trong app thì bị lấy ra được"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Whoever has the app has the key and can send requests at your expense. A server also allows limits per customer.",
+          "vi": "Ai có app là có key và gửi request bằng tiền của bạn. Có server thì còn giới hạn được theo từng khách."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Every app that loads data does exactly that.",
+            "vi": "App nào tải dữ liệu cũng làm đúng việc đó."
+          },
+          "b": {
+            "en": "The way to the API has no influence on length.",
+            "vi": "Đi đường nào tới API cũng không ảnh hưởng độ dài."
+          },
+          "c": {
+            "en": "The API cannot tell and does not care.",
+            "vi": "API không phân biệt và cũng không quan tâm."
+          }
+        },
+        "reread": {
+          "anchor": "1-what-is-in-a-request",
+          "label": {
+            "en": "What is in a request?",
+            "vi": "Một request gồm những gì?"
+          }
+        },
+        "say": {
+          "en": "The key stays on the server.",
+          "vi": "Key luôn nằm trên server."
+        }
+      },
+      "ref": "What is in a request?"
+    },
+    {
+      "id": "s01q4",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "whatif",
+      "topic": "What is in a request?",
+      "stem": {
+        "en": "You want short answers. What happens if you only lower the token limit from 4,000 to 60?",
+        "vi": "Bạn muốn câu trả lời ngắn. Nếu chỉ giảm giới hạn token từ 4.000 xuống 60 thì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The model plans its text so that it fits into 60 tokens",
+            "vi": "Model tự sắp xếp nội dung cho vừa đúng 60 token"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Many answers will end in mid-sentence",
+            "vi": "Nhiều câu trả lời sẽ đứt giữa câu"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Nothing changes",
+            "vi": "Không có gì đổi"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The API rejects each request with an error message",
+            "vi": "API từ chối mọi request kèm thông báo lỗi"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Length belongs in the instructions, for example \"at most three short sentences\". The limit is a safety net.",
+          "vi": "Độ dài phải ghi trong chỉ dẫn, ví dụ \"tối đa ba câu ngắn\". Giới hạn chỉ là lưới an toàn."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The limit cuts. It is not an instruction to be brief.",
+            "vi": "Giới hạn chỉ cắt, không phải lời dặn viết ngắn."
+          },
+          "c": {
+            "en": "Any answer beyond 60 tokens is affected.",
+            "vi": "Câu nào quá 60 token đều bị ảnh hưởng."
+          },
+          "d": {
+            "en": "A small limit is allowed.",
+            "vi": "Giới hạn nhỏ vẫn hợp lệ."
+          }
+        },
+        "reread": {
+          "anchor": "1-what-is-in-a-request",
+          "label": {
+            "en": "What is in a request?",
+            "vi": "Một request gồm những gì?"
+          }
+        },
+        "say": {
+          "en": "I ask for short answers and keep the limit as a safety net.",
+          "vi": "Mình dặn trả lời ngắn, còn giới hạn là lưới an toàn."
+        }
+      },
+      "ref": "What is in a request?"
+    },
+    {
+      "id": "s01q5",
+      "level": "analyze",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "The API does not remember",
+      "stem": {
+        "en": "A chat works in tests with one question. In real use, the bot asks \"Which product do you mean?\" after each follow-up. What is the likely cause?",
+        "vi": "Chat chạy tốt khi test một câu hỏi. Khi dùng thật, cứ hỏi tiếp là bot lại hỏi \"Bạn đang nói sản phẩm nào?\". Nguyên nhân có khả năng nhất là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The model is too weak to understand follow-up questions",
+            "vi": "Model quá yếu nên không hiểu được câu hỏi nối tiếp"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The key has expired",
+            "vi": "Key đã hết hạn"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Earlier messages are not being sent",
+            "vi": "Các tin nhắn trước không được gửi kèm"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The token limit for the answers was set far too high",
+            "vi": "Giới hạn token cho câu trả lời được đặt quá cao"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The first question carries everything it needs. A follow-up depends on the history, which only your service can add.",
+          "vi": "Câu đầu tự nó có đủ thông tin. Câu hỏi tiếp thì cần lịch sử, và chỉ service của bạn mới thêm vào được."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Even a strong model cannot use what it never received.",
+            "vi": "Model mạnh cũng không dùng được thứ nó chưa nhận."
+          },
+          "b": {
+            "en": "Then there would be no answer at all.",
+            "vi": "Nếu vậy thì không có câu trả lời nào."
+          },
+          "d": {
+            "en": "A high limit does not remove information.",
+            "vi": "Giới hạn cao không làm mất thông tin."
+          }
+        },
+        "reread": {
+          "anchor": "2-the-api-does-not-remember",
+          "label": {
+            "en": "The API does not remember",
+            "vi": "API không nhớ gì"
+          }
+        },
+        "say": {
+          "en": "Good first answer, confused second one: I check the history.",
+          "vi": "Câu đầu tốt, câu sau lạc đề: mình kiểm tra phần lịch sử."
+        }
+      },
+      "ref": "The API does not remember"
+    }
+  ]
+}

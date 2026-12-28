@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais11EvalDemo.tsx';
+---
+<DemoFrame title="Three versions, ten questions" titleVi="Ba bản, mười câu hỏi">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Version A passes 6 of 10, B with the help centre 10 of 10, C with strict rules also 10 of 10.</span><span data-lang-vi>Bản A đạt 6 trên 10, bản B có tài liệu đạt 10 trên 10, bản C thêm quy tắc chặt cũng 10 trên 10.</span></p>
+  </noscript>
+</DemoFrame>

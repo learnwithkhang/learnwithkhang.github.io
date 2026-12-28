@@ -1,0 +1,405 @@
+{
+  "id": "set-02",
+  "title": {
+    "en": "Must-know: attention, transformer and behaviour",
+    "vi": "Bắt buộc nắm: attention, transformer và cách model cư xử"
+  },
+  "context": {
+    "text": {
+      "en": "Direct questions on what happens inside the model and why it answers the way it does.",
+      "vi": "Câu hỏi thẳng về những gì diễn ra bên trong model và vì sao nó trả lời như vậy."
+    }
+  },
+  "questions": [
+    {
+      "id": "s02q1",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "Attention: how it uses the words before",
+      "stem": {
+        "en": "In attention, what is the key of a token used for?",
+        "vi": "Trong attention, key của một token dùng để làm gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It encrypts the token before it is processed",
+            "vi": "Mã hóa token trước khi token được xử lý"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It is matched with queries to produce a score",
+            "vi": "So khớp với query để cho ra điểm số phù hợp"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It holds the content passed on after a match",
+            "vi": "Chứa nội dung được đưa ra sau khi khớp"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It records where the token stands in the text",
+            "vi": "Ghi lại token đứng ở đâu trong văn bản"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A query says what a token looks for. Comparing it with each key gives the scores that become weights.",
+          "vi": "Query cho biết token đang tìm gì. So query với từng key thì ra điểm, rồi điểm thành trọng số."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Nothing is encrypted. \"Key\" here is meant as in a search.",
+            "vi": "Không có gì được mã hóa. \"Key\" ở đây hiểu theo nghĩa tìm kiếm."
+          },
+          "c": {
+            "en": "That is the value.",
+            "vi": "Đó là value."
+          },
+          "d": {
+            "en": "That is the job of the position information.",
+            "vi": "Đó là việc của thông tin vị trí."
+          }
+        },
+        "reread": {
+          "anchor": "5-attention-how-it-uses-the-words-before",
+          "label": {
+            "en": "Attention: how it uses the words before",
+            "vi": "Attention: cách nó dựa vào các từ phía trước"
+          }
+        },
+        "say": {
+          "en": "Query meets key to give a weight; the weight decides how much value is taken.",
+          "vi": "Query so với key ra trọng số; trọng số quyết định lấy bao nhiêu value."
+        }
+      },
+      "ref": "Attention: how it uses the words before"
+    },
+    {
+      "id": "s02q2",
+      "level": "understand",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "basic",
+      "topic": "The transformer: the whole machine",
+      "stem": {
+        "en": "What can attention do that the feed-forward part of a block cannot?",
+        "vi": "Attention làm được điều gì mà phần feed-forward trong khối không làm được?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Process a token without looking at the others",
+            "vi": "Xử lý một token mà không cần nhìn token khác"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Change its parameters while an answer is written",
+            "vi": "Đổi tham số trong lúc viết câu trả lời"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Decide on its own which token is written next",
+            "vi": "Tự quyết định token nào được viết ra tiếp theo"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Move information from one token over to another",
+            "vi": "Chuyển thông tin từ token này sang token khác"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Attention is the only place in a block where tokens exchange information. Feed-forward then works on each token alone.",
+          "vi": "Trong một khối, chỉ ở attention các token mới trao đổi thông tin. Sau đó feed-forward xử lý riêng từng token."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "That describes the feed-forward part.",
+            "vi": "Đó chính là mô tả của phần feed-forward."
+          },
+          "b": {
+            "en": "No part of the model changes its parameters then.",
+            "vi": "Lúc đó không phần nào của model đổi tham số cả."
+          },
+          "c": {
+            "en": "That happens after the last block, from the final probabilities.",
+            "vi": "Việc đó diễn ra sau khối cuối, dựa trên xác suất cuối cùng."
+          }
+        },
+        "reread": {
+          "anchor": "6-the-transformer-the-whole-machine",
+          "label": {
+            "en": "The transformer: the whole machine",
+            "vi": "Transformer: toàn bộ cỗ máy"
+          }
+        },
+        "say": {
+          "en": "Attention mixes across tokens; feed-forward works within one token.",
+          "vi": "Attention trộn thông tin giữa các token; feed-forward làm việc trong từng token."
+        }
+      },
+      "ref": "The transformer: the whole machine"
+    },
+    {
+      "id": "s02q3",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Same question, different answers",
+      "stem": {
+        "en": "Three candidate tokens have 60%, 30% and 10%. The temperature is lowered from 1 to 0.3. What happens?",
+        "vi": "Ba token có xác suất 60%, 30% và 10%. Temperature giảm từ 1 xuống 0,3. Chuyện gì xảy ra?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The 60% token becomes even more likely",
+            "vi": "Token 60% càng dễ được chọn hơn"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "All three move closer to an equal share",
+            "vi": "Cả ba tiến lại gần mức bằng nhau"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The 10% token becomes the most likely one",
+            "vi": "Token 10% trở thành dễ được chọn nhất"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The shares stay the same, but the answer is shorter",
+            "vi": "Xác suất giữ nguyên, nhưng câu trả lời ngắn hơn"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Low temperature sharpens the distribution: likely tokens gain, unlikely ones lose.",
+          "vi": "Temperature thấp làm phân bố nhọn hơn: token dễ xảy ra được thêm, token khó xảy ra bị bớt."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "That is the effect of a high temperature.",
+            "vi": "Đó là tác dụng của temperature cao."
+          },
+          "c": {
+            "en": "Temperature never changes the order, only the distances.",
+            "vi": "Temperature không đổi thứ tự, chỉ đổi khoảng cách."
+          },
+          "d": {
+            "en": "Temperature acts on the shares, not on the length.",
+            "vi": "Temperature tác động lên xác suất, không phải độ dài."
+          }
+        },
+        "reread": {
+          "anchor": "8-same-question-different-answers",
+          "label": {
+            "en": "Same question, different answers",
+            "vi": "Hỏi giống nhau, đáp khác nhau"
+          }
+        },
+        "say": {
+          "en": "Lower temperature means steadier output, not more correct output.",
+          "vi": "Temperature thấp cho kết quả ổn định hơn, không phải đúng hơn."
+        }
+      },
+      "ref": "Same question, different answers"
+    },
+    {
+      "id": "s02q4",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "diagnose",
+      "topic": "From continuing text to answering you",
+      "stem": {
+        "en": "Given \"Write a test for this function\", a model replies with five more requests of the same kind. What did it most likely not receive?",
+        "vi": "Nhận câu \"Viết test cho hàm này\", model lại viết thêm năm yêu cầu tương tự. Nhiều khả năng nó chưa được gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A larger vocabulary that covers words used in tests",
+            "vi": "Bộ từ vựng lớn hơn, có đủ các từ dùng trong bài test"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A higher temperature that allows more variety",
+            "vi": "Temperature cao hơn để câu chữ đa dạng hơn"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Training on example answers and human ranking",
+            "vi": "Huấn luyện bằng câu trả lời mẫu và xếp hạng của người"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Position numbers that show the order of the words",
+            "vi": "Thông tin vị trí cho biết thứ tự các từ trong câu yêu cầu"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Before that extra training, a model only continues text, and a list of requests is a natural continuation.",
+          "vi": "Khi chưa được huấn luyện thêm, model chỉ viết tiếp văn bản, mà viết tiếp bằng một loạt yêu cầu là chuyện tự nhiên."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It wrote fluent requests, so its vocabulary is sufficient.",
+            "vi": "Nó viết ra yêu cầu trôi chảy, tức là bộ từ vựng đã đủ."
+          },
+          "b": {
+            "en": "More variety would give more varied requests, not an answer.",
+            "vi": "Đa dạng hơn thì chỉ ra các yêu cầu đa dạng hơn, không ra câu trả lời."
+          },
+          "d": {
+            "en": "Its sentences are well formed, so word order is not the issue.",
+            "vi": "Câu nó viết đúng trật tự, nên vấn đề không nằm ở thứ tự từ."
+          }
+        },
+        "reread": {
+          "anchor": "7-from-continuing-text-to-answering-you",
+          "label": {
+            "en": "From continuing text to answering you",
+            "vi": "Từ viết tiếp sang trả lời"
+          }
+        },
+        "say": {
+          "en": "A base model continues; an assistant has been trained to answer.",
+          "vi": "Model gốc chỉ viết tiếp; trợ lý thì đã được dạy trả lời."
+        }
+      },
+      "ref": "From continuing text to answering you"
+    },
+    {
+      "id": "s02q5",
+      "level": "analyze",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 4,
+      "kind": "why",
+      "topic": "Attention: how it uses the words before",
+      "stem": {
+        "en": "During training, why must a token be unable to see the tokens after it?",
+        "vi": "Khi huấn luyện, vì sao một token không được thấy các token đứng sau nó?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "People would then have to label every sentence",
+            "vi": "Khi đó phải có người gắn nhãn cho từng câu"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The scores would no longer add up to 100 percent",
+            "vi": "Các trọng số sẽ không còn cộng lại bằng 100%"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The text would need more tokens than are available",
+            "vi": "Văn bản sẽ cần nhiều token hơn số token hiện có"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It could simply copy the answer it has to predict",
+            "vi": "Nó sẽ chép luôn đáp án mà đáng ra nó phải tự đoán"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The task is to predict the next token. If it were visible, the model would copy it and learn nothing useful for writing.",
+          "vi": "Bài tập là đoán token tiếp theo. Nếu nhìn thấy nó, model chỉ việc chép và không học được gì có ích cho việc viết."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Labels are never needed, because the text contains the answer.",
+            "vi": "Không bao giờ cần gắn nhãn, vì đáp án nằm sẵn trong văn bản."
+          },
+          "b": {
+            "en": "The conversion to weights makes them add up in any case.",
+            "vi": "Bước đổi điểm thành trọng số luôn làm tổng bằng 100%."
+          },
+          "c": {
+            "en": "Hiding or showing tokens does not change how many there are.",
+            "vi": "Che hay không che thì số token vẫn vậy."
+          }
+        },
+        "reread": {
+          "anchor": "5-attention-how-it-uses-the-words-before",
+          "label": {
+            "en": "Attention: how it uses the words before",
+            "vi": "Attention: cách nó dựa vào các từ phía trước"
+          }
+        },
+        "say": {
+          "en": "Later tokens are hidden, so training matches how the model writes: left to right.",
+          "vi": "Token phía sau bị che, để lúc huấn luyện giống lúc viết: từ trái sang phải."
+        }
+      },
+      "ref": "Attention: how it uses the words before"
+    }
+  ]
+}

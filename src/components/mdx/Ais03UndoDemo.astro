@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais03UndoDemo.tsx';
+---
+<DemoFrame title="What can /rewind bring back?" titleVi="/rewind lấy lại được gì?">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>File edits by Claude and the conversation come back. Shell deletions, databases and pushed commits do not.</span><span data-lang-vi>Chỗ Claude sửa và cuộc trò chuyện thì lấy lại được. File bị lệnh shell xóa, database và commit đã push thì không.</span></p>
+  </noscript>
+</DemoFrame>

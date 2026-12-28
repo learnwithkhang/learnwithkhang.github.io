@@ -1,0 +1,32 @@
+---
+import '../../styles/fe-figures.css';
+import FeArrow from './FeArrow.astro';
+---
+<figure class="fef">
+  <div class="fef-scroll">
+    <svg viewBox="0 0 760 226" role="img" aria-label="The app talks to the assistant service, which talks to the Claude API, the help centre search and the orders with read access only.">
+      <rect x="14" y="84" width="110" height="52" rx="10" class="box " />
+      <text x="69" y="115" text-anchor="middle" class="strong">App</text>
+      <rect x="190" y="14" width="300" height="196" rx="10" class="box gold" />
+      <text x="340" y="40" text-anchor="middle" class="h"><tspan data-lang-en>Assistant service</tspan><tspan data-lang-vi>Service trợ lý</tspan></text>
+      <text x="340" y="76" text-anchor="middle" class=""><tspan data-lang-en>login, limit per customer</tspan><tspan data-lang-vi>đăng nhập, giới hạn mỗi khách</tspan></text>
+      <text x="340" y="110" text-anchor="middle" class=""><tspan data-lang-en>conversation, passages, tools</tspan><tspan data-lang-vi>hội thoại, đoạn văn, tool</tspan></text>
+      <text x="340" y="144" text-anchor="middle" class=""><tspan data-lang-en>time limit and fallback</tspan><tspan data-lang-vi>giới hạn thời gian, dự phòng</tspan></text>
+      <text x="340" y="178" text-anchor="middle" class=""><tspan data-lang-en>log for each answer</tspan><tspan data-lang-vi>log cho từng câu trả lời</tspan></text>
+      <rect x="566" y="14" width="180" height="52" rx="10" class="box " />
+      <text x="656" y="45" text-anchor="middle" class="strong"><tspan data-lang-en>Claude API</tspan><tspan data-lang-vi>Claude API</tspan></text>
+      <FeArrow x1={494} y1={112} x2={562} y2={40} />
+      <rect x="566" y="86" width="180" height="52" rx="10" class="box " />
+      <text x="656" y="117" text-anchor="middle" class="strong"><tspan data-lang-en>Help centre search</tspan><tspan data-lang-vi>Tìm trong tài liệu</tspan></text>
+      <FeArrow x1={494} y1={112} x2={562} y2={112} />
+      <rect x="566" y="158" width="180" height="52" rx="10" class="box " />
+      <text x="656" y="189" text-anchor="middle" class="strong"><tspan data-lang-en>Orders (read only)</tspan><tspan data-lang-vi>Lệnh (chỉ đọc)</tspan></text>
+      <FeArrow x1={494} y1={112} x2={562} y2={184} />
+      <FeArrow x1={128} y1={110} x2={186} y2={110} />
+    </svg>
+  </div>
+  <figcaption>
+    <span data-lang-en>The app never talks to the model directly. All limits are in the middle.</span>
+    <span data-lang-vi>App không bao giờ gọi thẳng model. Mọi giới hạn nằm ở giữa.</span>
+  </figcaption>
+</figure>

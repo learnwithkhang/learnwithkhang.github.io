@@ -1,0 +1,18 @@
+---
+// Set map for the quiz of ai-swe-risks.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={180}
+  labelEn="A developer uses an AI tool on a system that stores contracts."
+  labelVi="Lập trình viên dùng công cụ AI trên hệ thống lưu hợp đồng."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Law office documents</tspan><tspan data-lang-vi>Tài liệu văn phòng luật</tspan></text>
+  <Node x={10} y={56} w={166} icon="phone" en="Developer" vi="Lập trình" />
+  <Node x={208} y={56} w={190} icon="doc" en="AI tool" vi="Công cụ AI" />
+  <Node x={430} y={56} w={160} icon="doc" en="Contracts" vi="Hợp đồng" />
+  <Edge pts={[[180,82],[204,82]]} />
+  <Edge pts={[[402,82],[426,82]]} />
+  <text x={16} y={140} class="t-note"><tspan data-lang-en>Contracts and logs contain client names</tspan><tspan data-lang-vi>Hợp đồng và log có tên khách hàng</tspan></text>
+</Frame>

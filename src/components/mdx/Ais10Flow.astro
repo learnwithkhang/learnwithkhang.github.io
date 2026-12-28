@@ -1,0 +1,38 @@
+---
+import '../../styles/fe-figures.css';
+import FeArrow from './FeArrow.astro';
+---
+<figure class="fef">
+  <div class="fef-scroll">
+    <svg viewBox="0 0 760 208" role="img" aria-label="In advance, documents are cut into passages, turned into vectors and stored. For every question, passages are found, put into the request and used for the answer.">
+      <text x="14" y="28" text-anchor="start" class="h"><tspan data-lang-en>Once, in advance</tspan><tspan data-lang-vi>Một lần, làm trước</tspan></text>
+      <rect x="14" y="42" width="166" height="46" rx="10" class="box " />
+      <text x="97" y="71" text-anchor="middle" class="strong"><tspan data-lang-en>Documents</tspan><tspan data-lang-vi>Tài liệu</tspan></text>
+      <FeArrow x1={182} y1={65} x2={199} y2={65} />
+      <rect x="202" y="42" width="166" height="46" rx="10" class="box " />
+      <text x="285" y="71" text-anchor="middle" class="strong"><tspan data-lang-en>Cut into passages</tspan><tspan data-lang-vi>Cắt thành đoạn</tspan></text>
+      <FeArrow x1={370} y1={65} x2={387} y2={65} />
+      <rect x="390" y="42" width="166" height="46" rx="10" class="box " />
+      <text x="473" y="71" text-anchor="middle" class="strong"><tspan data-lang-en>Turn into vectors</tspan><tspan data-lang-vi>Đổi thành vector</tspan></text>
+      <FeArrow x1={558} y1={65} x2={575} y2={65} />
+      <rect x="578" y="42" width="166" height="46" rx="10" class="box " />
+      <text x="661" y="71" text-anchor="middle" class="strong"><tspan data-lang-en>Store</tspan><tspan data-lang-vi>Lưu lại</tspan></text>
+      <text x="14" y="132" text-anchor="start" class="h"><tspan data-lang-en>For every question</tspan><tspan data-lang-vi>Với mỗi câu hỏi</tspan></text>
+      <rect x="14" y="146" width="166" height="46" rx="10" class="box gold" />
+      <text x="97" y="175" text-anchor="middle" class="strong"><tspan data-lang-en>Question</tspan><tspan data-lang-vi>Câu hỏi</tspan></text>
+      <FeArrow x1={182} y1={169} x2={199} y2={169} />
+      <rect x="202" y="146" width="166" height="46" rx="10" class="box gold" />
+      <text x="285" y="175" text-anchor="middle" class="strong"><tspan data-lang-en>Find passages</tspan><tspan data-lang-vi>Tìm đoạn hợp</tspan></text>
+      <FeArrow x1={370} y1={169} x2={387} y2={169} />
+      <rect x="390" y="146" width="166" height="46" rx="10" class="box gold" />
+      <text x="473" y="175" text-anchor="middle" class="strong"><tspan data-lang-en>Put into request</tspan><tspan data-lang-vi>Đưa vào request</tspan></text>
+      <FeArrow x1={558} y1={169} x2={575} y2={169} />
+      <rect x="578" y="146" width="166" height="46" rx="10" class="box gold" />
+      <text x="661" y="175" text-anchor="middle" class="strong"><tspan data-lang-en>Answer</tspan><tspan data-lang-vi>Trả lời</tspan></text>
+    </svg>
+  </div>
+  <figcaption>
+    <span data-lang-en>The upper row changes when the documents change, the lower row runs for each question.</span>
+    <span data-lang-vi>Hàng trên chạy lại khi tài liệu thay đổi, hàng dưới chạy cho từng câu hỏi.</span>
+  </figcaption>
+</figure>

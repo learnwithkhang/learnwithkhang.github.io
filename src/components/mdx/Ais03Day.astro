@@ -1,0 +1,43 @@
+---
+import '../../styles/fe-figures.css';
+import FeArrow from './FeArrow.astro';
+---
+<figure class="fef">
+  <div class="fef-scroll">
+    <svg viewBox="0 0 760 222" role="img" aria-label="In each step Claude does the work and you verify, decide or approve.">
+      <text x="16" y="82" text-anchor="start" class="strong">Claude</text>
+      <text x="16" y="142" text-anchor="start" class="strong"><tspan data-lang-en>You</tspan><tspan data-lang-vi>Bạn</tspan></text>
+      <text x="146" y="28" text-anchor="middle" class="h"><tspan data-lang-en>2. Understand</tspan><tspan data-lang-vi>2. Hiểu code</tspan></text>
+      <rect x="84" y="54" width="124" height="46" rx="10" class="box gold" />
+      <text x="146" y="82" text-anchor="middle" class="muted"><tspan data-lang-en>explains the flow</tspan><tspan data-lang-vi>giải thích luồng</tspan></text>
+      <rect x="84" y="114" width="124" height="46" rx="10" class="box " />
+      <text x="146" y="142" text-anchor="middle" class="muted"><tspan data-lang-en>open key lines</tspan><tspan data-lang-vi>mở dòng chính</tspan></text>
+      <text x="280" y="28" text-anchor="middle" class="h"><tspan data-lang-en>3. Plan</tspan><tspan data-lang-vi>3. Kế hoạch</tspan></text>
+      <rect x="218" y="54" width="124" height="46" rx="10" class="box gold" />
+      <text x="280" y="82" text-anchor="middle" class="muted"><tspan data-lang-en>proposes</tspan><tspan data-lang-vi>đề xuất</tspan></text>
+      <rect x="218" y="114" width="124" height="46" rx="10" class="box " />
+      <text x="280" y="142" text-anchor="middle" class="muted"><tspan data-lang-en>decide, approve</tspan><tspan data-lang-vi>quyết và duyệt</tspan></text>
+      <text x="414" y="28" text-anchor="middle" class="h"><tspan data-lang-en>3-4. Build</tspan><tspan data-lang-vi>3-4. Làm</tspan></text>
+      <rect x="352" y="54" width="124" height="46" rx="10" class="box gold" />
+      <text x="414" y="82" text-anchor="middle" class="muted"><tspan data-lang-en>tests, then code</tspan><tspan data-lang-vi>test rồi code</tspan></text>
+      <rect x="352" y="114" width="124" height="46" rx="10" class="box " />
+      <text x="414" y="142" text-anchor="middle" class="muted"><tspan data-lang-en>watch, stop it</tspan><tspan data-lang-vi>theo dõi, dừng</tspan></text>
+      <text x="548" y="28" text-anchor="middle" class="h"><tspan data-lang-en>5. Review</tspan><tspan data-lang-vi>5. Đọc diff</tspan></text>
+      <rect x="486" y="54" width="124" height="46" rx="10" class="box gold" />
+      <text x="548" y="82" text-anchor="middle" class="muted"><tspan data-lang-en>second opinion</tspan><tspan data-lang-vi>góc nhìn thứ hai</tspan></text>
+      <rect x="486" y="114" width="124" height="46" rx="10" class="box " />
+      <text x="548" y="142" text-anchor="middle" class="muted"><tspan data-lang-en>read every line</tspan><tspan data-lang-vi>đọc từng dòng</tspan></text>
+      <text x="682" y="28" text-anchor="middle" class="h"><tspan data-lang-en>5. Merge</tspan><tspan data-lang-vi>5. Merge</tspan></text>
+      <rect x="620" y="54" width="124" height="46" rx="10" class="box gold" />
+      <text x="682" y="82" text-anchor="middle" class="muted"><tspan data-lang-en>writes commit, PR</tspan><tspan data-lang-vi>viết commit, PR</tspan></text>
+      <rect x="620" y="114" width="124" height="46" rx="10" class="box " />
+      <text x="682" y="142" text-anchor="middle" class="muted"><tspan data-lang-en>approve</tspan><tspan data-lang-vi>bạn duyệt</tspan></text>
+      <FeArrow x1={84} y1={184} x2={748} y2={184} />
+      <text x="416" y="208" text-anchor="middle" class="muted"><tspan data-lang-en>one task, one session</tspan><tspan data-lang-vi>một việc, một phiên</tspan></text>
+    </svg>
+  </div>
+  <figcaption>
+    <span data-lang-en>The numbers are the sections of this post. Sections 6 to 8 are about control along the way.</span>
+    <span data-lang-vi>Các con số là các mục trong bài. Mục 6 đến 8 nói về việc kiểm soát trong suốt quá trình.</span>
+  </figcaption>
+</figure>

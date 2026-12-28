@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais08StageDemo.tsx';
+---
+<DemoFrame title="AI at each stage of your work" titleVi="AI ở từng khâu công việc">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>For each stage: what AI does, what stays with you, and a sentence for the interview.</span><span data-lang-vi>Mỗi khâu: AI làm gì, phần nào của bạn, và một câu để nói khi phỏng vấn.</span></p>
+  </noscript>
+</DemoFrame>

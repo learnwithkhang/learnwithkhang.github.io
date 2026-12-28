@@ -1,0 +1,18 @@
+---
+// Set map for the quiz of ai-swe-giving-work.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={180}
+  labelEn="The booking service holds seats and sends tickets."
+  labelVi="Dịch vụ đặt chỗ giữ ghế và gửi vé."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Train tickets</tspan><tspan data-lang-vi>Vé tàu</tspan></text>
+  <Node x={10} y={56} w={150} icon="phone" en="Traveller" vi="Hành khách" />
+  <Node x={192} y={56} w={200} icon="doc" en="Booking" vi="Dịch vụ đặt chỗ" />
+  <Node x={424} y={56} w={166} icon="doc" en="Email ticket" vi="Vé qua email" />
+  <Edge pts={[[164,82],[188,82]]} />
+  <Edge pts={[[396,82],[420,82]]} />
+  <text x={16} y={140} class="t-note"><tspan data-lang-en>A seat is held for ten minutes during payment</tspan><tspan data-lang-vi>Ghế được giữ mười phút trong lúc thanh toán</tspan></text>
+</Frame>

@@ -1,0 +1,405 @@
+{
+  "id": "set-01",
+  "title": {
+    "en": "Must-know: what a request contains",
+    "vi": "Bắt buộc nắm: một yêu cầu gồm những gì"
+  },
+  "context": {
+    "text": {
+      "en": "Direct questions on describing a task and choosing what the AI should see.",
+      "vi": "Câu hỏi thẳng về cách mô tả công việc và chọn thứ AI cần nhìn thấy."
+    }
+  },
+  "questions": [
+    {
+      "id": "s01q1",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "What a good request contains",
+      "stem": {
+        "en": "In a request to a coding agent, what does the scope tell it?",
+        "vi": "Trong một yêu cầu cho coding agent, phần phạm vi cho nó biết điều gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "How many minutes the task is allowed to take",
+            "vi": "Công việc được phép làm trong bao nhiêu phút"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Which command proves that the work is finished",
+            "vi": "Lệnh nào chứng minh rằng công việc đã xong"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Which files to change and what to leave alone",
+            "vi": "Làm ở những file nào và phải để yên chỗ nào"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Why the customer asked for the change at first",
+            "vi": "Vì sao khách hàng đề nghị thay đổi này từ đầu"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Scope names the files or features that may change, and those that must stay as they are.",
+          "vi": "Phạm vi nêu những file hoặc tính năng được sửa, và những chỗ phải giữ nguyên."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Time is a different limit. Scope is about which parts may change.",
+            "vi": "Thời gian là giới hạn khác. Phạm vi nói về phần nào được phép thay đổi."
+          },
+          "b": {
+            "en": "That is the definition of done.",
+            "vi": "Đó là phần thế nào là xong."
+          },
+          "d": {
+            "en": "Useful background, but it sets no limit.",
+            "vi": "Thông tin nền có ích, nhưng không đặt ra giới hạn nào."
+          }
+        },
+        "reread": {
+          "anchor": "1-what-a-good-request-contains",
+          "label": {
+            "en": "What a good request contains",
+            "vi": "Một yêu cầu tốt gồm những gì"
+          }
+        },
+        "say": {
+          "en": "I say what is in scope and what is not.",
+          "vi": "Mình nói rõ phần nào làm và phần nào không làm."
+        }
+      },
+      "ref": "What a good request contains"
+    },
+    {
+      "id": "s01q2",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "What a good request contains",
+      "stem": {
+        "en": "Which sentence is a usable definition of done?",
+        "vi": "Câu nào dùng được làm định nghĩa \"thế nào là xong\"?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The refund test passes and the old tests still do",
+            "vi": "Test hoàn tiền chạy qua và các test cũ vẫn chạy qua"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The code is clean and follows the best practices",
+            "vi": "Code sạch sẽ và làm theo những cách làm tốt nhất"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The agent is satisfied with the result it produced",
+            "vi": "Agent hài lòng với kết quả mà chính nó làm ra"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The feature works well for every kind of customer",
+            "vi": "Tính năng chạy tốt với mọi kiểu khách hàng khác nhau"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "It names something that can be run and that gives a clear yes or no.",
+          "vi": "Nó nêu một thứ chạy được và cho kết quả rõ ràng là đạt hay không."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "Two people could disagree about this, so nothing shows that it is reached.",
+            "vi": "Hai người có thể hiểu khác nhau, nên không có gì cho biết đã đạt."
+          },
+          "c": {
+            "en": "Its opinion is not evidence.",
+            "vi": "Ý kiến của nó không phải là bằng chứng."
+          },
+          "d": {
+            "en": "A wish, not a check. Nobody can run it.",
+            "vi": "Đây là mong muốn, không phải phép kiểm tra. Không ai chạy được nó."
+          }
+        },
+        "reread": {
+          "anchor": "1-what-a-good-request-contains",
+          "label": {
+            "en": "What a good request contains",
+            "vi": "Một yêu cầu tốt gồm những gì"
+          }
+        },
+        "say": {
+          "en": "Done means a check passes, not that it looks finished.",
+          "vi": "Xong nghĩa là có phép kiểm tra đạt, không phải trông có vẻ xong."
+        }
+      },
+      "ref": "What a good request contains"
+    },
+    {
+      "id": "s01q3",
+      "level": "understand",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "Give it the right context",
+      "stem": {
+        "en": "Why is it more useful to pass on a decision from yesterday's meeting than an explanation of the programming language?",
+        "vi": "Vì sao đưa cho AI một quyết định trong cuộc họp hôm qua lại có ích hơn giải thích về ngôn ngữ lập trình?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Models cannot read explanations of languages",
+            "vi": "Model không đọc được phần giải thích ngôn ngữ"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Meetings always matter more than the code does",
+            "vi": "Cuộc họp lúc nào cũng quan trọng hơn code"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Decisions use fewer tokens than any other text",
+            "vi": "Quyết định luôn tốn ít token hơn mọi thứ khác"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The decision is not in any place it can see",
+            "vi": "Quyết định đó không nằm ở đâu để nó tìm"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "It learned the language in training and can read the code. What people agreed in a room exists only in your request.",
+          "vi": "Ngôn ngữ thì nó đã học, code thì nó tự đọc. Còn điều mọi người chốt trong phòng họp thì chỉ có trong lời bạn nói."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It can read them. It simply knows the content already.",
+            "vi": "Nó đọc được, chỉ là nội dung đó nó đã biết rồi."
+          },
+          "b": {
+            "en": "Not in general. The point is what it can find by itself.",
+            "vi": "Không hẳn. Vấn đề là nó tự tìm được gì."
+          },
+          "c": {
+            "en": "Length is not the reason. Missing information is.",
+            "vi": "Lý do không phải độ dài, mà là thông tin bị thiếu."
+          }
+        },
+        "reread": {
+          "anchor": "3-give-it-the-right-context",
+          "label": {
+            "en": "Give it the right context",
+            "vi": "Đưa đúng ngữ cảnh"
+          }
+        },
+        "say": {
+          "en": "I add what is not in the repository.",
+          "vi": "Mình đưa thêm những gì không có trong repo."
+        }
+      },
+      "ref": "Give it the right context"
+    },
+    {
+      "id": "s01q4",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "whatif",
+      "topic": "What a good request contains",
+      "stem": {
+        "en": "You ask for a new export button but do not mention the file format. What will most likely happen?",
+        "vi": "Bạn yêu cầu thêm nút xuất dữ liệu nhưng không nói định dạng file. Điều gì dễ xảy ra nhất?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It leaves the button without any function",
+            "vi": "Nó làm cái nút nhưng không có chức năng gì"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The AI picks a format for you that seems likely",
+            "vi": "AI chọn giúp bạn một định dạng hợp lý"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It builds every format that there could be",
+            "vi": "Nó làm hết mọi định dạng có thể có trên đời"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It stops with an error about the request",
+            "vi": "Nó dừng lại và báo lỗi về lời yêu cầu"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "What a request leaves open is filled with something likely. It may fit, but the choice was not yours.",
+          "vi": "Chỗ nào yêu cầu bỏ ngỏ thì được điền bằng thứ hợp lý. Có thể đúng, nhưng đó không phải lựa chọn của bạn."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It usually completes the task with an assumption.",
+            "vi": "Nó thường làm cho xong bằng một giả định."
+          },
+          "c": {
+            "en": "It tends to choose one likely option.",
+            "vi": "Nó thường chọn một phương án hợp lý."
+          },
+          "d": {
+            "en": "A vague request is still valid text. It may ask, but there is no error.",
+            "vi": "Yêu cầu mơ hồ vẫn là văn bản hợp lệ. Nó có thể hỏi lại, nhưng không có lỗi nào."
+          }
+        },
+        "reread": {
+          "anchor": "1-what-a-good-request-contains",
+          "label": {
+            "en": "What a good request contains",
+            "vi": "Một yêu cầu tốt gồm những gì"
+          }
+        },
+        "say": {
+          "en": "An open point is a decision I hand over.",
+          "vi": "Điểm nào bỏ ngỏ là quyết định mình giao đi."
+        }
+      },
+      "ref": "What a good request contains"
+    },
+    {
+      "id": "s01q5",
+      "level": "analyze",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "When the result is wrong, improve the request",
+      "stem": {
+        "en": "An agent used a helper function that does not exist in your project. What was most likely missing from the request?",
+        "vi": "Agent dùng một hàm hỗ trợ không hề có trong dự án. Nhiều khả năng yêu cầu đã thiếu điều gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A longer list of the qualities of good code",
+            "vi": "Một danh sách dài hơn về thế nào là code tốt"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A firm sentence that forbids any mistakes",
+            "vi": "Một câu cứng rắn cấm nó mắc bất kỳ lỗi nào"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A pointer to the file with the real helpers",
+            "vi": "Chỉ dẫn tới đúng file chứa các hàm có thật"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A deadline, so that it works more carefully",
+            "vi": "Một thời hạn, để nó làm việc cẩn thận hơn"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "It had not seen the real functions, so it wrote a likely name. Naming the file closes the gap.",
+          "vi": "Nó chưa thấy các hàm thật nên viết ra một cái tên nghe hợp lý. Chỉ đúng file là lấp được chỗ thiếu."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "General advice adds no fact about your project.",
+            "vi": "Lời khuyên chung không thêm thông tin nào về dự án."
+          },
+          "b": {
+            "en": "It cannot know which name is wrong without seeing the code.",
+            "vi": "Chưa thấy code thì nó không thể biết tên nào sai."
+          },
+          "d": {
+            "en": "Time pressure means nothing to the model.",
+            "vi": "Áp lực thời gian không có ý nghĩa gì với model."
+          }
+        },
+        "reread": {
+          "anchor": "6-when-the-result-is-wrong-improve-the-request",
+          "label": {
+            "en": "When the result is wrong, improve the request",
+            "vi": "Kết quả sai thì sửa lời yêu cầu"
+          }
+        },
+        "say": {
+          "en": "Invented names mean it has not seen the real ones.",
+          "vi": "Tên bịa ra là dấu hiệu nó chưa thấy tên thật."
+        }
+      },
+      "ref": "When the result is wrong, improve the request"
+    }
+  ]
+}

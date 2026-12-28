@@ -1,0 +1,29 @@
+---
+import '../../styles/fe-figures.css';
+import FeArrow from './FeArrow.astro';
+---
+<figure class="fef">
+  <div class="fef-scroll">
+    <svg viewBox="0 0 760 112" role="img" aria-label="The diff is read, tests are checked, a fresh review runs, and a teammate reviews the pull request.">
+      <rect x="16" y="24" width="164" height="70" rx="10" class="box " />
+      <text x="98" y="52" text-anchor="middle" class="strong"><tspan data-lang-en>git diff</tspan><tspan data-lang-vi>git diff</tspan></text>
+      <text x="98" y="78" text-anchor="middle" class="muted"><tspan data-lang-en>you read every line</tspan><tspan data-lang-vi>bạn đọc từng dòng</tspan></text>
+      <FeArrow x1={182} y1={59} x2={202} y2={59} />
+      <rect x="204" y="24" width="164" height="70" rx="10" class="box " />
+      <text x="286" y="52" text-anchor="middle" class="strong"><tspan data-lang-en>Tests</tspan><tspan data-lang-vi>Test</tspan></text>
+      <text x="286" y="78" text-anchor="middle" class="muted"><tspan data-lang-en>risky cases covered</tspan><tspan data-lang-vi>có trường hợp rủi ro</tspan></text>
+      <FeArrow x1={370} y1={59} x2={390} y2={59} />
+      <rect x="392" y="24" width="164" height="70" rx="10" class="box gold" />
+      <text x="474" y="52" text-anchor="middle" class="strong"><tspan data-lang-en>/code-review</tspan><tspan data-lang-vi>/code-review</tspan></text>
+      <text x="474" y="78" text-anchor="middle" class="muted"><tspan data-lang-en>a fresh opinion</tspan><tspan data-lang-vi>góc nhìn mới</tspan></text>
+      <FeArrow x1={558} y1={59} x2={578} y2={59} />
+      <rect x="580" y="24" width="164" height="70" rx="10" class="box " />
+      <text x="662" y="52" text-anchor="middle" class="strong"><tspan data-lang-en>Pull request</tspan><tspan data-lang-vi>Pull request</tspan></text>
+      <text x="662" y="78" text-anchor="middle" class="muted"><tspan data-lang-en>a teammate reviews</tspan><tspan data-lang-vi>đồng nghiệp review</tspan></text>
+    </svg>
+  </div>
+  <figcaption>
+    <span data-lang-en>Only the third step is done by AI. The others need a person or a command.</span>
+    <span data-lang-vi>Chỉ bước thứ ba là do AI làm. Các bước còn lại cần con người hoặc một lệnh kiểm chứng.</span>
+  </figcaption>
+</figure>

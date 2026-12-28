@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais09CostDemo.tsx';
+---
+<DemoFrame title="What does it cost per month?" titleVi="Mỗi tháng tốn bao nhiêu?">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>1,000 conversations a day with four questions each: compare the models with the prices in the table.</span><span data-lang-vi>1.000 cuộc trò chuyện mỗi ngày, mỗi cuộc bốn câu hỏi: so sánh các model theo giá trong bảng.</span></p>
+  </noscript>
+</DemoFrame>

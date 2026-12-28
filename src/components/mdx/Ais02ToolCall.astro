@@ -1,0 +1,33 @@
+---
+import '../../styles/fe-figures.css';
+import FeArrow from './FeArrow.astro';
+---
+<figure class="fef">
+  <div class="fef-scroll">
+    <svg viewBox="0 0 760 262" role="img" aria-label="The model writes a request, the harness checks and opens the file, and the content returns to the model as a tool result.">
+      <rect x="40" y="10" width="160" height="38" rx="10" class="box gold" />
+      <text x="120" y="35" text-anchor="middle" class="strong"><tspan data-lang-en>Model</tspan><tspan data-lang-vi>Model</tspan></text>
+      <line x1="120" y1="48" x2="120" y2="252" class="life" />
+      <rect x="300" y="10" width="160" height="38" rx="10" class="box " />
+      <text x="380" y="35" text-anchor="middle" class="strong"><tspan data-lang-en>Harness</tspan><tspan data-lang-vi>Harness</tspan></text>
+      <line x1="380" y1="48" x2="380" y2="252" class="life" />
+      <rect x="560" y="10" width="160" height="38" rx="10" class="box " />
+      <text x="640" y="35" text-anchor="middle" class="strong"><tspan data-lang-en>Your computer</tspan><tspan data-lang-vi>Máy của bạn</tspan></text>
+      <line x1="640" y1="48" x2="640" y2="252" class="life" />
+      <FeArrow x1={124} y1={88} x2={376} y2={88} />
+      <text x="250.0" y="79" text-anchor="middle" class=""><tspan data-lang-en>“read orders/fee.go”</tspan><tspan data-lang-vi>“đọc orders/fee.go”</tspan></text>
+      <text x="392" y="102" text-anchor="start" class="muted"><tspan data-lang-en>allowed? yes</tspan><tspan data-lang-vi>được phép không? có</tspan></text>
+      <FeArrow x1={384} y1={142} x2={636} y2={142} />
+      <text x="510.0" y="133" text-anchor="middle" class=""><tspan data-lang-en>opens the file</tspan><tspan data-lang-vi>mở file</tspan></text>
+      <FeArrow x1={636} y1={180} x2={384} y2={180} />
+      <text x="510.0" y="171" text-anchor="middle" class=""><tspan data-lang-en>content</tspan><tspan data-lang-vi>nội dung</tspan></text>
+      <FeArrow x1={376} y1={214} x2={124} y2={214} />
+      <text x="250.0" y="205" text-anchor="middle" class=""><tspan data-lang-en>tool result, added to the context</tspan><tspan data-lang-vi>tool result, thêm vào context</tspan></text>
+      <text x="130" y="244" text-anchor="start" class="muted"><tspan data-lang-en>continues writing</tspan><tspan data-lang-vi>viết tiếp</tspan></text>
+    </svg>
+  </div>
+  <figcaption>
+    <span data-lang-en>The model only touches text. Every arrow to your computer starts at the harness.</span>
+    <span data-lang-vi>Model chỉ đụng tới chữ. Mọi mũi tên đi tới máy của bạn đều xuất phát từ harness.</span>
+  </figcaption>
+</figure>

@@ -1,0 +1,405 @@
+{
+  "id": "set-02",
+  "title": {
+    "en": "Must-know: diffs, reviewers and evidence",
+    "vi": "Bắt buộc nắm: diff, người review và bằng chứng"
+  },
+  "context": {
+    "text": {
+      "en": "Direct questions on how to look at a change and what to rely on.",
+      "vi": "Câu hỏi thẳng về cách xem một thay đổi và dựa vào đâu để tin."
+    }
+  },
+  "questions": [
+    {
+      "id": "s02q1",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "Ask for evidence",
+      "stem": {
+        "en": "Which of these counts as evidence that a change works?",
+        "vi": "Cái nào dưới đây được coi là bằng chứng thay đổi chạy đúng?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A long summary by the AI",
+            "vi": "Bản tóm tắt dài của AI"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Test output from before the last edit",
+            "vi": "Kết quả test có từ trước lần sửa cuối cùng"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Test output from the current code",
+            "vi": "Kết quả test trên code hiện tại"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A statement that everything was checked",
+            "vi": "Một câu khẳng định mọi thứ đã được kiểm tra"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "It comes from something that can fail, and it belongs to the code you are about to merge.",
+          "vi": "Nó đến từ thứ có thể thất bại, và ứng với đúng phần code sắp merge."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A summary is text. It can be written for broken code too.",
+            "vi": "Tóm tắt chỉ là chữ. Code hỏng thì vẫn viết ra được."
+          },
+          "b": {
+            "en": "It says something about older code only.",
+            "vi": "Nó chỉ nói lên điều gì đó về code cũ."
+          },
+          "d": {
+            "en": "A sentence cannot fail, so it proves nothing.",
+            "vi": "Câu nói thì không thể thất bại, nên không chứng minh được gì."
+          }
+        },
+        "reread": {
+          "anchor": "6-ask-for-evidence",
+          "label": {
+            "en": "Ask for evidence",
+            "vi": "Đòi bằng chứng"
+          }
+        },
+        "say": {
+          "en": "I rely on output, not on a sentence about it.",
+          "vi": "Mình dựa vào kết quả, không dựa vào câu kể lại."
+        }
+      },
+      "ref": "Ask for evidence"
+    },
+    {
+      "id": "s02q2",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "Read the diff in a useful order",
+      "stem": {
+        "en": "In a diff, what is worth reading before the changed program code?",
+        "vi": "Trong một diff, nên đọc gì trước phần code bị sửa?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The changes to the tests",
+            "vi": "Phần thay đổi của các test"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The import lines",
+            "vi": "Các dòng import"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The files, strictly from A to Z",
+            "vi": "Các file, đúng theo thứ tự từ A tới Z"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The spelling in all of the comments",
+            "vi": "Lỗi chính tả trong toàn bộ phần chú thích"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "They show what the change claims to do, and a weakened test would hide everything that follows.",
+          "vi": "Chúng cho biết thay đổi này định làm gì, và một test bị nới lỏng sẽ che hết mọi thứ phía sau."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "Tools handle this, and it rarely hides a bug.",
+            "vi": "Đã có công cụ lo việc này, và bug hiếm khi nằm ở đó."
+          },
+          "c": {
+            "en": "That is how a diff is displayed. It says nothing about risk.",
+            "vi": "Đó chỉ là cách hiển thị diff, không nói gì về rủi ro."
+          },
+          "d": {
+            "en": "Harmless, and it uses up your best attention.",
+            "vi": "Vô hại, mà lại tốn mất lúc bạn tập trung nhất."
+          }
+        },
+        "reread": {
+          "anchor": "4-read-the-diff-in-a-useful-order",
+          "label": {
+            "en": "Read the diff in a useful order",
+            "vi": "Đọc diff theo thứ tự có ích"
+          }
+        },
+        "say": {
+          "en": "Files, tests, risky core, error paths, the rest.",
+          "vi": "Danh sách file, test, phần lõi rủi ro, nhánh lỗi, phần còn lại."
+        }
+      },
+      "ref": "Read the diff in a useful order"
+    },
+    {
+      "id": "s02q3",
+      "level": "understand",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "A fresh reviewer, and its limits",
+      "stem": {
+        "en": "Why is a new AI session a better reviewer than the session that wrote the code?",
+        "vi": "Vì sao phiên AI mới review tốt hơn chính phiên đã viết code?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It always runs on a newer model",
+            "vi": "Nó luôn chạy trên model mới hơn"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It already knows how your systems are built",
+            "vi": "Nó đã biết sẵn các hệ thống của bạn ra sao"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It cannot report problems that are not real",
+            "vi": "Nó không thể báo những vấn đề không có thật"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It does not carry the author's reasoning",
+            "vi": "Nó không mang theo lý lẽ của người viết"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The first session still has its assumptions in the window and tends to repeat them.",
+          "vi": "Phiên đầu vẫn còn các giả định trong cửa sổ nên dễ lặp lại chúng."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It can be the very same model. The context differs.",
+            "vi": "Có thể vẫn là đúng model đó. Khác nhau là ở context."
+          },
+          "b": {
+            "en": "It knows less than the first session, not more.",
+            "vi": "Nó biết ít hơn phiên đầu, không phải nhiều hơn."
+          },
+          "c": {
+            "en": "It does raise false alarms, so each finding is checked.",
+            "vi": "Nó vẫn báo nhầm, nên phát hiện nào cũng phải kiểm chứng."
+          }
+        },
+        "reread": {
+          "anchor": "5-a-fresh-reviewer-and-its-limits",
+          "label": {
+            "en": "A fresh reviewer, and its limits",
+            "vi": "Người review mới, và giới hạn của cách này"
+          }
+        },
+        "say": {
+          "en": "Fresh eyes ask questions the author did not.",
+          "vi": "Người nhìn lần đầu sẽ hỏi những câu mà người viết không hỏi."
+        }
+      },
+      "ref": "A fresh reviewer, and its limits"
+    },
+    {
+      "id": "s02q4",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "A fresh reviewer, and its limits",
+      "stem": {
+        "en": "A fresh AI reviewer lists eight problems. You tell the agent to fix all eight without reading them. What is likely?",
+        "vi": "Người review AI liệt kê tám vấn đề. Bạn bảo agent sửa hết cả tám mà không đọc. Dễ xảy ra điều gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "All eight problems are solved",
+            "vi": "Cả tám vấn đề được xử lý xong"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Some correct code gets changed for no reason",
+            "vi": "Có chỗ đang đúng lại bị sửa vô cớ"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The agent refuses until a person has read the list",
+            "vi": "Agent từ chối làm cho tới khi có người đọc danh sách"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The reviewer finds exactly the same eight again",
+            "vi": "Người review lại tìm ra đúng tám vấn đề y như cũ"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A reviewer raises false alarms and does not know your system. Each finding needs a check before a change.",
+          "vi": "Người review có lúc báo nhầm và không biết hệ thống của bạn. Phát hiện nào cũng cần kiểm chứng rồi mới sửa."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "That assumes each finding is real. Some usually are not.",
+            "vi": "Vậy là giả định phát hiện nào cũng thật. Thường thì có cái không thật."
+          },
+          "c": {
+            "en": "It will normally do what it was asked to do.",
+            "vi": "Bình thường nó sẽ làm đúng điều được yêu cầu."
+          },
+          "d": {
+            "en": "The code has changed, so a new review would differ.",
+            "vi": "Code đã khác rồi nên lần review mới cũng sẽ khác."
+          }
+        },
+        "reread": {
+          "anchor": "5-a-fresh-reviewer-and-its-limits",
+          "label": {
+            "en": "A fresh reviewer, and its limits",
+            "vi": "Người review mới, và giới hạn của cách này"
+          }
+        },
+        "say": {
+          "en": "I verify findings before I fix them.",
+          "vi": "Mình kiểm chứng phát hiện trước khi sửa."
+        }
+      },
+      "ref": "A fresh reviewer, and its limits"
+    },
+    {
+      "id": "s02q5",
+      "level": "analyze",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 4,
+      "kind": "why",
+      "topic": "List the edge cases yourself, then make them tests",
+      "stem": {
+        "en": "An AI wrote a function and its tests in one go. All are green, yet the function breaks a business rule. Why did the tests not help?",
+        "vi": "AI viết một hàm cùng các test của nó trong một lượt. Tất cả đều xanh, nhưng hàm lại sai quy tắc nghiệp vụ. Vì sao test không giúp được?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Tests written by AI are never run",
+            "vi": "Test do AI viết không bao giờ chạy"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Business rules cannot be expressed in a test",
+            "vi": "Quy tắc nghiệp vụ thì không thể viết thành test"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Both rest on the same misunderstanding",
+            "vi": "Cả hai dựa trên cùng một chỗ hiểu sai"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Green only means that the code was compiled",
+            "vi": "Màu xanh chỉ có nghĩa là code đã biên dịch được"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The tests confirm what the author believed. A case from your own list would have questioned it.",
+          "vi": "Test chỉ xác nhận điều người viết tin là đúng. Một trường hợp từ danh sách của bạn mới đặt được nghi vấn."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "They run like any other test. The content is the problem.",
+            "vi": "Chúng chạy như mọi test khác. Vấn đề nằm ở nội dung."
+          },
+          "b": {
+            "en": "They can, as input and expected result.",
+            "vi": "Viết được chứ, bằng đầu vào và kết quả mong đợi."
+          },
+          "d": {
+            "en": "Green means the expectations were met. They were wrong here.",
+            "vi": "Xanh nghĩa là đúng với mong đợi. Ở đây chính mong đợi bị sai."
+          }
+        },
+        "reread": {
+          "anchor": "3-list-the-edge-cases-yourself-then-make-them-tests",
+          "label": {
+            "en": "List the edge cases yourself, then make them tests",
+            "vi": "Tự liệt kê trường hợp biên, rồi biến thành test"
+          }
+        },
+        "say": {
+          "en": "I add my own cases, because code and tests can be wrong together.",
+          "vi": "Mình thêm trường hợp của mình, vì code và test có thể cùng sai."
+        }
+      },
+      "ref": "List the edge cases yourself, then make them tests"
+    }
+  ]
+}

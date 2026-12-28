@@ -1,0 +1,18 @@
+---
+// Set map for the quiz of ai-swe-rag-and-tools.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={180}
+  labelEn="A question is searched in care guides, then the LLM answers."
+  labelVi="Câu hỏi được tìm trong các bài hướng dẫn, rồi LLM trả lời."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Plant nursery assistant</tspan><tspan data-lang-vi>Trợ lý của vườn ươm</tspan></text>
+  <Node x={10} y={56} w={166} icon="phone" en="Question" vi="Câu hỏi" />
+  <Node x={208} y={56} w={190} icon="doc" en="Search" vi="Tìm kiếm" />
+  <Node x={430} y={56} w={160} icon="doc" en="LLM" vi="LLM" />
+  <Edge pts={[[180,82],[204,82]]} />
+  <Edge pts={[[402,82],[426,82]]} />
+  <text x={16} y={140} class="t-note"><tspan data-lang-en>The best three passages of the care guides are sent along</tspan><tspan data-lang-vi>Gửi kèm ba đoạn hợp nhất trong các bài chăm cây</tspan></text>
+</Frame>

@@ -11,6 +11,7 @@ import coverGo from '../assets/series/cover-go-stones.jpg';
 import coverStocks from '../assets/series/cover-stocks-nyse-floor.jpg';
 import coverBackend from '../assets/series/cover-backend-rack.jpg';
 import coverAi from '../assets/series/cover-ai-robonaut.jpg';
+import coverAiSwe from '../assets/series/cover-ai-swe-command-module.jpg';
 import coverDb from '../assets/series/cover-db-card-catalog.jpg';
 import coverArch from '../assets/series/cover-arch-empire-state-workman.jpg';
 
@@ -3255,7 +3256,138 @@ const frontend: Series = {
   ],
 };
 
+const aiSwe: Series = {
+  id: 'ai-for-software-engineers',
+  title: { en: 'AI for software engineers', vi: 'AI cho software engineer' },
+  shortVi: 'AI cho software engineer',
+  kicker: { en: 'An 11-part series', vi: 'Series 11 bài' },
+  tagline: { en: 'How to use AI at work, build a small feature with it, and talk about both in an interview.', vi: 'Dùng AI trong công việc, xây một tính năng nhỏ với nó, và kể lại cả hai khi phỏng vấn.' },
+  pitch: [
+    {
+      en: 'Interviewers now ask how you have used AI, and "I use it a lot" is not an answer. They want to hear what you gave it, how you checked the result and where you did without it.',
+      vi: 'Giờ đi phỏng vấn hay bị hỏi bạn đã áp dụng AI như thế nào, và "em dùng nhiều lắm" chưa phải là câu trả lời. Họ muốn nghe bạn giao việc gì, kiểm tra kết quả ra sao, và lúc nào thì tự làm.',
+    },
+    {
+      en: 'One example runs through all posts: the buying power check of a stock trading app, and later a small assistant for its customers. Each post answers the question the previous one left open.',
+      vi: 'Cả series đi theo một ví dụ: phần kiểm tra sức mua của một app chứng khoán, về sau là một trợ lý nhỏ cho khách của app. Bài sau trả lời câu hỏi mà bài trước để lại.',
+    },
+  ],
+  credit: {
+    en: 'Based on the Claude documentation, OWASP and published studies. The examples were run with Claude Code and Claude models.',
+    vi: 'Dựa trên tài liệu của Claude, OWASP và các nghiên cứu đã công bố. Các ví dụ được chạy với Claude Code và model Claude.',
+  },
+  cover: {
+    title: { accent: 'AI', rest: ' for Software Engineers' },
+    tagline: 'Use it, check it, talk about it',
+    hue: 345,
+    image: coverAiSwe,
+    alt: 'Margaret Hamilton smiling at the camera from a seat in the Apollo command module, one hand on a panel full of switches.',
+    position: '50% 68%',
+    credit: {
+      title: 'Margaret Hamilton in action',
+      author: 'NASA',
+      url: 'https://commons.wikimedia.org/wiki/File:Margaret_Hamilton_in_action.jpg',
+      license: 'Public domain',
+    },
+  },
+  outcomes: [
+    { en: 'Explain what an LLM and an agent do, and why they make things up.', vi: 'Giải thích được LLM và agent làm gì, và vì sao chúng bịa.' },
+    { en: 'Give an AI a clear task, and prove that its result is right.', vi: 'Giao việc rõ ràng cho AI, và chứng minh được kết quả là đúng.' },
+    { en: 'Answer "How have you used AI at work?" with an example of your own.', vi: 'Trả lời câu "Bạn đã áp dụng AI vào công việc như thế nào?" bằng ví dụ của chính mình.' },
+    { en: 'Build a small assistant that uses your documents and data, and say when it is good enough.', vi: 'Xây được một trợ lý nhỏ dùng tài liệu và dữ liệu của bạn, và nói được khi nào nó đủ tốt.' },
+  ],
+  acts: [
+    { id: 'basics', label: { en: '1. How it works', vi: '1. Nó hoạt động thế nào' }, blurb: { en: 'The model, and the program around it.', vi: 'Model, và chương trình bao quanh nó.' } },
+    { id: 'work', label: { en: '2. Using it at work', vi: '2. Dùng trong công việc' }, blurb: { en: 'Give work, check it, and tell the story.', vi: 'Giao việc, kiểm tra, rồi kể lại.' } },
+    { id: 'build', label: { en: '3. Building with it', vi: '3. Xây tính năng với nó' }, blurb: { en: 'API, your data, then production.', vi: 'API, dữ liệu của bạn, rồi production.' } },
+  ],
+  parts: [
+    {
+      slug: 'ai-swe-what-is-an-llm',
+      topic: { en: 'What an LLM is', vi: 'LLM là gì' },
+      hook: { en: 'It only guesses the next piece of text. Why is that enough to write code?', vi: 'Nó chỉ đoán mẩu chữ tiếp theo. Vì sao như vậy lại đủ để viết code?' },
+      act: 'basics',
+      builds: [],
+    },
+    {
+      slug: 'ai-swe-from-llm-to-agent',
+      topic: { en: 'From LLM to agent', vi: 'Từ LLM đến agent' },
+      hook: { en: 'A model can only write text. Who opens the file and runs the test?', vi: 'Model chỉ biết viết chữ. Vậy ai mở file và chạy test?' },
+      act: 'basics',
+      builds: ['ai-swe-what-is-an-llm'],
+    },
+    {
+      slug: 'ai-swe-using-claude-code',
+      topic: { en: 'Using Claude Code', vi: 'Dùng Claude Code' },
+      hook: { en: 'One small change, from the first question to the commit.', vi: 'Một thay đổi nhỏ, từ câu hỏi đầu tiên tới lúc commit.' },
+      act: 'work',
+      builds: ['ai-swe-from-llm-to-agent'],
+    },
+    {
+      slug: 'ai-swe-giving-work',
+      topic: { en: 'Giving work to an AI', vi: 'Giao việc cho AI' },
+      hook: { en: 'Everything it is not told, it guesses. What do you have to say?', vi: 'Điều gì không được nói thì nó đoán. Bạn cần nói những gì?' },
+      act: 'work',
+      builds: ['ai-swe-using-claude-code'],
+    },
+    {
+      slug: 'ai-swe-customising-claude-code',
+      topic: { en: 'Fitting it to a team', vi: 'Chỉnh theo nhóm' },
+      hook: { en: 'Tired of repeating the same rule? Decide where it should live.', vi: 'Chán nhắc đi nhắc lại một quy tắc? Hãy chọn chỗ để nó.' },
+      act: 'work',
+      builds: ['ai-swe-giving-work'],
+    },
+    {
+      slug: 'ai-swe-checking-code',
+      topic: { en: 'Checking AI code', vi: 'Kiểm tra code AI' },
+      hook: { en: 'The tests are green and the code is wrong. How do you notice?', vi: 'Test xanh mà code sai. Làm sao nhận ra?' },
+      act: 'work',
+      builds: ['ai-swe-customising-claude-code'],
+    },
+    {
+      slug: 'ai-swe-risks',
+      topic: { en: 'Risks', vi: 'Rủi ro' },
+      hook: { en: 'What may be sent, what may be fooled, and when to work without it.', vi: 'Cái gì được gửi, cái gì có thể bị lừa, và khi nào nên tự làm.' },
+      act: 'work',
+      builds: ['ai-swe-checking-code'],
+    },
+    {
+      slug: 'ai-swe-interview-answers',
+      topic: { en: '"How have you used AI?"', vi: '"Bạn áp dụng AI thế nào?"' },
+      hook: { en: 'Turn your own work into an answer that survives three more questions.', vi: 'Biến việc bạn đã làm thành câu trả lời đứng vững qua ba câu hỏi thêm.' },
+      act: 'work',
+      builds: ['ai-swe-risks'],
+    },
+    {
+      slug: 'ai-swe-calling-the-api',
+      topic: { en: 'Calling the Claude API', vi: 'Gọi Claude API' },
+      hook: { en: 'The API remembers nothing. What does your program have to do?', vi: 'API không nhớ gì cả. Chương trình của bạn phải làm gì?' },
+      act: 'build',
+      builds: ['ai-swe-what-is-an-llm', 'ai-swe-from-llm-to-agent'],
+    },
+    {
+      slug: 'ai-swe-rag-and-tools',
+      topic: { en: 'RAG and tool use', vi: 'RAG và tool use' },
+      hook: { en: 'The model has never seen your documents or your orders.', vi: 'Model chưa từng thấy tài liệu hay lệnh của bạn.' },
+      act: 'build',
+      builds: ['ai-swe-calling-the-api'],
+    },
+    {
+      slug: 'ai-swe-production',
+      topic: { en: 'To production', vi: 'Lên production' },
+      hook: { en: 'Everybody liked the demo. Is it ready for ten thousand customers?', vi: 'Ai cũng thích bản demo. Nó đã sẵn sàng cho mười nghìn khách chưa?' },
+      act: 'build',
+      builds: ['ai-swe-checking-code', 'ai-swe-rag-and-tools'],
+    },
+  ],
+  paths: [
+    { id: 'full', label: { en: 'Read it all', vi: 'Đọc trọn bộ' }, order: ['ai-swe-what-is-an-llm', 'ai-swe-from-llm-to-agent', 'ai-swe-using-claude-code', 'ai-swe-giving-work', 'ai-swe-customising-claude-code', 'ai-swe-checking-code', 'ai-swe-risks', 'ai-swe-interview-answers', 'ai-swe-calling-the-api', 'ai-swe-rag-and-tools', 'ai-swe-production'] },
+    { id: 'interview', label: { en: 'Interview this week', vi: 'Tuần này phỏng vấn' }, who: { en: 'You already use AI and need good answers soon.', vi: 'Bạn đã dùng AI và cần câu trả lời tốt trong vài ngày.' }, order: ['ai-swe-using-claude-code', 'ai-swe-checking-code', 'ai-swe-risks', 'ai-swe-interview-answers'] },
+  ],
+};
+
 export const SERIES: Record<string, Series> = {
+  [aiSwe.id]: aiSwe,
   [frontend.id]: frontend,
   [refactoringUi.id]: refactoringUi,
   [ddia.id]: ddia,

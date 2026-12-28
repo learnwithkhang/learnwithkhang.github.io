@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais02WindowDemo.tsx';
+---
+<DemoFrame title="What do you put in the window?" titleVi="Bạn đưa gì vào cửa sổ?">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Files, output and conversation share one limited window.</span><span data-lang-vi>File, kết quả lệnh và cuộc trò chuyện dùng chung một cửa sổ có hạn.</span></p>
+  </noscript>
+</DemoFrame>

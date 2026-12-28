@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais05ChooseDemo.tsx';
+---
+<DemoFrame title="Which tool fits?" titleVi="Dùng cái nào?">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Test command: CLAUDE.md. Formatting: hook. Migration steps: skill. Tickets: MCP. Large search: subagent.</span><span data-lang-vi>Lệnh test: CLAUDE.md. Format: hook. Các bước migration: skill. Ticket: MCP. Tìm kiếm lớn: subagent.</span></p>
+  </noscript>
+</DemoFrame>

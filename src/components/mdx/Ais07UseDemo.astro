@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais07UseDemo.tsx';
+---
+<DemoFrame title="How much would you hand over?" titleVi="Bạn giao tới mức nào?">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Repetitive tests: let it work. Locking or learning: work closely. Legal rules and production changes: people decide.</span><span data-lang-vi>Test lặp lại: để nó làm. Khóa dữ liệu hoặc học cái mới: theo sát. Quy định pháp lý và thay đổi production: con người quyết.</span></p>
+  </noscript>
+</DemoFrame>

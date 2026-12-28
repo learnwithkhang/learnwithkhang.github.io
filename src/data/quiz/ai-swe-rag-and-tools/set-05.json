@@ -1,0 +1,423 @@
+{
+  "id": "set-05",
+  "title": {
+    "en": "Case: questions to a plant nursery",
+    "vi": "Tình huống: hỏi đáp ở vườn ươm cây"
+  },
+  "context": {
+    "text": {
+      "en": "A plant nursery offers an assistant. It searches care guides by meaning, sends the best three passages and answers with an LLM.",
+      "vi": "Một vườn ươm có trợ lý. Nó tìm trong các bài hướng dẫn chăm cây theo nghĩa, gửi ba đoạn hợp nhất rồi trả lời bằng LLM."
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ10Set5",
+        "alt": {
+          "en": "A question leads to a search in care guides, then to an answer by the LLM.",
+          "vi": "Câu hỏi được tìm trong các bài hướng dẫn, rồi LLM trả lời."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s05q1",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "When RAG goes wrong",
+      "stem": {
+        "en": "The guides are cut after every 300 characters. One cut falls in: \"Water orchids weekly, | but in winter only once a month.\" The search finds only the first part. What does the assistant advise in January?",
+        "vi": "Các bài được cắt cứ mỗi 300 ký tự. Một vết cắt rơi vào: \"Tưới lan mỗi tuần, | nhưng mùa đông chỉ một lần mỗi tháng.\" Tìm kiếm chỉ ra phần đầu. Tháng Một, trợ lý sẽ khuyên gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "To water it once a month",
+            "vi": "Tưới mỗi tháng một lần"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "To water the orchid every week",
+            "vi": "Tưới lan mỗi tuần một lần"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Nothing",
+            "vi": "Không khuyên gì"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "To ask support, because the passage ends with a comma",
+            "vi": "Hỏi bộ phận hỗ trợ, vì đoạn văn kết thúc bằng dấu phẩy"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The exception landed in another passage. Cut at paragraphs, so that a rule and its exception stay together.",
+          "vi": "Phần ngoại lệ rơi sang đoạn khác. Hãy cắt theo đoạn văn để quy tắc và ngoại lệ đi cùng nhau."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It cannot know that something was cut off here.",
+            "vi": "Nó không thể biết ở đây có phần bị cắt mất."
+          },
+          "c": {
+            "en": "The passage it received does give an answer.",
+            "vi": "Đoạn nhận được vẫn có câu trả lời."
+          },
+          "d": {
+            "en": "A comma is no signal for it to stop.",
+            "vi": "Dấu phẩy không phải là tín hiệu để nó dừng."
+          }
+        },
+        "reread": {
+          "anchor": "4-when-rag-goes-wrong",
+          "label": {
+            "en": "When RAG goes wrong",
+            "vi": "Khi RAG sai"
+          }
+        },
+        "say": {
+          "en": "I cut at paragraphs, not after a number of characters.",
+          "vi": "Mình cắt theo đoạn văn, không cắt theo số ký tự."
+        }
+      },
+      "ref": "When RAG goes wrong"
+    },
+    {
+      "id": "s05q2",
+      "level": "analyze",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "When RAG goes wrong",
+      "stem": {
+        "en": "For \"Why are the leaves of my lemon tree yellow?\", the log shows three good passages on lemon trees. The answer nevertheless recommends a product that appears in none of them. Where do you start?",
+        "vi": "Với câu \"Sao lá cây chanh của tôi bị vàng?\", log cho thấy ba đoạn đều đúng về cây chanh. Vậy mà câu trả lời lại khuyên dùng một sản phẩm không có trong đoạn nào. Bạn bắt đầu từ đâu?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "With the search",
+            "vi": "Từ bước tìm kiếm"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "With the guides",
+            "vi": "Từ các bài viết"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "With the instructions for the answer",
+            "vi": "Từ phần chỉ dẫn cách trả lời"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "With a larger embedding model",
+            "vi": "Từ model embedding lớn hơn"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The model went beyond its passages. Tell it to answer only from them and to say when something is missing, then test again.",
+          "vi": "Model đã nói ngoài các đoạn văn. Hãy dặn chỉ trả lời từ đó và nói rõ khi thiếu, rồi thử lại."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The right text was already there.",
+            "vi": "Đoạn đúng đã có sẵn rồi."
+          },
+          "b": {
+            "en": "They were correct and suitable.",
+            "vi": "Các bài đó đúng và phù hợp."
+          },
+          "d": {
+            "en": "It found the right passages.",
+            "vi": "Nó đã tìm ra đúng đoạn."
+          }
+        },
+        "reread": {
+          "anchor": "4-when-rag-goes-wrong",
+          "label": {
+            "en": "When RAG goes wrong",
+            "vi": "Khi RAG sai"
+          }
+        },
+        "say": {
+          "en": "Right passage, wrong answer: I work on the prompt or the model.",
+          "vi": "Đoạn đúng mà trả lời sai: mình sửa prompt hoặc đổi model."
+        }
+      },
+      "ref": "When RAG goes wrong"
+    },
+    {
+      "id": "s05q3",
+      "level": "analyze",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "Searching by meaning",
+      "stem": {
+        "en": "Questions on \"Ficus lyrata\" often bring up \"Ficus elastica\", which needs different care. Everyday questions work well. Which TWO changes fit this finding?",
+        "vi": "Câu hỏi về \"Ficus lyrata\" hay ra bài về \"Ficus elastica\", vốn cần chăm khác. Câu hỏi thường ngày thì tốt. HAI thay đổi nào hợp với phát hiện này?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Write the plant name into every passage",
+            "vi": "Ghi tên cây vào từng đoạn văn"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Remove the search and let the model answer from what it learned in training",
+            "vi": "Bỏ bước tìm kiếm và để model trả lời bằng những gì nó học khi huấn luyện"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Send one passage",
+            "vi": "Chỉ gửi một đoạn"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Use shorter answers",
+            "vi": "Trả lời ngắn hơn"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "Add a word search for exact plant names",
+            "vi": "Thêm tìm theo từ cho tên cây chính xác"
+          }
+        }
+      ],
+      "answer": [
+        "a",
+        "e"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Similar names look alike to a search by meaning. Exact words and a name in each passage tell them apart.",
+          "vi": "Với tìm theo nghĩa, các tên gần giống nhau trông như nhau. Từ chính xác và tên cây trong từng đoạn sẽ phân biệt được."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "Then your guides are not used at all.",
+            "vi": "Khi đó các bài của bạn không được dùng tới."
+          },
+          "c": {
+            "en": "That makes a miss more likely.",
+            "vi": "Như vậy càng dễ thiếu đoạn đúng."
+          },
+          "d": {
+            "en": "The wrong plant stays wrong.",
+            "vi": "Sai cây thì vẫn sai cây."
+          }
+        },
+        "reread": {
+          "anchor": "3-searching-by-meaning",
+          "label": {
+            "en": "Searching by meaning",
+            "vi": "Tìm theo nghĩa"
+          }
+        },
+        "say": {
+          "en": "For exact names I combine words and meaning.",
+          "vi": "Với tên chính xác, mình kết hợp tìm theo từ và theo nghĩa."
+        }
+      },
+      "ref": "Searching by meaning"
+    },
+    {
+      "id": "s05q4",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "why",
+      "topic": "RAG: search first, then answer",
+      "stem": {
+        "en": "The owner proposes to train a model on the guides, \"then it knows them by heart\". The guides change every week. What is the best objection?",
+        "vi": "Chủ vườn đề xuất huấn luyện model bằng các bài hướng dẫn, \"vậy là nó thuộc lòng\". Các hướng dẫn đó tuần nào cũng thay đổi. Lập luận phản đối nào tốt nhất?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Changing a document is easier than a model",
+            "vi": "Sửa tài liệu dễ hơn nhiều so với sửa model"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A model cannot learn about plants",
+            "vi": "Model không học được về cây cối"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It is forbidden",
+            "vi": "Việc đó bị cấm"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A trained model could no longer answer in more than one language",
+            "vi": "Model đã huấn luyện thì không trả lời bằng nhiều ngôn ngữ được nữa"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "With RAG, a corrected guide counts from the next question on, and the source can be shown.",
+          "vi": "Với RAG, bài vừa sửa có tác dụng ngay từ câu hỏi tiếp theo, và nêu được nguồn."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "It can. The question is upkeep and sources.",
+            "vi": "Học được chứ. Vấn đề là cập nhật và nguồn."
+          },
+          "c": {
+            "en": "They are the nursery's own texts.",
+            "vi": "Đó là bài của chính vườn ươm."
+          },
+          "d": {
+            "en": "That is not the consequence.",
+            "vi": "Hệ quả không phải như vậy."
+          }
+        },
+        "reread": {
+          "anchor": "2-rag-search-first-then-answer",
+          "label": {
+            "en": "RAG: search first, then answer",
+            "vi": "RAG: tìm trước, trả lời sau"
+          }
+        },
+        "say": {
+          "en": "I update documents, not models.",
+          "vi": "Mình cập nhật tài liệu, không cập nhật model."
+        }
+      },
+      "ref": "RAG: search first, then answer"
+    },
+    {
+      "id": "s05q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "whatif",
+      "topic": "RAG, tool, both or neither?",
+      "stem": {
+        "en": "The nursery now wants answers to \"Will my order arrive before Saturday, and how do I store the plants until I plant them?\" What has to be added?",
+        "vi": "Giờ vườn ươm muốn trả lời được câu \"Đơn của tôi có tới trước thứ Bảy không, và giữ cây thế nào cho tới lúc trồng?\" Cần thêm gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "More care guides, so that the delivery date is found among them",
+            "vi": "Thêm nhiều bài hướng dẫn, để tìm được ngày giao hàng trong đó"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Nothing, as the model can estimate the delivery date itself",
+            "vi": "Không cần gì, vì model tự ước lượng được ngày giao"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A tool for orders, next to the search",
+            "vi": "Một tool tra đơn hàng, bên cạnh tìm kiếm"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A tool that replaces the search, because one request can use only one",
+            "vi": "Một tool thay cho tìm kiếm, vì mỗi request chỉ dùng được một cách"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The storage advice is the same for everybody and stands in a guide. The date belongs to one order and has to be looked up.",
+          "vi": "Cách giữ cây thì ai cũng như nhau và có trong bài hướng dẫn. Ngày giao thuộc về một đơn cụ thể nên phải tra."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "No guide knows the date of this order.",
+            "vi": "Không bài nào biết ngày giao của đơn này."
+          },
+          "b": {
+            "en": "The date of the order is still unknown.",
+            "vi": "Vẫn chưa biết ngày giao của đơn."
+          },
+          "d": {
+            "en": "Both can be used for the same question.",
+            "vi": "Cùng một câu hỏi vẫn dùng được cả hai."
+          }
+        },
+        "reread": {
+          "anchor": "6-rag-tool-both-or-neither",
+          "label": {
+            "en": "RAG, tool, both or neither?",
+            "vi": "RAG, tool, cả hai hay không cần?"
+          }
+        },
+        "say": {
+          "en": "Some questions need both: a rule and a state.",
+          "vi": "Có câu cần cả hai: quy định và tình trạng."
+        }
+      },
+      "ref": "RAG, tool, both or neither?"
+    }
+  ]
+}

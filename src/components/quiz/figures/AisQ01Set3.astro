@@ -1,0 +1,18 @@
+---
+// Set map for the quiz of ai-swe-what-is-an-llm.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={180}
+  labelEn="Staff send a name and facts to the model, and its paragraph goes to the travel site."
+  labelVi="Nhân viên gửi tên và thông tin cho model, bài viết lên thẳng trang du lịch."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Hotel descriptions</tspan><tspan data-lang-vi>Mô tả khách sạn</tspan></text>
+  <Node x={10} y={56} w={210} icon="users" en="Name, facts" vi="Tên, thông tin" />
+  <Node x={248} y={56} w={130} icon="model" en="LLM" vi="LLM" />
+  <Node x={406} y={56} w={210} icon="web" en="Travel site" vi="Trang du lịch" />
+  <Edge pts={[[224,82],[244,82]]} />
+  <Edge pts={[[382,82],[402,82]]} />
+  <text x={16} y={140} class="t-note"><tspan data-lang-en>The paragraph is published at once</tspan><tspan data-lang-vi>Bài viết được đăng ngay</tspan></text>
+</Frame>

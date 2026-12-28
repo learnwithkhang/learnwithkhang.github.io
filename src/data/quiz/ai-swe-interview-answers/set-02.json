@@ -1,0 +1,405 @@
+{
+  "id": "set-02",
+  "title": {
+    "en": "Must-know: speed, pressure and live coding",
+    "vi": "Bắt buộc nắm: tốc độ, áp lực và live coding"
+  },
+  "context": {
+    "text": {
+      "en": "Direct questions on honest numbers, difficult questions and coding while somebody watches.",
+      "vi": "Câu hỏi thẳng về con số trung thực, câu hỏi khó và viết code khi có người nhìn."
+    }
+  },
+  "questions": [
+    {
+      "id": "s02q1",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "Live coding with AI",
+      "stem": {
+        "en": "A live coding round begins and nobody has mentioned AI. What do you do first?",
+        "vi": "Buổi live coding bắt đầu và chưa ai nhắc tới AI. Bạn làm gì trước?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Use it quietly and explain it when somebody notices",
+            "vi": "Cứ dùng lặng lẽ, có ai để ý thì giải thích sau"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Start typing at once",
+            "vi": "Gõ code ngay"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Ask which tools are allowed",
+            "vi": "Hỏi được dùng công cụ nào"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Refuse to use any tools during the whole round",
+            "vi": "Từ chối mọi công cụ trong suốt buổi phỏng vấn"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "One question settles the rules and already shows how you work.",
+          "vi": "Một câu hỏi là rõ luật, và đã cho thấy cách bạn làm việc."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Secret use destroys trust, even if the code is good.",
+            "vi": "Dùng lén làm mất lòng tin, dù code có tốt."
+          },
+          "b": {
+            "en": "You do not know the rules yet.",
+            "vi": "Bạn còn chưa biết luật."
+          },
+          "d": {
+            "en": "Perhaps they want to see you work with them.",
+            "vi": "Có thể họ lại muốn xem bạn làm việc với công cụ."
+          }
+        },
+        "reread": {
+          "anchor": "8-live-coding-with-ai",
+          "label": {
+            "en": "Live coding with AI",
+            "vi": "Live coding được dùng AI"
+          }
+        },
+        "say": {
+          "en": "Before I start: which tools may I use?",
+          "vi": "Trước khi bắt đầu, em được dùng công cụ nào ạ?"
+        }
+      },
+      "ref": "Live coding with AI"
+    },
+    {
+      "id": "s02q2",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "Difficult questions",
+      "stem": {
+        "en": "What is usually behind a difficult question such as \"What if we ban AI here?\"",
+        "vi": "Đằng sau một câu hỏi khó như \"Nếu bên này cấm AI thì sao?\" thường là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A worry that you can address",
+            "vi": "Một mối lo mà bạn giải đáp được"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A trap without any good answer at all",
+            "vi": "Một cái bẫy không có câu trả lời nào ổn cả"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A test of your legal knowledge",
+            "vi": "Bài kiểm tra kiến thức luật"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Pure curiosity",
+            "vi": "Chỉ là tò mò"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Here the worry is: can you work without it, and do you respect rules?",
+          "vi": "Ở đây mối lo là: không có nó bạn làm được không, và bạn có tôn trọng quy định không?"
+        },
+        "whyWrong": {
+          "b": {
+            "en": "It has a good answer once you see the concern.",
+            "vi": "Hiểu được mối lo thì sẽ có câu trả lời tốt."
+          },
+          "c": {
+            "en": "Nobody expects legal advice from you.",
+            "vi": "Không ai chờ bạn tư vấn pháp lý."
+          },
+          "d": {
+            "en": "They want to learn something about you.",
+            "vi": "Họ muốn biết thêm điều gì đó về bạn."
+          }
+        },
+        "reread": {
+          "anchor": "7-difficult-questions",
+          "label": {
+            "en": "Difficult questions",
+            "vi": "Câu hỏi xoáy"
+          }
+        },
+        "say": {
+          "en": "Then I work without it. My planning and testing stay the same.",
+          "vi": "Vậy mình làm không cần nó. Cách lên kế hoạch và test vẫn vậy."
+        }
+      },
+      "ref": "Difficult questions"
+    },
+    {
+      "id": "s02q3",
+      "level": "understand",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "\"Are you really faster?\"",
+      "stem": {
+        "en": "Why is \"I feel faster with AI\" weak evidence?",
+        "vi": "Vì sao \"mình thấy nhanh hơn khi có AI\" là bằng chứng yếu?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Feelings are not allowed in an interview",
+            "vi": "Buổi phỏng vấn không được nói về cảm giác"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "AI slows down every developer in every single task they do",
+            "vi": "AI làm mọi lập trình viên chậm đi trong mọi công việc họ làm"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Speed cannot be measured",
+            "vi": "Tốc độ không đo được"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "People can feel faster and still be slower",
+            "vi": "Người ta có thể thấy nhanh mà thật ra chậm"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "In one study, experienced developers took longer with AI and still believed they had been quicker.",
+          "vi": "Trong một nghiên cứu, lập trình viên nhiều kinh nghiệm làm lâu hơn khi có AI mà vẫn tin là mình nhanh hơn."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "You may say it, as long as you call it a feeling.",
+            "vi": "Bạn được nói, miễn là nói rõ đó là cảm giác."
+          },
+          "b": {
+            "en": "Results differ between tasks and studies.",
+            "vi": "Kết quả khác nhau tùy việc và tùy nghiên cứu."
+          },
+          "c": {
+            "en": "It can, for example by writing down times.",
+            "vi": "Đo được, ví dụ bằng cách ghi lại thời gian."
+          }
+        },
+        "reread": {
+          "anchor": "6-are-you-really-faster",
+          "label": {
+            "en": "\"Are you really faster?\"",
+            "vi": "\"Có nhanh hơn thật không?\""
+          }
+        },
+        "say": {
+          "en": "That is my impression. I have not measured it properly.",
+          "vi": "Đó là cảm nhận của mình, mình chưa đo bài bản."
+        }
+      },
+      "ref": "\"Are you really faster?\""
+    },
+    {
+      "id": "s02q4",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Live coding with AI",
+      "stem": {
+        "en": "In live coding, a candidate copies a complete AI solution and says nothing. It works. What will the company most likely conclude?",
+        "vi": "Khi live coding, một ứng viên chép nguyên lời giải của AI và không nói gì. Code chạy được. Công ty nhiều khả năng sẽ kết luận gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The candidate is excellent, because working code is what counts",
+            "vi": "Ứng viên rất giỏi, vì code chạy được là điều duy nhất cần xét"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The skill of this person is still unknown",
+            "vi": "Vẫn chưa biết người này giỏi tới đâu"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The task was too easy",
+            "vi": "Đề quá dễ"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "AI must be banned",
+            "vi": "Phải cấm AI"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "They watch how you work. Without a word about plan, limits or tests, there is nothing to judge.",
+          "vi": "Họ xem cách bạn làm việc. Không nói gì về kế hoạch, giới hạn hay test thì họ không có gì để đánh giá."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "The tool solved it. The person showed nothing.",
+            "vi": "Công cụ đã giải bài. Người đó chưa thể hiện gì."
+          },
+          "c": {
+            "en": "Possible, but it does not help the candidate.",
+            "vi": "Có thể, nhưng điều đó không giúp gì cho ứng viên."
+          },
+          "d": {
+            "en": "The problem was the silence, not the tool.",
+            "vi": "Vấn đề là sự im lặng, không phải công cụ."
+          }
+        },
+        "reread": {
+          "anchor": "8-live-coding-with-ai",
+          "label": {
+            "en": "Live coding with AI",
+            "vi": "Live coding được dùng AI"
+          }
+        },
+        "say": {
+          "en": "I will go through this part aloud before I accept it.",
+          "vi": "Em sẽ đọc đoạn này thành tiếng trước khi dùng nó."
+        }
+      },
+      "ref": "Live coding with AI"
+    },
+    {
+      "id": "s02q5",
+      "level": "analyze",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 4,
+      "kind": "why",
+      "topic": "\"Are you really faster?\"",
+      "stem": {
+        "en": "A study reports: with AI, tasks took 10% less time, with an uncertainty range from 30% less to 10% more. Why is \"AI saves 10%\" too strong?",
+        "vi": "Một nghiên cứu ghi: có AI thì công việc bớt 10% thời gian, khoảng không chắc chắn từ bớt 30% tới thêm 10%. Vì sao nói \"AI tiết kiệm 10%\" là quá mạnh?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "10% is too small",
+            "vi": "10% là quá nhỏ"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A range from 30 to 10 is a printing mistake in the report",
+            "vi": "Khoảng từ 30 tới 10 chắc chắn là lỗi in ấn trong bản báo cáo"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The range also allows no saving at all",
+            "vi": "Khoảng đó gồm cả khả năng không tiết kiệm gì"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It proves that AI is slower",
+            "vi": "Nó chứng minh AI chậm hơn"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Zero lies inside the range, so the data fits a saving, no change and even a small loss.",
+          "vi": "Số 0 nằm trong khoảng, nên dữ liệu khớp với cả tiết kiệm, không đổi, lẫn chậm hơn một chút."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Even a small effect can be real. The width is the problem.",
+            "vi": "Hiệu quả nhỏ vẫn có thể là thật. Vấn đề là khoảng quá rộng."
+          },
+          "b": {
+            "en": "It goes from saving to losing time, which is normal in small studies.",
+            "vi": "Nó đi từ tiết kiệm tới tốn thêm, chuyện thường ở nghiên cứu nhỏ."
+          },
+          "d": {
+            "en": "It does not prove that direction either.",
+            "vi": "Nó cũng không chứng minh được chiều đó."
+          }
+        },
+        "reread": {
+          "anchor": "6-are-you-really-faster",
+          "label": {
+            "en": "\"Are you really faster?\"",
+            "vi": "\"Có nhanh hơn thật không?\""
+          }
+        },
+        "say": {
+          "en": "The data points towards a saving, but it does not prove one.",
+          "vi": "Dữ liệu nghiêng về phía tiết kiệm, nhưng chưa chứng minh được."
+        }
+      },
+      "ref": "\"Are you really faster?\""
+    }
+  ]
+}

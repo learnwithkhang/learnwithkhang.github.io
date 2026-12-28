@@ -1,0 +1,423 @@
+{
+  "id": "set-03",
+  "title": {
+    "en": "Case: an apartment building app",
+    "vi": "Tình huống: app quản lý chung cư"
+  },
+  "context": {
+    "text": {
+      "en": "Residents ask an assistant in the app about house rules, fees and repairs. House rules are in documents, fees and repair requests in a database.",
+      "vi": "Cư dân hỏi trợ lý trong app về nội quy, phí và việc sửa chữa. Nội quy nằm trong tài liệu, phí và yêu cầu sửa chữa nằm trong database."
+    },
+    "media": [
+      {
+        "kind": "figure",
+        "component": "AisQ10Set3",
+        "alt": {
+          "en": "A resident asks an assistant that can use documents and a database.",
+          "vi": "Cư dân hỏi trợ lý, trợ lý dùng được tài liệu và database."
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s03q1",
+      "level": "understand",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "Tool use: asking for live data",
+      "stem": {
+        "en": "The tool for fees takes the apartment number from the login and does not accept it from the model. Why?",
+        "vi": "Tool tra phí lấy số căn hộ từ phiên đăng nhập và không nhận từ model. Vì sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Otherwise residents could ask as a neighbour",
+            "vi": "Nếu không, ai cũng hỏi thay hàng xóm được"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The model is not able to copy a number correctly from a message",
+            "vi": "Vì model không chép lại đúng được một con số có trong tin nhắn"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It is faster",
+            "vi": "Vì như vậy nhanh hơn"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A tool may only have one input",
+            "vi": "Vì tool chỉ được có một đầu vào"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Whatever the model supplies comes from the chat in the end. \"I live in 12B\" would be enough to read the fees of 12B.",
+          "vi": "Những gì model đưa ra rốt cuộc đều từ khung chat. Chỉ cần viết \"tôi ở căn 12B\" là đọc được phí của 12B."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "It usually can. The problem is whose number it is.",
+            "vi": "Thường thì nó chép được. Vấn đề là số đó của ai."
+          },
+          "c": {
+            "en": "Speed is not the reason.",
+            "vi": "Tốc độ không phải lý do."
+          },
+          "d": {
+            "en": "Several inputs are allowed.",
+            "vi": "Nhiều đầu vào vẫn được."
+          }
+        },
+        "reread": {
+          "anchor": "5-tool-use-asking-for-live-data",
+          "label": {
+            "en": "Tool use: asking for live data",
+            "vi": "Tool use: hỏi dữ liệu hiện tại"
+          }
+        },
+        "say": {
+          "en": "Who is asking comes from the session.",
+          "vi": "Ai đang hỏi thì lấy từ phiên đăng nhập."
+        }
+      },
+      "ref": "Tool use: asking for live data"
+    },
+    {
+      "id": "s03q2",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "predict",
+      "topic": "Searching by meaning",
+      "stem": {
+        "en": "The search compares shared words and sends one passage. A resident asks: \"Can my dog live here?\" The right passage only says \"pets\" and \"animals\". What will probably happen?",
+        "vi": "Bước tìm kiếm so các từ trùng nhau và gửi một đoạn. Cư dân hỏi: \"Nuôi chó ở đây được không?\" Đoạn đúng chỉ ghi \"thú cưng\" và \"động vật\". Nhiều khả năng sẽ ra sao?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It is found, because a dog is an animal and the search knows that",
+            "vi": "Vẫn tìm ra, vì chó là động vật và bước tìm kiếm biết điều đó"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "An error",
+            "vi": "Báo lỗi"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The search replaces \"dog\" by \"pet\" before it compares the words",
+            "vi": "Bước tìm kiếm tự đổi \"chó\" thành \"thú cưng\" trước khi so các từ"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The right passage is not found",
+            "vi": "Không tìm ra đoạn đúng"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "No important word is shared. Search by meaning would bring \"dog\" and \"pets\" together.",
+          "vi": "Không có từ quan trọng nào trùng. Tìm theo nghĩa thì \"chó\" và \"thú cưng\" sẽ gần nhau."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "A comparison of words knows no such relation.",
+            "vi": "So từ thì không biết mối liên hệ như vậy."
+          },
+          "b": {
+            "en": "No match is a normal result.",
+            "vi": "Không trùng từ nào vẫn là kết quả bình thường."
+          },
+          "c": {
+            "en": "Somebody would have to build that.",
+            "vi": "Phải có người viết thêm phần đó."
+          }
+        },
+        "reread": {
+          "anchor": "3-searching-by-meaning",
+          "label": {
+            "en": "Searching by meaning",
+            "vi": "Tìm theo nghĩa"
+          }
+        },
+        "say": {
+          "en": "Customers rarely use the words of the document.",
+          "vi": "Khách hiếm khi dùng đúng từ trong tài liệu."
+        }
+      },
+      "ref": "Searching by meaning"
+    },
+    {
+      "id": "s03q3",
+      "level": "apply",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 3,
+      "kind": "whatif",
+      "topic": "When RAG goes wrong",
+      "stem": {
+        "en": "The collection also holds minutes of the owners' meetings, meant for the board only. The team adds to the prompt: \"Do not mention the minutes.\" What can still happen?",
+        "vi": "Kho tài liệu có cả biên bản họp chỉ dành cho ban quản trị. Nhóm thêm vào prompt: \"Đừng nhắc tới biên bản.\" Vẫn có thể xảy ra chuyện gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Nothing, since a sentence in the prompt blocks the passages for good",
+            "vi": "Không có gì, vì một câu trong prompt đã chặn hẳn các đoạn đó"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Parts of the minutes reach a resident",
+            "vi": "Nội dung biên bản lọt tới cư dân"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The search stops",
+            "vi": "Tìm kiếm ngừng chạy"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The minutes disappear from the collection after the first question",
+            "vi": "Biên bản sẽ biến mất khỏi kho tài liệu ngay sau câu hỏi đầu tiên"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "What is in the request can end up in the answer. Filter by the rights of the resident during the search.",
+          "vi": "Thứ đã vào request thì có thể lọt ra câu trả lời. Hãy lọc theo quyền của cư dân ngay lúc tìm kiếm."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "It is a request that is usually followed, not a barrier.",
+            "vi": "Đó là lời dặn thường được làm theo, không phải rào chắn."
+          },
+          "c": {
+            "en": "The search does not read this sentence.",
+            "vi": "Bước tìm kiếm không đọc câu này."
+          },
+          "d": {
+            "en": "The prompt changes no documents.",
+            "vi": "Prompt không làm thay đổi tài liệu nào."
+          }
+        },
+        "reread": {
+          "anchor": "4-when-rag-goes-wrong",
+          "label": {
+            "en": "When RAG goes wrong",
+            "vi": "Khi RAG sai"
+          }
+        },
+        "say": {
+          "en": "Rights are checked before anything enters the request.",
+          "vi": "Quyền được kiểm tra trước khi bất cứ thứ gì vào request."
+        }
+      },
+      "ref": "When RAG goes wrong"
+    },
+    {
+      "id": "s03q4",
+      "level": "analyze",
+      "track": "interview",
+      "type": "multi",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "When RAG goes wrong",
+      "stem": {
+        "en": "A resident asks when the pool opens. The answer: \"The gym opens at 6 a.m.\" Which TWO findings in the log would show that the search is to blame?",
+        "vi": "Cư dân hỏi mấy giờ hồ bơi mở cửa. Trợ lý trả lời: \"Phòng gym mở lúc 6 giờ sáng.\" HAI phát hiện nào trong log cho thấy lỗi ở bước tìm kiếm?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The passage about the pool was sent, but the answer did not use it at all",
+            "vi": "Đoạn về hồ bơi đã được gửi kèm, nhưng câu trả lời hoàn toàn không dùng tới"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "No text on the pool exists",
+            "vi": "Chưa ai viết về hồ bơi"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Only gym passages were sent along",
+            "vi": "Chỉ có các đoạn về phòng gym được gửi kèm"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The answer was short",
+            "vi": "Câu trả lời ngắn"
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "The pool passage exists but was not selected",
+            "vi": "Có đoạn về hồ bơi nhưng không được chọn"
+          }
+        }
+      ],
+      "answer": [
+        "c",
+        "e"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The right text was there and did not get into the request. That is the job of the search.",
+          "vi": "Đoạn đúng có tồn tại mà không vào được request. Đó là việc của bước tìm kiếm."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Then the answer step is to blame.",
+            "vi": "Vậy thì lỗi ở bước trả lời."
+          },
+          "b": {
+            "en": "Then a document is missing. No search can find it.",
+            "vi": "Vậy là thiếu tài liệu, tìm kiểu gì cũng không ra."
+          },
+          "d": {
+            "en": "Length says nothing about the cause.",
+            "vi": "Độ dài không nói gì về nguyên nhân."
+          }
+        },
+        "reread": {
+          "anchor": "4-when-rag-goes-wrong",
+          "label": {
+            "en": "When RAG goes wrong",
+            "vi": "Khi RAG sai"
+          }
+        },
+        "say": {
+          "en": "Was it there, was it found, was it used? In this order.",
+          "vi": "Có không, có tìm ra không, có dùng không? Theo đúng thứ tự đó."
+        }
+      },
+      "ref": "When RAG goes wrong"
+    },
+    {
+      "id": "s03q5",
+      "level": "evaluate",
+      "track": "interview",
+      "type": "scenario",
+      "difficulty": 5,
+      "kind": "why",
+      "topic": "RAG, tool, both or neither?",
+      "stem": {
+        "en": "For the page \"My unpaid fees\", one colleague wants the assistant to write a text each time. Another wants a table from the database. Which is better?",
+        "vi": "Với trang \"Phí chưa đóng của tôi\", một đồng nghiệp muốn trợ lý viết một đoạn mỗi lần mở trang. Người khác muốn một cái bảng lấy từ database. Cách nào tốt hơn?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The text: residents trust it more",
+            "vi": "Đoạn văn: cư dân tin nó hơn"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The table: exact, quick and without a model",
+            "vi": "Cái bảng: chính xác, nhanh, không cần model"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Both, side by side",
+            "vi": "Cả hai, đặt cạnh nhau"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The text: a model can also add fees that are missing in the database",
+            "vi": "Đoạn văn: model còn có thể bổ sung những khoản phí thiếu trong database"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The question is fixed and the data has fixed fields. A query answers it completely.",
+          "vi": "Câu hỏi cố định, dữ liệu có các trường cố định. Một câu truy vấn là trả lời trọn vẹn."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "For amounts, a list is easier to check.",
+            "vi": "Với số tiền thì danh sách dễ kiểm tra hơn."
+          },
+          "c": {
+            "en": "The text adds cost and possible mistakes, but no information.",
+            "vi": "Đoạn văn thêm chi phí và khả năng sai mà không thêm thông tin."
+          },
+          "d": {
+            "en": "That would be invented fees.",
+            "vi": "Như vậy là bịa ra khoản phí."
+          }
+        },
+        "reread": {
+          "anchor": "6-rag-tool-both-or-neither",
+          "label": {
+            "en": "RAG, tool, both or neither?",
+            "vi": "RAG, tool, cả hai hay không cần?"
+          }
+        },
+        "say": {
+          "en": "If a query and a table are enough, I use no LLM.",
+          "vi": "Nếu một câu truy vấn và một cái bảng là đủ thì mình không dùng LLM."
+        }
+      },
+      "ref": "RAG, tool, both or neither?"
+    }
+  ]
+}

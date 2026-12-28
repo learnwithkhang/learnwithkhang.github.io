@@ -1,0 +1,405 @@
+{
+  "id": "set-01",
+  "title": {
+    "en": "Must-know: the window and the missing memory",
+    "vi": "Bắt buộc nắm: cửa sổ và trí nhớ không có thật"
+  },
+  "context": {
+    "text": {
+      "en": "Direct questions on what a model can see and what it keeps.",
+      "vi": "Câu hỏi thẳng về những gì model nhìn thấy và giữ lại."
+    }
+  },
+  "questions": [
+    {
+      "id": "s01q1",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "The context window: everything the model can see",
+      "stem": {
+        "en": "What does the context window of a model contain?",
+        "vi": "Context window của model chứa những gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "All the text it was trained on",
+            "vi": "Toàn bộ văn bản dùng để huấn luyện nó"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "All the text it can use for one answer",
+            "vi": "Mọi văn bản dùng được cho một câu trả lời"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Only the last question you typed",
+            "vi": "Chỉ có câu hỏi cuối cùng bạn gõ vào"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Every file that is stored in the repository",
+            "vi": "Mọi file đang được lưu trong repo"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "It is the working memory for one answer, measured in tokens, and the answer itself counts too.",
+          "vi": "Nó là bộ nhớ làm việc cho một câu trả lời, tính bằng token, và chính câu trả lời cũng được tính."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Training text shaped the parameters. It is not in the window.",
+            "vi": "Dữ liệu huấn luyện đã tạo nên các tham số, không nằm trong cửa sổ."
+          },
+          "c": {
+            "en": "Files, command output and earlier messages take up space too.",
+            "vi": "File, kết quả lệnh và các tin nhắn trước cũng chiếm chỗ."
+          },
+          "d": {
+            "en": "A file is there only after it has been read or pasted.",
+            "vi": "File chỉ có trong đó sau khi được đọc hoặc dán vào."
+          }
+        },
+        "reread": {
+          "anchor": "1-the-context-window-everything-the-model-can-see",
+          "label": {
+            "en": "The context window: everything the model can see",
+            "vi": "Context window: tất cả những gì model nhìn thấy"
+          }
+        },
+        "say": {
+          "en": "What is not in the window does not exist for the model.",
+          "vi": "Cái gì không có trong cửa sổ thì với model coi như không tồn tại."
+        }
+      },
+      "ref": "The context window: everything the model can see"
+    },
+    {
+      "id": "s01q2",
+      "level": "remember",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 1,
+      "kind": "basic",
+      "topic": "No memory between calls",
+      "stem": {
+        "en": "What does it mean that a model call is stateless?",
+        "vi": "Nói mỗi lần gọi model là stateless nghĩa là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The same input always gives one answer",
+            "vi": "Cùng đầu vào thì luôn ra một câu trả lời"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The model cannot be used by two people",
+            "vi": "Hai người không thể dùng chung một model"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The answer is never saved on any computer",
+            "vi": "Câu trả lời không được lưu ở máy nào cả"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Nothing is kept from the call before",
+            "vi": "Không giữ lại gì từ lần gọi trước"
+          }
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Each call starts from the text it is given. Earlier messages count only if they are sent again.",
+          "vi": "Mỗi lần gọi bắt đầu từ văn bản được đưa vào. Tin nhắn cũ chỉ có tác dụng nếu được gửi lại."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "That would be called deterministic. It is a different property.",
+            "vi": "Đó là tính xác định, một tính chất khác."
+          },
+          "b": {
+            "en": "Keeping no state makes it easier to serve many people.",
+            "vi": "Không giữ trạng thái còn giúp phục vụ nhiều người dễ hơn."
+          },
+          "c": {
+            "en": "An application may well save it. The model itself does not.",
+            "vi": "Ứng dụng hoàn toàn có thể lưu lại. Chỉ bản thân model là không."
+          }
+        },
+        "reread": {
+          "anchor": "2-no-memory-between-calls",
+          "label": {
+            "en": "No memory between calls",
+            "vi": "Không nhớ gì giữa các lần gọi"
+          }
+        },
+        "say": {
+          "en": "The model is stateless; the application carries the history.",
+          "vi": "Model là stateless, ứng dụng mới là bên mang theo lịch sử."
+        }
+      },
+      "ref": "No memory between calls"
+    },
+    {
+      "id": "s01q3",
+      "level": "understand",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 2,
+      "kind": "why",
+      "topic": "No memory between calls",
+      "stem": {
+        "en": "Why does each message in a long chat tend to use more input tokens than the one before?",
+        "vi": "Vì sao trong đoạn chat dài, tin nhắn sau thường tốn nhiều token đầu vào hơn tin nhắn trước?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The earlier messages are sent along each time",
+            "vi": "Các tin nhắn trước được gửi kèm mỗi lần"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The model adds new parameters as you talk",
+            "vi": "Model thêm tham số mới trong lúc trò chuyện"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "People tend to write longer questions near the end",
+            "vi": "Người dùng thường viết câu hỏi dài hơn về cuối"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Tokens get shorter as the chat goes on",
+            "vi": "Token bị cắt ngắn dần theo cuộc trò chuyện"
+          }
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "The model keeps nothing, so the application sends the history again, and that history keeps growing.",
+          "vi": "Model không giữ lại gì, nên ứng dụng gửi lại lịch sử, và lịch sử đó cứ dài thêm."
+        },
+        "whyWrong": {
+          "b": {
+            "en": "Parameters stay fixed while you chat.",
+            "vi": "Tham số giữ nguyên trong lúc bạn trò chuyện."
+          },
+          "c": {
+            "en": "Even a one-word question carries the whole history.",
+            "vi": "Câu hỏi chỉ một chữ cũng kéo theo toàn bộ lịch sử."
+          },
+          "d": {
+            "en": "The way text is cut into tokens does not change.",
+            "vi": "Cách cắt văn bản thành token không thay đổi."
+          }
+        },
+        "reread": {
+          "anchor": "2-no-memory-between-calls",
+          "label": {
+            "en": "No memory between calls",
+            "vi": "Không nhớ gì giữa các lần gọi"
+          }
+        },
+        "say": {
+          "en": "Long sessions get heavier because every turn carries all earlier turns.",
+          "vi": "Phiên dài nặng dần vì lượt nào cũng mang theo mọi lượt trước."
+        }
+      },
+      "ref": "No memory between calls"
+    },
+    {
+      "id": "s01q4",
+      "level": "apply",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 3,
+      "kind": "whatif",
+      "topic": "The context window: everything the model can see",
+      "stem": {
+        "en": "To find one error, you load a whole 5,000-line log instead of the lines around it. What is the likely effect?",
+        "vi": "Để tìm một lỗi, bạn nạp cả file log 5.000 dòng thay vì chỉ các dòng quanh chỗ lỗi. Điều gì dễ xảy ra?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It learns the log and needs it only once",
+            "vi": "Nó học luôn file log nên chỉ cần nạp một lần"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It refuses, since a machine wrote all of the text",
+            "vi": "Nó từ chối, vì đó là chữ do máy sinh ra"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It costs more tokens, and accuracy may drop",
+            "vi": "Tốn thêm token, và độ chính xác có thể giảm"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It improves, as more text always helps",
+            "vi": "Nó trả lời tốt hơn, vì càng nhiều chữ càng tốt"
+          }
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "Everything in the window is paid for and competes for attention. As it fills, accuracy and recall drop.",
+          "vi": "Mọi thứ trong cửa sổ đều tốn tiền và tranh nhau sự chú ý. Cửa sổ càng đầy, độ chính xác càng giảm."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Input never changes the parameters.",
+            "vi": "Đầu vào không bao giờ làm đổi tham số."
+          },
+          "b": {
+            "en": "Logs are ordinary text. Models read them well.",
+            "vi": "Log là văn bản bình thường, model đọc tốt."
+          },
+          "d": {
+            "en": "Unrelated lines compete with the one that matters.",
+            "vi": "Các dòng không liên quan làm loãng dòng quan trọng."
+          }
+        },
+        "reread": {
+          "anchor": "1-the-context-window-everything-the-model-can-see",
+          "label": {
+            "en": "The context window: everything the model can see",
+            "vi": "Context window: tất cả những gì model nhìn thấy"
+          }
+        },
+        "say": {
+          "en": "Enough context, not the most context.",
+          "vi": "Đưa đủ, không phải đưa nhiều nhất."
+        }
+      },
+      "ref": "The context window: everything the model can see"
+    },
+    {
+      "id": "s01q5",
+      "level": "analyze",
+      "track": "interview",
+      "type": "single",
+      "difficulty": 4,
+      "kind": "diagnose",
+      "topic": "No memory between calls",
+      "stem": {
+        "en": "An hour into a session, the assistant starts breaking a naming rule from your first message. The session was summarised in between. What is the likely cause?",
+        "vi": "Sau một giờ làm việc, trợ lý bắt đầu phá quy tắc đặt tên bạn dặn ở tin nhắn đầu. Giữa chừng phiên đã được tóm tắt. Nguyên nhân dễ xảy ra nhất là gì?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The model was retrained during the hour",
+            "vi": "Model được huấn luyện lại trong giờ đó"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The rule was dropped from the summary",
+            "vi": "Quy tắc bị rơi mất trong bản tóm tắt"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The rule expired after a fixed time",
+            "vi": "Quy tắc hết hạn sau một khoảng cố định"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The model decided that it disliked the rule",
+            "vi": "Model quyết định rằng nó không thích quy tắc"
+          }
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": {
+        "whyRight": {
+          "en": "A summary frees space but can lose early details. After that, the model no longer sees the rule.",
+          "vi": "Tóm tắt giúp có thêm chỗ nhưng có thể làm mất chi tiết ban đầu. Sau đó model không còn thấy quy tắc nữa."
+        },
+        "whyWrong": {
+          "a": {
+            "en": "Training is separate from use and takes far longer.",
+            "vi": "Huấn luyện tách khỏi lúc dùng và lâu hơn nhiều."
+          },
+          "c": {
+            "en": "Nothing in the window expires by the clock.",
+            "vi": "Không có gì trong cửa sổ hết hạn theo giờ."
+          },
+          "d": {
+            "en": "It has no such preference. Look at what text it was given.",
+            "vi": "Nó không có sở thích như vậy. Hãy xem nó được đưa văn bản gì."
+          }
+        },
+        "reread": {
+          "anchor": "2-no-memory-between-calls",
+          "label": {
+            "en": "No memory between calls",
+            "vi": "Không nhớ gì giữa các lần gọi"
+          }
+        },
+        "say": {
+          "en": "Lasting rules go into a file that is loaded every session.",
+          "vi": "Quy tắc lâu dài phải nằm trong file được nạp ở mỗi phiên."
+        }
+      },
+      "ref": "No memory between calls"
+    }
+  ]
+}

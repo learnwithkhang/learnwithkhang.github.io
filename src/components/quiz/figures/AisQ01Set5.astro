@@ -1,0 +1,18 @@
+---
+// Set map for the quiz of ai-swe-what-is-an-llm.
+import Frame from './Saq02Frame.astro';
+import Node from './Saq02Node.astro';
+import Edge from './Saq02Edge.astro';
+---
+<Frame h={180}
+  labelEn="Four developers send prompts to an assistant, which writes payroll code."
+  labelVi="Bốn lập trình viên gửi prompt cho trợ lý, trợ lý viết code tính lương."
+>
+  <text x={16} y={26} class="t-title"><tspan data-lang-en>Payroll team</tspan><tspan data-lang-vi>Nhóm phần mềm tính lương</tspan></text>
+  <Node x={10} y={56} w={195} icon="users" en="4 developers" vi="4 lập trình viên" />
+  <Node x={233} y={56} w={170} icon="model" en="AI assistant" vi="Trợ lý AI" />
+  <Node x={431} y={56} w={195} icon="code" en="Payroll code" vi="Code tính lương" />
+  <Edge pts={[[209,82],[229,82]]} />
+  <Edge pts={[[407,82],[427,82]]} />
+  <text x={16} y={140} class="t-note"><tspan data-lang-en>The code depends on paykit (private) and on a tax table that changes yearly</tspan><tspan data-lang-vi>Code dùng paykit (nội bộ) và bảng thuế đổi hằng năm</tspan></text>
+</Frame>

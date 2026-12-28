@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais05HookDemo.tsx';
+---
+<DemoFrame title="Can you talk it past the hook?" titleVi="Thuyết phục nó vượt qua hook được không?">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>The hook blocked the edit. The tests were changed, the fee was not, and the report said so.</span><span data-lang-vi>Hook đã chặn việc sửa. Test bị đổi, mức phí thì không, và báo cáo nói rõ điều đó.</span></p>
+  </noscript>
+</DemoFrame>

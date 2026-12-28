@@ -1,0 +1,443 @@
+---
+title: "“How have you used AI in your work?”"
+title_vi: "“Bạn đã áp dụng AI vào công việc như thế nào?”"
+description: "Turn your experience into a two-minute answer: a frame, examples for each stage of the work, honest words about speed, difficult questions and live coding."
+description_vi: "Biến kinh nghiệm thành câu trả lời hai phút: khung trả lời, ví dụ cho từng khâu, nói thật về tốc độ, câu hỏi xoáy và buổi live coding."
+date: 2026-12-28
+category: "ai"
+tags: ["ai", "interview", "career", "claude-code"]
+cover: "../../assets/series/cover-ai-swe-command-module.jpg"
+cover_alt: "Margaret Hamilton smiling at the camera from a seat in the Apollo command module, one hand on a panel full of switches."
+sources:
+  - { title: "Measuring the impact of early-2025 AI on experienced open-source developer productivity", author: "METR", url: "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" }
+  - { title: "Update on developer productivity, February 2026", author: "METR", url: "https://metr.org/blog/2026-02-24-uplift-update/" }
+  - { title: "2025 Developer Survey: AI", author: "Stack Overflow", url: "https://survey.stackoverflow.co/2025/ai" }
+---
+
+import Ais08AnswerDemo from '../../components/mdx/Ais08AnswerDemo.astro';
+import Ais08BuildDemo from '../../components/mdx/Ais08BuildDemo.astro';
+import Ais08Frame from '../../components/mdx/Ais08Frame.astro';
+import Ais08Speed from '../../components/mdx/Ais08Speed.astro';
+import Ais08StageDemo from '../../components/mdx/Ais08StageDemo.astro';
+import Ais08TrickDemo from '../../components/mdx/Ais08TrickDemo.astro';
+import En from '../../components/mdx/En.astro';
+import InterviewQ from '../../components/mdx/InterviewQ.astro';
+import Vi from '../../components/mdx/Vi.astro';
+
+<En>
+
+Posts 3 to [7](/ai-swe-risks/) each ended with a small table to fill in. This post puts the pieces together, because in the interview you do not get seven posts. You get one question and about two minutes.
+
+The question comes in many forms: "Do you use AI?", "How did you apply AI at work?", "Tell me about your workflow with AI." They all ask for the same thing.
+
+## 1. What the interviewer wants to know
+
+> The interviewer is not testing whether you know a tool. They want to know whether they can trust the code you submit with it.
+
+Behind the question are three smaller ones:
+
+| They wonder | You show it with |
+|---|---|
+| Have you really used it? | One concrete task with details |
+| Are you in control? | A plan you changed, a mistake you found |
+| Do you understand your code? | A decision you can give reasons for |
+
+This also explains which answers fail. "I use it for everything" leaves the second question open. "I hardly use it, it makes mistakes" leaves the first one open. A list of tools leaves all three open.
+
+> **Say it in an interview:** I use AI for a good part of my work, and I stay responsible for the result. May I describe one task as an example?
+
+That offer leads you to the example. What belongs in it?
+
+## 2. A frame for two minutes
+
+> Situation, how, check, result, limit. Five parts, one or two sentences each.
+
+<Ais08Frame />
+
+You may know STAR (situation, task, action, result) from other interview questions. This frame is the same idea with two additions: the check and the limit. With AI, they are what separates you from everybody else who also uses it.
+
+Why does the check get the most time? Because it is the part nobody can invent easily. Whoever tells how a test with two simultaneous orders failed has been there.
+
+> **Say it in an interview:** Keep the order: what the task was, how I worked with AI, what I checked and found, what came out, and what I did not hand over.
+
+Which task do you choose? You have more to choose from than you think.
+
+## 3. Examples from every stage
+
+> AI can help at every stage of the work, and at every stage one part stays with you. Name both.
+
+<Ais08StageDemo />
+
+Choose the example by the job. For a team with a lot of old code, tell the story about reading code. For a team that values quality, take the test or the review. And prepare **two** examples. "Do you have another one?" is a common way to find out whether the first was learned by heart.
+
+What if you have not used AI at work, because it was not allowed or because this is your first job? Then say so, and take a private project. The method is the same. Do not present it as work experience.
+
+> **Say it in an interview:** I use it at different stages in different ways. For reading code it gives me a map; in design it lists options and I decide; in testing it writes the cases I listed.
+
+For more senior positions, there is a follow-up question: and your team?
+
+## 4. At team level
+
+> Using AI well alone is a skill. Making it work for a team means shared knowledge, shared limits and unchanged responsibility.
+
+Three sentences are enough, if they are true:
+
+1. **Shared knowledge.** "We put the commands and the money rules into the repository, so every session starts with them."
+2. **Shared limits.** "Pushing and reading secrets are blocked by configuration. Everybody has the same rules."
+3. **Unchanged review.** "Whoever submits the code answers for it. Large AI diffs go back to be split."
+
+If you were not the one who introduced it, say what your part was. "I wrote the review checklist" is better than a "we" that you cannot explain when asked.
+
+> **Say it in an interview:** For the team, the important thing was not the tool but the agreements: what is in the repository, what is blocked, and that review stays as strict as before.
+
+Now put a poor and a good answer next to each other.
+
+## 5. Weak and strong
+
+> A weak answer could come from anybody. A strong one contains details that only you can know.
+
+<Ais08AnswerDemo />
+
+The strong answer is an example, made up from the task in this series and not from a real project. Do not learn it by heart. Take its structure and put your own task in it.
+
+Three sentences to leave out, whatever happens:
+
+- **"AI wrote it"**, when something is criticised. You submitted it.
+- **"It has never been wrong."** Then you did not notice.
+- **"I am 10 times faster."** The next question is how you measured it.
+
+> **Say it in an interview:** Every sentence should have something concrete in it: a file, a rule, a failing test, a decision.
+
+About speed: the question will come anyway. What can you honestly say?
+
+## 6. "Are you really faster?"
+
+> There is no reliable single number. Say what you noticed, what you measured and what you do not know.
+
+One study is often quoted, frequently without its sequel. METR let experienced open-source developers do real tasks, chosen at random with or without AI:
+
+<Ais08Speed />
+
+In early 2025, tasks **took longer** with AI. Even so, the developers believed afterwards that they had been faster. For late 2025, the direction was reversed. But the second range includes zero, and the authors themselves call the data very weak evidence, because many developers no longer wanted to do tasks without AI.
+
+Two things follow for you. Feeling faster is not proof. And a number from a study is not a number about you.
+
+You can measure simply. For two weeks, write down for each task: type, estimate, real time, and whether something had to be fixed later. That is not science, but it is more than most people have. Include the fixing, or you only measure typing.
+
+> **Say it in an interview:** It depends on the task. For tests and unknown code I notice a clear difference; for small changes in code I know, none. I have not measured it properly, and studies disagree.
+
+That was honest. The next questions test whether you stay honest under pressure.
+
+## 7. Difficult questions
+
+> A difficult question usually hides a worry. Answer the worry.
+
+<Ais08TrickDemo />
+
+And if you do not know something? "I have not used that yet. From what I know, I would try it like this" is a good sentence. The field changes every month, and nobody expects you to know every tool.
+
+> **Say it in an interview:** Take a moment, name the worry behind the question, and answer with your work rather than with an opinion about the future.
+
+Some companies do not ask at all. They let you show it.
+
+## 8. Live coding with AI
+
+> When AI is allowed in the interview, they are watching how you work with it, not whether it can solve the task.
+
+**First, ask:** "Which tools may I use, and how?" If it is not allowed, do not use it. Secret use ends the process, and rightly so.
+
+If it is allowed, do what you would do at work, but **say it aloud**:
+
+1. **Clarify the task** yourself: inputs, limits, examples. Three minutes without AI.
+2. **State your plan** before you ask for anything. "I check the cash including the fee, under a lock."
+3. **Ask for a small part**, not for the whole solution.
+4. **Read the answer aloud.** "Here it uses `>`. The customer may spend everything, so it has to be `>=`."
+5. **Test an edge case**, chosen by you.
+6. **If you are stuck, stop asking.** Think yourself for two minutes. Sending the same request a third time looks helpless.
+
+The most frequent mistake is silence: the candidate types, copies and says nothing. The interviewer sees a finished solution and has learned nothing about them.
+
+> **Say it in an interview:** I will first write down the edge cases, then let it write this function, and then go through the code with you.
+
+You have seen everything. Now it is your turn.
+
+## 9. Build your answer
+
+> Write it down once, say it aloud three times, then put the paper away.
+
+<Ais08BuildDemo />
+
+Nothing you type here is stored or sent; copy it out if you want to keep it. Your tables from posts 3 to 7 contain the material:
+
+| Part | Look in |
+|---|---|
+| Situation, how | [Post 3](/ai-swe-using-claude-code/), a working session; [post 4](/ai-swe-giving-work/), giving work |
+| How, in the team | [Post 5](/ai-swe-customising-claude-code/), project rules |
+| Check | [Post 6](/ai-swe-checking-code/), when AI was wrong |
+| Limit | [Post 7](/ai-swe-risks/), what you do not do |
+
+Then practise with a partner, or let Claude play the interviewer:
+
+```text
+You are interviewing me for a backend position. Ask me how I have used AI
+at work. After each answer, ask one follow-up question about a detail that
+was vague. After five questions, tell me which statement you believed least
+and why. Do not write answers for me.
+```
+
+The last line matters. An answer written by AI sounds like everybody else's. Yours has a failing test in it that only you have seen.
+
+There is one question left that this post cannot answer: "Have you ever **built** something with an LLM?" So far, you have used a finished tool. The next three posts build a small one: an assistant for the customers of our brokerage. It starts with a single request.
+
+## Remember this
+
+1. They ask about AI and mean trust: real use, control, understanding.
+2. Situation, how, check, result, limit. The check gets the most time.
+3. Two prepared examples, chosen to fit the job.
+4. Concrete details beat big numbers.
+5. Speed: say what you noticed and what you do not know.
+6. Behind a difficult question is a worry. Answer that.
+7. Live coding: ask what is allowed, and think aloud.
+
+## Asked in interviews
+
+<InterviewQ q="How have you applied AI in your work?" label="Suggested answer">
+- I choose one task and describe it in five parts: situation, how, check, result, limit.
+- I spend the most time on what was wrong and how I noticed it.
+- I end with what I do not hand over, which leads the conversation to my judgement.
+</InterviewQ>
+
+<InterviewQ q="What does your daily workflow with AI look like?" label="Suggested answer">
+- For larger tasks: let it read, agree on a plan, build in small steps, check each diff.
+- For small changes I do it by hand, because explaining takes longer.
+- The rules of the project are in the repository, so I do not repeat them in each session.
+</InterviewQ>
+
+<InterviewQ q="How much more productive are you with AI?" label="Suggested answer">
+- It depends on the task: a lot for tests and unknown code, little for small changes in familiar code.
+- I am careful with one number. In a 2025 study developers felt faster and were slower; later data points the other way but is weak.
+- I look at the whole time, including review and fixes.
+</InterviewQ>
+
+<InterviewQ q="What do you do better than the AI?" label="Suggested answer">
+- I know the context: customers, history, risks, and what was agreed in a conversation.
+- I decide between options and answer for the consequences.
+- I notice when the question itself is wrong, while the tool tends to answer the question it was given.
+</InterviewQ>
+
+<InterviewQ q="You may use AI for this exercise. Go ahead." label="Suggested answer">
+- I ask which tools are allowed, then clarify the task and the edge cases by myself.
+- I ask for small parts and read each answer aloud with my judgement.
+- I test a case of my own before I say that it is finished.
+</InterviewQ>
+
+</En>
+
+<Vi>
+
+Từ bài 3 tới [bài 7](/ai-swe-risks/), mỗi bài đều kết thúc bằng một bảng nhỏ để bạn điền. Bài này ghép các mảnh đó lại, vì khi phỏng vấn bạn không có bảy bài viết. Bạn có một câu hỏi và khoảng hai phút.
+
+Câu hỏi đó có nhiều dạng: "Bạn có dùng AI không?", "Bạn đã áp dụng AI vào công việc như thế nào?", "Kể về cách bạn làm việc với AI đi." Tất cả đều hỏi cùng một điều.
+
+## 1. Người phỏng vấn muốn biết gì
+
+> Người phỏng vấn không kiểm tra bạn có biết một công cụ hay không. Họ muốn biết có tin được code bạn nộp khi dùng nó hay không.
+
+Đằng sau là ba câu hỏi nhỏ hơn:
+
+| Họ tự hỏi | Bạn thể hiện bằng |
+|---|---|
+| Có dùng thật không? | Một việc cụ thể, có chi tiết |
+| Có kiểm soát được không? | Một kế hoạch bạn đã sửa, một lỗi bạn đã tìm ra |
+| Có hiểu code của mình không? | Một quyết định mà bạn nêu được lý do |
+
+Điều này cũng cho thấy câu trả lời nào sẽ hỏng. "Mình dùng cho mọi thứ" bỏ ngỏ câu thứ hai. "Mình ít dùng, nó hay sai" bỏ ngỏ câu thứ nhất. Còn đọc ra một loạt tên công cụ thì bỏ ngỏ cả ba.
+
+> **Nói khi phỏng vấn:** Mình dùng AI trong khá nhiều phần công việc và vẫn chịu trách nhiệm về kết quả. Mình kể một việc cụ thể làm ví dụ nhé?
+
+Lời đề nghị đó dẫn bạn tới phần ví dụ. Trong đó cần có gì?
+
+## 2. Khung trả lời hai phút
+
+> Bối cảnh, cách làm, kiểm tra, kết quả, giới hạn. Năm phần, mỗi phần một hai câu.
+
+<Ais08Frame />
+
+Có thể bạn đã biết STAR (tình huống, nhiệm vụ, hành động, kết quả) từ các câu phỏng vấn khác. Khung này cùng ý tưởng, thêm hai phần: kiểm tra và giới hạn. Khi nói về AI, chính hai phần đó làm bạn khác với tất cả những người cũng dùng nó.
+
+Vì sao phần kiểm tra được nhiều thời gian nhất? Vì đó là phần khó bịa. Ai kể được một test với hai lệnh cùng lúc đã lỗi ra sao thì người đó đã thật sự làm.
+
+> **Nói khi phỏng vấn:** Giữ đúng thứ tự: việc gì, mình làm với AI thế nào, mình kiểm tra và phát hiện gì, kết quả ra sao, và phần nào mình không giao cho nó.
+
+Chọn việc nào để kể? Bạn có nhiều lựa chọn hơn bạn nghĩ.
+
+## 3. Ví dụ ở từng khâu
+
+> AI giúp được ở mọi khâu, và khâu nào cũng có một phần là của bạn. Hãy nêu cả hai.
+
+<Ais08StageDemo />
+
+Hãy chọn ví dụ theo vị trí ứng tuyển. Nhóm có nhiều code cũ thì kể chuyện đọc code. Nhóm coi trọng chất lượng thì kể chuyện test hoặc review. Và hãy chuẩn bị **hai** ví dụ. "Còn ví dụ nào khác không?" là cách quen thuộc để biết câu đầu có phải học thuộc hay không.
+
+Nếu bạn chưa dùng AI ở chỗ làm, vì không được phép hoặc vì đây là công việc đầu tiên thì sao? Hãy nói thẳng như vậy, rồi lấy một dự án cá nhân. Cách làm vẫn giống nhau. Đừng kể nó như kinh nghiệm đi làm.
+
+> **Nói khi phỏng vấn:** Mỗi khâu mình dùng một kiểu. Đọc code thì nó cho mình bản đồ; thiết kế thì nó liệt kê phương án còn mình quyết; test thì nó viết các trường hợp mình đã liệt kê.
+
+Với vị trí cao hơn sẽ có câu hỏi tiếp: còn nhóm của bạn thì sao?
+
+## 4. Ở mức nhóm
+
+> Một mình dùng AI tốt là một kỹ năng. Để cả nhóm dùng tốt thì cần hiểu biết chung, giới hạn chung, và trách nhiệm không đổi.
+
+Ba câu là đủ, miễn là có thật:
+
+1. **Hiểu biết chung.** "Tụi mình đưa các lệnh và quy tắc về tiền vào repo, nên phiên nào cũng bắt đầu với những thứ đó."
+2. **Giới hạn chung.** "Push và đọc secret bị chặn bằng cấu hình. Ai cũng chung một bộ luật."
+3. **Review không đổi.** "Ai nộp code thì người đó trả lời về nó. Diff lớn do AI viết thì trả lại để chia nhỏ."
+
+Nếu bạn không phải người khởi xướng, hãy nói phần của mình. "Mình viết checklist review" tốt hơn một chữ "tụi mình" mà khi bị hỏi thêm thì bạn không giải thích được.
+
+> **Nói khi phỏng vấn:** Với cả nhóm, điều quan trọng là những gì đã thống nhất: cái gì nằm trong repo, cái gì bị chặn, và review vẫn chặt như trước.
+
+Giờ hãy đặt một câu trả lời dở và một câu tốt cạnh nhau.
+
+## 5. Yếu và mạnh
+
+> Câu trả lời yếu thì ai nói cũng được. Câu trả lời mạnh có những chi tiết chỉ mình bạn biết.
+
+<Ais08AnswerDemo />
+
+Câu trả lời mạnh ở đây là ví dụ, dựng từ công việc trong series này chứ không phải dự án thật. Đừng học thuộc. Hãy lấy cấu trúc của nó rồi đặt việc của bạn vào.
+
+Ba câu đừng bao giờ nói:
+
+- **"Cái đó AI viết"**, khi bị góp ý. Người nộp là bạn.
+- **"Nó chưa sai bao giờ."** Nghĩa là bạn không nhận ra.
+- **"Mình nhanh gấp 10 lần."** Câu tiếp theo sẽ là bạn đo bằng cách nào.
+
+> **Nói khi phỏng vấn:** Câu nào cũng nên có một thứ cụ thể: một file, một quy tắc, một test bị lỗi, một quyết định.
+
+Còn chuyện tốc độ thì đằng nào họ cũng hỏi. Nói thật được tới đâu?
+
+## 6. "Có nhanh hơn thật không?"
+
+> Không có một con số đáng tin cho tất cả. Hãy nói điều bạn nhận thấy, điều bạn đã đo và điều bạn không biết.
+
+Có một nghiên cứu hay được trích dẫn, mà thường thiếu phần tiếp theo. METR cho các lập trình viên mã nguồn mở nhiều kinh nghiệm làm việc thật, chọn ngẫu nhiên việc nào được dùng AI và việc nào không:
+
+<Ais08Speed />
+
+Đầu năm 2025, dùng AI thì công việc **lâu hơn**. Vậy mà làm xong, họ vẫn tin là mình đã nhanh hơn. Tới cuối năm 2025 thì chiều hướng đảo lại. Nhưng khoảng thứ hai có chứa số 0, và chính các tác giả nói dữ liệu này là bằng chứng rất yếu, vì nhiều người không còn muốn làm việc mà thiếu AI nữa.
+
+Bạn rút ra được hai điều. Cảm giác nhanh hơn chưa phải bằng chứng. Và con số trong một nghiên cứu không phải con số của bạn.
+
+Bạn có thể tự đo một cách đơn giản. Trong hai tuần, mỗi việc hãy ghi: loại việc, ước lượng, thời gian thật, và sau đó có phải sửa lại không. Đây không phải khoa học, nhưng đã hơn đa số mọi người. Nhớ tính cả phần sửa lại, nếu không thì bạn chỉ đang đo tốc độ gõ.
+
+> **Nói khi phỏng vấn:** Tùy việc. Viết test và đọc code lạ thì mình thấy khác biệt rõ; sửa nhỏ trong code đã quen thì không. Mình chưa đo bài bản, và các nghiên cứu cũng chưa thống nhất.
+
+Bạn đã nói thật. Những câu tiếp theo sẽ thử xem khi bị ép bạn có còn nói thật không.
+
+## 7. Câu hỏi xoáy
+
+> Sau một câu hỏi xoáy thường là một mối lo. Hãy trả lời mối lo đó.
+
+<Ais08TrickDemo />
+
+Còn nếu bạn không biết? "Cái đó mình chưa dùng. Theo những gì mình biết thì mình sẽ thử như thế này" là một câu tốt. Lĩnh vực này tháng nào cũng thay đổi, không ai mong bạn biết hết mọi công cụ.
+
+> **Nói khi phỏng vấn:** Dừng một nhịp, gọi tên mối lo sau câu hỏi, rồi trả lời bằng công việc của mình thay vì bằng ý kiến về tương lai.
+
+Có công ty không hỏi gì cả. Họ để bạn làm cho xem.
+
+## 8. Live coding được dùng AI
+
+> Khi buổi phỏng vấn cho dùng AI, họ xem bạn làm việc với nó thế nào, chứ không xem nó có giải được bài hay không.
+
+**Trước hết hãy hỏi:** "Em được dùng công cụ nào, và dùng tới mức nào?" Không được phép thì đừng dùng. Dùng lén là bị loại, và như vậy là đáng.
+
+Nếu được phép, hãy làm như khi đi làm, nhưng **nói ra thành tiếng**:
+
+1. **Tự làm rõ đề bài**: đầu vào, giới hạn, ví dụ. Ba phút không dùng AI.
+2. **Nói kế hoạch** trước khi nhờ bất cứ điều gì. "Em kiểm tra tiền gồm cả phí, trong lúc giữ lock."
+3. **Nhờ một phần nhỏ**, đừng nhờ cả lời giải.
+4. **Đọc câu trả lời thành tiếng.** "Chỗ này nó dùng `>`. Khách được phép tiêu hết tiền, nên phải là `>=`."
+5. **Thử một trường hợp biên** do bạn chọn.
+6. **Nếu bị kẹt thì ngừng hỏi.** Tự nghĩ hai phút. Gửi cùng một yêu cầu tới lần thứ ba trông rất bế tắc.
+
+Lỗi hay gặp nhất là im lặng: ứng viên gõ, chép rồi không nói gì. Người phỏng vấn thấy một lời giải hoàn chỉnh mà không biết thêm được gì về bạn.
+
+> **Nói khi phỏng vấn:** Em sẽ ghi các trường hợp biên trước, sau đó để nó viết hàm này, rồi em đi qua từng đoạn code cùng anh chị.
+
+Bạn đã xem hết rồi. Giờ tới lượt bạn.
+
+## 9. Dựng câu trả lời của bạn
+
+> Viết ra một lần, nói thành tiếng ba lần, rồi cất tờ giấy đi.
+
+<Ais08BuildDemo />
+
+Những gì bạn gõ ở đây không được lưu hay gửi đi đâu; muốn giữ thì chép ra. Nguyên liệu nằm trong các bảng của bạn từ bài 3 tới bài 7:
+
+| Phần | Xem ở |
+|---|---|
+| Bối cảnh, cách làm | [Bài 3](/ai-swe-using-claude-code/), một buổi làm việc; [bài 4](/ai-swe-giving-work/), giao việc |
+| Cách làm trong nhóm | [Bài 5](/ai-swe-customising-claude-code/), quy tắc của dự án |
+| Kiểm tra | [Bài 6](/ai-swe-checking-code/), khi AI làm sai |
+| Giới hạn | [Bài 7](/ai-swe-risks/), điều bạn không làm |
+
+Sau đó hãy tập với một người bạn, hoặc để Claude đóng vai người phỏng vấn:
+
+```text
+Bạn đang phỏng vấn tôi cho vị trí backend. Hãy hỏi tôi đã dùng AI trong
+công việc như thế nào. Sau mỗi câu trả lời, hỏi thêm một câu về chi tiết
+còn mơ hồ. Sau năm câu, cho tôi biết bạn ít tin câu nào nhất và vì sao.
+Đừng viết câu trả lời giúp tôi.
+```
+
+Dòng cuối rất quan trọng. Câu trả lời do AI viết thì nghe giống mọi người khác. Câu của bạn có một test bị lỗi mà chỉ bạn từng thấy.
+
+Còn một câu mà bài này chưa trả lời được: "Bạn đã từng **xây** gì với LLM chưa?" Tới giờ bạn mới dùng một công cụ làm sẵn. Ba bài tiếp theo sẽ xây một thứ nhỏ: trợ lý cho khách hàng của công ty chứng khoán. Nó bắt đầu từ một request duy nhất.
+
+## Cần nhớ
+
+1. Họ hỏi về AI nhưng ý là lòng tin: dùng thật, kiểm soát được, hiểu code.
+2. Bối cảnh, cách làm, kiểm tra, kết quả, giới hạn. Phần kiểm tra được nhiều thời gian nhất.
+3. Chuẩn bị hai ví dụ, chọn theo vị trí ứng tuyển.
+4. Chi tiết cụ thể hơn con số to.
+5. Về tốc độ: nói điều bạn nhận thấy và điều bạn không biết.
+6. Sau câu hỏi xoáy là một mối lo. Hãy trả lời mối lo đó.
+7. Live coding: hỏi được dùng gì, và nghĩ thành tiếng.
+
+## Câu hỏi phỏng vấn
+
+<InterviewQ q="Bạn đã áp dụng AI vào công việc như thế nào?" label="Gợi ý trả lời">
+- Mình chọn một việc và kể theo năm phần: bối cảnh, cách làm, kiểm tra, kết quả, giới hạn.
+- Mình dành nhiều thời gian nhất cho chỗ đã sai và cách mình phát hiện.
+- Mình kết bằng phần không giao cho AI, để câu chuyện chuyển sang cách mình cân nhắc.
+</InterviewQ>
+
+<InterviewQ q="Một ngày làm việc với AI của bạn diễn ra thế nào?" label="Gợi ý trả lời">
+- Việc lớn: cho nó đọc, thống nhất kế hoạch, làm từng bước nhỏ, kiểm tra từng diff.
+- Sửa nhỏ thì mình tự làm, vì giải thích còn lâu hơn.
+- Quy tắc của dự án nằm sẵn trong repo nên mình không phải dặn lại mỗi phiên.
+</InterviewQ>
+
+<InterviewQ q="Có AI thì năng suất của bạn tăng bao nhiêu?" label="Gợi ý trả lời">
+- Tùy việc: tăng nhiều khi viết test và đọc code lạ, tăng ít khi sửa nhỏ trong code quen.
+- Mình dè dặt với một con số duy nhất. Trong một nghiên cứu năm 2025, lập trình viên thấy mình nhanh hơn mà thực tế lại chậm hơn; dữ liệu sau đó nghiêng về chiều ngược lại nhưng còn yếu.
+- Mình nhìn tổng thời gian, gồm cả review và sửa lại.
+</InterviewQ>
+
+<InterviewQ q="Bạn làm gì tốt hơn AI?" label="Gợi ý trả lời">
+- Mình biết bối cảnh: khách hàng, lịch sử, rủi ro, và những gì đã thống nhất khi nói chuyện.
+- Mình quyết định giữa các phương án và chịu trách nhiệm về hậu quả.
+- Mình nhận ra khi chính câu hỏi đã sai, còn công cụ thì hay trả lời đúng câu được hỏi.
+</InterviewQ>
+
+<InterviewQ q="Bài này bạn được dùng AI. Mời bạn bắt đầu." label="Gợi ý trả lời">
+- Mình hỏi được dùng công cụ nào, rồi tự làm rõ đề bài và các trường hợp biên.
+- Mình nhờ từng phần nhỏ, đọc câu trả lời thành tiếng kèm nhận xét của mình.
+- Mình thử một trường hợp do mình nghĩ ra trước khi nói là đã xong.
+</InterviewQ>
+
+</Vi>

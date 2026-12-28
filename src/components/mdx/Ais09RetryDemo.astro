@@ -1,0 +1,11 @@
+---
+import '../../styles/fe-figures.css';
+import DemoFrame from './DemoFrame.astro';
+import Demo from '../demos/Ais09RetryDemo.tsx';
+---
+<DemoFrame title="Try again, or not?" titleVi="Có nên thử lại không?">
+  <Demo client:visible />
+  <noscript>
+    <p class="fek-note"><span data-lang-en>Retry when the service is overloaded or the rate limit was hit. Do not repeat a wrong request.</span><span data-lang-vi>Thử lại khi dịch vụ quá tải hoặc vượt giới hạn tần suất. Đừng gửi lại một request sai.</span></p>
+  </noscript>
+</DemoFrame>
