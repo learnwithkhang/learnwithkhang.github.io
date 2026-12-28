@@ -16,7 +16,7 @@ import coverArch from '../assets/series/cover-arch-empire-state-workman.jpg';
 
 export interface L10n { en: string; vi: string }
 
-/** what the book cover shows (BookCover.astro) and how its photo is credited */
+/** the series' short title and cover photo (CoverStory, SeriesTile) and how the photo is credited */
 export interface SeriesCoverArt {
   /** cover title in parts: `accent` is the topic word, drawn in the series colour. English only. */
   title: { lead?: string; accent: string; rest?: string };
@@ -28,7 +28,7 @@ export interface SeriesCoverArt {
   alt: string;
   /** CSS object-position for the cover photo */
   position: string;
-  /** `origin` names the host when it is not Wikimedia Commons (read by SeriesCover.astro) */
+  /** `origin` names the host when it is not Wikimedia Commons (shown at the end of the series page) */
   credit: { title: string; author: string; url: string; license: string; origin?: string };
 }
 

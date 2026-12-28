@@ -48,5 +48,6 @@ export const ui = {
   newSeries: { en: 'New series', vi: 'Series mới' },
   startPart1: { en: 'Start with part 1', vi: 'Đọc từ bài 1' },
   statQuestions: { en: 'questions', vi: 'câu hỏi' },
+  readingMap: { en: 'See the reading map', vi: 'Xem sơ đồ đọc' },
   allSeries: { en: 'All series', vi: 'Các series' },
 } as const;

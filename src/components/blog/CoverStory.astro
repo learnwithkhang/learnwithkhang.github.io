@@ -1,23 +1,30 @@
 ---
-// The cover of the home page: the newest series as one large photo with the headline set on it.
-// The scrim and the text are the same in both themes, because they sit on a photo.
+// A series as a magazine cover: one large photo (or a solid colour, see series-tones) with the headline on it.
+// Used on the home page for the newest series and at the top of every series page.
+// On a photo the scrim and the text are the same in both themes.
 import { Image } from 'astro:assets';
 import type { SeriesView } from '../../utils/series';
+import { toneOf } from '../../data/series-tones';
 import { ui } from '../../data/content';
 import T from '../T.astro';
-interface Props { view: SeriesView }
-const { view } = Astro.props;
+interface Props { view: SeriesView; page?: 'home' | 'series' }
+const { view, page = 'home' } = Astro.props;
 const { series, first } = view;
+const home = page === 'home';
+const tone = toneOf(series.id);
+const Heading = home ? 'h2' : 'h1';
 ---
-<article class="cover">
-  <Image class="cover-photo" src={series.cover.image} alt={series.cover.alt} style={`object-position: ${series.cover.position}`} widths={[640, 1080, 1600, 1920]} sizes="100vw" loading="eager" fetchpriority="high" />
+<article class:list={['cover', `cover-${page}`, tone && `cover-tone cover-${tone}`]}>
+  {!tone && <Image class="cover-photo" src={series.cover.image} alt={series.cover.alt} style={`object-position: ${series.cover.position}`} widths={[640, 1080, 1600, 1920]} sizes="100vw" loading="eager" fetchpriority="high" />}
   <div class="cover-text">
-    <p class="cover-kicker"><T en={ui.newSeries.en} vi={ui.newSeries.vi} /> · <T en={series.kicker.en} vi={series.kicker.vi} /></p>
-    <h2 class="cover-title"><a href={view.url}><T en={series.title.en} vi={series.title.vi} /></a></h2>
+    <p class="cover-kicker">{home && <><T en={ui.newSeries.en} vi={ui.newSeries.vi} /> · </>}<T en={series.kicker.en} vi={series.kicker.vi} /></p>
+    <Heading class="cover-title">{home ? <a href={view.url}><T en={series.title.en} vi={series.title.vi} /></a> : <T en={series.title.en} vi={series.title.vi} />}</Heading>
     <p class="cover-tagline"><T en={series.tagline.en} vi={series.tagline.vi} /></p>
     <div class="cover-actions">
       {first?.url && <a class="btn btn-primary" href={first.url}><T en={ui.startPart1.en} vi={ui.startPart1.vi} /></a>}
-      <a class="cover-link" href={view.url}><T en={ui.openSeries.en} vi={ui.openSeries.vi} /></a>
+      {home
+        ? <a class="cover-link" href={view.url}><T en={ui.openSeries.en} vi={ui.openSeries.vi} /></a>
+        : <a class="cover-link" href="#reading-map"><T en={ui.readingMap.en} vi={ui.readingMap.vi} /></a>}
     </div>
   </div>
 </article>

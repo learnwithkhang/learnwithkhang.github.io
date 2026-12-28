@@ -1,13 +1,15 @@
 ---
-// One series on the home page. `tone` null = photo above the text. A tone = no photo: the name is
-// set large on a solid colour, for series whose cover photo is already used by another series.
+// One series on the home and category pages: photo above the text, or the name set large on a solid colour (series-tones).
 import { Image } from 'astro:assets';
 import type { SeriesView } from '../../utils/series';
+import { toneOf } from '../../data/series-tones';
 import { ui } from '../../data/content';
 import T from '../T.astro';
-interface Props { view: SeriesView; tone?: 'red' | 'ink' | 'gold' | null; wide?: boolean }
-const { view, tone = null, wide = false } = Astro.props;
+interface Props { view: SeriesView; wide?: boolean; headingLevel?: 2 | 3 }
+const { view, wide = false, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
 const { series, publishedCount } = view;
+const tone = toneOf(series.id);
 const { lead = '', accent, rest = '' } = series.cover.title;
 ---
 <article class:list={['tile', { 'is-wide': wide }, tone && `tile-${tone}`]}>
@@ -17,7 +19,7 @@ const { lead = '', accent, rest = '' } = series.cover.title;
     </div>
   )}
   <div class="tile-text">
-    <h3 class="tile-title"><a href={view.url}><T en={`${lead}${accent}${rest}`} vi={series.shortVi} /></a></h3>
+    <Heading class="tile-title"><a href={view.url}><T en={`${lead}${accent}${rest}`} vi={series.shortVi} /></a></Heading>
     <p class="tile-tagline"><T en={series.tagline.en} vi={series.tagline.vi} /></p>
     <p class="tile-meta">{publishedCount} <T en={ui.postsCount.en} vi={ui.postsCount.vi} /></p>
   </div>

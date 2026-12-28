@@ -3,6 +3,14 @@
 Running context cho AI agent, mới nhất trên đầu. Mỗi entry: **đã làm** / **ai quyết** / **chưa chốt**.
 Không cần đọc lại toàn bộ chat history — file này là nguồn sự thật cho trạng thái repo.
 
+## 2026-12-28 — Giao diện mới kiểu tạp chí (nhánh `feat/magazine-ui`)
+
+- **Đã làm:** làm lại trang chủ, series, chủ đề, bài viết và quiz: chữ tiêu đề lớn (Be Vietnam Pro), ảnh lớn, nhiều khoảng trắng, ít khung viền. Bảng màu giữ nguyên. CSS mới nằm ở `src/styles/magazine.css`, nạp sau `style.css`. Độ khó của câu hỏi là vạch cao dần thay cho chấm tròn.
+- **Series trùng ảnh bìa** (`net`, `dsa`, `system-design`) hiện trên nền màu, khai báo ở `src/data/series-tones.ts`.
+- **Đã sửa:** chữ tràn ô trong sơ đồ đọc (`src/utils/svg-text.ts` tự xuống dòng); ghi nguồn ảnh bìa ở cuối trang series.
+- **Đã xóa:** bìa sách 3D, kệ sách, thẻ bài viết cũ và `buildIndexLayout` cùng test của nó, vì không còn trang nào dùng.
+- **Ai quyết:** Khang (hướng tạp chí, giữ màu, đổi icon độ khó). AI: bố cục từng trang, font tiêu đề, chọn series nào dùng nền màu.
+
 ## 2026-12-28 — Trang riêng `learnwithkhang.github.io`, không còn nằm dưới portfolio
 
 - **Đã làm:** trang chạy ở địa chỉ gốc, tên "Learn with Khang". Link nội bộ bỏ tiền tố `/blog/` (ví dụ `/fe-css/`). Bỏ link Portfolio trên menu và chân trang. Worker đồng bộ cho phép thêm địa chỉ mới.

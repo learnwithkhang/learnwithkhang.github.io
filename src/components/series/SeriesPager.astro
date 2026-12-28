@@ -30,17 +30,17 @@ const { view, prev, next } = nav;
 </nav>
 
 <style>
-  .series-pager { margin: 40px 0 0; padding-top: 24px; border-top: 1px solid var(--border); }
-  .series-pager-cover { display: inline-block; margin-bottom: 14px; font-size: 14px; font-weight: 600; color: var(--text-muted); }
+  .series-pager { margin: 56px 0 0; padding-top: 20px; border-top: 2px solid var(--text); }
+  .series-pager-cover { display: inline-block; margin-bottom: 20px; font-size: 15px; font-weight: 600; color: var(--text-muted); }
   .series-pager-cover:hover { color: var(--red); }
-  .series-pager-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  .series-pager-links a { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-alt); text-decoration: none; }
-  .series-pager-links a:hover { border-color: var(--red); }
+  .series-pager-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+  .series-pager-links a { display: flex; flex-direction: column; gap: 6px; padding: 4px 0; text-decoration: none; }
   .series-pager-next { grid-column: 2; text-align: right; }
-  .series-pager-label { font-size: 12px; font-weight: 600; letter-spacing: 0; color: var(--red); }
-  .series-pager-title { font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--text); }
+  .series-pager-label { font-size: 15px; font-weight: 600; color: var(--red); }
+  .series-pager-title { font-family: var(--font-display); font-size: 22px; font-weight: 800; line-height: 1.25; letter-spacing: -0.025em; word-spacing: 0.06em; color: var(--text); }
+  .series-pager-links a:hover .series-pager-title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
   @media (max-width: 600px) {
-    .series-pager-links { grid-template-columns: 1fr; }
+    .series-pager-links { grid-template-columns: 1fr; gap: 24px; }
     .series-pager-next { grid-column: 1; }
   }
 </style>

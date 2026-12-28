@@ -18,7 +18,6 @@ import { getSeriesView } from '../utils/series';
 const COVER = 'frontend';
 // Order of the tiles: two wide ones, then rows of three with one text tile in the middle.
 const TILE_ORDER = ['ddia', 'golang', 'db', 'net', 'software-architecture', 'backend', 'dsa', 'ai-trading', 'refactoring-ui', 'system-design', 'stocks-basics'];
-const TONES = { net: 'red', dsa: 'ink', 'system-design': 'gold' } as const;
 
 const posts = [...(await getPublishedPosts())].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const views = (await Promise.all(SERIES_IDS.map(getSeriesView))).filter((v) => v.publishedCount > 0);
@@ -43,7 +42,7 @@ const stats = [
       <section class="tiles-section" aria-labelledby="series-title">
         <h2 id="series-title" class="home-head"><T en={ui.allSeries.en} vi={ui.allSeries.vi} /></h2>
         <div class="tiles">
-          {tiles.map((v, i) => <SeriesTile view={v} wide={i < 2} tone={TONES[v.series.id as keyof typeof TONES] ?? null} />)}
+          {tiles.map((v, i) => <SeriesTile view={v} wide={i < 2} />)}
         </div>
       </section>
       <div class="home-filter">
