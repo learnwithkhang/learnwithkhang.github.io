@@ -9,6 +9,12 @@ Không cần đọc lại toàn bộ chat history — file này là nguồn sự
 - **Đã xóa:** phần portfolio (trang chủ, CV, dự án) và bốn bài lẻ không thuộc series nào: `ag-grid-realtime-streaming`, `event-sourced-order-view`, `fix-gateway-trading-system-architecture`, `nautilus-trader-trading-system-architecture`, cùng demo và hình chỉ bốn bài này dùng. Gỡ phụ thuộc `ag-grid`.
 - **Ai quyết:** Khang (tách cả bài viết và quiz, dùng GitHub Pages, xóa bài lẻ). AI: đặt tên repo `blog` để giữ link cũ, nội dung menu.
 
+## 2026-12-28 — Xóa bốn bài lẻ không thuộc series (nhánh `chore/remove-standalone-posts`)
+
+- **Đã làm:** xóa bốn bài `ag-grid-realtime-streaming`, `event-sourced-order-view`, `fix-gateway-trading-system-architecture`, `nautilus-trader-trading-system-architecture`, cùng demo, hình, ảnh, CSS và thư viện AG Grid chỉ phục vụ các bài đó. Hai bài kiến trúc từng link sang bài Event-sourced đã bỏ link. Test ảnh bìa không còn ngoại lệ. Bài mẫu giọng văn trong skill `book-to-post` đổi sang `arch-event-driven-broker-mediator`.
+- **Ai quyết:** Khang yêu cầu xóa. AI: dọn phần đi kèm, chọn bài mẫu giọng văn mới.
+- **Chưa chốt:** URL cũ của bốn bài trả về 404, chưa đặt redirect.
+
 ## 2026-12-28 — Frontend: mỗi mục mở bằng một định nghĩa ngắn (nhánh `feat/concept-lines-frontend`)
 
 - **Đã làm:** thêm định nghĩa 1–2 câu dưới tiêu đề của 71 mục trong 8 bài `fe-*`, đủ EN và VI. Tới đây mọi bài thuộc series có mục đánh số đều đã có định nghĩa. Nội dung cũ, tiêu đề, anchor và quiz không đổi.
