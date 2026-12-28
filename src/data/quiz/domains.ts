@@ -139,12 +139,16 @@ export const QUIZ_DOMAIN: Record<string, QuizDomain> = {
   'dsa-tries': 'interview',
   'dsa-graphs': 'interview',
   'dsa-space-and-optimization': 'interview',
+  'dsa-array-patterns': 'interview',
+  'dsa-backtracking': 'interview',
+  'dsa-graph-patterns': 'interview',
   // fe: Frontend series (2026-12-28)
   'fe-how-the-web-works': 'interview',
   'fe-html': 'interview',
   'fe-css': 'interview',
   'fe-javascript-language': 'interview',
   'fe-javascript-browser': 'interview',
+  'fe-typescript': 'interview',
   'fe-react-rendering': 'interview',
   'fe-react-hooks': 'interview',
   'fe-react-state-performance': 'interview',
@@ -296,11 +300,15 @@ export const QUIZ_MATRIX: Record<string, 'v1' | 'v2'> = {
   'dsa-tries': 'v2', // 25 questions
   'dsa-graphs': 'v2', // 25 questions
   'dsa-space-and-optimization': 'v2', // 25 questions
+  'dsa-array-patterns': 'v2', // 25 questions
+  'dsa-backtracking': 'v2', // 25 questions
+  'dsa-graph-patterns': 'v2', // 25 questions
   'fe-how-the-web-works': 'v2', // 25 questions
   'fe-html': 'v2', // 25 questions
   'fe-css': 'v2', // 25 questions
   'fe-javascript-language': 'v2', // 25 questions
   'fe-javascript-browser': 'v2', // 25 questions
+  'fe-typescript': 'v2', // 25 questions
   'fe-react-rendering': 'v2', // 25 questions
   'fe-react-hooks': 'v2', // 25 questions
   'fe-react-state-performance': 'v2', // 25 questions
@@ -424,6 +432,9 @@ export const QUIZ_APPLIED: Record<string, number> = {
   'dsa-tries': 2,
   'dsa-graphs': 2,
   'dsa-space-and-optimization': 2,
+  'dsa-array-patterns': 2,
+  'dsa-backtracking': 2,
+  'dsa-graph-patterns': 2,
   'net-http-1-1': 2,
   'net-tls-and-https': 2,
   'net-http-2-http-3-quic': 2,

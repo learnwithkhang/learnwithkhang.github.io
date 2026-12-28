@@ -2353,6 +2353,9 @@ const DS = {
   tries: 'dsa-tries',
   graphs: 'dsa-graphs',
   space: 'dsa-space-and-optimization',
+  arrayPatterns: 'dsa-array-patterns',
+  backtracking: 'dsa-backtracking',
+  graphPatterns: 'dsa-graph-patterns',
   ivArrays: 'dsa-interview-arrays-hashing',
   ivStrings: 'dsa-interview-strings',
   ivHeaps: 'dsa-interview-sorting-heaps',
@@ -2368,7 +2371,7 @@ const dsa: Series = {
     en: 'Data structures and algorithms, the common-sense way',
     vi: 'Cấu trúc dữ liệu và giải thuật, hiểu bằng lẽ thường',
   },
-  kicker: { en: 'A 20-part series', vi: 'Series 20 bài' },
+  kicker: { en: 'A 23-part series', vi: 'Series 23 bài' },
   tagline: {
     en: 'A short reference to learn the system by heart: count the steps, then pick the structure that saves them.',
     vi: 'Bản tham khảo ngắn để thuộc cả hệ thống: đếm số bước, rồi chọn cấu trúc giúp bớt bước.',
@@ -2414,6 +2417,10 @@ const dsa: Series = {
       en: 'Write and trace recursion, memoization, quicksort, BFS, DFS and Dijkstra in Python.',
       vi: 'Viết và lần theo đệ quy, memoization, quicksort, BFS, DFS và Dijkstra bằng Python.',
     },
+    {
+      en: 'Recognise the pattern behind a new coding question and start from a template you know.',
+      vi: 'Nhận ra dạng của một đề code mới và bắt đầu từ khuôn đã thuộc.',
+    },
   ],
   acts: [
     {
@@ -2442,10 +2449,10 @@ const dsa: Series = {
     },
     {
       id: 'wrap',
-      label: { en: '4. Space & optimizing', vi: '4. Bộ nhớ & tối ưu' },
+      label: { en: '4. Memory & patterns', vi: '4. Bộ nhớ & dạng bài' },
       blurb: {
-        en: 'Space complexity, trade-offs and a cheat sheet for the whole series.',
-        vi: 'Độ phức tạp bộ nhớ, các đánh đổi và bảng tra cho cả series.',
+        en: 'Space complexity, a cheat sheet, then the patterns behind most coding questions.',
+        vi: 'Độ phức tạp bộ nhớ, bảng tra, rồi các dạng đứng sau phần lớn bài code.',
       },
     },
     {
@@ -2597,6 +2604,36 @@ const dsa: Series = {
       },
       act: 'wrap',
       builds: [DS.graphs, DS.dp],
+    },
+    {
+      slug: DS.arrayPatterns,
+      topic: { en: 'Array patterns', vi: 'Các dạng bài trên mảng' },
+      hook: {
+        en: 'Two pointers, sliding window, prefix sums and three more ways to avoid a loop inside a loop.',
+        vi: 'Two pointers, sliding window, prefix sum và ba cách nữa để khỏi phải lồng hai vòng lặp.',
+      },
+      act: 'wrap',
+      builds: [DS.arrays, DS.stacks, DS.linked, DS.space],
+    },
+    {
+      slug: DS.backtracking,
+      topic: { en: 'Backtracking', vi: 'Backtracking' },
+      hook: {
+        en: 'Try a choice, go on, undo it: every subset, order and combination from one template.',
+        vi: 'Chọn thử, đi tiếp, rồi bỏ chọn: mọi tập con, hoán vị và tổ hợp từ một khuôn.',
+      },
+      act: 'wrap',
+      builds: [DS.recursion, DS.dp, DS.arrayPatterns],
+    },
+    {
+      slug: DS.graphPatterns,
+      topic: { en: 'Graph patterns', vi: 'Các dạng bài đồ thị' },
+      hook: {
+        en: 'Grids, many starting points, tasks that wait for each other, and groups that merge.',
+        vi: 'Lưới ô, nhiều điểm xuất phát, việc phải chờ nhau, và các nhóm nhập làm một.',
+      },
+      act: 'wrap',
+      builds: [DS.graphs, DS.backtracking],
     },
     {
       slug: DS.ivArrays,
@@ -3129,10 +3166,10 @@ const frontend: Series = {
     en: 'Frontend: the Web, then React',
     vi: 'Frontend: nền tảng Web, rồi tới React',
   },
-  kicker: { en: 'An 8-part series', vi: 'Series 8 bài' },
+  kicker: { en: 'A 9-part series', vi: 'Series 9 bài' },
   tagline: {
-    en: 'What you must know about the Web, HTML, CSS and JavaScript, then the React built on top of it.',
-    vi: 'Những điều phải nắm về Web, HTML, CSS và JavaScript, rồi tới React đứng trên nền đó.',
+    en: 'What you must know about the Web, HTML, CSS, JavaScript and TypeScript, then the React built on top of it.',
+    vi: 'Những điều phải nắm về Web, HTML, CSS, JavaScript và TypeScript, rồi tới React đứng trên nền đó.',
   },
   pitch: [
     {
@@ -3184,7 +3221,7 @@ const frontend: Series = {
     {
       id: 'foundations',
       label: { en: '1. Foundations', vi: '1. Nền tảng' },
-      blurb: { en: 'The Web, HTML, CSS and JavaScript.', vi: 'Web, HTML, CSS và JavaScript.' },
+      blurb: { en: 'The Web, HTML, CSS, JavaScript and TypeScript.', vi: 'Web, HTML, CSS, JavaScript và TypeScript.' },
     },
     {
       id: 'react',
@@ -3229,6 +3266,13 @@ const frontend: Series = {
       builds: ['fe-javascript-language'],
     },
     {
+      slug: 'fe-typescript',
+      topic: { en: 'TypeScript', vi: 'TypeScript' },
+      hook: { en: 'The compiler says the data is fine. Who checked what the server sent?', vi: 'Compiler bảo dữ liệu đúng kiểu. Vậy ai kiểm thứ server gửi về?' },
+      act: 'foundations',
+      builds: ['fe-javascript-language', 'fe-javascript-browser'],
+    },
+    {
       slug: 'fe-react-rendering',
       topic: { en: 'React: rendering', vi: 'React: component và render' },
       hook: { en: 'When did this function run, and what did it see?', vi: 'Function này chạy lúc nào, và lúc đó nó nhìn thấy gì?' },
@@ -3251,7 +3295,7 @@ const frontend: Series = {
     },
   ],
   paths: [
-    { id: 'full', label: { en: 'Read it all', vi: 'Đọc trọn bộ' }, order: ['fe-how-the-web-works', 'fe-html', 'fe-css', 'fe-javascript-language', 'fe-javascript-browser', 'fe-react-rendering', 'fe-react-hooks', 'fe-react-state-performance'] },
+    { id: 'full', label: { en: 'Read it all', vi: 'Đọc trọn bộ' }, order: ['fe-how-the-web-works', 'fe-html', 'fe-css', 'fe-javascript-language', 'fe-javascript-browser', 'fe-typescript', 'fe-react-rendering', 'fe-react-hooks', 'fe-react-state-performance'] },
   ],
 };
 
