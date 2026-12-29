@@ -27,10 +27,9 @@
   --act-3: #3E4C7A;
   --act-4: #5C4373;
 
-  /* "band" tokens: footer + research always render on a dark band,
+  /* "band" tokens: cover + research always render on a dark band,
      independent of the light/dark toggle */
   --band-bg: #221F1C;
-  --band-border: #38332B;
   --band-text: #F0ECE3;
   --band-link: #C9C3B6;
   --band-faint: #A9A196;
@@ -39,7 +38,6 @@
   --band-card-border: #38332B;
   --band-accent-red: #E2685A;
   --band-accent-gold: #D9B94A;
-  --band-bottom: #958F82;
 }
 
 [data-theme="dark"] {
@@ -69,8 +67,6 @@
   --act-4: #B89AD9;
 
   --band-bg: #100D09;
-  --band-border: #29241D;
-  --band-bottom: #958F82;
 }
 
 /* ---------- Reset & base ---------- */
@@ -1076,66 +1072,6 @@ html[data-lang='vi'] .lang-opt-vi {
   margin: 0 0 28px;
 }
 
-/* ---------- Footer (always dark band) ---------- */
-.footer {
-  background: var(--band-bg);
-  color: var(--band-text);
-  padding: 76px 0 28px;
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
-  gap: 40px;
-  padding-bottom: 44px;
-  border-bottom: 1px solid var(--band-border);
-}
-
-.footer-heading {
-  font-weight: 600;
-  font-size: 36px;
-  margin: 0 0 14px;
-  max-width: 320px;
-  line-height: 1.25;
-}
-
-.footer-email {
-  font-size: 18.5px;
-  font-weight: 700;
-  color: var(--band-accent-red);
-}
-
-.footer-col-title {
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  color: var(--band-accent-gold);
-  margin: 0 0 16px;
-}
-
-.footer-link-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.footer-link {
-  font-size: 17px;
-  color: var(--band-link);
-}
-
-.footer-link:hover {
-  color: #FFFFFF;
-}
-
-.footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  padding-top: 24px;
-  font-size: 14.5px;
-  color: var(--band-bottom);
-}
-
 /* ---------- Mobile nav dropdown ---------- */
 .nav-links.is-open {
   display: flex !important;
@@ -1520,44 +1456,6 @@ html[data-lang='vi'] .lang-opt-vi {
 
   .cta-band p {
     font-size: 17px;
-  }
-
-  .footer {
-    padding: 48px 0 24px;
-  }
-
-  .footer-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
-    padding-bottom: 0;
-    border-bottom: none;
-  }
-
-  .footer-heading {
-    font-size: 28px;
-    max-width: none;
-  }
-
-  .footer-email {
-    font-size: 17px;
-  }
-
-  .footer-col-title {
-    font-size: 15px;
-    margin-top: 8px;
-  }
-
-  .footer-link {
-    font-size: 17px;
-  }
-
-  .footer-bottom {
-    flex-direction: column;
-    gap: 6px;
-    padding-top: 22px;
-    margin-top: 20px;
-    border-top: 1px solid var(--band-border);
-    font-size: 14px;
   }
 }
 /* ---------- Blog ---------- */

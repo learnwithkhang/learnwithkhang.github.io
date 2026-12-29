@@ -3,6 +3,11 @@
 Running context cho AI agent, mới nhất trên đầu. Mỗi entry: **đã làm** / **ai quyết** / **chưa chốt**.
 Không cần đọc lại toàn bộ chat history — file này là nguồn sự thật cho trạng thái repo.
 
+## 2026-12-29 — Bỏ chân trang (nhánh `fix/remove-footer`)
+
+- **Đã làm:** xóa chân trang khỏi mọi trang, cùng `Footer.astro`, CSS `.footer*` và mục `footer` trong `content.json` / `content-vi.json`.
+- **Ai quyết:** Khang.
+
 ## 2026-12-28 — Bài TypeScript và ba bài dạng bài thuật toán (nhánh `feat/typescript-dsa-patterns`)
 
 - **Đã làm:** thêm bốn bài còn thiếu cho phỏng vấn, mỗi bài song ngữ, có hình, demo và 25 câu quiz:

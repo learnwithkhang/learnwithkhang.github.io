@@ -2,7 +2,6 @@
 import { render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
 import T from '../components/T.astro';
 import content, { ui } from '../data/content';
 import { CATEGORY_LABELS, CATEGORY_LABELS_VI } from '../data/categories';
@@ -135,7 +134,6 @@ const jsonLd = {
       )}
     </div>
   </main>
-  <Footer />
   <script>
     import '../scripts/copy-code.ts';
     import '../scripts/post-enhancements.ts';
